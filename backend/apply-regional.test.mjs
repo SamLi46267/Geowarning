@@ -37,10 +37,10 @@ test('invalid coverage or older retained country data fails closed', () => {
 });
 
 test('regional jobs preserve cadences and publish saved snapshots from latest main under Pages lock', () => {
-  for (const [provider, region, minutes] of [['jma','japan',20],['meteoalarm','europe',30]]) {
+  for (const [provider, region, schedule] of [['jma','japan','7,27,47'],['meteoalarm','europe','13,43']]) {
     const yaml = readFileSync(new URL('../.github/workflows/collect-' + provider + '.yml', import.meta.url), 'utf8');
     const [collect, publish] = yaml.split('\n  publish:');
-    assert.ok(collect.includes("cron: '*/" + minutes + " * * * *'"));
+    assert.ok(collect.includes("cron: '" + schedule + " * * * *'"));
     assert.doesNotMatch(collect, /group: pages|publish-pages/);
     assert.ok(collect.includes('backend/save-regional.sh ' + region));
     assert.match(publish, /needs.collect.outputs.saved == 'true'[\s\S]*group: pages[\s\S]*ref: main[\s\S]*publish-pages/);
@@ -51,5 +51,19 @@ test('reject incomplete or regressed JMA weather inventories before saving', () 
   const previous = {...japan,checkedAt:at(-3)};
   for (const change of [{prefectures:prefectures.slice(1)}, {weatherAsOf:at(-11)}, {weatherAsOf:null}]) {
     assert.throws(() => newerRegion('japan',{...japan,...change},previous,now));
+  }
+});
+
+test('regional catch-up runs only when due and late cron checks do not skip the next slot', async () => {
+  const { isRegionalDue } = await import('./regional-due.mjs');
+  for (const [region, source, interval, offset] of [['japan', 'JMA', 20, 7], ['europe', 'MeteoAlarm', 30, 13]]) {
+    const nextSlot = now + (offset + interval) * 60_000;
+    const late = { source, checkedAt: at(offset + 3) };
+    assert.equal(isRegionalDue(region, late, 'schedule', nextSlot), true);
+    assert.equal(isRegionalDue(region, late, 'workflow_run', nextSlot), false);
+    assert.equal(isRegionalDue(region, late, 'workflow_run', nextSlot + 180_000), true);
+    assert.equal(isRegionalDue(region, { source, checkedAt: at(offset + interval - 1) }, 'schedule', nextSlot), false);
+    assert.equal(isRegionalDue(region, late, 'workflow_dispatch', nextSlot), true);
+    assert.equal(isRegionalDue(region, { source, checkedAt: null }, 'workflow_run', nextSlot), true);
   }
 });

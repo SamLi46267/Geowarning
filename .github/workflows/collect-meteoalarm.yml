@@ -1,13 +1,22 @@
 name: Collect Europe MeteoAlarm warnings
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Collect global and U.S. alerts', 'Deploy to GitHub Pages']
+    types: [completed]
+    branches: [main]
 permissions:
   contents: read
 jobs:
   collect:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+        (github.event.workflow_run.head_repository.full_name == github.repository &&
+         (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'push') &&
+         (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')))
     # Serialize this feed only. A busy Pages queue must not block collection.
     concurrency:
       group: collect-meteoalarm
@@ -25,8 +34,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node backend/collect-meteoalarm.mjs
+      - name: Check whether the regional feed is due
+        id: due
+        run: node backend/regional-due.mjs europe
+      - if: steps.due.outputs.due == 'true'
+        run: node backend/collect-meteoalarm.mjs
       - name: Save validated snapshot against latest main
+        if: steps.due.outputs.due == 'true'
         id: save
         run: bash backend/save-regional.sh europe
 
