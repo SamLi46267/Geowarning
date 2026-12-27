@@ -1,8 +1,14 @@
 name: Collect Europe MeteoAlarm warnings
+run-name: ${{ inputs.scheduled_refresh && 'Cloudflare timer · Europe' || 'Collect Europe MeteoAlarm warnings' }}
 on:
   schedule:
     - cron: '13,43 * * * *'
   workflow_dispatch:
+    inputs:
+      scheduled_refresh:
+        type: boolean
+        description: Apply scheduled refresh deduplication
+        default: false
   workflow_run:
     workflows: ['Collect global and U.S. alerts', 'Deploy to GitHub Pages']
     types: [completed]
@@ -36,6 +42,8 @@ jobs:
           node-version: '22'
       - name: Check whether the regional feed is due
         id: due
+        env:
+          REGIONAL_TIMER: ${{ inputs.scheduled_refresh }}
         run: node backend/regional-due.mjs europe
       - if: steps.due.outputs.due == 'true'
         run: node backend/collect-meteoalarm.mjs

@@ -26,7 +26,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const region = process.argv[2];
   if (!Object.hasOwn(timing, region)) throw new Error('Unknown regional feed');
   const snapshot = JSON.parse(readFileSync(new URL(`../public-data/${region}-alerts.json`, import.meta.url), 'utf8'));
-  const due = isRegionalDue(region, snapshot, process.env.GITHUB_EVENT_NAME);
+  const event = process.env.REGIONAL_TIMER === 'true' ? 'schedule' : process.env.GITHUB_EVENT_NAME;
+  const due = isRegionalDue(region, snapshot, event);
   console.log(region + (due ? ' collection due' : ' was checked recently'));
   appendFileSync(process.env.GITHUB_OUTPUT, `due=${due}\n`);
 }
