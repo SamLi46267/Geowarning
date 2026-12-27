@@ -6,7 +6,7 @@ import { validateSnapshot } from './publish-snapshot.mjs';
 import { catalog as forecastCatalog, steps } from './forecast.mjs';
 import { checkNws, checkQuakes, providerTime } from './snapshot-integrity.mjs';
 import forecasts from '../js/forecast-core.js';
-import jma from '../js/jma.js';
+import regional from '../js/regional-feeds.js';
 import gdacs from '../js/gdacs-status.js';
 
 const day = 86400000;
@@ -61,12 +61,9 @@ function regionalCheck(snapshot, source, now) {
   if (snapshot.checkedAt === null && !snapshot.alerts.length) return { at: null, awaiting: true };
   const at = providerTime(snapshot.checkedAt);
   if (!Number.isFinite(at) || at > now + 300000) return null;
-  if (source === 'JMA') {
-    const { state } = jma.view(snapshot, now);
-    return state === 'unavailable' ? null : { at, partial: state === 'partial' };
-  }
-  if (snapshot.version !== 1 || snapshot.alerts.some(item => !item?.id)) return null;
-  return { at, partial: snapshot.partial === true || snapshot.alerts.length >= 250 };
+  const { state } = regional.regionalView(source === 'JMA' ? 'japan' : 'europe', snapshot, now);
+  return state === 'unavailable' ? null : { at, partial: state === 'partial' };
+
 }
 
 function currentCheck(region, snapshot, now) {

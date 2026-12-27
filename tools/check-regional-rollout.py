@@ -29,7 +29,7 @@ with sync_playwright() as pw:
             if consent.count():
                 consent.click()
             expect(page.locator('html')).to_have_attribute('lang','ja')
-            expect(page.locator('.regional-notice .regional-building')).to_have_text('準備中')
+            expect(page.locator('.regional-notice .regional-building')).to_have_count(0)
             expect(page.locator('[data-reg-portal]')).to_have_attribute('href',portal)
             expect(page.locator('[data-reg-tab='+region+']')).to_have_attribute('aria-pressed','true')
             expect(page.locator('[data-reg-meta]')).to_contain_text('初回の定期取得待ち')
@@ -50,7 +50,7 @@ with sync_playwright() as pw:
                 expect(page.locator('[data-reg-status=japan]')).to_have_text('初回の定期取得待ち')
                 for key in portals:
                     expect(page.locator('[data-reg-count='+key+']')).to_have_text('—')
-                expect(page.locator('[data-regional-home] .regional-building')).to_have_count(2)
+                expect(page.locator('[data-regional-home] .regional-building')).to_have_count(0)
             page.close()
             print('PASS',width,region)
         assert not errors,errors

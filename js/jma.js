@@ -5,7 +5,7 @@
   const lifetime = 2 * 3600000;
   const levels = { '大津波警報': 'major', '津波警報': 'warning', '津波注意報': 'advisory',
     'Major Tsunami Warning': 'major', 'Tsunami Warning': 'warning', 'Tsunami Advisory': 'advisory' };
-  const links = { earthquake: 'https://www.data.jma.go.jp/multi/quake/index.html',
+  const links = { weather:'https://www.jma.go.jp/bosai/warning/', earthquake: 'https://www.data.jma.go.jp/multi/quake/index.html',
     tsunami: 'https://www.data.jma.go.jp/multi/tsunami/index.html' };
   function time(s) {
     return typeof s === 'string' && /^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/.test(s) ? Date.parse(s) : NaN;
@@ -25,7 +25,10 @@
         !Array.isArray(data.alerts) || (!legacy && (data.version !== 2 || !Array.isArray(data.reports)))) {
       return { state: 'unavailable', alerts, reports };
     }
-    let partial = legacy || data.coverage?.quake !== true || data.coverage?.tsunami !== true;
+    const weatherAt = time(data.weatherAsOf);
+    const currentWeather = !legacy && data.coverage?.weather === true &&
+      weatherAt <= checked && now - weatherAt <= lifetime;
+    let partial = !currentWeather || legacy || data.coverage?.quake !== true || data.coverage?.tsunami !== true;
     const stale = now - checked > lifetime;
     const seen = new Set();
     const withdrawn = new Set((legacy ? [] : data.reports).filter(r => r?.category === 'cancelled')
@@ -38,6 +41,17 @@
       item.url = links[row.kind];
       item.category = category(item);
       const end = time(item.expires), start = time(item.effective), issued = time(item.issued);
+      // JMA weather inventory has no individual expiry. Only a fresh
+      // verified nationwide snapshot can establish an active municipal notice.
+      if (item.kind === 'weather') {
+        const expectedLevel = ({2:'advisory',3:'warning',4:'major',5:'major'})[item.grade];
+        if (currentWeather && !stale && row.category === 'active' && item.confirmed === true &&
+            issued <= checked && issued <= now && item.event && item.area && item.prefecture &&
+            expectedLevel && expectedLevel === level && (item.expires == null || end > now)) {
+          alerts.push({ ...item, category:'active', level });
+        } else partial = true;
+        continue;
+      }
       if (!legacy && row.category === 'cancelled') item.category = 'cancelled';
       else if (!legacy && item.kind === 'tsunami' && item.category === 'unknown') {
         if (withdrawn.has(String(item.id).split(':').slice(0,2).join(':'))) continue;

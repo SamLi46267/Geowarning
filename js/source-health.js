@@ -15,7 +15,7 @@
     points: ['12小时内更新的预报点', 'Forecast points checked in 12 h', 'Puntos de pronóstico consultados en 12 h', 'Points de prévision vérifiés en 12 h', 'Punti di previsione verificati in 12 ore', '12時間以内に確認した予報地点'],
     device: ['本机最近核查', 'Latest check on this device', 'Última consulta en este dispositivo', 'Dernière vérification sur cet appareil', 'Ultimo controllo su questo dispositivo', 'この端末での最終確認'],
     published: ['已发布的核查', 'Published check', 'Consulta publicada', 'Vérification publiée', 'Controllo pubblicato', '公開済みの確認'],
-    japan: ['日本地震和海啸信息', 'Japan earthquake and tsunami information', 'Sismos y tsunamis en Japón', 'Séismes et tsunamis au Japon', 'Terremoti e tsunami in Giappone', '日本の地震・津波情報'],
+    japan: ['日本气象、地震和海啸','Japan weather, earthquakes and tsunamis','Tiempo, sismos y tsunamis en Japón','Météo, séismes et tsunamis au Japon','Meteo, terremoti e tsunami in Giappone','日本の気象・地震・津波情報'],
     europe: ['欧洲气象预警', 'European weather warnings', 'Avisos meteorológicos europeos', 'Alertes météo européennes', 'Allerte meteo europee', '欧州の気象警報'],
     demand: ['按需查询', 'On demand', 'Bajo demanda', 'À la demande', 'Su richiesta', 'オンデマンド'],
     checks: ['有记录的小时数（UTC）', 'Hours with observations (UTC)', 'Horas con observaciones (UTC)', 'Heures avec relevés (UTC)', 'Ore con rilevazioni (UTC)', '観測記録のある時間数（UTC）'],
@@ -103,11 +103,9 @@
         if (archive?.source !== provider || !Array.isArray(archive.alerts)) return;
         if (archive.checkedAt === null && !archive.alerts.length) {
           data[provider] = { at: null, awaiting: true };
-        } else if (provider === 'JMA') {
-          const view = root.NDJma?.view(archive, Date.now());
-          if (view && view.state !== 'unavailable') data.JMA = { at: Date.parse(archive.checkedAt), partial: view.state === 'partial' };
-        } else if (archive.version === 1 && archive.alerts.every(item => item?.id)) {
-          data.MeteoAlarm = { at: Date.parse(archive.checkedAt), partial: archive.partial === true || archive.alerts.length >= 250 };
+        } else {
+          const view = root.NDRegionalFeeds?.regionalView(provider === 'JMA' ? 'japan' : 'europe',archive,Date.now());
+          if (view && view.state !== 'unavailable') data[provider] = { at: Date.parse(archive.checkedAt), partial: view.state === 'partial' };
         }
       } else if (!source) {
         const checked = root.GdacsStatus.quakeWindow(archive, Date.now());

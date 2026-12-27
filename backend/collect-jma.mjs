@@ -1,6 +1,7 @@
 /* The two JMA lists are bulletin histories, not inventories of active warnings. */
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { prefectures, weatherFeed } from './jma-weather.mjs';
 import jma from '../js/jma.js';
 
 const base = 'https://www.jma.go.jp/bosai/';
@@ -67,11 +68,11 @@ function confirmedAreas(row, detail, item, now) {
   return result;
 }
 
-export function normalizeJmaFeeds(quakes, tsunamis, nowMs = Date.now(), details = new Map(), previous) {
+export function normalizeJmaFeeds(quakes, tsunamis, nowMs = Date.now(), details = new Map(), previous, weather = { complete:false, alerts:[], asOf:null }) {
   const q = latest(quakes, nowMs), t = latest(tsunamis, nowMs);
-  if (!q.complete && !q.items.length && !t.complete && !t.items.length) throw Error('No usable JMA response');
-  const coverage = { quake: q.complete, tsunami: t.complete };
-  const reports = [], alerts = [];
+  if (!q.complete && !q.items.length && !t.complete && !t.items.length && !weather.complete) throw Error('No usable JMA response');
+  const coverage = { quake: q.complete, tsunami: t.complete, weather: weather.complete };
+  const reports = [], alerts = [...weather.alerts];
   for (const row of q.items.slice(0, 60)) {
     const age = nowMs - jma.time(row.at || row.rdt);
     if (!Number.isFinite(age) || age < 0) { coverage.quake = false; continue; }
@@ -87,6 +88,7 @@ export function normalizeJmaFeeds(quakes, tsunamis, nowMs = Date.now(), details 
   if (previous && previous.source === 'JMA') {
     const old = jma.view(previous, nowMs);
     for (const row of [...old.alerts, ...old.reports]) {
+      if (row.kind === 'weather') continue;
       if ((row.kind === 'tsunami' ? !t.complete : !q.complete) &&
           ![...alerts,...reports].some(a => a.id === row.id || row.id.startsWith(a.id + ':'))) {
         reports.push({ ...row, category: row.category === 'active' ? 'unknown' : row.category });
@@ -94,20 +96,40 @@ export function normalizeJmaFeeds(quakes, tsunamis, nowMs = Date.now(), details 
     }
   }
   const data = { version: 2, source: 'JMA', sourceName: 'Japan Meteorological Agency', sourceUrl: 'https://www.jma.go.jp/',
+    weatherAsOf:weather.asOf || previous?.weatherAsOf || null, prefectures,
     checkedAt: new Date(nowMs).toISOString(), coverage, reports, alerts };
   const view = jma.view(data, nowMs);
   return { ...data, reports: view.reports, alerts: view.alerts };
 }
 
 export async function collectJma(fetcher = fetch, now = Date.now, previous) {
-  async function get(path) {
+  async function get(path, retry = true) {
     try {
       const res = await fetcher(base + path, { headers: { Accept: 'application/json', 'User-Agent': 'GeoWarning (https://geowarning.cn)' },
         signal: AbortSignal.timeout(15000) });
+      if (!res.ok && res.status >= 500 && retry) {
+        await new Promise(resolve => setTimeout(resolve, 400));
+        return get(path, false);
+      }
       return res.ok ? await res.json() : null;
-    } catch { return null; }
+    } catch {
+      if (!retry) return null;
+      await new Promise(resolve => setTimeout(resolve, 400));
+      return get(path, false);
+    }
   }
-  const [quakes, tsunamis] = await Promise.all([get('quake/data/list.json'), get('tsunami/data/list.json')]);
+  const [quakes, tsunamis, weatherRows, weatherClock, areas] = await Promise.all([
+    get('quake/data/list.json'), get('tsunami/data/list.json'),
+    get('warning/data/r8/map.json'), get('warning/data/r8/map_time.json'), get('common/const/area.json')
+  ]);
+  // The nationwide inventory and update clock can roll over independently.
+  // Retry that pair only once if a bulletin arrived between the two requests.
+  let rows = weatherRows, clock = weatherClock;
+  if (Array.isArray(rows) && rows.length && clock?.latestControlDatetime &&
+      rows.reduce((last, row) => Math.max(last, jma.time(row?.controlDatetime)), 0) !== jma.time(clock.latestControlDatetime)) {
+    await new Promise(resolve => setTimeout(resolve, 500));
+    [rows, clock] = await Promise.all([get('warning/data/r8/map.json', false), get('warning/data/r8/map_time.json', false)]);
+  }
   const details = new Map();
   // Only follow recent potential alerts. Never request a URL supplied by a bulletin.
   const at = now();
@@ -115,7 +137,8 @@ export async function collectJma(fetcher = fetch, now = Date.now, previous) {
     at - issued(row) < 86400000 && /^\d{14}_\d+_VTSE41_\d+\.json$/.test(row.json) &&
     Array.isArray(row.kind) && row.kind.some(k => Object.hasOwn(jma.levels,k?.kind)));
   await Promise.all(candidates.slice(0, 4).map(async row => details.set(row.json, await get('tsunami/data/' + row.json))));
-  return normalizeJmaFeeds(quakes, tsunamis, at, details, previous);
+  const weather = weatherFeed(rows, clock, areas, at, previous);
+  return normalizeJmaFeeds(quakes, tsunamis, at, details, previous, weather);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -127,7 +150,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (jma.time(snapshot.checkedAt) <= jma.time(previous?.checkedAt)) throw Error('Newer JMA snapshot already present');
     await writeFile(dest + '.tmp', JSON.stringify(snapshot) + '\n');
     await rename(dest + '.tmp', dest);
-    console.log('JMA', snapshot.checkedAt, snapshot.coverage, snapshot.alerts.length, 'confirmed areas,', snapshot.reports.length, 'reports');
+    console.log('JMA', snapshot.checkedAt, snapshot.coverage, snapshot.alerts.length, 'active notices,', snapshot.reports.length, 'reports');
     if (jma.view(snapshot).state === 'partial') console.warn('::warning::Partial JMA coverage. Check official JMA bulletins.');
   } catch (error) {
     console.error(error.message);

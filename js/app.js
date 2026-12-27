@@ -3141,7 +3141,7 @@
         ['GDACS', ['全球多灾种预警', 'Global multi-hazard', 'Multiamenaza global', 'Multirisques mondiaux', 'Multirischio globale', '世界の複合災害'][li], '#/global'],
         ['NWS (CAP 1.2)', ['美国官方通告', 'United States', 'Estados Unidos', 'États-Unis', 'Stati Uniti', '米国公式警報'][li], '#/bulletins'],
         ['MeteoAlarm', ['欧洲 30+ 气象机构', 'Europe (30+ agencies)', 'Europa (30+ agencias)', 'Europe (30+ agences)', 'Europa (30+ agenzie)', '欧州30か国以上'][li], '#/regional?region=europe'],
-        ['JMA', ['日本地震与海啸', 'Japan seismic & tsunami', 'Japón sismos y tsunami', 'Japon séismes et tsunami', 'Giappone sismi e tsunami', '日本 地震・津波'][li], '#/regional?region=japan']
+        ['JMA', window.NDRegionalFeeds.t('japanSub',l), '#/regional?region=japan']
       ];
       var statusTable = '<div class="wc-table-wrap"><table class="wc-table"><thead><tr><th>' +
         esc(web('sourceLabel')) + '</th><th>' + esc(regTitle) + '</th></tr></thead><tbody>' +

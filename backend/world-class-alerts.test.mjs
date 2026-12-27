@@ -218,8 +218,8 @@ test('regional rollout notice and awaiting checks stay independent in all six la
   const notices = {zh:'建设中', en:'Under Construction', es:'En construcción', fr:'En construction', it:'In costruzione', ja:'準備中'};
   for (const [lang, title] of Object.entries(notices)) {
     const html = regional.homeRowHtml(lang);
-    assert.equal(regional.t('building', lang), title);
-    assert.equal(html.split(title).length - 1, 2);
+    assert.ok(!html.includes(title));
+    assert.ok(html.includes(regional.t('japanSub',lang)));
     for (const region of ['japan','europe']) {
       assert.ok(html.includes('data-reg-count="' + region + '">—'));
       assert.ok(html.includes('data-reg-status="' + region + '">' + regional.t('awaiting', lang)));

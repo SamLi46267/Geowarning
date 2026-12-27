@@ -106,13 +106,16 @@
     const active = view.alerts.find(a => a.id === q.id);
     const raw = active || view.reports.find(a => a.id === q.id) || (!japan && data.alerts.find(a => a.id === q.id));
     if (!raw) return {};
-    const fresh = view.state === 'current' && navigator.onLine !== false;
+    const country = view.countries?.get(raw.country);
+    const fresh = navigator.onLine !== false && (view.state === 'current' ||
+      view.state === 'partial' && (japan ? !!active : country?.fresh));
     const start = Date.parse(raw.effective), expires = Date.parse(raw.expires);
     const state = raw.category === 'cancelled' ? 'cancelled' : expires <= Date.now() ? 'expired' :
-      fresh && active && start <= Date.now() && expires > Date.now() ? 'valid' :
+      raw.category === 'upcoming' ? 'upcoming' :
+      fresh && active && (raw.kind === 'weather' || start <= Date.now() && expires > Date.now()) ? 'valid' :
       raw.category === 'observation' ? 'observed' : raw.category === 'forecast' ? 'forecast' : 'unknown';
-    return {item:{id:raw.id,source:q.source,type:japan ? raw.kind === 'earthquake' ? 'EQ' : 'TS' : 'CN',
-      fresh,checked:Date.parse(data.checkedAt),state,at:Date.parse(raw.issued || raw.effective),
+    return {item:{id:raw.id,source:q.source,type:raw.kind === 'earthquake' ? 'EQ' : raw.kind === 'tsunami' ? 'TS' : 'CN',
+      fresh,checked:Date.parse(country?.checkedAt || data.checkedAt),state,at:Date.parse(raw.issued || raw.effective),
       lat:raw.lat,lon:raw.lon,started:start,expires,area:raw.area,level:raw.level || raw.severity,title:raw.headline || raw.event,
       original:R.agencyLink(raw.url,q.source),raw}};
   }
@@ -148,6 +151,7 @@
     if (item.archived) return R.t('past',l);
     if (item.state === 'cancelled') return rev.text('cancelled', l);
     if (item.state === 'expired') return intel.t('expired', l);
+    if (item.state === 'upcoming') return root.NDRegionalFeeds.t('upcoming',l);
     if (item.state === 'forecast') return root.NDRegionalFeeds.t('forecast',l);
     if (item.source === 'usgs') return R.t('observed',l);
     if (item.source === 'gdacs') return R.t(item.fresh ? 'listed' : 'previous',l);
@@ -216,14 +220,14 @@
       }
       if (item.raw.country !== item.title) add(web('countryLabel'),item.raw.country);
       add(R.t('episode',l),item.episode);
-    } else if (item.source === 'nws') {
+    } else if (item.source === 'nws' || item.source === 'meteoalarm') {
       add(intel.t('severity',l),root.NDLiveBulletins.severityLabel(item.level,l));
     }
     if (item.source === 'jma' && item.state === 'valid' && item.level) {
-      add(intel.t('severity',l),root.NDRegionalFeeds.t(item.level,l));
+      add(intel.t('severity',l),root.NDRegionalFeeds.t(item.raw.kind === 'weather' ? 'weather'+(item.raw.grade === 4 ? 'urgent' : item.level) : item.level,l));
     }
     if (R.hasPoint(item)) add(R.t('coords',l),B.coordinates(item));
-    add(R.t('issuer',l),item.raw.issuer || item.raw.source || item.archiveSource || item.source.toUpperCase());
+    add(R.t('issuer',l),item.raw.issuer || item.raw.office || item.raw.source || item.archiveSource || item.source.toUpperCase());
     add('ID',item.id);
     return '<dl class="report-facts">' + rows.map(([key,v]) => '<div><dt>' + esc(key) + '</dt><dd>' + esc(v) + '</dd></div>').join('') + '</dl>';
   }

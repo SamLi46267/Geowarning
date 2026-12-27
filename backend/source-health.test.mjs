@@ -1,3 +1,4 @@
+import regional from '../js/regional-feeds.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -100,7 +101,7 @@ function browser(respond) {
   let time = now;
   let tick;
   const window = {
-    NDJma: jma, GdacsStatus: gdacs,
+    NDJma: jma, NDRegionalFeeds: regional, GdacsStatus: gdacs,
     NDCore: { esc: String, formatLocalDate: iso, dataChecks: {} },
     __modules: {
       districts: { allCityGeo: () => cities },

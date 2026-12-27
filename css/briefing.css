@@ -215,3 +215,65 @@
   .home-dashboard .home-intro .feed-kicker { justify-content: flex-start; }
   .home-dashboard .city-status-line .home-freshness { flex-basis: 100%; font-size: .78rem; }
 }
+
+/* Regional warning directory */
+.reg-page .container { max-width:1180px }
+.reg-page h1 {font-size:clamp(1.48rem,3.2vw,2.3rem);line-height:1.15}
+.reg-page h2 {font-size:1.05rem;margin:10px 0}
+.reg-page .regional-notice {padding:0;border:none;background:none;margin:12px 0;font-size:.9rem}
+.reg-page .global-meta {margin-block:12px}
+.reg-page .regional-notice a,.reg-links a,.reg-coverage summary {color:var(--holo)}
+.reg-page small,.reg-page .global-meta,.reg-time,.reg-coverage div {color:var(--text-mid);font-size:.85rem}
+.reg-summary,.reg-filter,.reg-national,.reg-item {border:1px solid var(--border);background:var(--bg-card);border-radius:10px;padding:16px}
+.reg-summary,.reg-summary>div,.reg-coverage div,.reg-links,.reg-time {display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.reg-summary,.reg-coverage div {justify-content:space-between}
+.reg-summary strong {font-size:2rem;color:var(--holo);font-variant-numeric:tabular-nums;line-height:1}
+.reg-page summary {cursor:pointer;font-size:.9rem;padding-block:9px;font-weight:600}
+.reg-coverage[open] {flex-basis:100%}
+.reg-coverage div {padding:8px 0;border-top:1px solid var(--border)}
+.reg-filter {display:grid;grid-template-columns:1.3fr 1.1fr 1fr 1fr auto;gap:10px;padding:12px}
+.reg-filter>* {border-radius:7px;border:1px solid var(--border-strong);min-height:44px;padding:8px 12px;min-width:0;width:100%;background:var(--card-solid);color:var(--text);font-size:1rem}
+.reg-filter button {color:var(--holo);cursor:pointer}
+.reg-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.reg-item {display:flex;flex-direction:column;gap:9px;align-self:start;font-size:.94rem;overflow-wrap:anywhere;min-width:0}
+.reg-item strong:first-letter {text-transform:uppercase}
+.reg-where {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.reg-level {background:var(--holo-soft);color:var(--holo);border-radius:5px;font-size:.78rem;padding:4px 9px;font-weight:600}
+.reg-item:is([data-level=extreme],[data-level=major],[data-level=severe],[data-level=warning],[data-level=urgent]) {border-inline-start:3px solid #e37456}
+.reg-item:is([data-level=extreme],[data-level=major],[data-level=severe],[data-level=warning],[data-level=urgent]) .reg-level {background:#952e24;color:white}
+.reg-links {justify-content:space-between;line-height:1.3}
+.reg-links a {font-size:.87rem;display:inline-flex;align-items:center;min-height:44px}
+.reg-item details {border-top:1px solid var(--border);color:var(--text-mid)}
+.reg-page [data-more] {margin:16px auto;display:block;min-height:44px}
+.reg-page :is(input,select,button,summary,a):focus-visible {outline:2px solid var(--holo);outline-offset:2px}
+.reg-page .regional-alert-list {grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px) {
+  .reg-filter {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reg-filter input {grid-column:1/-1}
+}
+@media(max-width:720px) {
+  .reg-grid {grid-template-columns:minmax(0,1fr)}
+  .reg-summary,.reg-filter,.reg-national,.reg-item {padding:12px}
+  .reg-page .regional-notice span {display:none}
+  .reg-page .regional-notice,.reg-page .global-meta {margin-block:4px}
+  .reg-filter>* {padding-inline:7px}
+  .reg-summary>div {font-size:.9rem}
+}
+.reg-page a[target="_blank"]::after {
+  content:""; display:inline-block; width:10px; height:10px; margin-left:7px;
+  background:linear-gradient(to top right, transparent 44%,currentColor 45% 55%,transparent 56%);
+  border-top:1.5px solid; border-right:1.5px solid;
+}
+.reg-page .reg-links a[target="_blank"] {margin-left:auto}
+.reg-page [data-reg-portal] {min-height:40px;display:inline-flex;align-items:center}
+.reg-page .regional-notice {margin-bottom:0}
+.reg-page .global-meta {margin-top:2px}
+.reg-page .reg-filter input::placeholder {color:var(--text-mid);opacity:1}
+@media(max-width:720px) {
+  .reg-page .section-head {margin-bottom:12px}
+  .reg-page .regional-tabs {margin:8px 0 0}
+  .reg-page .reg-national h2 {font-size:.96rem}
+  .reg-page .reg-summary strong {font-size:1.45rem}
+  .reg-page .reg-summary>div {display:grid;grid-template-columns:auto 1fr}
+}
+.reg-weather a {float:right;color:var(--holo);font-size:.88rem}
