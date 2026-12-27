@@ -1,5 +1,5 @@
 /* Cache safety knowledge and application assets, never live warning snapshots. */
-const CACHE = 'ndw-shell-intel-c88f28ee22';
+const CACHE = 'ndw-shell-regional-maps-1';
 const CORE_ASSETS = [
   './css/briefing.css', './js/reports.js', './js/briefing.js', './js/report-view.js',
   './js/forecast-core.js', './js/forecast.js', './css/forecast.css', './css/forecast-map.css',
@@ -11,9 +11,10 @@ const CORE_ASSETS = [
   './js/cities.js', './js/districts.js', './js/china-geo.js', './js/ui-locales.js',
   './js/i18n.js',
   './js/reliability.js', './js/explanations.js', './js/risk.js', './js/api.js', './js/globe-land.js', './js/hero-overlay.js', './js/holo-globe.js', './js/china-holo.js',
-  './js/charts.js', './js/app-core.js', './js/alert-tools.js', './js/alert-revisions.js', './js/alert-audio.js', './js/alert-intelligence.js', './js/alert-inbox.js', './js/crisis-mode.js', './js/jma.js', './js/regional-feeds.js', './js/saved-places.js', './js/ui.js', './js/icons.js', './js/views/products.js', './js/search.js', './js/gdacs-status.js', './js/global-feeds.js', './js/global.js', './js/unit-help.js', './js/directory-search.js', './js/disaster-list.js', './js/rescue.js', './js/source-guide.js', './js/live-bulletins.js', './js/home-monitors.js', './js/monitor-observations.js', './js/real-time-data.js', './js/history-plots.js', './js/history-geography.js', './js/database-history.js', './js/ui-motion.js', './js/app.js', './js/offline.js'
+  './js/charts.js', './js/app-core.js', './js/alert-tools.js', './js/alert-revisions.js', './js/alert-audio.js', './js/alert-intelligence.js', './js/alert-inbox.js', './js/crisis-mode.js', './js/jma.js', './js/regional-map.js', './js/regional-feeds.js', './js/saved-places.js', './js/ui.js', './js/icons.js', './js/views/products.js', './js/search.js', './js/gdacs-status.js', './js/global-feeds.js', './js/global.js', './js/unit-help.js', './js/directory-search.js', './js/disaster-list.js', './js/rescue.js', './js/source-guide.js', './js/live-bulletins.js', './js/home-monitors.js', './js/monitor-observations.js', './js/real-time-data.js', './js/history-plots.js', './js/history-geography.js', './js/database-history.js', './js/ui-motion.js', './js/app.js', './js/offline.js'
 ];
 const LAZY_ASSETS = [
+  './assets/europe-map.jpg', './assets/europe-map.json', './assets/japan-map.jpg', './assets/japan-map.json',
   './js/pinyin-pro.js', './js/three.min.js', './js/games.js',
   './assets/orbitron-display.ttf', './assets/icon-192.png', './assets/icon-512.png', './assets/apple-touch-icon.png',
   './assets/game-aqua.webp', './assets/game-pyro.webp',

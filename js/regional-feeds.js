@@ -187,7 +187,7 @@
       }
       const now = Date.now();
       const view = regionalView(key,data,now);
-      const next = JSON.stringify([view.state, view.countries && [...view.countries.values()].map(c => c.fresh), view.alerts.map(a => a.id), view.reports.map(a => [a.id, a.category])]);
+      const next = JSON.stringify([view.state, view.weatherFresh, view.countries && [...view.countries.values()].map(c => c.fresh), view.alerts.map(a => a.id), view.reports.map(a => [a.id, a.category])]);
       if (signature !== next) {
         update(view);
         signature = next;
@@ -276,7 +276,7 @@
     const option = (value,text) => '<option value="'+esc(value)+'">'+esc(text)+'</option>';
     const select = (name,options) => '<select aria-label="'+tr(name)+'" name="'+name+'">'+option('',t(name,lang))+options+'</select>';
     const locations = new Map();
-    let view, rows, filters, limit = 12;
+    let view, rows, filters, updateMap, limit = 12;
     function card(a) {
       const loc = locations.get(place(a));
       const where = [loc ? label(loc) : place(a), lang === 'ja' && a.areaJa || a.area].filter(Boolean).join(' · ');
@@ -303,18 +303,33 @@
       const f = filters.elements;
       const query = fold(f.search.value);
       const chosen = f[regionKey].value;
-      const matches = a => {
+      const matchesFilters = a => {
         const c = locations.get(place(a));
-        return (!chosen || chosen === place(a)) && (!f.types.value || hazard(a) === f.types.value) &&
+        return (!f.types.value || hazard(a) === f.types.value) &&
           (!f.levels.value || level(a) === f.levels.value) &&
           (!query || [place(a),c && label(c),c?.ja,a.area,a.areaJa].some(v => fold(v).includes(query)));
       };
-      const results = rows.filter(matches);
+      const matches = a => (!chosen || chosen === place(a)) && matchesFilters(a);
+      const matching = rows.filter(matchesFilters);
+      const results = chosen ? matching.filter(a=>place(a)===chosen) : matching;
       const state = view.state;
-      const status = !jp && chosen && !locations.get(chosen)?.fresh ? 'unavailable' : state;
+      const missing = jp ? !view.weatherFresh : chosen && !locations.get(chosen)?.fresh;
+      const status = missing && state !== 'outdated' ? 'unavailable' : state;
       const empty = status === 'current' ? (query || chosen || f.types.value || f.levels.value ? 'nothing' : 'emptyFresh') : status;
       const output = list.querySelector('[data-results]');
       const filtered = countText(status,results.length);
+      // Selecting a place narrows the cards only. Keep other locations available.
+      const areas = new Map([...locations].map(([name,c])=>[name,{
+        name,code:c.code,label:label(c),count:0,fresh:jp ? !!view.weatherFresh : c.fresh
+      }]));
+      for (const a of matching) {
+        const item = areas.get(place(a));
+        if (!item) continue;
+        item.count++;
+        const key = rank.includes(level(a)) ? level(a) : 'unknown';
+        if (!item.level || rank.indexOf(key)<rank.indexOf(item.level)) item.level=key;
+      }
+      updateMap?.([...areas.values()],chosen,filtered);
       output.innerHTML = '<h2 aria-live="polite">'+tr('matches')+' · '+filtered+'</h2>'+
         (results.length ? '<div class="reg-grid">'+results.slice(0,limit).map(card).join('')+'</div>' :
           '<p class="state-box">'+tr(empty)+'</p>')+
@@ -348,14 +363,15 @@
       const prev = filters && Object.fromEntries(new FormData(filters));
       const places = (jp ? [...(data.prefectures || [])] : [...view.countries.values()])
         .sort((a,b) => label(a).localeCompare(label(b),lang));
+      locations.clear();
       for (const c of places) locations.set(c.name,c);
       rows = alerts.filter(a => !jp || a.kind === 'weather').sort((a,b) =>
         rank.indexOf(level(a)) - rank.indexOf(level(b)) || Date.parse(b.issued) - Date.parse(a.issued));
       const all = jp ? rows : [...rows,...reports];
       const types = [...new Set(all.map(hazard).filter(Boolean))].sort((a,b)=>a.localeCompare(b,lang));
       const layers = jp ? [['weather','weather'],['tsunami','tsunami'],['quake','observation']] : [];
-      const sources = jp ? layers.map(([id,k]) => [t(k,lang),data.coverage?.[id] &&
-        (id !== 'weather' || Date.now()-Date.parse(data.weatherAsOf) <= MAX_FRESH_MS),data.checkedAt]) :
+      const sources = jp ? layers.map(([id,k]) => [t(k,lang),id === 'weather' ? view.weatherFresh : data.coverage?.[id],
+        id === 'weather' ? data.weatherAsOf : data.checkedAt]) :
         places.map(c => [label(c),c.fresh,c.checkedAt]);
       const coverage = '<details class="reg-coverage"><summary>'+tr('coverage')+' · '+
         sources.filter(s=>s[1] && state !== 'outdated').length+' / '+sources.length+'</summary>'+
@@ -379,13 +395,25 @@
         select(regionKey,places.map(c=>option(c.name,label(c))).join(''))+
         select('types',types.map(v=>option(v,Object.hasOwn(hazards,v) ? t(v,lang) : v)).join(''))+
         select('levels',rank.filter(v=>all.some(a=>level(a)===v)).map(v=>option(v,severity(v))).join(''))+
-        '<button type="reset">'+tr('reset')+'</button></form><div data-results></div>';
+        '<button type="reset">'+tr('reset')+'</button></form><div data-reg-map></div><div data-results></div>';
       for (const el of list.querySelectorAll('[data-jma-group]')) el.open = expanded.includes(el.dataset.jmaGroup);
       filters = list.querySelector('form');
       if (prev) for (const [k,v] of Object.entries(prev)) filters.elements[k].value = v;
       filters.onsubmit = e => e.preventDefault();
       filters.oninput = () => { limit = 12; draw(); };
-      filters.onreset = () => queueMicrotask(filters.oninput);
+      filters.onreset = e => {
+        e.preventDefault();
+        for (const field of filters.querySelectorAll('input,select')) field.value = '';
+        filters.oninput();
+        updateMap?.fit();
+      };
+      updateMap = root.NDRegionalMap?.mount(list.querySelector('[data-reg-map]'), {
+        region:key,lang,t,severity,rank,results:list.querySelector('[data-results]'),
+        select(name) {
+          filters.elements[regionKey].value = name;
+          filters.oninput();
+        }
+      });
       draw();
     };
   }

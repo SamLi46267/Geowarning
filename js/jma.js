@@ -68,7 +68,7 @@
       }
       reports.push(item);
     }
-    return { state: stale ? 'outdated' : partial ? 'partial' : 'current', alerts, reports };
+    return { state: stale ? 'outdated' : partial ? 'partial' : 'current', alerts, reports, weatherFresh:currentWeather && !stale };
   }
   const api = { view, category, links, levels, time };
   if (typeof module === 'object' && module.exports) module.exports = api;
