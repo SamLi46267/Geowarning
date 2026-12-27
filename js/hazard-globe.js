@@ -112,7 +112,7 @@
         '#include <begin_vertex>', '#include <begin_vertex>\n sphereNormal = normalMatrix * normal;');
       shader.fragmentShader = `
         varying vec3 sphereNormal;
-        uniform float artwork, cloudOpacity;
+        uniform float artwork, cloudOpacity, referenceMap;
         uniform bool polar;
         uniform vec3 sunDirection, cloudOffset;
         uniform sampler2D cloudMap;
@@ -152,7 +152,7 @@
           color += vec3(0.21, 0.086, 0.035) * twilight * (0.37 + edge);
           color += vec3(0.06, 0.36, 0.68) * pow(edge, 2.6) * rim;
           color += vec3(0.63, 0.88, 1.0) * pow(edge, 12.0) * rim;
-          diffuseColor.rgb = color;
+          diffuseColor.rgb = mix(color, diffuseColor.rgb * (1.0 - 0.22 * edge), referenceMap);
         `);
     };
     return material;
@@ -253,7 +253,8 @@
     const sky = {
       sunDirection: { value: new THREE.Vector3(1, 0, 0) },
       cloudOffset: { value: new THREE.Vector3(0, 1, 0) },
-      cloudOpacity: { value: 0 }
+      cloudOpacity: { value: 0 },
+      referenceMap: { value: 0 }
     };
     const caps = [polarCap(THREE, true, edge, hero, sky), polarCap(THREE, false, edge, hero, sky)];
     const material = surfaceMaterial(THREE, hero, sky);
@@ -314,7 +315,7 @@
     const boundaries = new Map();
     const outlines = new Map();
     function updateBorders(countries, selectedCountry, force = false, plates = null) {
-      if (!image.naturalWidth) return;
+      if (!earth.basemap && !image.naturalWidth) return;
       if (countries !== earth.countries) {
         earth.countries = countries;
         boundaries.clear();
@@ -347,7 +348,12 @@
       } else if (!force && material.map && selectedCountry === earth.selection && plates === earth.plates) return;
       earth.selection = selectedCountry;
       earth.plates = plates;
-      map.drawImage(image, 0, 0, surface.width, surface.height);
+      if (earth.basemap === 'borders') {
+        map.fillStyle = '#0b2133';
+        map.fillRect(0,0,surface.width,surface.height);
+        map.fillStyle = '#235061';
+        for (const path of boundaries.values()) map.fill(path,'evenodd');
+      } else map.drawImage(earth.basemap || image, 0, 0, surface.width, surface.height);
       map.lineJoin = 'round';
       map.lineWidth = .8;
       map.strokeStyle = 'rgba(190,231,255,.55)';
@@ -391,6 +397,12 @@
     image.onerror = () => earth.fail?.();
     const earth = {
       renderer, globe, scene, camera, updateBorders, size, render, elapsed: 0,
+      setBasemap(type,bitmap) {
+        earth.basemap = bitmap || 'borders';
+        sky.referenceMap.value = type === 'satellite' ? 0 : 1;
+        sky.cloudOpacity.value = !sky.referenceMap.value && material.userData.clouds.value ? .22 : 0;
+      },
+      get referenceMap() { return Boolean(sky.referenceMap.value); },
       get cloudLayer() { return sky.cloudOpacity.value > 0; },
       sky: document.createElement('canvas'),
       countryAt(x, y) {
@@ -431,7 +443,7 @@
         texture.wrapS = THREE.RepeatWrapping;
         texture.needsUpdate = true;
         material.userData.clouds.value = texture;
-        sky.cloudOpacity.value = hero ? .78 : .22;
+        sky.cloudOpacity.value = sky.referenceMap.value ? 0 : hero ? .78 : .22;
         if (material.map) earth.redraw?.();
       };
       clouds.src = 'assets/earth-clouds.webp';
@@ -591,10 +603,10 @@
       // and display that exact lighting time separately from alert times.
       const utc = solarDay ? Date.parse(solarDay + 'T12:00:00Z') : Date.now();
       earth.render(utc, earth.elapsed, tick);
-      const key = Math.floor(utc / 60000) * 2 + Number(earth.cloudLayer);
+      const key = Math.floor(utc / 60000) * 3 + Number(earth.cloudLayer) + 2 * Number(earth.referenceMap);
       if (note && key !== captionKey) {
         captionKey = key;
-        note.textContent = caption(options.lang, utc, earth.cloudLayer);
+        note.textContent = earth.referenceMap ? '' : caption(options.lang, utc, earth.cloudLayer);
       }
       ctx.clearRect(0, 0, width, height);
       const x = width / 2, y = height / 2;
@@ -808,6 +820,11 @@
       point: key => projected.get(key) || null,
       focus,
       zoomBy, reset, setMarkers, setSamples, pause,
+      setBasemap(type,bitmap) {
+        if (destroyed) return;
+        earth.setBasemap(type,bitmap);
+        earth.updateBorders(options.countries,options.selectedCountry,true,options.plates || null);
+      },
       destroy() {
         if (destroyed) return;
         destroyed = true;

@@ -407,6 +407,7 @@
         explanations.disclosure(lang, 'us-map-controls', t.mapTitle, [tools.t('activateHint', lang), t.mapHelp, t.mapPan]) +
         '<button type="button" class="nws-layer-toggle" data-nws-polygons aria-pressed="false">' + esc(polyLabel) + '</button>' +
         tools.mapControlButton('nwsMapViewport', lang) + '</div>' +
+        '<div class="mt-slot" data-us-layers></div>' +
         '<div data-nws-saved-places></div><div class="bulletin-state-alerts" hidden></div>' +
         '<div class="bulletin-map-viewport" id="nwsMapViewport" data-map-control data-map-surface tabindex="0" role="region" aria-labelledby="nwsMapTitle"><div class="bulletin-map"></div></div>' + tools.mapList(lang) +
         '<p class="bulletin-map-coverage" hidden></p>' +
@@ -567,6 +568,18 @@
           if (!section.isConnected || mapRequest.signal.aborted) return;
           map.innerHTML = mapHtml(data);
           territoryMaps.innerHTML = territoryMapsHtml(data);
+          const svg = map.querySelector('svg');
+          const raster = document.createElementNS('http://www.w3.org/2000/svg','image');
+          const [left,top,width,height] = data.viewBox;
+          for (const [attr,value] of Object.entries({x:left,y:top,width,height,preserveAspectRatio:'none','pointer-events':'none'})) {
+            raster.setAttribute(attr,value);
+          }
+          svg.prepend(raster);
+          root.NDMapTypes.mount(section.querySelector('[data-us-layers]'),'us',lang,(type,path)=>{
+            svg.classList.toggle('mt-raster',Boolean(path));
+            if (path) raster.setAttribute('href',path);
+            else raster.removeAttribute('href');
+          });
           if (feed) updateRows();
           else updateMap(null);
         }).catch(() => {
@@ -658,7 +671,7 @@
       // Standard Albers Equal-Area Conic fitted to us-atlas@3 states-10m viewBox [-73,2,1046,614]
       if (!Number.isFinite(lon) || !Number.isFinite(lat) || lon < -130 || lon > -62 || lat < 22 || lat > 52) return null;
       const rad = Math.PI / 180;
-      const phi1 = 29.5 * rad, phi2 = 45.5 * rad, phi0 = 37.5 * rad, lam0 = -96 * rad;
+      const phi1 = 29.5 * rad, phi2 = 45.5 * rad, phi0 = 38.7 * rad, lam0 = -96 * rad;
       const n = 0.5 * (Math.sin(phi1) + Math.sin(phi2));
       const C = Math.cos(phi1) ** 2 + 2 * n * Math.sin(phi1);
       const rho0 = Math.sqrt(C - 2 * n * Math.sin(phi0)) / n;
@@ -666,8 +679,10 @@
       const inner = C - 2 * n * Math.sin(phi);
       if (inner < 0) return null;
       const rho = Math.sqrt(inner) / n;
-      const scale = 1285;
-      return [488 + scale * rho * Math.sin(theta), 298 - scale * (rho0 - rho * Math.cos(theta))];
+      // Match the atlas and the inverse projection in tools/map-layers.py.
+      const scale = 1300, centerAngle = n * -.6 * rad;
+      return [487.5 + scale * (rho * Math.sin(theta) - rho0 * Math.sin(centerAngle)),
+        305 + scale * (rho * Math.cos(theta) - rho0 * Math.cos(centerAngle))];
     }
 
     function updatePolygons(rows) {

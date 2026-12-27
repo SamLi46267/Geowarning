@@ -18,6 +18,7 @@
 
   let globe, disposeMonitor, disposePlayback;
   let projection = '3d';
+  let flatBase = 'satellite';
   let globeView = { lat: 15, lon: 115, zoom: 1 };
   let playbackDate = null;
   let frame = null;
@@ -247,7 +248,7 @@
     const majorLabel = window.NDAlertIntel?.t('majorOnly', lang()) || 'Major / Urgent only';
     return '<div class="map-projection">' + ['3d', '2d'].map(mode =>
       '<button type="button" data-g="projection" data-v="' + mode + '" aria-pressed="' + (mode === projection) + '">' + mode.toUpperCase() + '</button>'
-    ).join('') + '<span class="' + (unavailable3D ? 'is-fallback-note' : '') + '">' + (projection === '3d' || unavailable3D ? hints[index] : '') + '</span>' +
+    ).join('') + '<div class="mt-slot" data-world-layers></div><span class="' + (unavailable3D ? 'is-fallback-note' : '') + '">' + (projection === '3d' || unavailable3D ? hints[index] : '') + '</span>' +
       (country ? '<button type="button" data-g="clear-country">' + esc(country) + ' ×</button>' : '') +
       '<button type="button" class="urgent-filter-chip" data-g="toggle-major" aria-pressed="' + Boolean(state.majorOnly) + '">' + esc(majorLabel) + '</button>' +
       '<button type="button" class="nws-layer-toggle" data-g="toggle-plates" aria-pressed="' + Boolean(state.layers.plates) + '">' + esc(plateLabel) + '</button>' +
@@ -353,6 +354,8 @@
         fallback();
         return false;
       }
+      window.NDMapTypes.mount(state.el.querySelector('[data-world-layers]'),'global',lang(),
+        (type,path,bitmap)=>globe?.setBasemap(type,bitmap));
       return true;
     }
     if (threeUnavailable) { fallback(); return false; }
@@ -969,7 +972,7 @@
     }
     var hi = state.el.querySelector('#gmapHi');
     if (hi) {
-      if (state.zoom >= 2) {
+      if (flatBase === 'satellite' && state.zoom >= 2) {
         if (!hi.getAttribute('href')) { hi.setAttribute('href', 'assets/world-satellite-hi.webp'); }
         hi.style.display = '';
       } else {
@@ -1048,7 +1051,8 @@
     if (!state.el) { return; }
     var img = state.el.querySelector('#gmapWms');
     if (!img) { return; }
-    if (state.zoom < 8) {
+    if (flatBase !== 'satellite' || state.zoom < 8) {
+      clearTimeout(wms.timer);
       img.style.display = 'none';
       wms.key = '';
       return;
@@ -1612,6 +1616,16 @@
     outlookKey(projectedOutlookRows);
     const host = el.querySelector('.hazard-globe');
     if (host && !mountEarth(host, quakes, currentGdacs())) return;
+    if (!host) {
+      const base = el.querySelector('#gmapBase');
+      window.NDMapTypes.mount(el.querySelector('[data-world-layers]'),'global',lang(),(type,path)=>{
+        flatBase = type;
+        if (path) base.setAttribute('href',path);
+        base.style.display = path ? '' : 'none';
+        base.closest('svg').classList.toggle('mt-plain',!path);
+        applyView();
+      });
+    }
     if (!host && window.ResizeObserver) {
       flatResize = new ResizeObserver(() => { if (projection === '2d') applyView(); });
       flatResize.observe(el.querySelector('.global-map-wrap'));

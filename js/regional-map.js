@@ -17,7 +17,7 @@
     closer:['放大','Zoom in','Acercar','Agrandir','Ingrandisci','拡大'],
     farther:['缩小','Zoom out','Alejar','Réduire','Riduci','縮小'],
     key:['最高匹配级别','Highest matching level','Máximo nivel coincidente','Niveau maximal filtré','Livello massimo filtrato','該当する最高レベル'],
-    static:['静态卫星底图','Static imagery','Imagen estática','Image statique','Immagine statica','静止衛星画像'],
+    static:['静态底图','Static imagery','Imagen estática','Image statique','Immagine statica','静止背景画像'],
     missing:['地图不可用，请使用列表。','Map unavailable. Use the list below.','Mapa no disponible. Usa la lista.','Carte indisponible. Utilisez la liste.','Mappa non disponibile. Usa la lista.','地図を表示できません。リストをご利用ください。'],
     hint:['选择区域查看预警，颜色不代表整个区域受影响。','Select an area to filter alerts. Color shows the highest local level, not the area affected.','Selecciona una zona. El color indica el nivel local máximo, no la extensión.','Sélectionnez une zone. La couleur indique le niveau local maximal, pas l’étendue.','Seleziona una zona. Il colore indica il massimo livello locale, non l’estensione.','地域を選んで絞り込み。色は地域内の最高レベルを示し、対象範囲とは異なります。']
   };
@@ -50,9 +50,7 @@
     host.dataset.region = region;
     const head = node('div',host,'rm-head');
     node('h2',head,'',txt(region));
-    const modes = node('div',head,'rm-modes');
-    const satellite = button(modes,txt('satellite'),()=>layer(true));
-    const borders = button(modes,txt('outline'),()=>layer(false));
+    const modes = node('div',head,'mt-slot');
     const body = node('div',host,'rm-body');
     const stage = node('div',body,'rm-stage');
     const map = svg('svg',stage,{viewBox:'0 0 1000 800','aria-hidden':'true'});
@@ -83,16 +81,14 @@
     node('small',host,'rm-hint',txt('hint'));
     let items = [], current = '', geometry, scale=1, x=500, y=400, drag;
     const clamp = (value,low,high)=>Math.max(low,Math.min(high,value));
-    function layer(show) {
-      photo.style.display = show ? '' : 'none';
-      imagery.hidden = !show;
-      satellite.setAttribute('aria-pressed',show);
-      borders.setAttribute('aria-pressed',!show);
-      stage.classList.toggle('rm-plain',!show);
-    }
-    layer(true);
-    photo.addEventListener('error',()=>{layer(false);satellite.disabled=true;});
-    photo.setAttribute('href','assets/'+region+'-map.jpg');
+    root.NDMapTypes.mount(modes,region,lang,(type,path,bitmap,source)=>{
+      const plain=type==='borders';
+      photo.style.display = plain ? 'none' : '';
+      if (path) photo.setAttribute('href',path);
+      imagery.hidden = plain;
+      imagery.textContent=txt('static')+' · '+source+' / ';
+      stage.classList.toggle('rm-plain',plain);
+    });
     const base = () => Math.min(stage.clientWidth/1000,stage.clientHeight/800) || 1;
     function setView(k,cx,cy) {
       scale = clamp(k,1,8);

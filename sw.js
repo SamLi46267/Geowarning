@@ -1,6 +1,7 @@
 /* Cache safety knowledge and application assets, never live warning snapshots. */
-const CACHE = 'ndw-shell-regional-maps-1';
+const CACHE = 'ndw-shell-map-types-1';
 const CORE_ASSETS = [
+  './js/map-types.js', './css/map-types.css',
   './css/briefing.css', './js/reports.js', './js/briefing.js', './js/report-view.js',
   './js/forecast-core.js', './js/forecast.js', './css/forecast.css', './css/forecast-map.css',
   './public-data/rescue-contacts.json',
@@ -14,6 +15,10 @@ const CORE_ASSETS = [
   './js/charts.js', './js/app-core.js', './js/alert-tools.js', './js/alert-revisions.js', './js/alert-audio.js', './js/alert-intelligence.js', './js/alert-inbox.js', './js/crisis-mode.js', './js/jma.js', './js/regional-map.js', './js/regional-feeds.js', './js/saved-places.js', './js/ui.js', './js/icons.js', './js/views/products.js', './js/search.js', './js/gdacs-status.js', './js/global-feeds.js', './js/global.js', './js/unit-help.js', './js/directory-search.js', './js/disaster-list.js', './js/rescue.js', './js/source-guide.js', './js/live-bulletins.js', './js/home-monitors.js', './js/monitor-observations.js', './js/real-time-data.js', './js/history-plots.js', './js/history-geography.js', './js/database-history.js', './js/ui-motion.js', './js/app.js', './js/offline.js'
 ];
 const LAZY_ASSETS = [
+  './assets/layers/map-samples.webp', './assets/layers/us-satellite.webp',
+  ...['global','china','us','europe','japan'].flatMap(region =>
+    ['topo','elevation','relief','contours','slope','depth','cover','night','density'].map(type =>
+      './assets/layers/' + region + '-' + type + '.webp')),
   './assets/europe-map.jpg', './assets/europe-map.json', './assets/japan-map.jpg', './assets/japan-map.json',
   './js/pinyin-pro.js', './js/three.min.js', './js/games.js',
   './assets/orbitron-display.ttf', './assets/icon-192.png', './assets/icon-512.png', './assets/apple-touch-icon.png',

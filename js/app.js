@@ -435,6 +435,17 @@
     });
   }
 
+  function mountChinaLayers(container) {
+    var svg = container.querySelector('.china-svg');
+    var image = svg.querySelector('.ch-nasa');
+    window.NDMapTypes.mount(viewEl.querySelector('[data-china-layers]'), 'china', lang(), function (type, path) {
+      if (path) image.setAttribute('href', path);
+      if (type === 'depth') image.removeAttribute('clip-path');
+      else image.setAttribute('clip-path', 'url(#chinaClip)');
+      setChinaBase(type === 'borders' ? 'holo' : 'nasa');
+    });
+  }
+
   var homeState = {
     province: '', city: '', adcode: '', district: '',
     weather: null, rawWeather: null, rawSource: '', weatherSource: '',
@@ -1887,7 +1898,7 @@
     /* ---- 全国全息态势图 ---- */
     var nationalPanel = '<section class="overview-panel national-panel" aria-labelledby="nationalHeading">' +
       '<div class="china-map-main"><div class="section-head"><h2 id="nationalHeading"><span class="h2-ic">' + SVG.iGlobe + '</span>' + esc(t.nationalSituation) + '</h2>' +
-        '<button class="map-scan-btn" data-action="toggle-china-base" aria-pressed="false">' + esc(web('chinaSatellite')) + '</button>' +
+        '<div class="mt-slot" data-china-layers></div>' +
         '<button class="map-scan-btn' + (nationalSweeping ? ' is-loading' : '') + '" data-action="refresh-map"' +
         (nationalSweeping ? ' disabled' : '') + '>' +
         (nationalSweeping ? '<span class="map-scan-spin"></span>' + esc(t.scanning)
@@ -1934,7 +1945,7 @@
         if (!event.defaultPrevented && !event.target.closest('.ch-city')) location.hash = '#/map';
       });
       updateChinaMapStatus();
-      setChinaBase(chinaBase);
+      mountChinaLayers(wrap);
       hydrateNationalStatus();   /* 立即显示上次扫描结果 */
       sweepNationalStatus();
       mountChinaMapSheet(wrap, wrap);
@@ -2057,7 +2068,7 @@
           window.NDAlertTools.t('activateHint', l), web('expandedMapHint'), safetyText('selectCity'), explanations.get('freshness', lang()), explanations.get('refresh', lang())
         ]) + '</div>' +
         '<div class="expanded-map-actions">' +
-          '<button class="map-scan-btn" data-action="toggle-china-base" aria-pressed="false">' + esc(web('chinaSatellite')) + '</button>' +
+          '<div class="mt-slot" data-china-layers></div>' +
           '<button class="map-scan-btn" data-action="toggle-map-fit" aria-pressed="false">' + esc(web('fitMap')) + '</button>' +
           '<button class="map-scan-btn" data-action="refresh-map"' + (nationalSweeping ? ' disabled' : '') + '>' + SVG.refresh + esc(safetyText('refreshPublished')) + '</button>' +
         '</div>' +
@@ -2075,7 +2086,7 @@
     var map = document.getElementById('expandedMap');
     chinaMap = __require('china-holo').create(map, selectMapCity);
     updateChinaMapStatus();
-    setChinaBase(chinaBase);
+    mountChinaLayers(map);
     hydrateNationalStatus();
     sweepNationalStatus();
     setScanButtonState(nationalSweeping);

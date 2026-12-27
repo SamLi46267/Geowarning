@@ -1,0 +1,46 @@
+.mt-slot {display:flex;align-items:center;gap:7px 13px;flex-wrap:wrap;min-width:0;max-width:100%}
+#view .mt-toggle,#view .mt-dialog button {font:inherit;color:var(--text);cursor:pointer;letter-spacing:normal;text-transform:none}
+#view .mt-toggle {display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;min-height:44px;max-width:100%;border-radius:9px;padding:8px 12px;font-size:.89rem;border:1px solid var(--border-strong);background:var(--card-solid)}
+#view .mt-toggle svg {width:19px;height:19px;color:var(--holo)}
+#view .mt-toggle em {font-style:normal;color:var(--holo);font-weight:600}
+#view .mt-toggle::after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin:0 3px}
+#view .mt-toggle[aria-busy=true]::after {content:'…';border:none;transform:none;width:auto;height:auto}
+#view .mt-key {display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:.75rem;color:var(--text-mid);line-height:1.4}
+#view .mt-key:empty {display:none}
+#view .mt-key span {color:inherit;font:inherit;order:initial;width:auto}
+.mt-ramp {height:8px;width:64px;border-radius:3px;background:linear-gradient(to right,#427f68,#bbc17c,#e6cc94,#c28c60,#956254,#c2b3ad)}
+[data-map-type=slope] .mt-ramp {background:linear-gradient(to right,#2b645e,#5ba483,#d3c978,#f19d53,#c64c43,#7b2c5e)}
+[data-map-type=depth] .mt-ramp {background:linear-gradient(to right,#081027,#103675,#1676a5,#48b9c5,#b9ebe1)}
+#view .mt-dialog {position:fixed;inset:0;margin:auto;width:min(720px,94vw);max-height:88dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--border-strong);border-radius:17px;background:var(--card-solid);color:var(--text);padding:0 18px 16px;box-shadow:0 18px 80px #0007;text-align:start}
+.mt-dialog::backdrop {background:#020b18bc}
+.mt-top {display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--card-solid);z-index:2;padding:10px 0}
+#view .mt-top strong {font-size:1.2rem;color:var(--text)}
+#view .mt-top .mt-close {width:44px;height:44px;padding:0;font-size:24px;background:none;border:0}
+.mt-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#view .mt-grid .mt-tile {position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:5px 5px 9px;gap:3px;min-width:0;text-align:start;white-space:normal;border-radius:11px;border:1px solid var(--border);background:var(--bg-card);font-size:.87rem;line-height:1.3}
+#view .mt-grid .mt-tile[aria-pressed=true],#view .mt-grid .mt-tile:hover,#view .mt-toggle:hover {border-color:var(--holo);background:var(--holo-soft)}
+#view .mt-grid .mt-tile[aria-pressed=true]::after {content:"✓";position:absolute;top:9px;right:9px;background:#55edd0;color:#05202b;border-radius:50%;font-size:15px;font-weight:800;width:23px;line-height:23px;text-align:center}
+.mt-thumb {aspect-ratio:160/92;border-radius:7px;background:#0c2637 url('../assets/layers/map-samples.webp') no-repeat;background-size:500% 1000%;margin-bottom:5px}
+.mt-tile[data-type=borders] .mt-thumb {background:linear-gradient(120deg,transparent 38%,#63a5ad 39%,transparent 40%),linear-gradient(25deg,#122f3d 44%,#63a5ad 45%,#264a55 46%)}
+#view .mt-tile :is(small,b) {padding:0 4px;overflow-wrap:anywhere}
+#view .mt-tile small,#view .mt-foot {font-size:.74rem;color:var(--text-mid);font-weight:400}
+#view .mt-foot {margin:14px 0 0;font-size:.83rem}
+#view .mt-slot button:focus-visible {outline:2px solid var(--holo);outline-offset:2px}
+@media(max-width:640px) {
+  #view .mt-dialog {padding:0 10px 12px}
+  .mt-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #view .mt-grid .mt-tile {font-size:.79rem}
+  #view .mt-tile small {font-size:.68rem}
+  .mt-top {padding-block:4px}
+}
+@media(max-width:365px) {.mt-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+#view [data-us-layers] {margin:10px 0}
+#view .mt-raster .bulletin-state {fill-opacity:.48;stroke:#eaf6ff;stroke-width:1.3}
+#view .mt-raster .bulletin-state:is([data-map-level=clear],[data-map-level=unavailable]) {fill-opacity:.1}
+#view .mt-raster .bulletin-state.is-selected {stroke:var(--nws-selection);stroke-width:3}
+#view .mt-raster .bulletin-map-insets {fill:none;stroke:#d5e8ed}
+#view .mt-raster .bulletin-state-map text,#view .mt-raster .bulletin-state-labels text {fill:white;stroke:#071720}
+#view .gmap.mt-plain .gcountry:not(.sel) {fill:#265167;stroke:#add2db}
+#view [data-china-layers] {margin-inline-end:4px}
+#view .rm-head .mt-slot {justify-content:flex-end}
+@media(max-width:820px) {#view .rm-head .mt-slot {justify-content:flex-start}}
