@@ -6,8 +6,8 @@
 
   function create(host, lang) {
     const hero = host.closest('.main-hero');
-    const intro = hero.nextElementSibling.querySelector('.home-intro');
-    const cards = intro.nextElementSibling;
+    const intro = hero.parentElement.querySelector('.home-intro');
+    const cards = hero.parentElement.querySelector('.home-monitors');
     const copy = hero.querySelector('.main-copy');
     let openingHeight = 0, targetReveal = 0, smoothReveal = 0, revealTime = 0, targetScroll = 0, scrollTime = 0;
     const smoothstep = v => { const x = Math.max(0, Math.min(1, v)); return x * x * (3 - 2 * x); };
@@ -15,8 +15,8 @@
       const dep = smoothstep(r);
       hero.style.setProperty('--departure', dep.toFixed(4));
       copy.style.setProperty('--departure', dep.toFixed(4));
-      intro.style.setProperty('--arrival', (1 - smoothstep(r / .44)).toFixed(4));
-      cards.style.setProperty('--lift', (1 - smoothstep(r / .6)).toFixed(4));
+      intro?.style.setProperty('--arrival', (1 - smoothstep(r / .44)).toFixed(4));
+      cards?.style.setProperty('--lift', (1 - smoothstep(r / .6)).toFixed(4));
     }
     const sky = host.querySelector('#bgGlobe');
     const ctx = sky.getContext('2d');
@@ -34,6 +34,9 @@
     const ink = points.getContext('2d');
     const tooltip = document.createElement('div');
     const reports = document.createElement('button');
+    const attribution = document.createElement('small');
+    attribution.className = 'orbit-cloud-credit';
+    attribution.hidden = true;
     points.className = 'orbit-points';
     points.setAttribute('aria-hidden', 'true');
     tooltip.className = 'hazard-globe-label';
@@ -42,7 +45,7 @@
     reports.type = 'button';
     reports.hidden = true;
     host.insertBefore(points, button);
-    host.append(tooltip, reports);
+    host.append(tooltip, reports, attribution);
     const motion = root.matchMedia('(prefers-reduced-motion: reduce)');
     const narrow = root.matchMedia('(max-width: 760px)');
     const radians = Math.PI / 180;
@@ -88,10 +91,10 @@
       renderedLongitude = null;
       ratio = Math.min(root.devicePixelRatio || 1, 2, Math.sqrt(2800000 / (w * h)));
       centerX = w / 2 + (narrow.matches ? 0 : Math.min(w, 1360) * .249);
-      centerY = h * .495;
+      centerY = h * .495 - (narrow.matches ? 7 : 0);
       const edgeX = narrow.matches ? 12 : 16;
       const edgeTop = narrow.matches ? 10 : 16;
-      const edgeBottom = narrow.matches ? 8 : 10;
+      const edgeBottom = narrow.matches ? 24 : 10;
       const maxRadius = Math.max(64, Math.min(centerX - edgeX, w - centerX - edgeX, centerY - edgeTop, h - centerY - edgeBottom));
       const desiredRadius = Math.min(h * .465, narrow.matches ? w * .38 : Math.min(w, 1360) * .258);
       const size = Math.round(2 * Math.min(desiredRadius, maxRadius));
@@ -102,10 +105,7 @@
       disc.style.width = disc.style.height = size + 'px';
       disc.style.left = (centerX - radius) + 'px';
       disc.style.top = (centerY - radius) + 'px';
-      const pixels = Math.round(size * ratio);
-      if (earth) {
-        earth.renderer.setSize(pixels, pixels, false);
-      }
+      earth?.size(size, size, ratio);
       if (!light) globe.drawSpace(sky, w, h, ratio);
       else {
         sky.width = Math.round(w * ratio);
@@ -219,7 +219,7 @@
         return;
       }
       const moving = ready && !paused();
-      const minStep = narrow.matches ? 1000 / 30 - 1 : 0;
+      const minStep = 1000 / (narrow.matches ? 30 : 60) - 1;
       const spin = moving && (!last || time - last >= minStep);
       const cursorActive = overlay.active();
       if (dirty || spin || cursorActive || zoom !== targetZoom || scroll !== targetScroll || revealChanged) {
@@ -246,7 +246,7 @@
         const lon = 108 + turn + (!ready || reduced ? 0 : 14 * approach + (elapsed * .0025) % 360);
         if (ready && lon !== renderedLongitude) {
           earth.globe.rotation.set(tilt, -(lon + 90) * radians, 0);
-          earth.renderer.render(earth.scene, earth.camera);
+          earth.render(Date.now(), elapsed, spin ? time : 0);
           renderedLongitude = lon;
         }
         const dive = reduced ? 0 : scroll;
@@ -352,6 +352,7 @@
       ready = false;
       release();
       fallback.hidden = false;
+      attribution.hidden = true;
       host.classList.remove('earth-ready');
       button.hidden = true;
       layout();
@@ -369,6 +370,8 @@
         earth.fail = fallbackOnly;
         earth.ready = () => earth.updateBorders(null, null);
         earth.redraw = () => {
+          attribution.hidden = !earth.cloudLayer;
+          attribution.textContent = globe.caption(lang, null, earth.cloudLayer);
           renderedLongitude = null;
           if (ready) return schedule();
           ready = true;
@@ -383,11 +386,18 @@
     }
     function visibility() {
       if (visible && !document.hidden) {
+        renderedLongitude = null;
         updateScroll();
         load();
       }
       schedule();
     }
+    const lightTimer = setInterval(() => {
+      // Paused and reduced-motion views still show the correct time of day.
+      if (!visible || !ready || document.hidden || !paused()) return;
+      renderedLongitude = null;
+      schedule();
+    }, 60000);
     button.addEventListener('click', () => {
       manuallyPaused = !manuallyPaused;
       preference();
@@ -425,6 +435,7 @@
       },
       destroy() {
         disposed = true;
+        clearInterval(lightTimer);
         cancelAnimationFrame(frame);
         host.removeEventListener('pointermove', hover);
         overlay.destroy();

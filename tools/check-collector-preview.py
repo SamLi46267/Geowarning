@@ -43,7 +43,7 @@ def check(browser,width,mode):
                 {'id':'ts:old','kind':'tsunami','event':'津波予報','effective':'2026-11-30T13:00:00+09:00'},
                 {'id':'eq:old','kind':'earthquake','event':'Earthquake Information','urgency':'Immediate'}]})
         if url.path.endswith('nws-active-alerts.json'):
-            return r.fulfill(json={'type':'FeatureCollection','features':[],'updated':stamp(361),
+            return r.fulfill(json={'type':'FeatureCollection','features':[],'updated':stamp(11 if mode=='fallback' else 361),
                                    'checkedAt':stamp(360 if mode=='expired' else 10)})
         if url.path.endswith('global-earthquakes.json'):
             return r.fulfill(json={'source':'USGS','earthquakes':[],'fetchedAt':stamp(25)})
@@ -69,7 +69,7 @@ def check(browser,width,mode):
       return [q.live,g.live,n,q.fetched,g.fetched];
     }""")
     direct = mode=='direct'
-    assert result == [direct,direct,None if mode=='expired' else not direct,True,True],(mode,result,requested)
+    assert result == [direct,direct,None if mode in ('expired','delayed-provider') else not direct,True,True],(mode,result,requested)
     assert set(requested)=={'api.weather.gov','www.gdacs.org','earthquake.usgs.gov'}, requested
     assert not errors,errors
     print('PASS',width,mode)
@@ -78,6 +78,6 @@ def check(browser,width,mode):
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.getenv('CHROME_BIN','/usr/bin/chromium'))
     for width in [390,1320]:
-        for mode in ['direct','fallback','expired']:
+        for mode in ['direct','fallback','expired','delayed-provider']:
             check(browser,width,mode)
     browser.close()

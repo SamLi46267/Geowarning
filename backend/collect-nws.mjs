@@ -1,6 +1,6 @@
-import { rename, writeFile } from 'node:fs/promises';
+import { readFile, rename, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import bulletins from '../js/live-bulletins.js';
+import { checkNws, providerTime } from './snapshot-integrity.mjs';
 
 const endpoint = 'https://api.weather.gov/alerts/active';
 const fields = ['id', 'status', 'messageType', 'event', 'severity', 'urgency', 'certainty', 'response', 'category',
@@ -51,32 +51,37 @@ export async function collectNws(fetcher = fetch, now = Date.now) {
   let matched = null;
   while (next) {
     const url = new URL(next, endpoint);
-    if (url.origin !== 'https://api.weather.gov' || url.pathname !== '/alerts/active' ||
+    if (url.origin !== 'https://api.weather.gov' || url.pathname !== '/alerts/active' || url.username || url.password || url.hash ||
         seen.has(url.href) || seen.size >= 20) {
       throw Error('Unexpected NWS pagination link');
     }
     seen.add(url.href);
     const res = await fetcher(url.href, {
       headers: { Accept: 'application/geo+json', 'User-Agent': 'GeoWarning (https://geowarning.cn)' },
-      signal: AbortSignal.timeout(15000)
+      signal: AbortSignal.timeout(15000), redirect: 'error'
     });
-    if (!res.ok) {
+    if (!res.ok || res.status !== 200) {
       const problem = await res.json().catch(() => null);
       const detail = typeof problem?.detail === 'string' ? ' · ' + problem.detail.slice(0, 350) : '';
       throw Error('NWS active alerts HTTP ' + res.status + detail);
     }
+    if (Number(res.headers?.get?.('age')) >= 1800) throw Error('Overdue NWS cached response');
     const page = await res.json();
     if (page?.type !== 'FeatureCollection' || !Array.isArray(page.features)) {
       throw Error('Unexpected NWS active alerts response');
     }
     // Check pagination metadata before flattening it out of the public file.
+    if (page.pagination != null && (typeof page.pagination !== 'object' || Array.isArray(page.pagination) ||
+        (page.pagination.next != null && (typeof page.pagination.next !== 'string' || !page.pagination.next.trim())))) {
+      throw Error('Unexpected NWS pagination metadata');
+    }
     if ([page.count, page.numberReturned].some(n => n != null && n !== page.features.length) ||
         (matched != null && page.numberMatched != null && matched !== page.numberMatched)) {
       throw Error('Incomplete NWS page');
     }
     matched ??= page.numberMatched;
     if (seen.size === 1) updated = page.updated || null;
-    else if (updated && page.updated && Date.parse(updated) !== Date.parse(page.updated)) {
+    else if (providerTime(updated) !== providerTime(page.updated)) {
       throw Error('NWS feed changed during pagination');
     }
     for (const feature of page.features) {
@@ -91,7 +96,7 @@ export async function collectNws(fetcher = fetch, now = Date.now) {
   if (matched != null && matched !== features.length) throw Error('Incomplete NWS collection');
   const checked = now();
   const snapshot = { type: 'FeatureCollection', checkedAt: new Date(checked).toISOString(), updated, features };
-  bulletins.readFeed(snapshot, checked);
+  checkNws(snapshot, checked);
   return snapshot;
 }
 
@@ -99,6 +104,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dest = process.argv[2] || fileURLToPath(new URL('../public-data/nws-active-alerts.json', import.meta.url));
   try {
     const snapshot = await collectNws();
+    const previous = await readFile(dest, 'utf8').then(JSON.parse).catch(error => {
+      if (error.code !== 'ENOENT') throw error;
+    });
+    if (providerTime(previous?.updated) > providerTime(snapshot.updated) ||
+        providerTime(previous?.checkedAt) >= providerTime(snapshot.checkedAt)) {
+      throw Error('Older NWS snapshot, retaining the last successful check');
+    }
     await writeFile(dest + '.tmp', JSON.stringify(snapshot) + '\n');
     await rename(dest + '.tmp', dest);
     console.log('NWS snapshot collected at ' + snapshot.checkedAt + ' with ' + snapshot.features.length + ' messages');

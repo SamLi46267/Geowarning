@@ -64,8 +64,11 @@ def run(browser, output=None):
                 <script src="js/three.min.js"></script>
                 <script src="js/hazard-markers.js"></script>
                 <script src="js/hazard-globe.js"></script>""")
-        elif image and path == 'assets/world-satellite.jpg':
+        elif image and path == 'assets/world-satellite.webp':
             route.fulfill(content_type='image/png', body=image)
+        elif image and path == 'assets/earth-clouds.webp':
+            # The monochrome overlay is independent of the calibrated surface.
+            route.abort()
         elif path.startswith(('assets/', 'css/', 'js/')) and '..' not in path:
             route.fulfill(path=ROOT / path)
         else:

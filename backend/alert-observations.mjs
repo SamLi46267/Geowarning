@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cities, warningTime } from './china-cities.mjs';
 import gdacs from '../js/gdacs-status.js';
-import nws from '../js/live-bulletins.js';
+import { checkNws, providerTime } from './snapshot-integrity.mjs';
 
 const hour = 3600000;
 const retention = 31 * 24 * hour;
@@ -22,7 +22,7 @@ function hourlySeries(previous, incoming, now) {
     if (!Number.isSafeInteger(point?.at) || point.at <= 0 || point.at < now - retention || point.at > now ||
         !Number.isSafeInteger(point.count) || point.count < 0) continue;
     const key = Math.floor(point.at / hour);
-    if (!latest.has(key) || point.at >= latest.get(key).at) latest.set(key, point);
+    if (!latest.has(key) || point.at > latest.get(key).at) latest.set(key, point);
   }
   return [...latest.values()].sort((a, b) => a.at - b.at);
 }
@@ -30,6 +30,10 @@ function hourlySeries(previous, incoming, now) {
 function gdacsCount(snapshot, at) {
   // Search-only exports do not contain a verified current RSS observation.
   if (snapshot.source !== 'GDACS' || snapshot.currentFeed !== 'https://www.gdacs.org/xml/rss.xml') return null;
+  if (Object.hasOwn(snapshot, 'feedPublishedAt')) {
+    const published = providerTime(snapshot.feedPublishedAt);
+    if (!(published <= at + 300000) || at - published > 1800000) return null;
+  }
   const events = new Set();
   for (const feature of snapshot.features) {
     const report = feature?.properties;
@@ -41,9 +45,12 @@ function gdacsCount(snapshot, at) {
 }
 
 function feedPoint(region, snapshot) {
-  const at = Date.parse(snapshot?.checkedAt);
+  const at = providerTime(snapshot?.checkedAt);
   if (!Number.isSafeInteger(at) || snapshot.type !== 'FeatureCollection' || !Array.isArray(snapshot.features)) return [];
-  const count = region === 'global' ? gdacsCount(snapshot, at) : nws.readFeed(snapshot, at).allRows.length;
+  if (snapshot.pagination?.next || [snapshot.numberMatched, snapshot.numberReturned, snapshot.count]
+      .some(count => count != null && count !== snapshot.features.length)) return [];
+  const count = region === 'global' ? gdacsCount(snapshot, at) :
+    checkNws(snapshot, at, { observation: true }).allRows.length;
   return count === null ? [] : [{ at, count }];
 }
 

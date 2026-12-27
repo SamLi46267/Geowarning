@@ -4,7 +4,17 @@
   const key = 'ndw-saved-places';
   const seenKey = 'ndw-saved-alerts';
   const radiusKm = 150;
+  const profiles = ['general','home','family','travel'];
   const copy = {
+    profile: ['分组', 'Group', 'Grupo', 'Groupe', 'Gruppo', 'グループ'],
+    general: ['未分组', 'Ungrouped', 'Sin grupo', 'Sans groupe', 'Senza gruppo', '未分類'],
+    home: ['家', 'Home', 'Casa', 'Domicile', 'Casa', '自宅'],
+    family: ['家人', 'Family', 'Familia', 'Famille', 'Famiglia', '家族'],
+    travel: ['旅行', 'Travel', 'Viaje', 'Voyage', 'Viaggio', '旅行'],
+    every: ['全部地点', 'All places', 'Todos los lugares', 'Tous les lieux', 'Tutti i luoghi', 'すべての地点'],
+    today: ['今日概览', 'Daily briefing', 'Resumen diario', 'Bulletin du jour', 'Riepilogo giornaliero', '今日の概要'],
+    verified: ['已核查地点', 'Places checked', 'Lugares verificados', 'Lieux vérifiés', 'Luoghi verificati', '確認済みの地点'],
+    latest: ['已核查地点的报告', 'Reports at checked places', 'Informes en lugares verificados', 'Rapports des lieux vérifiés', 'Rapporti dei luoghi verificati', '確認済み地点の報告'],
     reports: ['通报', 'Reports', 'Informes', 'Signalements', 'Segnalazioni', '報告'],
     remaining: ['更多附近报告', 'More nearby reports', 'Más informes cercanos', 'Autres signalements à proximité', 'Altre segnalazioni vicine', 'その他の付近の報告'],
     changes: ['上次访问后新增或升级', 'New or escalated since last visit', 'Nuevos o agravados desde la última visita', 'Nouveaux ou aggravés depuis votre dernière visite', 'Nuovi o aggravati dall’ultima visita', '前回訪問後に新規または引き上げ'],
@@ -94,6 +104,9 @@
   function start(ctx) {
     const { esc, lang, api, reliability, i18n, districts } = ctx;
     const results = new Map();
+    let selectedGroup = 'every';
+    const group = p => profiles.includes(p.profile) ? p.profile : 'general';
+    const radius = p => [50,150,300,500].includes(Number(p.radiusKm)) ? Number(p.radiusKm) : radiusKm;
     const forecasts = new Map();
     const previousVisits = new Map();
     const visitKey = 'ndw-place-visit:';
@@ -274,7 +287,7 @@
     }
 
     function label(place) {
-      return isGlobal(place) ? 'USGS / GDACS · ' + t('radius', lang()) : t(resolve(place.id).type, lang());
+      return isGlobal(place) ? 'USGS / GDACS · ' + t('radius', lang()).replace('150',radius(place)) : t(resolve(place.id).type, lang());
     }
 
     function placeUrl(place) {
@@ -340,10 +353,10 @@
         '</a></li>';
     }
 
-    function save(next, placesChanged = true) {
+    function save(next, placesChanged = true, recheck = true) {
       try { localStorage.setItem(key, JSON.stringify(next)); temporary = null; }
       catch (_) { temporary = next; }
-      settingsRevision++;
+      if (recheck) settingsRevision++;
       render();
       if (placesChanged) root.dispatchEvent(new Event('ndw-saved-places-changed'));
     }
@@ -395,15 +408,25 @@
         esc(t('nearbyCity', lang()) + ' · ' + i18n.placeName(nearest.name, lang())) + '</a></p>';
     }
 
+    function visibleReport(place) {
+      const last = results.get(place.id);
+      if (!last) return last;
+      if (navigator.onLine === false || last.nextChange <= Date.now() ||
+          reliability.freshness(last.checkedAt) !== 'available') {
+        return {...last, uncertain:true, sources:{}};
+      }
+      return last;
+    }
+
     function renderCard(place, manage) {
-      const result = results.get(place.id);
+      const result = visibleReport(place);
       const l = lang();
       const title = describe(place);
       let summary = '';
       if (!manage) {
         const changes = visitChanges(place, result);
         if (result?.checkedAt) {
-          summary = '<div class="saved-report-stats"><strong>' + result.rows.length + '</strong> ' + esc(t('reports', l)) +
+          summary = '<div class="saved-report-stats"><strong>' + (result.uncertain && !result.rows.length ? '—' : result.rows.length) + '</strong> ' + esc(t('reports', l)) +
             (changes === null ? '' : '<span>' + esc(t('changes', l)) + ' · <b>' + changes + '</b></span>') +
             '</div><small>' + esc(reliability.checkedAt(result.checkedAt, l)) + '</small>';
         }
@@ -448,39 +471,45 @@
       return '<article class="saved-place" data-saved-id="' + esc(place.id) + '"><header><div><h3><a href="' + esc(placeUrl(place)) + '">' + esc(title) +
         '</a></h3><small>' + esc(label(place)) + '</small></div><button type="button" class="btn btn-outline" data-remove-place="' +
         esc(place.id) + '" aria-label="' + esc(t('remove', l) + ' · ' + title) + '">' + esc(t('remove', l)) + '</button></header>' +
-        summary + (manage ? '' : pointForecast(place, l)) + '<label>' + esc(t('threshold', l)) + '<select data-watch-threshold="' + esc(place.id) + '" aria-label="' +
+        summary + (manage ? '' : pointForecast(place, l)) +
+        '<label>' + esc(t('profile', l)) + '<select data-watch-profile="' + esc(place.id) + '" aria-label="' + esc(t('profile',l) + ' · ' + title) + '">' +
+        profiles.map(k => '<option value="' + k + '"' + (group(place) === k ? ' selected' : '') + '>' + esc(t(k,l)) + '</option>').join('') +
+        '</select></label><label>' + esc(t('threshold', l)) + '<select data-watch-threshold="' + esc(place.id) + '" aria-label="' +
         esc(t('threshold', l) + ' · ' + title) + '">' + thresholds.map((value, i) => '<option value="' + value +
           '"' + (value === place.threshold ? ' selected' : '') + '>' + esc(i >= 2 ? t(labels[i], l) + ' · ' + severityNames[i - 2] : t(labels[i], l)) + '</option>').join('') + '</select></label>' + prefsHtml + '</article>';
     }
 
     function riskSummaryHtml(current, l) {
       if (!current.length) return '';
-      let totalAlerts = 0;
-      let topPlace = null;
-      let topRank = 0;
+      // Count each message once even if a warning spans two saved states or
+      // overlapping watch circles. Do not imply coverage for an unchecked place.
+      const ids = new Set();
+      let checked = 0;
       for (const p of current) {
-        const res = results.get(p.id);
-        if (!res?.rows?.length) continue;
-        totalAlerts += res.rows.length;
-        const maxRank = Math.max(...res.rows.map(r => r.rank || 0));
-        if (maxRank > topRank) { topRank = maxRank; topPlace = p; }
+        const res = visibleReport(p);
+        if (!res?.checkedAt || res.uncertain || navigator.onLine === false) continue;
+        checked++;
+        for (const row of res.rows) ids.add(JSON.stringify([row.source || resolve(p.id)?.type, row.messageId || row.id]));
       }
-      const labelText = {
-        zh: '关注地点风险汇总', en: 'My places risk summary', es: 'Resumen de riesgo', fr: 'Synthèse des risques', it: 'Riepilogo rischi', ja: '登録地点のリスク概要'
-      }[l] || 'My places risk summary';
-      const highestText = {
-        zh: '最高级别地点', en: 'Highest', es: 'Mayor', fr: 'Plus élevé', it: 'Più alto', ja: '最高レベル'
-      }[l] || 'Highest';
+      const labelText = t('today',l) + ' · ' + new Intl.DateTimeFormat(l,{month:'short',day:'numeric'}).format(new Date());
+      const reportCount = checked && (checked === current.length || ids.size) ? ids.size : '—';
       const inboxLabel = root.NDAlertInbox?.t('inbox', l) || 'Alert inbox';
       const unread = root.NDAlertInbox?.unreadCount?.() || 0;
-      return '<div class="places-risk-summary"><span><strong>' + esc(labelText) + '</strong> · ' + totalAlerts + ' ' + esc(t('reports', l)) +
-        (topPlace ? ' · ' + esc(highestText) + ': <b>' + esc(describe(topPlace)) + '</b>' : '') +
+      return '<div class="places-risk-summary"><span><strong>' + esc(labelText) + '</strong> · ' +
+        esc(t('verified',l)) + ' ' + checked + ' / ' + current.length + ' · ' + esc(t('latest',l)) + ' ' + reportCount +
         '</span><button type="button" class="btn btn-outline" data-open-inbox>' + esc(inboxLabel) +
         (unread ? ' (' + unread + ')' : '') + '</button></div>';
     }
 
+    let displayDeadline;
     function render() {
+      clearTimeout(displayDeadline);
       const current = places();
+      if (!document.hidden && document.querySelector('[data-saved-panel]')) {
+        const now = Date.now();
+        const deadlines = current.map(p => results.get(p.id)?.nextChange).filter(t => t > now);
+        if (deadlines.length) displayDeadline = setTimeout(render, Math.min(...deadlines) - now + 1);
+      }
       const l = lang();
       document.querySelectorAll('[data-saved-panel]').forEach(node => {
         const manage = node.hasAttribute('data-manage');
@@ -489,9 +518,15 @@
         const savedId = href && active.closest('[data-saved-id]')?.dataset.savedId;
         const controls = Object.keys(active?.dataset || {});
         const restore = controls.map(name => [name, active.dataset[name]]);
+        const groups = profiles.filter(k => current.some(p => group(p) === k));
+        if (!groups.includes(selectedGroup) || groups.length < 2) selectedGroup = 'every';
+        const visible = current.filter(p => selectedGroup === 'every' || group(p) === selectedGroup);
+        const filter = groups.length < 2 ? '' : '<div class="watch-groups" role="group" aria-label="' + esc(t('profile',l)) + '">' +
+          ['every',...groups].map(k => '<button type="button" data-watch-group="' + k + '" aria-pressed="' + (k === selectedGroup) + '">' +
+            esc(t(k,l)) + '</button>').join('') + '</div>';
         const html = '<header><h2>' + esc(t('title', l)) + '</h2>' +
           (manage ? '' : '<a href="#/settings?notifications=1">' + esc(t('settings', l)) + '</a>') + '</header>' +
-          (current.length ? riskSummaryHtml(current, l) + '<div class="saved-places-grid">' + current.map(place => renderCard(place, manage)).join('') + '</div>' :
+          (current.length ? filter + (manage ? '' : riskSummaryHtml(visible, l)) + '<div class="saved-places-grid">' + visible.map(place => renderCard(place, manage)).join('') + '</div>' :
             '<p>' + esc(t('empty', l)) + '</p>') +
           '<div class="saved-places-actions"><button type="button" class="btn btn-outline" data-add-place aria-haspopup="dialog">' +
           esc(t('addPlace', l)) + '</button></div>' +
@@ -621,7 +656,10 @@
         if (!alerts) return null;
         const active = alerts.filter(alert => ['active', 'unknown'].includes(reliability.warningValidity(alert)));
         const checkedAt = alerts.fetchedAt || api.getCityFreshness({ city: city.name, adcode: city.adcode }).checkedAt;
-        return { checkedAt, uncertain: api.getSnapshotInfo().fromCache || reliability.freshness(checkedAt) !== 'available',
+        return { checkedAt, nextChange:Math.min(checkedAt + 6 * 3600000, ...active.map(alert =>
+          reliability.warningPeriod(alert).end).filter(t => t > Date.now())),
+          uncertain: active.length !== alerts.length || active.some(a => reliability.warningValidity(a) === 'unknown') ||
+            api.getSnapshotInfo().fromCache || reliability.freshness(checkedAt) !== 'available',
           rows: active.map(alert => ({
             validity: reliability.warningValidity(alert),
             id: alert.id, rank: ranks.china[alert.level] || 0, level: alert.level, notify: reliability.warningValidity(alert) === 'active',
@@ -634,9 +672,9 @@
       if (!result) return null;
       const snapshot = root.NDLiveBulletins.status(result);
       if (!snapshot) return null;
-      return { checkedAt: snapshot.checkedAt, uncertain: !snapshot.fresh, fallback: result.published || result.retained, rows: snapshot.rows.filter(row => row.states.includes(code)).map(row => ({
+      return { checkedAt: snapshot.checkedAt, nextChange:snapshot.nextChange, uncertain: !snapshot.fresh, fallback: result.published || result.retained, rows: snapshot.rows.filter(row => row.states.includes(code)).map(row => ({
         id: row.incidentId || row.id, messageId: row.id, rank: ranks.us[row.severity] || 0, level: row.severity, notify: true, title: row.event,
-        href: '#/bulletins/all?state=' + code + '&alert=' + encodeURIComponent(row.id)
+        href: root.NDReports?.href({source:'nws',id:row.id,at:row.sent}) || '#/bulletins/all?state=' + code + '&alert=' + encodeURIComponent(row.id)
       })) };
     }
 
@@ -647,7 +685,7 @@
       const gdacsView = root.NDGlobalFeeds.gdacsWindow(disasters.data, now);
       const freshDisasters = !!gdacsView?.fresh;
       if (!freshQuakes && !freshDisasters) return null;
-      const placeRadius = [50, 150, 300, 500].includes(Number(place.radiusKm)) ? Number(place.radiusKm) : radiusKm;
+      const placeRadius = radius(place);
       const allowedHazards = Array.isArray(place.hazards) ? new Set(place.hazards) : null;
       const allow = key => !allowedHazards || allowedHazards.has(key);
       const gdacsCategory = t => ({ TC: 'cyclone', FL: 'flood', WF: 'wildfire', DR: 'weather', VO: 'quake', TS: 'flood' })[t] || 'weather';
@@ -656,7 +694,8 @@
       const quakes = freshQuakes && allow('quake') ? GdacsStatus.recentQuakes(seismic.data, now).filter(quake => near(quake.latitude, quake.longitude)).map(quake => ({
         lat: quake.latitude, lon: quake.longitude, id: 'quake:' + quake.id, rank: quake.magnitude >= 7 ? 4 : quake.magnitude >= 5.5 ? 3 : 1, notify: true, source: 'usgs', magnitude: quake.magnitude,
         title: 'M' + quake.magnitude + ' · ' + (quake.place || 'USGS'), location: quake.place || 'USGS',
-        href: '#/disasters?mode=live&event=' + encodeURIComponent(quake.id)
+        href: (/^usgs$/i.test(seismic.data.source) && root.NDReports?.href({source:'usgs',id:quake.id,at:quake.timestamp})) ||
+          '#/disasters?mode=live&event=' + encodeURIComponent(quake.id)
       })) : [];
       const gdacs = freshDisasters ? gdacsView.events.flatMap(feature => {
         const p = feature.properties;
@@ -666,11 +705,15 @@
         return [{
           lat, lon, id: p.eventtype + ':' + p.eventid, rank: ranks.gdacs[level] || 0, level, notify: true, source: 'gdacs',
           title: p.name || p.description || 'GDACS',
-          href: '#/disasters?mode=live&event=' + encodeURIComponent([p.eventtype, p.eventid, p.episodeid].join(':'))
+          href: root.NDReports?.href({source:'gdacs',id:p.eventid,type:p.eventtype,episode:p.episodeid}) ||
+            '#/disasters?mode=live&event=' + encodeURIComponent([p.eventtype, p.eventid, p.episodeid].join(':'))
         }];
       }) : [];
       const checkedAt = Math.min(...[freshQuakes && Date.parse(seismic.data.fetchedAt), freshDisasters && gdacsView?.checkedAt].filter(Boolean));
-      return { checkedAt, uncertain: !freshQuakes || !freshDisasters, fallback: feeds.some(root.NDGlobalFeeds.usesFallback),
+      const nextChange = Math.min(freshQuakes ? Date.parse(seismic.data.generatedAt || seismic.data.fetchedAt) + 3600000 : Infinity,
+        freshDisasters ? gdacsView.checkedAt + 1800000 : Infinity);
+      return { checkedAt, nextChange, uncertain: !freshQuakes || !freshDisasters ||
+        !seismic.fetched || !disasters.fetched, fallback: feeds.some(root.NDGlobalFeeds.usesFallback),
         rows: quakes.concat(gdacs), sources: { usgs: freshQuakes, gdacs: freshDisasters } };
     }
 
@@ -781,6 +824,12 @@
       }
       const picker = event.target.closest('[data-add-place]');
       if (picker) return openPlacePicker(picker.closest('[data-saved-panel]'));
+      const filter = event.target.closest('[data-watch-group]');
+      if (filter) {
+        selectedGroup = filter.dataset.watchGroup;
+        render();
+        return;
+      }
       const hazardBtn = event.target.closest('[data-watch-hazard]');
       if (hazardBtn) {
         const pid = hazardBtn.dataset.watchHazard;
@@ -811,6 +860,12 @@
       }
     });
     document.addEventListener('change', async event => {
+      const groupId = event.target.dataset.watchProfile;
+      if (groupId && profiles.includes(event.target.value)) {
+        selectedGroup = 'every';
+        save(places().map(p => p.id === groupId ? { ...p, profile:event.target.value } : p), false, false);
+        return;
+      }
       const radiusId = event.target.dataset.watchRadius;
       if (radiusId) {
         const val = Number(event.target.value);
@@ -835,6 +890,7 @@
       check();
     });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+    root.addEventListener('offline', render);
     root.addEventListener('online', () => check());
     setInterval(() => { if (!document.hidden || ctx.enabled()) check(); }, 180000);
 

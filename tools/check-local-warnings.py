@@ -340,7 +340,7 @@ def verify_real_time_data(browser, *, desktop=False):
         "gdacs-events.json": {"source": "GDACS", "currentFeed": "https://www.gdacs.org/xml/rss.xml",
                               "checkedAt": at, "features": good_gdacs},
         "global-earthquakes.json": {"fetchedAt": at, "earthquakes": [quake]},
-        "nws-active-alerts.json": {"type": "FeatureCollection", "checkedAt": at, "features": [
+        "nws-active-alerts.json": {"type": "FeatureCollection", "checkedAt": at, "updated": at, "features": [
             {"properties": active_nws}, {"properties": expired_nws},
         ]},
     }

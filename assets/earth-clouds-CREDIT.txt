@@ -1,13 +1,16 @@
-Blue Marble cloud composite (cloud_combined_2048.jpg)
+Blue Marble cloud composite (cloud_combined_2048.jpg), published May 26, 2002
 NASA Visible Earth, NASA Goddard Space Flight Center
 Cloud data by Reto Stöckli, with enhancements by Robert Simmon.
 https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/
 https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57747/cloud_combined_2048.jpg
 
-The local copy is the unmodified grayscale image from this mirror
+The local JPEG is the unmodified grayscale image from this mirror
 https://github.com/voltura/voltura-worlds/blob/main/assets/orbit/earth-clouds.jpg
 https://github.com/voltura/voltura-worlds/blob/main/assets/orbit/ATTRIBUTION.md
 SHA-256 daddaad84d7a33bbbc86cdda3f591099f57cee8607b7bcf3b67eb7e4f7a1c793
+The globe renders the local WebP conversion, earth-clouds.webp.
+SHA-256 851eadc07f7ed24e1e45c38cc09776a272774c3cbc8664b9c1ba87d98b11f193
 
-Only used as decorative imagery on the homepage. The clouds are static and
-do not indicate present weather or warning locations. No endorsement implied.
+Illustrative cloud layer on the homepage and Global Alerts globe. The motion
+is decorative. The image does not indicate present weather, wind, historical
+conditions or warning locations. No endorsement implied.

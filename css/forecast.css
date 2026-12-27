@@ -34,7 +34,10 @@
 .fc .fc-leaders button {display:flex;gap:4px;justify-content:space-between;width:100%;font-size:.85rem;text-align:start;margin-top:6px}
 .fc summary {padding:10px 0;font-weight:600}
 .fc .fc-prob {border-top:1px solid var(--border);padding:10px 0}
-.fc .fc-table {overflow:auto;max-height:300px}
+.fc .fc-table {overflow:auto;max-height:300px;overscroll-behavior:contain}
+.fc .fc-table:focus-visible {outline:2px solid var(--fc-green);outline-offset:2px}
+.fc .fc-table table {min-width:35rem;overflow-wrap:normal}
+.fc .fc-table td {white-space:nowrap}
 .fc table {width:100%;font-size:.85rem;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .fc :is(td,th) {padding:7px;text-align:start;border-bottom:1px solid var(--border)}
 .fc th {position:sticky;top:0;background:var(--card-solid)}
@@ -84,6 +87,8 @@
 .fc .fc-cards strong {line-height:1.25;letter-spacing:-.02em}
 .fc .fc-cards small {font-variant-numeric:tabular-nums}
 .fc .fc-prob {color:var(--text-mid);font-weight:500}
+.fc .fc-prob strong {display:block;color:var(--text);margin-top:4px}
+.fc .fc-output time {font-variant-numeric:tabular-nums}
 .fc details {border-top:1px solid var(--border);margin-block-start:10px}
 .fc summary {min-height:44px}
 .fc summary::marker {color:var(--fc-green)}
@@ -101,6 +106,31 @@
 #forecastSkill details {margin:0;padding-block:5px}
 #forecastSkill details:first-child {border:0}
 #forecastSkill details[open] {padding-bottom:16px}
+.fc .fc-validation {font-size:.89rem;line-height:1.55}
+.fc .fc-validation p {max-width:92ch}
+.fc .fc-validation-state {
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px;
+  padding:8px 12px;border-inline-start:3px solid var(--fc-blue);background:var(--bg-alt);
+}
+.fc .fc-validation-state span {color:var(--text-mid)}
+.fc .fc-scores {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 8px;
+  gap:1px;background:var(--border);border:1px solid var(--border);border-radius:9px;overflow:hidden;
+}
+.fc .fc-scores div {display:flex;flex-direction:column;background:var(--bg-alt);padding:12px 14px;gap:4px}
+.fc .fc-scores dt {font-size:.82rem;color:var(--text-mid);font-weight:550;line-height:1.35}
+.fc .fc-scores dd {
+  margin:auto 0 0;color:var(--text);font-weight:650;font-size:1.12rem;
+  font-variant-numeric:tabular-nums;line-height:1.3
+}
+.fc .fc-validation label {display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:600;margin:18px 0 8px}
+.fc .fc-validation select {flex:1 1 18rem;max-width:min(100%,32rem);font-weight:400}
+.fc .fc-test-results .fc-scores {grid-template-columns:repeat(4,minmax(0,1fr))}
+.fc .fc-calibration {table-layout:fixed}
+.fc .fc-calibration caption {text-align:start;font-size:1rem;font-weight:600;margin-top:16px}
+.fc .fc-calibration th:last-child {width:20%}
+.fc .fc-calibration meter {accent-color:var(--fc-blue)}
+.fc .fc-calibration td {font-variant-numeric:tabular-nums}
 #mainHistory .hist-tabs button {flex:1 1 auto;color:var(--text-mid)}
 #mainHistory .hist-tabs button[aria-pressed=true] {color:var(--text);border-color:var(--holo-line);background:var(--holo-soft)}
 #mainHistory .hist-filter-band {padding:clamp(10px,1.3vw,18px);margin-block:1rem}
@@ -118,4 +148,17 @@
   .fc .fc-scale span {width:100%}
   .fc .fc-tabs button {padding-inline:4px}
   .fc .fc-leaders {grid-template-columns:1fr}
+  .fc .fc-test-results .fc-scores {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fc .fc-validation select {max-width:100%;font-size:16px}
+  .fc .fc-scores div {padding:10px}
+  .fc .fc-calibration meter {display:block}
+  .fc .fc-validation th {position:static}
+  .fc .fc-replay>* {width:100%;font-size:16px}
+}
+@container (max-width:430px) {
+  .fc .fc-validation>.fc-scores {grid-template-columns:minmax(0,1fr)}
+  .fc .fc-validation>.fc-scores div {flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+  .fc .fc-validation>.fc-scores dd {margin:0}
+  .fc .fc-calibration :is(th,td) {padding-inline:4px}
+  .fc .fc-cards strong {font-size:1.04rem}
 }

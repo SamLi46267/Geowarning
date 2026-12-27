@@ -18,13 +18,66 @@
 .health-item { padding-block: 14px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
 .health-item header { font-size: .94rem; }
 .health-item [data-health] { font-size: .77rem; color: var(--text-mid); font-weight: 650; }
-.health-item [data-health="current"] { color: var(--holo-bright); }
-.health-item [data-health="stale"] { color: #f2c075; }
-[data-theme="light"] .health-item [data-health="stale"] { color: #884407; }
+.health-item [data-health="current"], .health-strip-list [data-health="current"] > span { color: var(--holo-bright); }
+.health-item [data-health="stale"], .health-strip-list [data-health="stale"] > span { color: #f2c075; }
+[data-theme="light"] .health-item [data-health="stale"],
+[data-theme="light"] .health-strip-list [data-health="stale"] > span { color: #884407; }
+.health-item [data-health="partial"], .health-strip-list [data-health="partial"] > span { color: #9ac9ff; }
+[data-theme="light"] .health-item [data-health="partial"],
+[data-theme="light"] .health-strip-list [data-health="partial"] > span { color: #234c89; }
 .health-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-top: 9px; }
 .health-week > div { padding: 5px 0; text-align: center; border-radius: 5px; background: var(--card-solid); }
 .health-week span { display: block; font-size: clamp(10px, 2.6vw, 12px); color: var(--text-mid); }
 .health-week strong { font-size: .81rem; }
 @media (max-width: 380px) {
   .health-week { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.health-strip {
+  container-type: inline-size;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  margin-block: 20px;
+}
+.health-strip-header { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; }
+.health-strip-header h2 { font-size: 1.1rem; letter-spacing: -.02em; margin: 0; }
+.health-strip-header > span, .health-strip-list time, .health-strip-list small {
+  color: var(--text-mid); font-size: .78rem; line-height: 1.45;
+}
+.health-strip-header a {
+  display: inline-flex; align-items: center; min-height: 44px; gap: .4em;
+  margin-inline-start: auto; color: var(--holo-bright); font-size: .82rem; font-weight: 650;
+}
+.health-strip-header a:hover, .health-strip-header a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.health-strip-list {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  list-style: none; padding: 0; margin: 6px 0 0; gap: 1px;
+  background: var(--border); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+.health-strip-list li { background: var(--card-solid); padding: 14px 12px; overflow-wrap: anywhere; }
+.health-strip-list strong { font-size: .89rem; }
+.health-strip-list li > span {
+  display: block; color: var(--text-mid); font-weight: 650; font-size: .78rem; line-height: 1.35; margin-block: 6px;
+}
+.health-strip-list li > span::before {
+  content: ""; display: inline-block; width: 7px; height: 7px;
+  margin-inline-end: 6px; border: 1px solid currentColor; border-radius: 50%; vertical-align: .08em;
+}
+.health-strip-list li[data-health="current"] > span::before { background: currentColor; }
+.health-strip-list li[data-health="partial"] > span::before { background: linear-gradient(to right, currentColor 50%, transparent 50%); }
+.health-strip-list time, .health-strip-list small { display: block; }
+.health-strip-list small { margin-top: 4px; }
+.health-strip-body:has(.health-note) { min-height: 9rem; }
+@container (max-width: 960px) {
+  .health-strip-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .health-strip-list li:last-child { grid-column: span 2; }
+  .health-strip-body:has(.health-note) { min-height: 16rem; }
+}
+@container (max-width: 595px) {
+  .health-strip-header > span { order: 1; width: 100%; }
+  .health-strip-list { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; }
+  .health-strip-list li { padding: 11px 12px; }
+  .health-strip-list li:last-child { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 14px; align-items: baseline; }
+  .health-strip-list li:last-child > span, .health-strip-list li:last-child small { margin-block: 0; }
+  .health-strip-body:has(.health-note) { min-height: 24rem; }
 }

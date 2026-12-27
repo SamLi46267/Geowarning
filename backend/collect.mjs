@@ -12,6 +12,7 @@ export { cities };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const slot = 15 * 60000;
+const dailyCap = 450;
 const cityInterval = Math.floor(cities.length / 4) * slot;
 const cityRoute = key => '/alerts/v1/' + key + '.json';
 // Match the primary schedule's minute offset so runner jitter does not lose slots.
@@ -22,8 +23,18 @@ function isDue(state, city, now) {
   return !Number.isFinite(checkedAt) || checkedAt <= 0 || checkedAt > now || now - checkedAt >= cityInterval;
 }
 
-export function reserve(state, now, limit = 450, batch = 4, bootstrap = false, priority = '') {
-  if (!Array.isArray(state.calls) || !state.entries || !Number.isInteger(state.cursor)) throw Error('Invalid quota ledger');
+export function reserve(state, now, limit = dailyCap, batch = 4, bootstrap = false, priority = '') {
+  // A corrupt timestamp would otherwise be silently dropped during pruning,
+  // freeing quota that could still be charged. Future deadline holds are valid.
+  if (!Number.isSafeInteger(now) || now <= 0 || !Number.isSafeInteger(limit) || limit < 0 ||
+      !Number.isSafeInteger(batch) || batch < 1 ||
+      !Array.isArray(state.calls) || state.calls.some(at => !Number.isSafeInteger(at) || at <= 0) ||
+      !state.entries || typeof state.entries !== 'object' || Array.isArray(state.entries) ||
+      !Number.isInteger(state.cursor) || state.cursor < 0 || state.cursor >= cities.length ||
+      !Number.isSafeInteger(state.lastAttempt ?? 0) || (state.lastAttempt ?? 0) < 0 ||
+      !Number.isSafeInteger(state.providerBackoffUntil ?? 0) || (state.providerBackoffUntil ?? 0) < 0) {
+    throw Error('Invalid quota ledger');
+  }
   state.calls = state.calls.filter(t => now - t < 86400000);
   // An interrupted run's reservations remain charged. Its cities become
   // retry candidates for a *new* reservation, never free provider attempts.
@@ -40,7 +51,7 @@ export function reserve(state, now, limit = 450, batch = 4, bootstrap = false, p
   const initial = bootstrap && !state.initialCoverageReserved;
   const slots = state.lastAttempt ? Math.max(1, slotIndex(now) - slotIndex(state.lastAttempt)) : 1;
   const requested = initial ? cities.length - state.cursor : Math.min(cities.length, batch * slots);
-  const count = Math.max(0, Math.min(requested, limit - state.calls.length));
+  const count = Math.max(0, Math.min(requested, Math.min(limit, dailyCap) - state.calls.length));
   const chosen = new Set();
   const select = city => {
     if (!city || chosen.size >= count || chosen.has(city.key) || !isDue(state, city, now)) return;
@@ -81,8 +92,8 @@ export async function collect(state, key, fetcher = fetch, now = Date.now, pause
     const route = cityRoute(city.key);
     try {
       const res = await fetcher('https://openapi.weathercn.com' + route + '?apikey=' + encodeURIComponent(key) + '&details=true&language=zh-cn', { signal: AbortSignal.timeout(10000), redirect: 'error' });
-      if ([401, 403, 429].includes(res.status)) {
-        if (res.status === 429) state.providerBackoffUntil = retryAfter(res, now());
+      if ([401, 403, 429].includes(res.status) || (res.status === 503 && res.headers?.get?.('retry-after'))) {
+        if (res.status === 429 || res.status === 503) state.providerBackoffUntil = retryAfter(res, now());
         console.error('WeatherCN denied or limited the request. Remaining reservations were left charged.');
         break;
       }
@@ -92,6 +103,7 @@ export async function collect(state, key, fetcher = fetch, now = Date.now, pause
       // Do not publish credential strings echoed by an upstream service.
       const safe = JSON.parse(JSON.stringify(data).split(key).join('[redacted]'));
       const checkedAt = now();
+      if (!Number.isSafeInteger(checkedAt) || state.entries[route]?.checkedAt >= checkedAt) throw Error('Check time regressed');
       validateSnapshot({ version: 1, generatedAt: checkedAt, entries: { [route]: { data: safe, checkedAt } } });
       state.entries[route] = { data: safe, checkedAt };
       state.alertHistory = archiveWarnings(state.alertHistory, { [route]: state.entries[route] });
@@ -115,8 +127,14 @@ export async function runWarningCollection(state, previous, key, {
   persist, priority = '', recoveryOnly = false, now = Date.now, fetcher, pause
 }) {
   const startedAt = now();
+  // A delayed ledger must not replace a newer, completed city check, even
+  // when another city is due and can be refreshed in this same run.
+  validateSnapshot(previous);
+  for (const [route, entry] of Object.entries(previous.entries)) {
+    if (!state.entries[route] || entry.checkedAt > state.entries[route].checkedAt) state.entries[route] = entry;
+  }
   if (recoveryOnly && !needsRecovery(state.entries, startedAt)) return previous;
-  reserve(state, startedAt, 450, 4, true, priority);
+  reserve(state, startedAt, dailyCap, 4, true, priority);
   if (!state.pending.length) return previous;
   if (!key) throw Error('Set the WEATHERCN_API_KEY Actions secret');
 

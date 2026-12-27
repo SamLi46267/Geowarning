@@ -13,6 +13,8 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import status from '../js/gdacs-status.js';
+import { providerTime } from './snapshot-integrity.mjs';
+import { retainGdacsReport } from './alert-history.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -63,7 +65,7 @@ async function fetchFresh() {
         },
         signal: AbortSignal.timeout(30000)
       });
-      if (!res.ok) {
+      if (res.status !== 200) {
         throw new Error('GDACS API HTTP ' + res.status);
       }
       const body = await res.text();
@@ -99,11 +101,17 @@ function bboxOf(features) {
 // Keep complete GeoJSON records, including ended and superseded episodes.
 export function mergeEvents(existing, fresh, archive, now = Date.now()) {
   const map = new Map();
-  for (const f of [...(archive.features || []), ...(existing.features || []), ...fresh.features]) {
-    const p = f && f.properties;
-    if (p && p.eventtype != null && p.eventid != null) map.set(keyOf(p), f);
+  const present = new Map();
+  for (const f of [...(archive.features || []), ...(existing.features || [])]) {
+    retainGdacsReport(map, f);
   }
-  const present = new Set(fresh.features.map(f => keyOf(f.properties || {})));
+  for (const f of fresh.features) {
+    if (!retainGdacsReport(present, f, true)) throw Error('Invalid GDACS event identity');
+  }
+  for (const [key, f] of present) {
+    retainGdacsReport(map, f, true);
+    if (map.get(key) !== f) throw Error('Older GDACS episode revision');
+  }
   const features = [...map.values()].map(f => ({ ...f, properties: {
     ...f.properties,
     _active: present.has(keyOf(f.properties)) && status.active({ ...f.properties, _active: true }, now)
@@ -124,7 +132,7 @@ export function mergeEvents(existing, fresh, archive, now = Date.now()) {
 
 export function verifyCurrentFeed(feed, now = Date.now()) {
   if (feed.publishedAt) {
-    const published = Date.parse(feed.publishedAt);
+    const published = providerTime(feed.publishedAt);
     if (!Number.isFinite(published) || now - published > 30 * 60000 || published > now + 5 * 60000) {
       throw Error('GDACS current RSS channel date could not be verified as recent');
     }
@@ -136,10 +144,11 @@ async function fetchCurrent() {
   const response = await fetch('https://www.gdacs.org/xml/rss.xml', {
     headers: { 'User-Agent': 'GeoWarning/1.0 (+https://geowarning.cn)', Accept: 'application/rss+xml, application/xml' }, signal: AbortSignal.timeout(30000)
   });
-  if (!response.ok) throw Error('GDACS current feed HTTP ' + response.status);
+  if (response.status !== 200) throw Error('GDACS current feed HTTP ' + response.status);
   const feed = JSON.parse(execFileSync('python3', [path.join(HERE, 'parse-gdacs-feed.py')], {
     input: await response.text(), encoding: 'utf8', maxBuffer: 16 * 1024 * 1024
   }));
+  if (!Number.isFinite(providerTime(feed.publishedAt))) throw Error('Missing GDACS RSS channel timestamp');
   return verifyCurrentFeed(feed);
 }
 
@@ -149,10 +158,14 @@ export function enrichCurrentReports(current, search, savedReports, verifiedAt) 
   for (const report of [...savedReports, ...search]) {
     const p = report?.properties;
     if (!p?.eventtype || !p.eventid) continue;
-    exact.set(keyOf(p), p);
+    const same = exact.get(keyOf(p));
+    if (!same || status.reportTime(p) >= status.reportTime(same)) exact.set(keyOf(p), p);
     const id = p.eventtype + ':' + p.eventid;
     const previous = newest.get(id);
-    if (!previous || Number(p.episodeid) >= Number(previous.episodeid)) newest.set(id, p);
+    if (!previous || Number(p.episodeid) > Number(previous.episodeid) ||
+        (Number(p.episodeid) === Number(previous.episodeid) && status.reportTime(p) >= status.reportTime(previous))) {
+      newest.set(id, p);
+    }
   }
   return current.features.map(feature => {
     const p = feature.properties;
@@ -172,6 +185,11 @@ async function main() {
   const [enrichment, current] = await Promise.all([search, fetchCurrent()]);
   const existing = readJson(EVENTS_FILE, { features: [] });
   const archive = readJson(HISTORY_FILE, { features: [] });
+  if (!Array.isArray(existing.features) || !Array.isArray(archive.features)) throw Error('Invalid GDACS archive');
+  if (providerTime(existing.feedPublishedAt) > providerTime(current.publishedAt) ||
+      providerTime(existing.checkedAt) >= NOW.getTime() || providerTime(archive.updatedAt) > NOW.getTime()) {
+    throw Error('Older GDACS snapshot, retaining the last successful check');
+  }
   const historical = [...(archive.features || []), ...(enrichment?.data.features || [])];
   const fresh = { features: enrichCurrentReports(current, enrichment?.data.features || [],
     [...(archive.features || []), ...(existing.features || [])], NOW_ISO) };

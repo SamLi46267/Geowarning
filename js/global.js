@@ -27,8 +27,22 @@
   let flatRows = [], flatGroups = [];
   const flatVisible = new Map();
   let flatResize;
+  // Retained records remain inspectable. A missed refresh or an overdue
+  // publication cannot establish a zero, even after a filter is applied.
+  const checks = { quake: false, gdacs: false };
+  let expiryTimer;
+  function currentSource(kind, now) {
+    if (state.mode === 'history') return kind === 'quake' ? !!state.history : !!cache.gdacsHistory;
+    if (navigator.onLine === false || !checks[kind]) return false;
+    return kind === 'quake' ? GdacsStatus.quakeSnapshotFresh(state.live, now) :
+      !!feeds.gdacsWindow(cache.gdacsRaw, now)?.fresh;
+  }
+  function countKnown(kind, rows, now) {
+    return rows.length > 0 || (!frame && currentSource(kind, now));
+  }
 
   function disposeMap() {
+    clearTimeout(expiryTimer);
     globe?.destroy();
     globe = null;
     flatResize?.disconnect();
@@ -44,29 +58,49 @@
   const outlook = { hours: 0, field: 'rain', rows: [], pending: false, request: 0 };
   let flatSamples = [], projectedOutlookRows = [];
   const outlookText = {
-    title: ['天气预报', 'Weather outlook', 'Previsión', 'Prévisions', 'Previsioni', '気象予報'],
+    title: ['预报图层', 'Forecast layer', 'Capa de previsión', 'Couche de prévision', 'Livello previsioni', '予報レイヤー'],
+    off: ['关闭', 'Off', 'Desactivar', 'Désactiver', 'Disattiva', 'オフ'],
     rain: ['累计降雨', 'Rain total', 'Lluvia acumulada', 'Cumul de pluie', 'Pioggia totale', '総雨量'],
+    peakRain: ['最大小时雨量', 'Peak hourly rain', 'Máxima lluvia horaria', 'Pluie horaire maximale', 'Pioggia oraria massima', '最大1時間雨量'],
+    chance: ['最大小时降水概率', 'Peak hourly chance of precipitation', 'Probabilidad horaria máxima de precipitación', 'Probabilité horaire maximale de précipitations', 'Probabilità oraria massima di precipitazioni', '1時間降水確率の最大値'],
+    chanceNote: ['仅指降水概率，与预警发布概率无关。', 'This percentage describes precipitation only. It does not predict warnings.', 'El porcentaje se refiere a precipitaciones, no a avisos.', 'Ce pourcentage concerne les précipitations, pas les alertes.', 'La percentuale riguarda le precipitazioni, non gli avvisi.', '降水確率であり、警報発表確率ではありません。'],
     gust: ['最大阵风', 'Peak gust', 'Racha máxima', 'Rafale maximale', 'Raffica massima', '最大瞬間風速'],
     low: ['最低温度', 'Low temperature', 'Temperatura mínima', 'Température minimale', 'Temperatura minima', '最低気温'],
     high: ['最高温度', 'High temperature', 'Temperatura máxima', 'Température maximale', 'Temperatura massima', '最高気温'],
     week: ['7 天','7 days','7 días','7 jours','7 giorni','7 日'],
     places: ['查看预报点', 'Explore points', 'Explorar puntos', 'Explorer les points', 'Esplora punti', '地点を選択'],
-    note: ['菱形仅为各点的预报值，空白表示无数据。', 'Diamonds show point forecasts. Blank areas lack coverage.', 'Rombos de previsión puntual. Zonas vacías sin cobertura.', 'Losanges de prévisions locales. Zones vides sans données.', 'Rombi di previsione puntuale. Aree vuote senza dati.', 'ひし形は地点予報です。空白はデータなし。'],
+    note: ['菱形为地点预报，不纳入预警统计。空白处无数据。', 'Diamonds show point forecasts, excluded from alert counts. Blank areas lack coverage.', 'Rombos de previsión puntual, excluidos del recuento de alertas. Zonas vacías sin cobertura.', 'Les losanges sont des prévisions locales exclues du bilan des alertes. Zones vides sans données.', 'Le previsioni locali a rombo sono escluse dal conteggio delle allerte. Aree vuote senza dati.', 'ひし形は地点予報で警報件数に含まれません。空白はデータなし。'],
     checked: ['查询时间', 'Retrieved', 'Consulta', 'Collecte', 'Rilevato', '取得'],
     retry: ['重试','Retry','Reintentar','Réessayer','Riprova','再試行']
   };
-  const outlookUnits = { rain: 'mm', gust: 'km/h', low: '°C', high: '°C' };
+  const outlookUnits = { rain: 'mm', peakRain: 'mm', chance: '%', gust: 'km/h', low: '°C', high: '°C' };
+  // Each ramp uses the same values for the canvas and the key. Forecast
+  // colours are a relative range, independent of provider severity colours.
+  const precipitation = ['#82ebe5', '#68bcff', '#ae8bf7'];
+  const temperature = ['#74b9ff', '#ffdd95', '#ff9472'];
+  const outlookPalette = { rain: precipitation, peakRain: precipitation, chance: precipitation,
+    gust: ['#b5eac7', '#7ed1ef', '#d59afa'], low: temperature, high: temperature };
+  const utcTime = time => new Date(time).toISOString().slice(0,16).replace('T', ' ') + ' UTC';
+  function outlookColor(field, value) {
+    const i = value < .5 ? 0 : 1;
+    const ramp = outlookPalette[field];
+    const a = parseInt(ramp[i].slice(1), 16), b = parseInt(ramp[i + 1].slice(1), 16);
+    return 'rgb(' + [16, 8, 0].map(shift => {
+      const start = a >> shift & 255;
+      return Math.round(start + ((b >> shift & 255) - start) * (value * 2 - i));
+    }).join(',') + ')';
+  }
   function outlookLabel(key) {
     const index = ['zh', 'en', 'es', 'fr', 'it', 'ja'].indexOf(lang());
     return outlookText[key][index] || outlookText[key][1];
   }
   function outlookPeriod(hours) {
-    return hours === 168 ? outlookLabel('week') : hours ? hours + ' h' : web('live');
+    return hours === 168 ? outlookLabel('week') : hours ? hours + ' h' : outlookLabel('off');
   }
   function outlookControls() {
     if (state.mode !== 'live' || state.ctx.embedded || !window.NDForecast?.points) return '';
-    return '<section class="map-outlook"><b>' + outlookLabel('title') + '</b>' +
-      '<div class="map-outlook-times">' + [0,6,12,24,48,72,168].map(h =>
+    return '<section class="map-outlook" aria-labelledby="outlook-heading"><b id="outlook-heading">' + outlookLabel('title') + '</b>' +
+      '<div class="map-outlook-times" role="group" aria-labelledby="outlook-heading">' + [0,6,12,24,48,72,168].map(h =>
         '<button type="button" data-g="outlook-time" data-v="' + h + '" aria-pressed="' +
         (outlook.hours === h) + '">' + esc(outlookPeriod(h)) + '</button>').join('') + '</div>' +
       '<select data-outlook-field aria-label="' + outlookLabel('title') + '">' +
@@ -83,10 +117,15 @@
     return rows.map(row => {
       const value = row[field];
       const t = max === min ? 0 : (value - min) / (max - min);
-      const text = value + ' ' + outlookUnits[field];
+      const text = value + (field === 'chance' ? '' : ' ') + outlookUnits[field];
+      const at = row[field === 'peakRain' ? 'rainAt' : field + 'At'];
+      const period = field !== 'rain' && Number.isFinite(at) ? utcTime(at) :
+        utcTime(row.from) + ' → ' + utcTime(row.to);
       return {
-        ...row, source: 'Open-Meteo', text, tint: 'hsl(' + (185 + 93 * t) + ',95%,72%)',
-        label: row.name + ' · ' + outlookLabel(field) + ' ' + outlookPeriod(hours) + ' · ' + text
+        ...row, source: 'Open-Meteo', text, tint: outlookColor(field, t),
+        kind: 'forecast', type: 'forecast', key: 'forecast:' + row.id, groupLabel: outlookLabel('title'),
+        label: row.name + ' · ' + outlookLabel(field) + ' · ' + text + '\n' + period,
+        timeLabel: outlookLabel('checked')
       };
     }).sort((a,b) => a[field] - b[field]);
   }
@@ -100,23 +139,29 @@
         outlook.hours + '">' + outlookLabel('retry') + '</button>';
       return;
     }
-    const utc = time => new Date(time).toISOString().slice(0,16).replace('T',' ') + ' UTC';
-    const oldest = utc(Math.min(...rows.map(row => row.at)));
-    const range = rows[0].from && rows[0].to ? utc(rows[0].from) + ' → ' + utc(rows[0].to) + ' · ' : '';
-    node.innerHTML = '<span class="outlook-scale">' + esc(rows[0].text) + '<i></i>' +
-      esc(rows[rows.length-1].text) + '</span><select data-outlook-point aria-label="' + outlookLabel('places') +
+    const oldest = utcTime(Math.min(...rows.map(row => row.at)));
+    const range = utcTime(rows[0].from) + ' → ' + utcTime(rows[0].to);
+    const first = rows[0], last = rows[rows.length - 1];
+    const ramp = first.text === last.text ? first.tint : 'linear-gradient(90deg,' + outlookPalette[outlook.field].join(',') + ')';
+    const names = new Intl.Collator(lang(), { sensitivity: 'base' });
+    const list = rows.map((row, i) => ({ row, i })).sort((a, b) => names.compare(a.row.name, b.row.name));
+    node.innerHTML = '<span class="outlook-scale">' + esc(first.text) + '<i style="background:' + ramp + '"></i>' +
+      esc(last.text) + '</span><select data-outlook-point aria-label="' + outlookLabel('places') +
       '"><option value="">' + outlookLabel('places') + ' (' + rows.length + ')</option>' +
-      rows.map((row,i) => '<option value="' + i + '">' + esc(row.name + ' · ' + row.text) + '</option>').join('') +
-      '</select><small>' + range + outlookLabel('note') + ' <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · ' +
+      list.map(({ row,i }) => '<option value="' + i + '">' + esc(row.name + ' · ' + row.text) + '</option>').join('') +
+      '</select><span class="outlook-period">' + range + '</span><small>' + outlookLabel('note') + ' ' +
+      (outlook.field === 'chance' ? outlookLabel('chanceNote') + ' ' : '') +
+      '<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · ' +
       outlookLabel('checked') + ' ' + oldest + '</small>';
   }
   function drawOutlook(ctx, rows) {
     // Do not interpolate isolated forecast points into region-wide hazard zones.
+    const groups = symbols.group(outlook.field === 'low' ? rows : rows.slice().reverse(), 19);
     ctx.save();
     ctx.lineWidth = 1.65;
     ctx.strokeStyle = '#07151a';
-    for (const {x, y, tint} of rows) {
-      ctx.fillStyle = tint;
+    for (const {x, y, rows: group} of groups) {
+      ctx.fillStyle = group[0].tint;
       ctx.globalAlpha = .14;
       ctx.beginPath();
       ctx.arc(x, y, 8, 0, Math.PI * 2);
@@ -130,10 +175,18 @@
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
+      if (group.length > 1) {
+        ctx.beginPath();
+        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#07151a';
+        ctx.fill();
+      }
     }
     ctx.restore();
+    return groups;
   }
-  function inspectSample(row) {
+  function inspectSample(row, group) {
+    if (group?.length > 1) return symbols.picker(group, lang(), inspectSample);
     if (window.NDForecast.open) window.NDForecast.open(row.lat, row.lon, row.name, outlook.hours, row.id);
     else if (globe) globe.focus(row.lat, row.lon);
     else {
@@ -164,9 +217,12 @@
     try {
       const data = await window.NDForecast.points(hours);
       if (request !== outlook.request) return;
+      const now = Date.now();
+      const from = Math.floor(now / 3600000) * 3600000;
       outlook.rows = data.filter(row => Number.isFinite(row?.lat) && Math.abs(row.lat) <= 90 &&
         Number.isFinite(row.lon) && Math.abs(row.lon) <= 180 && Number.isFinite(row.at) &&
-        row.at > 0 && row.at <= Date.now() + 300000);
+        row.at > now - 12 * 3600000 && row.at <= now + 300000 &&
+        row.from === from && row.to === from + hours * 3600000);
     } catch (_) {
       // The live controls and event layer remain usable even with no forecast.
     } finally {
@@ -217,7 +273,7 @@
       at: quake ? event.time : GdacsStatus.reportTime(event.status),
       label: (quake ? ['M' + event.mag.toFixed(1), event.place] :
         [gdacsTypeLabel(event.type), event.name, levelLabel]).filter(Boolean).join(' · '),
-      href: '#/disasters?mode=live&source=' + event.kind + '&event=' + encodeURIComponent(ref)
+      href: reportHref(event) || '#/disasters?mode=live&source=' + event.kind + '&event=' + encodeURIComponent(ref)
     };
   }
 
@@ -231,8 +287,8 @@
   function globeMarkers(quakes, gdacs) {
     const now = Date.now();
     const live = state.mode === 'live';
-    const staleQuakes = live && !GdacsStatus.quakeSnapshotFresh(state.live, now);
-    const staleFeed = live && !feeds.gdacsWindow(cache.gdacsRaw, now)?.fresh;
+    const staleQuakes = live && !currentSource('quake', now);
+    const staleFeed = live && !currentSource('gdacs', now);
     const markers = quakes.map(q => eventMarker(q, state.selected, staleQuakes)).concat(
       gdacs.map(g => eventMarker(g, state.selected, live && (staleFeed || !GdacsStatus.fresh(g.status, now)))));
     for (const place of window.ndwPlaces?.mapPlaces('global') || []) {
@@ -265,18 +321,19 @@
       try {
         globe = window.NDHazardGlobe.mount(host, {
           countries: cache.countries, selectedCountry: state.country, onCountry: selectCountry,
-          ...globeView, lang: lang(), markers: globeMarkers(quakes, gdacs),
+          ...globeView, day: playbackDate, lang: lang(), markers: globeMarkers(quakes, gdacs),
           samples: outlookRows(), drawSamples: drawOutlook, onSample: inspectSample,
           cities: state.layers.cities ? cache.cities : [],
           plates: state.layers.plates ? cache.plates : null,
-          onView(view, spinning) {
+          onView(view, spinning, moving) {
             globeView = view;
+            if (moving) return;
             if (spinning && performance.now() - lastListUpdate < 250) return;
             lastListUpdate = performance.now();
             if (state.selected) positionMapSummary();
             updateMapSheet();
           },
-          onSelect(key) {
+          onSelect(key, keyboard) {
             const split = key.indexOf(':');
             const kind = key.slice(0, split), id = key.slice(split + 1);
             if (kind === 'place') {
@@ -284,6 +341,7 @@
               if (place) globe.focus(place.lat, place.lon);
             } else if (kind === 'quake') selectQuake(id);
             else selectGdacs(id);
+            if (keyboard && state.selected) focusMapSummary();
           },
           onFailure: fallback
         });
@@ -326,7 +384,7 @@
     el.querySelector('.gmap-summary')?.remove();
     const quakes = day?.quakes || allQuakes;
     const gdacs = day?.gdacs || allGdacs;
-    if (globe) globe.setMarkers(globeMarkers(quakes, gdacs));
+    if (globe) globe.setMarkers(globeMarkers(quakes, gdacs), playbackDate);
     else {
       el.querySelector('.gmap').outerHTML = mapSvg(quakes);
       applyView();
@@ -387,6 +445,7 @@
   }
   function refreshGdacs() {
     return feeds.gdacs().then(function (result) {
+      checks.gdacs = result.fetched;
       if (result.data && result.data !== cache.gdacsRaw) {
         cache.gdacsRaw = result.data;
         cache.gdacs = normalizeGdacs(result.data);
@@ -497,6 +556,7 @@
   function quakeEvents(live, rows) {
     return rows.map(q => ({
       kind: 'quake', id: String(q.id), updated: q.updated, mag: q.magnitude, place: q.place, time: q.timestamp,
+      usgsId: /^usgs$/i.test(live.source) ? q.id : null,
       lon: q.longitude, lat: q.latitude, depth: q.depth_km,
       tsunami: q.tsunami, alert: q.alert, significance: q.significance, felt: q.felt,
       mmi: q.intensity_mmi, url: GdacsStatus.reportUrl(q.url), source: live.sourceName || live.source || 'USGS',
@@ -513,6 +573,7 @@
     return historyRows().map(function (r) {
       return {
         kind: 'quake',
+        usgsId: /^usgs$/i.test(hist.source) ? r[7] : null,
         id: String(r[7] || [r[0], r[1], r[2]].join(':')), mag: Number(r[4]), place: r[5], time: r[0], lon: Number(r[1]), lat: Number(r[2]),
         depth: r[3], tsunami: null, alert: null, significance: null, mmi: null, url: '',
         source: hist.source || 'USGS', eventType: r[6] || 'earthquake'
@@ -651,10 +712,12 @@
     ]);
   }
 
-  function sourceTimes(name, latest) {
+  function sourceTimes(name, latest, checked) {
     var tools = window.NDAlertTools;
-    return '<span><strong>' + esc(name) + '</strong> · ' + esc(tools.t('reported', lang())) + ' ' +
-      (latest ? '<time datetime="' + new Date(latest).toISOString() + '">' + esc(fmt(latest)) + '</time>' : '—') + '</span>';
+    const stamp = at => at && Number.isFinite(at) ?
+      '<time datetime="' + new Date(at).toISOString() + '">' + esc(fmt(at)) + '</time>' : '—';
+    return '<span><strong>' + esc(name) + '</strong> · ' + esc(tools.t('reported', lang())) + ' ' + stamp(latest) +
+      (window.NDReports ? ' · ' + esc(window.NDReports.t('checked', lang())) + ' ' + stamp(checked) : '') + '</span>';
   }
 
   function header(data, quakes) {
@@ -662,8 +725,9 @@
     var total = quakes.length;
     var max = quakes.reduce(function (m, q) { return Math.max(m, q.mag); }, -Infinity);
     var sig = quakes.filter(function (q) { return q.mag >= 4.5; }).length;
-    var quakeWindow = isLive ? GdacsStatus.quakeWindow(data, Date.now()) : null;
-    var hasQuakeData = !isLive || !!quakeWindow;
+    const now = Date.now();
+    const quakeCurrent = currentSource('quake', now);
+    const hasQuakeData = total > 0 || quakeCurrent;
     var tsu = quakes.filter(function (q) { return q.tsunami; }).length;
     var source = isLive ? (data.source || 'USGS') : (data.source || 'CnOpenData');
     var windowLabel = isLive ? source + ' · 24h' : web('records');
@@ -694,15 +758,16 @@
     }).join('');
     var showQuakes = state.gdacsType === 'all' || state.gdacsType === 'EQ';
     var gdacs = currentGdacs();
-    var gdacsAvailable = isLive ? !!cache.gdacsRaw : !!cache.gdacsHistory;
+    const gdacsCurrent = currentSource('gdacs', now);
+    const gdacsAvailable = gdacs.length > 0 || gdacsCurrent;
     var combined = isLive && state.gdacsType === 'all' && state.layers.gdacs;
     var kpiHtml;
     if (showQuakes) {
       kpiHtml = kpi(isLive ? label('recent') : web('quakeRecords'), hasQuakeData ? total : '—', windowLabel, quakeHref) +
         (combined ? kpi(web('gdacsEvents'), gdacsAvailable ? gdacs.length : '—', 'GDACS', hazardHref) : '') +
         kpi(web('maxMagnitude'), hasQuakeData && total ? 'M' + max.toFixed(1) : '—', '', quakeHref + '&sort=magnitude', total ? max : null) +
-        kpi('M ≥ 4.5', hasQuakeData ? sig : '—', '', quakeHref + '&significant=1') +
-        (isLive ? kpi(label('flag'), hasQuakeData ? tsu : '—', '', quakeHref + '&tsunami=1') : '');
+        kpi('M ≥ 4.5', quakeCurrent || sig ? sig : '—', '', quakeHref + '&significant=1') +
+        (isLive ? kpi(label('flag'), quakeCurrent || tsu ? tsu : '—', '', quakeHref + '&tsunami=1') : '');
     } else {
       var active = gdacs.filter(function (g) { return g.active !== false; }).length;
       var alertRank = { green: 1, orange: 2, red: 3 };
@@ -712,9 +777,9 @@
         if (g.country) { countries[g.country] = 1; }
       });
       kpiHtml = kpi(web('gdacsEvents'), gdacsAvailable ? String(gdacs.length) : '—', web('gdacsLayer'), hazardHref) +
-        kpi(label('lastListed'), gdacsAvailable ? String(active) : '—', '', hazardHref + '&active=1') +
+        kpi(label('lastListed'), gdacsCurrent || active ? String(active) : '—', '', hazardHref + '&active=1') +
         kpi(web('gdacsAlert'), maxAlert ? gdacsAlertLabel(maxAlert) : '—', '', hazardHref + (state.gdacsAlert === 'all' && maxAlert ? '&alert=' + maxAlert : '')) +
-        kpi(web('countryLabel'), gdacsAvailable ? String(Object.keys(countries).length) : '—', '', hazardHref + '&withCountry=1');
+        kpi(web('countryLabel'), Object.keys(countries).length || (gdacsCurrent && !gdacs.length ? '0' : '—'), '', hazardHref + '&withCountry=1');
     }
     var controls = '<div class="global-head">' +
         '<div class="global-head-main">' +
@@ -751,8 +816,8 @@
         '<div class="global-layers"><span class="gfl">' + esc(web('layers')) + '</span>' + layers + '</div>' +
       '</div></details>';
     var metadata = '<div class="global-meta">' +
-        (isLive ? (showQuakes ? sourceTimes(source, feeds.latest(data, 0)) : '') +
-          (state.layers.gdacs && state.gdacsType !== 'EQ' ? sourceTimes('GDACS', feeds.latest(cache.gdacsRaw, 1)) : '') :
+        (isLive ? (showQuakes ? sourceTimes(source, feeds.latest(data, 0), GdacsStatus.time(data.fetchedAt)) : '') +
+          (state.layers.gdacs && state.gdacsType !== 'EQ' ? sourceTimes('GDACS', feeds.latest(cache.gdacsRaw, 1), GdacsStatus.time(cache.gdacsRaw?.checkedAt)) : '') :
           '<span>' + esc(source + ' · ' + web('dataTime') + ' ' + fmt(dataTime)) + '</span>') +
         (!isLive && state.layers.gdacs && state.gdacsType !== 'EQ' ? '<span>' + esc(hazardTypeLabel(state.gdacsType)) + ' · GDACS ' + (gdacsAvailable ? gdacs.length : '—') + '</span>' : '') +
         (isLive ? '' : '<span>' + esc(web('historyRange')) + ': ' + esc(fmt(data.range && data.range[0], true)) + ' → ' + esc(fmt(data.range && data.range[1], true)) + '</span>') +
@@ -853,14 +918,14 @@
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, width, height);
     flatVisible.clear();
-    flatSamples = [];
+    const visibleSamples = [];
     for (const row of projectedOutlookRows) {
       const p = proj(row.lon, row.lat);
       const x = p.x * matrix.a + p.y * matrix.c + matrix.e - left;
       const y = p.x * matrix.b + p.y * matrix.d + matrix.f - top;
-      if (x >= 0 && x <= width && y >= 0 && y <= height) flatSamples.push({ x, y, rows: [row] });
+      if (x >= 0 && x <= width && y >= 0 && y <= height) visibleSamples.push({ ...row, x, y });
     }
-    drawOutlook(ctx, flatSamples.map(({x,y,rows}) => ({ x, y, tint: rows[0].tint })));
+    flatSamples = drawOutlook(ctx, visibleSamples);
     for (const row of flatRows) {
       const p = proj(row.lon, row.lat);
       row.x = p.x * matrix.a + p.y * matrix.c + matrix.e - left;
@@ -878,7 +943,7 @@
     const group = symbols.hit(flatGroups, event, canvas);
     if (!group) {
       const sample = symbols.hit(flatSamples, event, canvas);
-      if (sample) inspectSample(sample.rows[0]);
+      if (sample) inspectSample(sample.rows[0], sample.rows);
       return Boolean(sample);
     }
     const select = row => row.kind === 'quake' ? selectQuake(row.id) : selectGdacs(row.id);
@@ -938,25 +1003,29 @@
     card.hidden = !point || x < 0 || y < 0 || x > width || y > height;
     if (card.hidden) return;
 
-    var gap = 16;
-    var right = x + gap;
-    var left = x - gap - card.offsetWidth;
-    var top = y - card.offsetHeight / 2;
-    if (right + card.offsetWidth <= width - 8) {
-      left = right;
-    } else if (left < 8) {
-      left = x - card.offsetWidth / 2;
-      top = y + gap + card.offsetHeight <= height - 8 ? y + gap : y - gap - card.offsetHeight;
-    }
-    left = Math.max(8, Math.min(left, width - card.offsetWidth - 8));
-    top = Math.max(8, Math.min(top, height - card.offsetHeight - 8));
-    var controls = wrap.querySelector('.gzoom');
-    if (left + card.offsetWidth > controls.offsetLeft - 8 &&
-        top < controls.offsetTop + controls.offsetHeight + 8) {
-      top = Math.min(height - card.offsetHeight - 8, controls.offsetTop + controls.offsetHeight + 8);
-    }
+    const gap = 21;
+    const topLimit = 8 + (wrap.querySelector('.hazard-monitor')?.offsetHeight || 0);
+    const controls = wrap.querySelector('.gzoom');
+    const fitsRight = x + gap + card.offsetWidth <= width - 8;
+    const vertical = !fitsRight && x - gap - card.offsetWidth < 8;
+    // On narrow screens place the scrollable card above or below its pin.
+    // Reserve the zoom controls and the legend without moving the marker.
+    const left = vertical ? Math.max(8, Math.min(x - card.offsetWidth / 2, controls.offsetLeft - card.offsetWidth - 8)) :
+      fitsRight ? x + gap : x - gap - card.offsetWidth;
+    const bottom = Math.max(8, ...Array.from(wrap.querySelectorAll('.glegend,.gdacs-legend'), legend =>
+      left + card.offsetWidth > legend.offsetLeft && left < legend.offsetLeft + legend.offsetWidth && legend.offsetHeight ?
+        height - legend.offsetTop + 5 : 8));
+    const above = y - gap - topLimit, below = height - bottom - y - gap;
+    const room = vertical ? Math.max(above, below) : height - bottom - topLimit;
+    card.style.setProperty('--summary-room', Math.max(132, room) + 'px');
+    let top = vertical ? (above > below ? y - gap - card.offsetHeight : y + gap) : y - card.offsetHeight / 2;
+    if (!vertical && left + card.offsetWidth > controls.offsetLeft - 8) top = Math.max(top, controls.offsetTop + controls.offsetHeight + 8);
     card.style.left = left + 'px';
-    card.style.top = Math.max(8 + (wrap.querySelector('.hazard-monitor')?.offsetHeight || 0), top) + 'px';
+    card.style.top = Math.max(topLimit, Math.min(top, height - card.offsetHeight - bottom)) + 'px';
+    if (card.hasAttribute('data-focus-on-show')) {
+      card.removeAttribute('data-focus-on-show');
+      if (document.activeElement === document.body) focusMapSummary();
+    }
   }
   function exitFullscreen() {
     state.fullscreen = false;
@@ -1076,11 +1145,10 @@
     state.country = name && (fromMenu || state.country !== name) ? name : null;
     state.listSource = null;
     state.selected = null;
-    if (fromMenu && state.country && globe) {
-      const box = cache.paths.find(item => item.name === name)?.focusBounds;
-      if (box) globeView = { ...globeView, lat: (box.minLat + box.maxLat) / 2, lon: (box.minLon + box.maxLon) / 2 };
-    }
+    const box = fromMenu && state.country && cache.paths.find(item => item.name === name)?.focusBounds;
     paint();
+    if (box && globe) globe.focus((box.minLat + box.maxLat) / 2, (box.minLon + box.maxLon) / 2);
+    if (fromMenu) state.el.querySelector('[data-g="country-select"]')?.focus({ preventScroll: true });
   }
   function selectQuake(id) {
     var list = frame?.quakes || currentQuakes();
@@ -1212,6 +1280,25 @@
     return Math.abs(event.lat).toFixed(2) + '° ' + (event.lat < 0 ? 'S' : 'N') + ', ' +
       Math.abs(event.lon).toFixed(2) + '° ' + (event.lon < 0 ? 'W' : 'E');
   }
+  function reportHref(event) {
+    const reports = window.NDReports;
+    if (!reports) return '';
+    // An internal fallback key can identify a map pin, never a source record.
+    let ref;
+    if (event.kind === 'quake' && event.usgsId) {
+      ref = { source: 'usgs', id: event.usgsId, at: event.time };
+    } else if (event.kind === 'gdacs' && event.status?.eventid && event.type) {
+      ref = { source: 'gdacs', id: event.status.eventid, type: event.type,
+        episode: event.status.episodeid, at: GdacsStatus.reportTime(event.status) };
+    }
+    return ref ? reports.href(ref) : '';
+  }
+  function reportLink(event) {
+    const href = reportHref(event);
+    return href ? '<a class="g-event-link" href="' + esc(href) + '">' +
+      esc(window.NDReports.t('open', lang())) + ' →</a>' : '';
+  }
+
   function detailHtml(q) {
     var tsu = q.tsunami == null ? label('unknown') : label(q.tsunami ? 'flagged' : 'unflagged');
     var mmi = q.mmi == null ? '—' : String(q.mmi);
@@ -1226,6 +1313,7 @@
       '<div class="gdetail-top"><div><div class="gkicker">' + esc(web('quakeDetail')) + '</div>' +
         '<h3>' + esc(q.place || '—') + '</h3><div class="gcoords">' + coordinates(q) + '</div></div>' +
         '<div class="gmag" style="color:' + window.NDCore.magnitudeColor(q.mag, true) + '">M' + esc(q.mag.toFixed(1)) + '</div></div>' +
+      reportLink(q) +
       '<div class="gcards">' +
         '<div><span>' + esc(web('depth')) + '</span><b>' + esc(Number.isFinite(q.depth) ? q.depth.toFixed(1) + ' km' : '—') + '</b></div>' +
         '<div><span>' + esc(web('intensity')) + ' (MMI)' + '</span><b>' + esc(mmi) + '</b></div>' +
@@ -1266,6 +1354,7 @@
       '<div class="gdetail-top"><div><div class="gkicker">GDACS · ' + esc(typeLabel) + '</div>' +
         '<h3>' + esc(g.name || '—') + '</h3><div class="gcoords">' + (g.country ? '<strong class="ghazard-place">' + esc(g.country) + '</strong> · ' : '') + coordinates(g) + '</div></div>' +
         '<div class="gdacs-badge" style="color:' + gdacsAlertColor(g.alert, true) + '">' + esc(alertLabel) + '</div></div>' +
+      reportLink(g) +
       '<div class="gcards">' +
         '<div class="ghazard-fact"><span>' + esc(web('disasterType')) + '</span><b>' + esc(typeLabel) + '</b></div>' +
         '<div><span>' + esc(web('gdacsAlert')) + '</span><b>' + esc(alertLabel) + '</b></div>' +
@@ -1297,7 +1386,7 @@
     return '<button type="button" class="gitem" data-quake="' + esc(q.id) + '"><b style="color:' + window.NDCore.magnitudeColor(q.mag, true) + '">' + esc(web('earthquakeType')) + ' · M' + q.mag.toFixed(1) + '</b><span>' + esc(q.place) + '</span><small>' + esc(fmt(q.time)) + '</small></button>';
   }
   function gdacsItem(g) {
-    const urgent = state.mode === 'live' && String(g.alert).toLowerCase() === 'red' && navigator.onLine !== false &&
+    const urgent = state.mode === 'live' && String(g.alert).toLowerCase() === 'red' && currentSource('gdacs', Date.now()) &&
       GdacsStatus.active(g.status, Date.now()) && GdacsStatus.fresh(g.status, Date.now());
     return '<button type="button" class="gitem gitem-gdacs"' + (urgent ? ' data-urgency="red"' : '') + ' data-gdacs="' + esc(g.id) + '"><b style="color:' + gdacsColor(g.type, true) + '">' + esc(gdacsTypeLabel(g.type)) + '</b><span>' + esc(g.name) + '</span><small>' + esc(gdacsAlertLabel(g.alert)) + ' · ' + esc(web('gdacsUpdated')) + ' ' + esc(fmt(GdacsStatus.reportTime(g.status))) + '</small></button>';
   }
@@ -1311,16 +1400,18 @@
     var statusColor = gdacs ? gdacsAlertColor(event.alert, true) : accent;
     var location = gdacs ? event.country : Number.isFinite(event.depth) && web('depth') + ' ' + event.depth.toFixed(1) + ' km';
     var time = gdacs ? GdacsStatus.reportTime(event.status) : event.time;
-    var overdue = gdacs && state.mode === 'live' && !GdacsStatus.fresh(event.status, Date.now());
+    var overdue = state.mode === 'live' && !currentSource(event.kind, Date.now());
     return '<div class="gmap-summary" data-event="' + esc(event.kind + ':' + event.id) + '" style="--summary-accent:' + accent + ';--summary-status:' + statusColor + '" hidden>' +
       '<button type="button" class="gmap-summary-close" data-g="close-summary" aria-describedby="gmap-summary-details" aria-label="' + esc(window.NDCore.T().close) + '">×</button>' +
       '<div id="gmap-summary-details"><div class="gkicker">' + esc(type) + ' <span class="gmap-summary-status">' + esc(status) + '</span></div>' +
       '<h3>' + esc((gdacs ? event.name : event.place) || '—') + '</h3>' +
       '<p>' + (location ? (gdacs ? '<strong class="ghazard-place">' + esc(location) + '</strong>' : esc(location)) + ' · ' : '') + esc(fmt(time)) + '</p>' +
-      (overdue ? '<p>' + esc(label('lastListed')) + '</p>' : '') +
+      '<p>' + esc(gdacs ? 'GDACS' : event.source) + (overdue ? ' · ' + esc(window.__modules.reliability.text('outdated', lang())) : '') + '</p>' +
+      reportLink(event) +
       '<button type="button" class="map-detail-link" data-g="detail">' + esc(gdacs ? web('gdacsReport') : web('quakeDetail')) + ' ↓</button>' +
       (event.url ? '<p><a href="' + esc(event.url) + '" target="_blank" rel="noopener noreferrer">' +
-        esc(window.NDLocale.phrase('官方报告','Official report',lang())) + ' ↗</a></p>' : '') + '</div></div>';
+        esc(window.NDLocale.phrase('官方报告','Official report',lang())) +
+        ' <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3H5M13 3v8"/></svg></a></p>' : '') + '</div></div>';
   }
 
   function sideHtml(quakes) {
@@ -1333,10 +1424,12 @@
     var gs = recordsInCountry(currentGdacs()).slice().sort(function (a, b) { return GdacsStatus.reportTime(b.status) - GdacsStatus.reportTime(a.status); });
     var showQuakes = state.gdacsType === 'all' || state.gdacsType === 'EQ';
     var showGdacs = state.layers.gdacs && state.gdacsType !== 'EQ';
-    var gdacsAvailable = state.mode === 'live' ? !!cache.gdacsRaw : !!cache.gdacsHistory;
+    const now = Date.now();
+    const gdacsAvailable = countKnown('gdacs', gs, now);
     var title = country || label('list');
-    var quakeAvailable = state.mode !== 'live' || !!GdacsStatus.quakeWindow(state.live, Date.now());
-    var sub = country ? hazardTypeLabel(state.gdacsType) + ' · ' + (matchedQuakes.length + gs.length) :
+    const quakeAvailable = countKnown('quake', matchedQuakes, now);
+    const countryCount = matchedQuakes.length + gs.length || ((!showQuakes || quakeAvailable) && (!showGdacs || gdacsAvailable) ? '0' : '—');
+    var sub = country ? hazardTypeLabel(state.gdacsType) + ' · ' + countryCount :
       (state.gdacsType === 'EQ' ? web('earthquakeType') :
         (state.gdacsType === 'all' ? (showGdacs ? 'GDACS + ' + web(state.mode === 'history' ? 'quakeRecords' : 'activeQuakes') : web(state.mode === 'history' ? 'quakeRecords' : 'activeQuakes')) : hazardTypeLabel(state.gdacsType)));
     const both = showGdacs && showQuakes;
@@ -1379,8 +1472,12 @@
       return { key: kind + ':' + event.id, html: html.replace('<button ', '<button data-map-row="' + esc(kind + ':' + event.id) +
         '" aria-pressed="' + Boolean(selected) + '" ') };
     });
+    const now = Date.now();
+    const verified = (!['all', 'EQ'].includes(state.gdacsType) || currentSource('quake', now)) &&
+      (!state.layers.gdacs || state.gdacsType === 'EQ' || currentSource('gdacs', now));
     updateMapSheet = window.NDAlertTools.mountMapList(sheet, wrap, function () {
-      return visibleRows.filter(function (row) { return globe ? globe.visible(row.key) : flatVisible.has(row.key); });
+      const rows = visibleRows.filter(function (row) { return globe ? globe.visible(row.key) : flatVisible.has(row.key); });
+      return rows.length || verified ? rows : null;
     }, lang());
   }
 
@@ -1438,10 +1535,23 @@
     frame = days.find(day => day.date === playbackDate) || null;
     playbackDate = frame?.date || null;
     var quakes = frame?.quakes || allQuakes;
-    var quakesOverdue = state.mode === 'live' && !GdacsStatus.quakeSnapshotFresh(data, Date.now());
+    var quakesOverdue = state.mode === 'live' && !currentSource('quake', Date.now());
     var showGdacs = state.layers.gdacs && state.gdacsType !== 'EQ';
     var gdacsOverdue = state.mode === 'live' && showGdacs && cache.gdacsRaw &&
-      !feeds.gdacsWindow(cache.gdacsRaw, Date.now())?.fresh;
+      !currentSource('gdacs', Date.now());
+    if (state.mode === 'live') {
+      // Re-evaluate a displayed zero at the freshness boundary, independently
+      // of network polling. A retained snapshot may still contain useful pins.
+      const now = Date.now();
+      const deadlines = [
+        GdacsStatus.time(data.fetchedAt) + 3600000,
+        GdacsStatus.time(cache.gdacsRaw?.checkedAt) + 1800000,
+        ...(cache.gdacs || []).map(g => GdacsStatus.time(g.status._verifiedAt) + 1800000)
+      ].filter(at => at > now);
+      if (deadlines.length) expiryTimer = setTimeout(() => {
+        if (globalPageVisible() && state.mode === 'live') paint();
+      }, Math.min(...deadlines) - now + 5);
+    }
     var outdated = window.__modules.reliability.text('outdated', lang());
     var statusItems = [];
     var statusNotes = [];
@@ -1495,6 +1605,7 @@
         '<a href="https://apizero.cn" target="_blank" rel="noopener noreferrer">极数本源 apizero.cn</a> · ' +
         '<a href="https://earthquake.usgs.gov" target="_blank" rel="noopener noreferrer">USGS</a> · ' +
         '<a href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noopener noreferrer">NASA GIBS</a>' +
+        (projection === '3d' ? '<small data-earth-note></small>' : '') +
       '</p>' +
       '</div></section>';
     projectedOutlookRows = outlookRows();
@@ -1512,8 +1623,8 @@
     if (state.fullscreen) {
       disposeMonitor = window.NDHazardMonitor.mount(el.querySelector('.hazard-monitor'), {
         quakes, gdacs: currentGdacs(), lang: lang(), live: state.mode === 'live',
-        quakeAvailable: Boolean(state.mode === 'history' || GdacsStatus.quakeWindow(data, Date.now())),
-        gdacsAvailable: Boolean(state.mode === 'history' ? cache.gdacsHistory : cache.gdacsRaw),
+        quakeAvailable: ['all', 'EQ'].includes(state.gdacsType) && countKnown('quake', quakes, Date.now()),
+        gdacsAvailable: showGdacs && countKnown('gdacs', currentGdacs(), Date.now()),
         stale: Boolean(quakesOverdue || gdacsOverdue || !cache.gdacsRaw), onSelect: chooseEvent
       });
     }
@@ -1728,8 +1839,9 @@
   }
 
   function focusMapSummary() {
-    var close = state.el.querySelector('.gmap-summary:not([hidden]) .gmap-summary-close');
-    if (close) close.focus({ preventScroll: true });
+    const card = state.el.querySelector('.gmap-summary');
+    if (card?.hidden) card.setAttribute('data-focus-on-show', '');
+    else card?.querySelector('.gmap-summary-close')?.focus({ preventScroll: true });
   }
 
   function closeMapSummary() {
@@ -1739,7 +1851,8 @@
     if (!selected) return;
     var key = selected.kind === 'gdacs' ? 'gdacs' : 'quake';
     var item = state.el.querySelector('button[data-' + key + '="' + CSS.escape(selected.id) + '"]');
-    if (item && !state.fullscreen) item.focus({ preventScroll: true });
+    if (item?.getClientRects().length && !state.fullscreen) item.focus({ preventScroll: true });
+    else state.el.querySelector('.hazard-points, [data-map-toggle]')?.focus({ preventScroll: true });
   }
 
   function onChange(e) {
@@ -1750,7 +1863,7 @@
       return;
     }
     if (e.target.matches('[data-outlook-point]')) {
-      const row = outlookRows()[e.target.value];
+      const row = projectedOutlookRows[e.target.value];
       e.target.value = '';
       if (row) inspectSample(row);
       return;
@@ -1784,6 +1897,7 @@
     state.el.querySelector('[data-g="refresh"]')?.setAttribute('aria-disabled', 'true');
     dataRefresh = Promise.all([feeds.quakes(), refreshGdacs()]).then(function (results) {
       var quake = results[0];
+      checks.quake = quake.fetched;
       if (quake.data) { state.live = quake.data; cache.live = quake.data; }
       if (state.mode === 'live' && state.selected && state.selected.kind === 'quake') {
         var selectedId = state.selected.id;
@@ -1873,6 +1987,9 @@
       viewEl.__ndGlobalBound = true;
     }
     if (!bound) {
+      window.addEventListener('offline', () => {
+        if (globalPageVisible() && state.mode === 'live') paint();
+      });
       window.addEventListener('ndw-saved-places-changed', function () { if (globalPageVisible()) paint(); });
       window.addEventListener('pointermove', onPointerMove);
       window.addEventListener('pointerup', endPointer);
@@ -1946,6 +2063,7 @@
       ]) : Promise.resolve(null)
     ]).then(function(res) {
       state.live = res[0].data; cache.live = state.live;
+      if (state.mode === 'live') checks.quake = res[0].fetched;
       if (res[3]) {
         state.history = res[3][0];
         cache.history = state.history;

@@ -48,7 +48,7 @@
     compareSelection: ['所选灾害记录','Selected hazard records','Registros de amenazas seleccionadas','Relevés des aléas sélectionnés','Record dei pericoli selezionati','選択中の災害記録'],
     compareHighlight: ['标记表示该行最高值。破折号表示没有匹配的存档记录。','Highlights mark the largest value in a row. A dash means no matching archived records.','Se destaca el valor mayor de cada fila. Un guion indica que no hay registros coincidentes.','La valeur la plus élevée est mise en évidence. Un tiret indique une absence de relevé correspondant.','È evidenziato il valore maggiore di ogni riga. Un trattino indica che non ci sono record corrispondenti.','強調表示はその行の最大値を示します。ハイフンは一致する記録がないことを意味します。'],
     choosePlace: ["选择地点", "Choose a place", "Elige un lugar", "Choisir un lieu", "Scegli una località", "地域を選択"],
-    compareBasis: ["共享时间范围。百分比分母为该地点在此时段内的全部存档记录。", "Both places use the same date range. Percentages use all archived records in that range for each place.", "Ambos lugares usan las mismas fechas. Los porcentajes usan todos los registros del lugar en ese periodo.", "Les lieux utilisent les mêmes dates. Les pourcentages portent sur tous les relevés du lieu durant la période.", "Le località usano le stesse date. Le percentuali usano tutti i record della località nel periodo.", "同じ日付範囲を使用します。割合は各地域の同期間における全アーカイブ記録を分母とします。"],
+    compareBasis: ["共享时间范围。百分比分母为该地点在此时段内的全部存档记录。", "All places use the same date range. Percentages use all archived records in that range for each place.", "Todos los lugares usan las mismas fechas. Los porcentajes usan todos los registros del lugar en ese periodo.", "Les lieux utilisent les mêmes dates. Les pourcentages portent sur tous les relevés du lieu durant la période.", "Le località usano le stesse date. Le percentuali usano tutti i record della località nel periodo.", "同じ日付範囲を使用します。割合は各地域の同期間における全アーカイブ記録を分母とします。"],
     compareShared: ["比较使用同一档案和日期范围。", "Compare records from the same archive and date range.", "Compara registros del mismo archivo y periodo.", "Comparez les relevés des mêmes archives et de la même période.", "Confronta i record dello stesso archivio e periodo.", "同じアーカイブと日付範囲の記録を比較します。"],
     overview: ["概览", "Overview", "Resumen", "Aperçu", "Panoramica", "概要"],
     charts: ["图表", "Charts", "Gráficos", "Graphiques", "Grafici", "グラフ"],
@@ -61,7 +61,6 @@
     monthlySources: ["两段时间记录来源不同。","The sources represented differ between these periods.","Las fuentes representadas difieren entre los periodos.","Les sources représentées diffèrent entre les périodes.","Le fonti rappresentate differiscono tra i periodi.","両期間に含まれるデータ元が異なります。"],
     monthlyUnavailable: ["计算变化需要两段时间均有记录且所选存档均已加载。", "Change requires matching records in both periods and access to all selected archives.", "El cambio requiere registros en ambos periodos y acceso a todos los archivos seleccionados.", "La variation nécessite des relevés dans les deux périodes et l’accès à toutes les archives sélectionnées.", "La variazione richiede record in entrambi i periodi e l’accesso a tutti gli archivi selezionati.", "変化を算出するには両期間の記録と全選択アーカイブの読み込みが必要です。"],
     archiveCoverage: ['档案覆盖期间因来源而异，记录数仅反映已存档数据。','Archive coverage varies by source. Counts reflect the records available for each period.','La cobertura varía por fuente. Los recuentos reflejan los registros disponibles.','La couverture varie selon la source. Les totaux reflètent les relevés disponibles.','La copertura varia per fonte. I conteggi riflettono i record disponibili.','アーカイブの収録期間はデータ元により異なります。件数は保存済みデータのみを反映します。'],
-    coverageCaveat: ['数据覆盖说明：USGS/APIZERO 始于 2022-08，GDACS 始于 2023-08，且不同来源可能存在采集缺口；记录数变化反映存档覆盖差异，而非灾害实际频率变化。','Coverage caveat: USGS/APIZERO begins 2022-08, GDACS begins 2023-08, and collection gaps may exist; count changes reflect archive coverage rather than disaster frequency.','Nota de cobertura: USGS/APIZERO comienza en 2022-08 y GDACS en 2023-08, con posibles lagunas; los cambios reflejan cobertura de archivo y no frecuencia real.','Avertissement de couverture : USGS/APIZERO débute en 2022-08, GDACS en 2023-08, avec d’éventuelles lacunes ; les écarts reflètent la collecte, non la fréquence réelle.','Nota sulla copertura: USGS/APIZERO inizia nel 2022-08 e GDACS nel 2023-08, con possibili lacune; le variazioni riflettono la copertura d’archivio e non la frequenza reale.','収録範囲の注意：USGS/APIZERO は 2022-08 開始、GDACS は 2023-08 開始で、収集の欠落期間がある場合があります。件数の変化は実際の災害発生頻度ではなく収録状況の差を反映します。'],
     showAllRegions: ["显示所有地区", "Show all regions", "Mostrar todas las regiones", "Afficher toutes les régions", "Mostra tutte le regioni", "すべての地域を表示"],
     allPlaces: ["所有地点", "All places", "Todos los lugares", "Tous les lieux", "Tutte le località", "すべての地域"],
     coverage: ["来源与覆盖", "Sources and coverage", "Fuentes y cobertura", "Sources et couverture", "Fonti e copertura", "データ元と対象範囲"],
@@ -311,10 +310,12 @@
     return groups;
   }
   let chartObserver;
+  let chartSizer;
   let removeChartValues;
   let stopArchiveLoad;
   function unmount() {
     chartObserver?.disconnect();
+    chartSizer?.disconnect();
     chartObserver = null;
     removeChartValues?.();
     removeChartValues = null;
@@ -334,6 +335,13 @@
       }
     });
     chartObserver = observer;
+    const sizer = root.ResizeObserver && new root.ResizeObserver(entries=>{
+      for (const {target} of entries) {
+        const hint = target.nextElementSibling;
+        if (hint?.classList.contains('archive-scroll-hint')) hint.hidden = target.scrollWidth<=target.clientWidth+1;
+      }
+    });
+    chartSizer = sizer;
     function watchChart(chart) {
       if (!observer || !chart || observer !== chartObserver) return;
       chart.classList.add('hist-chart-pending');
@@ -341,19 +349,19 @@
     }
 
     let source = 'global', mode = 'count', rows = [], windows = [], map, page = 0, revision = 0;
-    let batch = '', archivedMonths = [], startMonths = [];
+    let batch = '', archivedMonths = [];
     let missingSources = [], dates = [], from = '', to = '', category = '', location = '';
-    const labels = key => stateArchive(source) && root.NDLiveBulletins.areas[key] || key;
+    const labels = key => stateArchive(source) && Object.hasOwn(root.NDLiveBulletins.areas,key) ?
+      root.NDLiveBulletins.areas[key] : key;
     const plots = root.NDHistoryPlots;
     const insights = root.NDArchiveInsights;
     let countries, trendMonth = '';
     let archiveTypes = [], archivePlaces = [];
     let initialTypes = new Map(), initialPlaces = new Map(), initialCoverage = new Map(), initialGeoShapes = '';
     let placeAliases;
-    let pickerOptions;
+    let pickerOptions, comparedRecords;
     const searchable = typeof root.HTMLDialogElement?.prototype.showModal === 'function';
-    const shared = new URLSearchParams(root.location.hash.split('?')[1]);
-    const sharedLanguage = shared.get('locale');
+    let sharedLanguage = '';
     const chartValueSelector = '.hist-plot [data-chart-value]';
     const chartMark = event => event.target.closest(chartValueSelector);
     const { tooltip, hide: hideValue, show: showValue, stop } =
@@ -371,41 +379,50 @@
     function plotLabel(axis,key) {
       if (axis === 'axis') return text(key);
       if (axis === 'place') return labels(key);
-      if (axis === 'feed') return sourceNames[key];
+      if (axis === 'feed') return archives.includes(key) ? sourceNames[key] : text('unknown');
       if (axis === 'severity') {
-        if (key === 'unknown') return text('unknown');
+        if (!levels.includes(key)) return text('unknown');
         return ['extreme','severe','moderate','minor'].includes(key) ? root.NDLiveBulletins.severityLabel(key,lang()) : text(key);
       }
       return key;
     }
-    function shareView() {
+    function viewOptions() {
       const params = {source, batch, from, to, view, locale:lang(), categoryFilter:category, location, trendMonth,
         plotX, plotY, plotType, mode, compareMode, compareType};
-      sides.forEach(({place,type},i)=>{
+      if (view==='trends') params.trendMonth = host.querySelector('[data-filter="trend-month"]')?.value || '';
+      if (view==='compare') sides.forEach(({place,type},i)=>{
         params['place'+i] = place;
         params['type'+i] = type;
       });
       if (selection) params.pick = JSON.stringify(selection);
-      insights.copyLink(host.querySelector('.hist-export output'),params);
+      return params;
     }
 
-    function restoreView() {
+    function restoreView(shared) {
       if (shared.get('category')!=='analytics' || !shared.has('source')) return;
+      sharedLanguage = shared.get('locale');
+      selection = null;
+      category = location = batch = selectionLabel = '';
+      sides.splice(0,sides.length,{place:'',type:''},{place:'',type:''});
+      page = 0;
       const read = key=>shared.get(key) || '';
       const choice = (key,allowed,fallback)=>allowed.includes(read(key)) ? read(key) : fallback;
-      const date = key=>/^\d{4}-\d{2}-\d{2}$/.test(read(key)) ? read(key) : '';
-      source = choice('source',archives,source);
-      if (['gdacs','quake'].includes(source) && /^\d{4}-\d{2}$/.test(read('batch'))) batch = read('batch');
+      const date = key=>/^\d{4}-\d{2}-\d{2}$/.test(read(key)) && Number.isFinite(Date.parse(read(key))) &&
+        dateKey(Date.parse(read(key)))===read(key) ? read(key) : '';
+      const month = key=>/^\d{4}-(0[1-9]|1[0-2])$/.test(read(key)) ? read(key) : '';
+      source = choice('source',archives,'global');
+      if (['gdacs','quake'].includes(source)) batch = month('batch');
       from = draft.from = date('from');
       to = draft.to = date('to');
-      trendMonth = read('trendMonth');
-      view = choice('view',['overview','trends','plot','compare'],view);
-      plotX = choice('plotX',['time',...dimensions()],plotX);
-      plotY = choice('plotY',['value',...dimensions()],plotY);
-      plotType = choice('plotType',plots.formats(plotX,plotY),plotType);
-      compareType = choice('compareType',['bar','area','line'],compareType);
-      compareMode = choice('compareMode',['count','percent'],compareMode);
-      mode = choice('mode',['count','percent'],mode);
+      trendMonth = month('trendMonth');
+      view = choice('view',['overview','trends','plot','compare'],'overview');
+      plotX = choice('plotX',['time',...dimensions()],'time');
+      plotY = choice('plotY',['value',...dimensions().filter(k=>k!==plotX)],'value');
+      const kinds = plots.formats(plotX,plotY);
+      plotType = choice('plotType',kinds,kinds[0]);
+      compareType = choice('compareType',['bar','area','line'],'line');
+      compareMode = choice('compareMode',['count','percent'],'count');
+      mode = choice('mode',['count','percent'],'count');
       if (sharedLanguage && sharedLanguage!==lang()) return;
       category = read('categoryFilter');
       location = read('location');
@@ -423,7 +440,33 @@
         } catch { /* Ignore malformed drill-down data in a shared link. */ }
       }
     }
-    restoreView();
+    restoreView(new URLSearchParams(root.location.hash.split('?')[1]));
+    function refreshLibrary(message='') {
+      const panel = host.querySelector('.archive-library');
+      if (!panel) return;
+      panel.innerHTML = insights.library(insights.savedViews());
+      if (message && panel.querySelector('output')) panel.querySelector('output').textContent = insights.t(message);
+    }
+    async function savedAction(action,value) {
+      const library = host.querySelector('.archive-saved');
+      if (action==='open-view') {
+        const item = insights.savedViews()?.find(view=>view.name===value);
+        if (!item) { refreshLibrary(); return; }
+        const previous = source, previousBatch = batch;
+        restoreView(new URLSearchParams(item.query));
+        library.open = false;
+        if (source!==previous || batch!==previousBatch || missingSources.length) await load();
+        else render();
+        host.querySelector('.archive-saved summary')?.focus({preventScroll:true});
+        return;
+      }
+      const input = library.querySelector('[data-view-name]');
+      const saving = action==='save-view';
+      const status = saving ? insights.storeView(input.value,viewOptions()) : insights.storeView(value);
+      if (['stored','removed'].includes(status)) refreshLibrary(status);
+      else library.querySelector('output').textContent = insights.t(status);
+      library.querySelector('[data-view-name]')?.focus({preventScroll:true});
+    }
     const cachedDays = new Map();
     let loading, detailVersions;
     function cachedFile(file,version) {
@@ -437,35 +480,41 @@
     function earthquakeDetails(month) {
       return cachedFile('history-catalog/quake-'+month,detailVersions[month]);
     }
-    async function exactQuake(row) {
-      if (row.origin) return row;
+    function decodeQuake(row,data) {
       const month = row.day.slice(0,7);
       const version = detailVersions[month];
-      const data = await earthquakeDetails(month);
       const origin = data.rows?.[row.originSlot];
-      if (data.version!==version || origin?.[0]!==row.time) throw Error('Earthquake catalog changed');
+      if (!version || data.version!==version || origin?.[0]!==row.time) throw Error('Earthquake catalog changed');
       return {...quakeRecord(origin,row.places,origin[5]),day:row.day};
     }
+    async function exactQuake(row) {
+      return row.origin ? row : decodeQuake(row,await earthquakeDetails(row.day.slice(0,7)));
+    }
     async function exportRecords(button) {
+      const label = button.textContent;
       button.disabled = true;
       button.textContent = root.NDCore.T().loading;
-      const records = rows.filter(matches);
+      // Multi-region messages appear only once, even if displayed in two columns.
+      const records = view==='compare' ? rows.filter(row=>comparedRecords.has(row)) : rows.filter(matches);
       const output = host.querySelector('.hist-export output');
       const months = [...new Set(records.filter(row=>row.feed==='quake' && !row.origin).map(row=>row.day.slice(0,7)))];
       const current = revision;
+      const inScope = () => button.isConnected && current===revision;
       try {
+        const details = new Map();
         for (let i=0; i<months.length; i+=6) {
-          await Promise.all(months.slice(i,i+6).map(earthquakeDetails));
-          if (!host.isConnected || current!==revision) return;
+          await Promise.all(months.slice(i,i+6).map(async month=>details.set(month,await earthquakeDetails(month))));
+          if (!inScope()) return;
         }
-        const exact = await Promise.all(records.map(row=>row.feed==='quake' ? exactQuake(row) : row));
-        if (!host.isConnected || current!==revision) return;
-        insights.csv(exact,labels,sourceNames);
+        // Decode exact values in bounded chunks, avoiding one Promise per event.
+        const decode = row => row.feed==='quake' && !row.origin ?
+          decodeQuake(row,details.get(row.day.slice(0,7))) : row;
+        await insights.csv(records,labels,sourceNames,decode,inScope);
         output.textContent = '';
       } catch { output.textContent = web('dataUnavailable'); }
       finally {
         button.disabled = false;
-        button.textContent = insights.t('export');
+        button.textContent = label;
       }
     }
     async function gdacsReports(row) {
@@ -474,7 +523,7 @@
         const record = (await cachedFile('analysis/reports-'+row.reportMonth))[row.reportKey];
         if (record?.length) return record;
       } catch { /* Branch-based Pages builds serve the original archives directly. */ }
-      const data = await Promise.all(row.reportFiles.map(cachedFile));
+      const data = await Promise.all(row.reportFiles.map(file=>cachedFile(file)));
       return uniqueReports(data.flatMap(shard=>shard.features.filter(({properties:p})=>
         p?.eventtype+':'+p?.eventid===row.reportKey))).map(f=>f.properties)
         .sort((a,b)=>root.GdacsStatus.reportTime(b)-root.GdacsStatus.reportTime(a));
@@ -486,7 +535,11 @@
       return '<label>' + esc(title) + '<select data-filter="' + id + '">' + body + '</select></label>';
     }
     function choice(id, title, keys, current, label) {
-      return select(id, title, '<option value="">' + text('all') + '</option>' + options([...keys].sort(), current, label));
+      const values = [...keys].sort();
+      // A stored filter may no longer have matching records. Never silently
+      // display “All” while filtering by an invisible value.
+      if (current && !values.includes(current)) values.unshift(current);
+      return select(id, title, '<option value="">' + text('all') + '</option>' + options(values, current, label));
     }
     function controls() {
       return '<div class="hist-controls">' +
@@ -645,6 +698,7 @@
       }
       const series = columns.filter(c=>c.place).map(c=>({name:[labels(c.place),c.type || text('all')].join(' · '),
         scope:c.scope.length,matching:c.matching}));
+      comparedRecords = new Set(series.flatMap(side=>side.matching));
       const values = valid && series.length ? metric(text('compareAll'),c=>c.scope.length) +
         metric(text('compareSelection'),c=>c.matching.length,comparable,'hist-compare-selected') +
         hazardTypes.map(type=>metric(type,c=>c.counts.get(type))).join('') : '';
@@ -683,7 +737,7 @@
           period.first + ' – ' + period.last + ' UTC' : '—') + '</small>' +
         [...period.bySource].sort(([a],[b])=>a.localeCompare(b)).map(([feed,count])=>
           '<small>' + esc(sourceNames[feed] + ' · ' + format(count)) + '</small>').join('') +
-        (period.count ? '<span class="hist-month-meter" aria-hidden="true"><i style="width:' +
+        (period.count ? '<small>'+insights.t('reported')+' · '+period.days+' / '+months.days+'</small><span class="hist-month-meter" aria-hidden="true"><i style="width:' +
           (100*period.count/peak) + '%"></i></span>' : '') + '</article>';
       const unfiltered = !from && !to && !category && !selection && !location;
       const kinds = [...(unfiltered && initialTypes.size ? initialTypes : bins(filtered,r=>[r.type]))].sort((a,b)=>b[1]-a[1]).slice(0,8);
@@ -699,16 +753,17 @@
         monthCard('monthCurrent',months.current) + '</div><p class="hist-caption">' +
         text('monthlyBasis') + (canCompare ? '' : ' ' + text(!missingSources.length && months.current.count &&
           months.previous.count ? 'monthlySources' : 'monthlyUnavailable')) + '</p>' +
-        '<p class="hist-coverage-caveat">' + esc(text('coverageCaveat')) + '</p></section>' +
+        '<p class="hist-coverage-caveat">' + esc(insights.t('coverageNote')) +
+        ' <button type="button" data-hist="matched">'+insights.t('matched')+' →</button></p></section>' +
         '<section class="hist-hazard-overview"><header><h3>' + text('type') + '</h3><strong aria-label="' + text('records') + '">' +
-        format(filtered.length) + '</strong></header><p class="hist-caption">' + text('filteredHazards') + '</p>' + (kinds.length ? '<div class="hist-bars">' + kinds.map(([type,n])=>
+        matchedCount(filtered.length) + '</strong></header><p class="hist-caption">' + text('filteredHazards') + '</p>' + (kinds.length ? '<div class="hist-bars">' + kinds.map(([type,n])=>
           '<button type="button" data-hist="hazard" value="' + esc(type) + '" aria-pressed="' + (type===category) + '"><span>' + esc(type) + '</span><b>' + format(n) +
           '</b><i aria-hidden="true" style="width:' + (100*n/max) + '%;background:' + plots.color(type,'type') +
           '"></i></button>').join('') + '</div>' : '<p>' + text('noData') + '</p>') + '</section>' + chart + '</div>';
     }
     function analysisPanel(filtered,valid) {
       return '<section class="hist-builder hist-view-' + view + '">' + (view==='overview' ? overview(filtered,valid) :
-        view==='trends' ? insights.trends(filtered,{month:trendMonth,labels,sourceNames,text,countries}) :
+        view==='trends' ? insights.trends(filtered,{month:trendMonth,labels,sourceNames,text,countries,location,complete:!missingSources.length}) :
         view==='plot' ? plotEditor(filtered,valid) : compareEditor(valid)) + '</section>';
     }
     function locationBars(entries,total) {
@@ -795,11 +850,16 @@
     function matches(r) {
       return matchesScope(r) && (!location || r.places.includes(location));
     }
+    function matchedCount(total) {
+      return !total && missingSources.length ? '—' : format(total);
+    }
     function render(focusKey, animate = true) {
       observer?.disconnect();
       const tableScroll = host.querySelector('.hist-compare-table')?.scrollLeft;
       const recordsOpen = host.querySelector('[data-records]')?.open;
       const coverageOpen = host.querySelector('.hist-coverage')?.open;
+      const savedOpen = host.querySelector('.archive-saved')?.open;
+      const pendingName = host.querySelector('[data-view-name]')?.value || '';
       const start = from || dates[0], end = to || dates[1];
       const hasScopeFilter = !!(from || to || category || selection);
       const scope = hasScopeFilter ? rows.filter(matchesScope) : rows;
@@ -828,25 +888,37 @@
       const offset = page * 20;
       const visibleRecords = filtered.slice(offset,offset+20);
       const invalid = start && end && start>end;
-      host.innerHTML = '<div class="hist-panel"><header class="hist-heading"><h2>' + text('title') + '</h2></header>' + navigation() +
+      const profile = (location || category) && view!=='compare' ? insights.profile(filtered,
+        [location && labels(location),category,selection && selectionLabel].filter(Boolean).join(' · '),sourceNames,text,
+        {location,category,labels,countries}) : '';
+      comparedRecords = null;
+      const panel = analysisPanel(filtered,!invalid);
+      const sourceScope = source==='global' ? ['quake','gdacs'] : [source];
+      const sourceDates = sourceScope.map(id=>{
+        const range = initialCoverage.get(id);
+        return '<span>'+esc(sourceNames[id])+' · '+(range ? range.join(' – ') : '—')+'</span>';
+      }).join('');
+      host.innerHTML = '<div class="hist-panel"><header class="hist-heading"><h2>' + text('title') + '</h2>'+
+        '<details class="archive-saved"'+(savedOpen ? ' open' : '')+'><summary>'+insights.t('saved')+'</summary>'+
+        '<div class="archive-library"></div></details></header>' + navigation() +
         '<div class="hist-filter-band">' + controls() + '</div>' +
-        (startMonths.length ? '<p class="hist-caption">'+esc(text('archiveRange')+' · '+text('from')+' · '+startMonths.join('  |  '))+'</p>' : '') +
+        '<div class="archive-dates"><strong>'+text('archiveRange')+' · UTC</strong>'+sourceDates+'</div>' +
         (missingSources.length ? '<p role="status">' + text('missingArchives') + ' · ' + missingSources.map(k=>text(k)).join(', ') + '</p>' : '') +
         (invalid ? '<p role="status">' + text('invalid') + '</p>' : '') +
-        (source === 'ipaws' ? '<p class="hist-caption">' + esc(text('ipawsNote')) + '</p>' :
-          view==='overview' ? '' : '<p class="hist-caption">' + esc(text('archiveCoverage')) + '</p>') +
+        '<p class="hist-caption archive-source-note">'+esc(text(source+'Note'))+'</p>' +
         (sharedLanguage && sharedLanguage!==lang() ? '<p role="status">'+insights.t('language')+' · '+esc(sharedLanguage)+'</p>' : '') +
-        analysisPanel(filtered,!invalid) +
+        profile + panel +
         '<div class="hist-controls hist-export"><button type="button" data-hist="share">'+insights.t('share')+'</button>'+
-        (number && view!=='compare' ? '<button type="button" data-hist="export">'+insights.t('export')+'</button>' : '')+
-        '<button type="button" data-hist="image" hidden>'+insights.t('image')+'</button><output></output></div>'+
+        ((comparedRecords ? comparedRecords.size : number) ? '<button type="button" data-hist="export">'+insights.t(comparedRecords ? 'comparisonCsv' : 'export')+'</button>' : '')+
+        '<button type="button" data-hist="image" hidden>'+insights.t('image')+'</button>'+
+        '<button type="button" data-hist="png" hidden>'+insights.t('image').replace('SVG','PNG')+'</button><output role="status"></output></div>'+
         '<details class="hist-coverage"' + (coverageOpen ? ' open' : '') + '><summary>' + text('coverage') + '</summary><p>' + sourceNames[source] + ' · ' + text(source+'Note') + (source === 'ipaws' ?
           ' <a href="https://catalog.data.gov/dataset/ipaws-archived-alerts" target="_blank" rel="noopener noreferrer">FEMA IPAWS ↗</a>' : '') + '</p><p>' + text('archiveRange') + ' (UTC) · ' +
         (dates.length ? dates.join(' — ') : '—') + '</p><ul>' + coverage() + '</ul>' +
         (stateArchive(source) && windows.length ? '<details><summary>' + text('windows') + '</summary>' + windows.map(w=>'<p>' + esc(w.slice(0,2).join(' — ')) + (source === 'ipaws' ? ' · ' + format(w[2]) : '') + '</p>').join('') + '</details>' : '') +
         '<p>' + text('gap') + '</p></details>' +
         '<div class="hist-result-header"><strong aria-live="polite" tabindex="-1">' + text('records') + ' · ' +
-        format(number) + '</strong>' +
+        matchedCount(number) + '</strong>' +
         '<span class="hist-region-filter">' +
         choice('region-switch',text('place'),archivePlaces,location,labels) +
         (location ? '<button type="button" class="btn btn-outline" data-hist="clear-place">' +
@@ -863,6 +935,14 @@
           (page+1) + ' / ' + Math.ceil(number/20) + '<button data-hist="next"' + (offset+20 >= number ? ' disabled' : '') + '>' + text('more') + '</button></div></details>') + '</div>';
       hideValue();
       host.append(tooltip);
+      const savedPanel = host.querySelector('.archive-saved');
+      savedPanel.ontoggle = () => {
+        if (savedPanel.open && savedPanel.isConnected) {
+          refreshLibrary();
+          const input = savedPanel.querySelector('[data-view-name]');
+          if (savedOpen && input) input.value = pendingName;
+        }
+      };
       if (view==='compare') {
         const table = host.querySelector('.hist-compare-table');
         if (tableScroll) table.scrollLeft = tableScroll;
@@ -870,7 +950,15 @@
           button.onclick = () => openPlaceList(button,i,pickerOptions[i]);
         });
       }
-      host.querySelector('[data-hist="image"]').hidden = !host.querySelector('.hist-plot');
+      sizer?.disconnect();
+      const scroll = host.querySelector('.hist-plot-scroll');
+      if (scroll) {
+        scroll.insertAdjacentHTML('afterend','<p class="hist-caption archive-scroll-hint" hidden>'+insights.t('swipe')+'</p>');
+        sizer?.observe(scroll);
+      }
+      const hasPlot = !!scroll;
+      host.querySelector('[data-hist="image"]').hidden = !hasPlot;
+      host.querySelector('[data-hist="png"]').hidden = !hasPlot;
       host.querySelectorAll('.hist-plot').forEach(plot=>plot.querySelector('[data-chart-value]')?.setAttribute('tabindex','0'));
       if (animate) host.querySelectorAll('.hist-bars, .hist-map, .hist-plot').forEach(watchChart);
       if (focusKey) {
@@ -932,6 +1020,7 @@
     }
     async function load(fresh = false) {
       observer?.disconnect();
+      sizer?.disconnect();
       loading?.abort();
       loading = new AbortController();
       const {signal} = loading;
@@ -1011,10 +1100,6 @@
         placeAliases = worldIndex?.aliases;
         countries = worldIndex?.countries;
         archivedMonths = ['gdacs','quake'].includes(key) ? results[0].value.months : [];
-        startMonths = worldwide && !batch ? sourceKeys.flatMap((kind,i)=>{
-          const first = results[i].value?.months?.at(-1);
-          return first ? [sourceNames[kind]+' · '+first] : [];
-        }) : [];
         await yieldMain();
         if (!host.isConnected || version !== revision || signal.aborted) return;
         map = geometry ? landPaths(geometry) : null;
@@ -1128,6 +1213,12 @@
       return true;
     }
     host.oninput = e => { trackDate(e.target); };
+    host.onkeydown = e => {
+      if (e.target.matches('[data-view-name]') && e.key==='Enter' && !e.isComposing) {
+        e.preventDefault();
+        savedAction('save-view');
+      }
+    };
     host.onchange = e => {
       const key = e.target.dataset.filter, val = e.target.value;
       if (!key || trackDate(e.target)) return;
@@ -1183,11 +1274,41 @@
       const el = e.target.closest('[data-hist],[data-place]');
       if (!el) return;
       const action = el.dataset.hist || 'place', value = el.dataset.place || el.value;
-      if (action==='share') { shareView(); return; }
+      if (action==='share') { insights.copyLink(host.querySelector('.hist-export output'),viewOptions()); return; }
+      if (['open-view','save-view','remove-view'].includes(action)) { savedAction(action,value); return; }
       if (action==='export') { exportRecords(el); return; }
-      if (action==='image') {
+      if (action==='image' || action==='png') {
         const svg = host.querySelector('.hist-plot');
-        if (svg) insights.image(svg,['GeoWarning',sourceNames[source],svg.getAttribute('aria-label')].join(' · '));
+        if (!svg) return;
+        const output = host.querySelector('.hist-export output');
+        const actualSources = (source==='global' ? ['quake','gdacs'] : [source])
+          .filter(feed=>initialCoverage.has(feed)).map(feed=>sourceNames[feed]);
+        const datesLabel = view==='trends' ? host.querySelector('[data-filter="trend-month"]').value :
+          batch || [from || dates[0],to || dates[1]].filter(Boolean).join(' – ');
+        const caption = [
+          ['GeoWarning',...actualSources,datesLabel,'UTC'].filter(Boolean).join(' · '),
+          [svg.getAttribute('aria-label'),view!=='compare' && location && labels(location),view!=='compare' && category,
+            view!=='compare' && selection && selectionLabel].filter(Boolean).join(' · '),
+          view==='trends' ? insights.t('average')+' · '+insights.t('note') : '',
+          view==='compare' && compareMode==='percent' ? text('compareBasis') :
+            view==='plot' && mode==='percent' ? text('basis') : '',
+          text(source+'Note'),
+          missingSources.length ? text('missingArchives') : insights.t('coverageNote')
+        ].filter(Boolean).join('\n');
+        el.disabled = true;
+        output.textContent = '';
+        insights.image(svg,caption,action==='png' ? 'png' : 'svg').catch(()=>{
+          output.textContent = insights.t('imageError');
+        }).finally(()=>{ el.disabled = false; });
+        return;
+      }
+      if (action==='matched') {
+        view = 'trends';
+        render();
+        const target = host.querySelector('.archive-matched') || host.querySelector('[data-hist="view"][value="trends"]');
+        if (target.classList.contains('archive-matched')) target.tabIndex = -1;
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start'});
         return;
       }
       if (action==='day') {

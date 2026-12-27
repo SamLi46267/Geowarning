@@ -63,38 +63,93 @@
     it: ['Pausa rotazione', 'Avvia rotazione'],
     ja: ['回転を一時停止', '回転を開始']
   };
+  const scenery = {
+    en: ['Sunlight', 'Illustrative clouds'],
+    zh: ['太阳光照', '示意云层'],
+    es: ['Luz solar', 'Nubes ilustrativas'],
+    fr: ['Lumière solaire', 'Nuages illustratifs'],
+    it: ['Luce solare', 'Nuvole illustrative'],
+    ja: ['太陽光', '雲はイメージ']
+  };
+  function caption(lang, utc, clouds) {
+    const [light, cloud] = scenery[lang] || scenery.en;
+    return [utc && light + ' · ' + new Date(utc).toISOString().slice(0,16).replace('T', ' ') + ' UTC',
+      clouds && 'NASA 2002 · ' + cloud].filter(Boolean).join('   /   ');
+  }
   let rotateChoice;
 
   // The dashboard rebuilds its DOM on filter changes. Reuse the GPU resources
   // across these synchronous repaints and release them on navigation.
   let idleEarth;
-  // A view-space key light keeps coastlines readable at every longitude.
-  // All three pieces of the sphere use the same normals and lighting at the
-  // joins. The accent light is illustrative, not a real-time day/night map.
-  function surfaceMaterial(THREE, hero) {
+  const longitude = degrees => ((degrees + 180) % 360 + 360) % 360 - 180;
+  // Approximate subsolar point from UTC and the equation of time. The Sun
+  // follows the map's coordinates, independent of camera position and spin.
+  // US Naval Observatory https://aa.usno.navy.mil/faq/sun_approx
+  function subsolar(utc) {
+    const days = utc / 86400000 - 10957.5; // J2000.0 = 2000-01-01 12:00 UTC
+    const anomaly = (357.529 + .98560028 * days) * rad;
+    const mean = (280.459 + .98564736 * days) % 360;
+    const ecliptic = (mean + 1.915 * Math.sin(anomaly) + .020 * Math.sin(2 * anomaly)) * rad;
+    const tilt = (23.439 - .00000036 * days) * rad;
+    const ra = Math.atan2(Math.cos(tilt) * Math.sin(ecliptic), Math.cos(ecliptic)) / rad;
+    return {
+      lat: Math.asin(Math.sin(tilt) * Math.sin(ecliptic)) / rad,
+      lon: longitude(180 - (utc % 86400000) / 240000 + ra - mean)
+    };
+  }
+
+  // Camera-facing limb and Earth-fixed daylight use separate normals. The
+  // cloud layer moves in texture space. It never affects positions or picks.
+  function surfaceMaterial(THREE, hero, sky, cap = false) {
     const material = new THREE.MeshBasicMaterial({ color: 0x153550 });
+    const clouds = material.userData.clouds = { value: null };
     material.onBeforeCompile = shader => {
+      Object.assign(shader.uniforms, sky);
+      shader.uniforms.cloudMap = clouds;
+      shader.uniforms.polar = { value: cap };
       shader.uniforms.artwork = { value: hero ? 1 : 0 };
       shader.vertexShader = 'varying vec3 sphereNormal;\n' + shader.vertexShader.replace(
         '#include <begin_vertex>', '#include <begin_vertex>\n sphereNormal = normalMatrix * normal;');
-      shader.fragmentShader = 'varying vec3 sphereNormal; uniform float artwork;\n' +
+      shader.fragmentShader = `
+        varying vec3 sphereNormal;
+        uniform float artwork, cloudOpacity;
+        uniform bool polar;
+        uniform vec3 sunDirection, cloudOffset;
+        uniform sampler2D cloudMap;
+      ` +
         shader.fragmentShader.replace('#include <map_fragment>', `
           #include <map_fragment>
           vec3 n = normalize(sphereNormal);
-          vec3 light = normalize(vec3(-0.68, 0.72, mix(0.88, 0.29, artwork)));
-          float sun = dot(n, light);
-          float lit = smoothstep(-0.32, 0.82, sun);
+          float sun = dot(n, sunDirection);
+          float day = smoothstep(-0.18, 0.20, sun);
+          float lit = day * (0.65 + 0.35 * max(sun, 0.0));
+          float twilight = 1.0 - smoothstep(0.0, 0.16, abs(sun + 0.055));
           float edge = 1.0 - clamp(n.z, 0.0, 1.0);
-          float rim = 0.32 + 0.68 * smoothstep(-0.4, 0.85, sun);
+          float rim = 0.29 + 0.71 * day;
           vec3 color = diffuseColor.rgb;
           float sea = smoothstep(0.018, 0.14, color.b - color.r) * (1.0 - smoothstep(0.24, 0.65, color.r));
           vec3 ocean = vec3(0.015, 0.065, 0.105) + vec3(0.01, 0.085, 0.15) * lit;
-          color = mix(color, color * vec3(0.76, 0.76, 0.52) + ocean, sea);
-          color *= mix(vec3(0.67, 0.73, 0.81), vec3(0.075, 0.135, 0.25), artwork)
-                   + vec3(0.43 + 0.62 * artwork) * lit;
-          vec3 reflection = reflect(-light, n);
+          color = mix(color, color * vec3(0.76, 0.76, 0.68) + ocean, sea);
+          #ifdef USE_MAP
+          if (cloudOpacity > 0.0) {
+            vec2 p = vUv - vec2(cloudOffset.x, 0.0);
+            if (polar) {
+              // At the poles rotate the pre-projected mask, avoiding a
+              // singular longitude and blurred mipmaps at the center.
+              float c = cloudOffset.y, s = cloudOffset.z;
+              p = mat2(c, -s, s, c) * (vUv - 0.5) + 0.5;
+            }
+            float clouds = texture2D(cloudMap, p).r * cloudOpacity;
+            color = mix(color, vec3(1.0), clouds);
+            sea *= 1.0 - clouds;
+          }
+          #endif
+          vec3 night = mix(vec3(0.63, 0.69, 0.80), vec3(0.14, 0.23, 0.38), artwork);
+          color *= mix(night, vec3(1.18, 1.18, 1.15), lit);
+          vec3 reflection = reflect(-sunDirection, n);
           float glint = pow(max(reflection.z, 0.0), 32.0);
-          color += sea * vec3(0.46, 0.72, 0.9) * glint * (0.22 + artwork * 0.22);
+          color += sea * vec3(0.46, 0.72, 0.9) * glint * (0.22 + artwork * 0.22) * day;
+          color += vec3(0.21, 0.086, 0.035) * twilight * (0.37 + edge);
           color += vec3(0.06, 0.36, 0.68) * pow(edge, 2.6) * rim;
           color += vec3(0.63, 0.88, 1.0) * pow(edge, 12.0) * rim;
           diffuseColor.rgb = color;
@@ -106,7 +161,7 @@
   // Equirectangular mipmaps blur both axes when longitude converges at
   // a pole. Sample each cap on its own polar plane instead. The cap rims
   // coincide with existing sphere rings, keeping positions and picks intact.
-  function polarCap(THREE, north, edge, hero) {
+  function polarCap(THREE, north, edge, hero, sky) {
     const size = 256;
     const radius = Math.sin(edge);
     const surface = document.createElement('canvas');
@@ -120,9 +175,9 @@
     for (let i = 0; i < position.count; ++i) {
       uv.setXY(i, .5 + position.getX(i) / (2 * radius), .5 - position.getZ(i) / (2 * radius));
     }
-    const material = surfaceMaterial(THREE, hero);
+    const material = surfaceMaterial(THREE, hero, sky, true);
     const mesh = new THREE.Mesh(geometry, material);
-    function refresh(map) {
+    function refresh(map, cloudMask = false) {
       const { width, height } = map.canvas;
       const rows = Math.ceil(height * edge / Math.PI) + 12;
       const source = map.getImageData(0, north ? 0 : height - rows, width, rows).data;
@@ -163,6 +218,13 @@
           out[offset + 3] = 255;
         }
       }
+      if (cloudMask) {
+        const mask = document.createElement('canvas');
+        mask.width = mask.height = size;
+        mask.getContext('2d').putImageData(pixels, 0, 0);
+        material.userData.clouds.value = new THREE.CanvasTexture(mask);
+        return;
+      }
       ctx.putImageData(pixels, 0, 0);
       texture.needsUpdate = true;
       if (!material.map) {
@@ -171,7 +233,12 @@
         material.needsUpdate = true;
       }
     }
-    return { mesh, refresh, dispose() { geometry.dispose(); material.dispose(); texture.dispose(); } };
+    return { mesh, refresh, dispose() {
+      material.userData.clouds.value?.dispose();
+      geometry.dispose();
+      material.dispose();
+      texture.dispose();
+    } };
   }
 
   function createEarth(THREE, hero = false) {
@@ -183,13 +250,58 @@
     const geometry = new THREE.SphereGeometry(1, 192, 96, 0, tau, edge, Math.PI - 2 * edge);
     const { uv } = geometry.attributes;
     for (let i = 0; i < uv.count; i++) uv.setY(i, .125 + .75 * uv.getY(i));
-    const caps = [polarCap(THREE, true, edge, hero), polarCap(THREE, false, edge, hero)];
-    const material = surfaceMaterial(THREE, hero);
+    const sky = {
+      sunDirection: { value: new THREE.Vector3(1, 0, 0) },
+      cloudOffset: { value: new THREE.Vector3(0, 1, 0) },
+      cloudOpacity: { value: 0 }
+    };
+    const caps = [polarCap(THREE, true, edge, hero, sky), polarCap(THREE, false, edge, hero, sky)];
+    const material = surfaceMaterial(THREE, hero, sky);
     const globe = new THREE.Mesh(geometry, material);
     for (const cap of caps) globe.add(cap.mesh);
     scene.add(globe);
     const image = new Image();
-    const clouds = hero && !root.navigator.connection?.saveData ? new Image() : null;
+    const clouds = !root.navigator.connection?.saveData ? new Image() : null;
+    const sun = new THREE.Vector3();
+    let minute, viewWidth, viewHeight, viewRatio, lastFrame, frames = 0, sampled = 0;
+    let quality = 1;
+    // Only the satellite layer adapts. Labels, tap targets and country picks
+    // use the unchanged CSS geometry and the full-resolution overlay.
+    const constrained = root.navigator.deviceMemory <= 2 || root.navigator.hardwareConcurrency <= 2;
+    const budget = constrained ? 600000 : hero ? 1200000 : 2200000;
+    function size(w, h, ratio) {
+      viewWidth = w;
+      viewHeight = h;
+      viewRatio = ratio;
+      const scale = Math.min(ratio, Math.sqrt(budget / (w * h))) * quality;
+      const width = Math.max(1, Math.round(w * scale)), height = Math.max(1, Math.round(h * scale));
+      if (renderer.domElement.width !== width || renderer.domElement.height !== height) {
+        renderer.setSize(width, height, false);
+      }
+    }
+    function render(utc, elapsed, tick) {
+      if (tick && lastFrame && tick > lastFrame && tick - lastFrame < 250) {
+        sampled += tick - lastFrame;
+        if (++frames >= 32) {
+          if (sampled / frames > 46 && quality > .65 && viewWidth) {
+            quality = Math.max(.65, quality * .8);
+            size(viewWidth, viewHeight, viewRatio);
+          }
+          frames = sampled = 0;
+        }
+      }
+      lastFrame = tick;
+      if (Math.floor(utc / 60000) !== minute) {
+        minute = Math.floor(utc / 60000);
+        const { lat, lon } = subsolar(utc);
+        const r = Math.cos(lat * rad);
+        sun.set(r * Math.cos(lon * rad), Math.sin(lat * rad), -r * Math.sin(lon * rad));
+      }
+      sky.sunDirection.value.copy(sun).applyQuaternion(globe.quaternion);
+      const drift = (elapsed * .00000045) % 1;
+      sky.cloudOffset.value.set(drift, Math.cos(drift * tau), Math.sin(drift * tau));
+      renderer.render(scene, camera);
+    }
     // Draw the same country geometry used by the 2D view directly into
     // equirectangular texture space, so boundaries follow Earth's curvature.
     const surface = document.createElement('canvas');
@@ -236,14 +348,6 @@
       earth.selection = selectedCountry;
       earth.plates = plates;
       map.drawImage(image, 0, 0, surface.width, surface.height);
-      // Static Blue Marble cloud mosaic on the decorative landing view only.
-      if (clouds?.naturalWidth) {
-        map.save();
-        map.globalAlpha = .82;
-        map.globalCompositeOperation = 'screen';
-        map.drawImage(clouds, 0, 0, surface.width, surface.height);
-        map.restore();
-      }
       map.lineJoin = 'round';
       map.lineWidth = .8;
       map.strokeStyle = 'rgba(190,231,255,.55)';
@@ -286,7 +390,8 @@
     image.onload = () => earth.ready?.();
     image.onerror = () => earth.fail?.();
     const earth = {
-      renderer, globe, scene, camera, updateBorders,
+      renderer, globe, scene, camera, updateBorders, size, render, elapsed: 0,
+      get cloudLayer() { return sky.cloudOpacity.value > 0; },
       sky: document.createElement('canvas'),
       countryAt(x, y) {
         const z2 = 1 - x * x - y * y;
@@ -301,6 +406,7 @@
       dispose() {
         image.onload = image.onerror = null;
         if (clouds) clouds.onload = null;
+        material.userData.clouds.value?.dispose();
         for (const cap of caps) cap.dispose();
         geometry.dispose();
         material.dispose();
@@ -311,7 +417,23 @@
     };
     image.src = 'assets/world-satellite.webp';
     if (clouds) {
-      clouds.onload = () => updateBorders(null, null, true);
+      // NASA Blue Marble composite. Separate textures avoid repainting
+      // borders or clearing the selected country when this image arrives.
+      clouds.onload = () => {
+        const mask = document.createElement('canvas');
+        mask.width = surface.width;
+        mask.height = surface.height;
+        const source = mask.getContext('2d', { willReadFrequently: true });
+        if (!source) return;
+        source.drawImage(clouds, 0, 0, mask.width, mask.height);
+        for (const cap of caps) cap.refresh(source, true);
+        const texture = new THREE.Texture(clouds);
+        texture.wrapS = THREE.RepeatWrapping;
+        texture.needsUpdate = true;
+        material.userData.clouds.value = texture;
+        sky.cloudOpacity.value = hero ? .78 : .22;
+        if (material.map) earth.redraw?.();
+      };
       clouds.src = 'assets/earth-clouds.webp';
     }
     return earth;
@@ -329,7 +451,7 @@
     } catch {
       return null;
     }
-    const { renderer, globe, scene, camera } = earth;
+    const { renderer, globe, camera } = earth;
     const tooltip = document.createElement('div');
     tooltip.className = 'hazard-globe-label';
     tooltip.hidden = true;
@@ -345,6 +467,9 @@
     spin.setAttribute('data-map-engage', '');
     const sky = earth.sky;
     sky.setAttribute('aria-hidden', 'true');
+    const note = host.closest('.global-page')?.querySelector('[data-earth-note]');
+    let solarDay = options.day;
+    let captionKey;
     host.replaceChildren(sky, renderer.domElement, canvas, spin, tooltip);
 
     const pointers = new Map();
@@ -359,21 +484,26 @@
     let markers;
     let visible = !root.IntersectionObserver;
     let spinning, spinFrame, lastTick;
+    let flight, flightFrame;
+    const reduced = () => motion.matches || document.documentElement.classList.contains('reduce-motion') ||
+      document.documentElement.classList.contains('crisis-mode');
     function rotate(time) {
       spinFrame = 0;
       if (!spinning || destroyed || failed) return;
       if (!lastTick) lastTick = time;
       const elapsed = time - lastTick;
-      const minStep = width > 760 ? 0 : 1000 / 30 - 1;
+      const minStep = 1000 / (width > 760 ? 60 : 30) - 1;
       if (elapsed >= minStep && !frame) {
-        lon = ((lon - Math.min(elapsed, 120) * .004 + 540) % 360) - 180;
+        const step = Math.min(elapsed, 120);
+        lon = longitude(lon - step * .004);
+        earth.elapsed += step;
         lastTick = time;
-        draw(true);
+        draw(true, time);
       }
       spinFrame = requestAnimationFrame(rotate);
     }
     function updateSpin() {
-      const enabled = rotateChoice ?? !(motion.matches || document.documentElement.classList.contains('reduce-motion'));
+      const enabled = rotateChoice ?? !reduced();
       const label = (rotateLabels[options.lang] || rotateLabels.en)[enabled ? 0 : 1];
       if (spin.title !== label) {
         spin.title = label;
@@ -394,9 +524,13 @@
       updateSpin();
     }
     function motionChange() {
-      if (motion.matches) pause();
+      if (reduced()) {
+        pause();
+        if (flight) move(flight.lat, flight.lon, flight.zoom);
+      }
     }
     spin.addEventListener('click', () => {
+      cancelFlight();
       rotateChoice = spin.dataset.rotating !== 'true';
       updateSpin();
     });
@@ -405,7 +539,14 @@
       updateSpin();
     });
     visibility?.observe(host);
-    document.addEventListener('visibilitychange', updateSpin);
+    function refreshLight() {
+      if (!destroyed && visible && !document.hidden && !solarDay && !spinning && !flight) schedule();
+    }
+    function visibilityChanged() { updateSpin(); refreshLight(); }
+    const lightTimer = setInterval(refreshLight, 60000);
+    const preferences = new MutationObserver(motionChange);
+    preferences.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('visibilitychange', visibilityChanged);
     motion.addEventListener('change', motionChange);
     updateSpin();
     const cities = (options.cities || []).map(toPoint);
@@ -423,7 +564,8 @@
         Math.cos(north) * Math.cos(east), Math.sin(north), -Math.cos(north) * Math.sin(east)
       ) };
     }
-    function setMarkers(rows) {
+    function setMarkers(rows, day = solarDay) {
+      solarDay = day;
       markers = symbols.prepare(rows).map(toPoint);
       if (markers.some(row => row.selected)) pause();
       schedule();
@@ -435,7 +577,7 @@
       row.y = height / 2 - vector.y * radius;
       return row.x >= 0 && row.x <= width && row.y >= 0 && row.y <= height;
     }
-    function draw(automatic) {
+    function draw(automatic, tick) {
       frame = 0;
       if (destroyed || failed || !width || !height) return;
       radius = baseRadius * zoom;
@@ -445,7 +587,15 @@
       camera.bottom = -camera.top;
       camera.updateProjectionMatrix();
       globe.rotation.set(lat * rad, -(lon + 90) * rad, 0);
-      renderer.render(scene, camera);
+      // A daily playback bin has no single report time. Use its UTC noon
+      // and display that exact lighting time separately from alert times.
+      const utc = solarDay ? Date.parse(solarDay + 'T12:00:00Z') : Date.now();
+      earth.render(utc, earth.elapsed, tick);
+      const key = Math.floor(utc / 60000) * 2 + Number(earth.cloudLayer);
+      if (note && key !== captionKey) {
+        captionKey = key;
+        note.textContent = caption(options.lang, utc, earth.cloudLayer);
+      }
       ctx.clearRect(0, 0, width, height);
       const x = width / 2, y = height / 2;
       const atmosphere = ctx.createRadialGradient(x, y, radius * .99, x, y, radius * 1.13);
@@ -470,11 +620,8 @@
           }
         });
       }
-      if (samples.length) {
-        const visibleSamples = samples.filter(project);
-        options.drawSamples(ctx, visibleSamples);
-        sampleHits = visibleSamples.map(row => ({ x: row.x, y: row.y, rows: [row] }));
-      }
+      // Draw and pick the exact same diamonds, including grouped stations.
+      if (samples.length) sampleHits = options.drawSamples(ctx, samples.filter(project));
       projected.clear();
       for (const marker of markers) {
         if (!project(marker)) continue;
@@ -483,7 +630,7 @@
       const compact = width < 500;
       groups = symbols.group(projected.values(), compact ? 34 : 32);
       symbols.draw(ctx, groups, compact);
-      options.onView?.({ lat, lon, zoom }, automatic === true);
+      options.onView?.({ lat, lon, zoom }, automatic === true, !!flight);
     }
     function schedule() {
       if (!tooltip.hidden) { tooltip.hidden = true; updateSpin(); }
@@ -506,18 +653,52 @@
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      renderer.setPixelRatio(ratio);
-      renderer.setSize(width, height, false);
+      earth.size(width, height, ratio);
       schedule();
     }
-    function move(latitude, longitude, scale) {
+    function cancelFlight() {
+      if (flightFrame) cancelAnimationFrame(flightFrame);
+      flightFrame = flight = null;
+    }
+    function move(latitude, east, scale) {
+      cancelFlight();
       pause();
       lat = clamp(latitude, -90, 90);
-      lon = ((longitude + 180) % 360 + 360) % 360 - 180;
+      lon = longitude(east);
       zoom = clamp(scale, 1, 12);
       schedule();
     }
-    function reset() { move(15, 115, 1); }
+    // The shortest longitude arc avoids a full spin across the date line.
+    // User input always wins and the last frame snaps to the exact point.
+    function focus(latitude, east, scale = zoom) {
+      if (![latitude, east, scale].every(Number.isFinite)) return;
+      const target = { lat: clamp(latitude, -90, 90), lon: longitude(east), zoom: clamp(scale, 1, 12) };
+      const origin = { lat, lon, zoom };
+      const delta = longitude(target.lon - lon);
+      const degrees = Math.hypot(target.lat - lat, delta);
+      if (reduced() || document.hidden || (degrees < .2 && scale === zoom)) {
+        return move(target.lat, target.lon, target.zoom);
+      }
+      cancelFlight();
+      pause();
+      flight = target;
+      const duration = Math.min(900, 330 + degrees * 3.5);
+      let start;
+      function fly(time) {
+        if (destroyed || failed || !flight) return;
+        start ??= time;
+        const t = Math.min(1, (time - start) / duration);
+        if (t >= 1 || reduced() || document.hidden) return move(target.lat, target.lon, target.zoom);
+        const ease = t * t * (3 - 2 * t);
+        lat = origin.lat + (target.lat - origin.lat) * ease;
+        lon = longitude(origin.lon + delta * ease);
+        zoom = origin.zoom + (target.zoom - origin.zoom) * ease;
+        schedule();
+        flightFrame = requestAnimationFrame(fly);
+      }
+      flightFrame = requestAnimationFrame(fly);
+    }
+    function reset() { focus(15, 115, 1); }
     function zoomBy(factor) { move(lat, lon, zoom * factor); }
     function geometry() {
       const [first, second] = pointers.values();
@@ -533,6 +714,7 @@
     }
     function down(event) {
       if (event.button !== 0 || pointers.size >= 2 || !radius) return;
+      cancelFlight();
       pause();
       canvas.setPointerCapture(event.pointerId);
       pointers.set(event.pointerId, event);
@@ -563,7 +745,7 @@
       else if (!moved && event.type === 'pointerup') {
         const group = symbols.hit(groups, event, canvas);
         const sample = !group && symbols.hit(sampleHits, event, canvas);
-        if (sample) options.onSample?.(sample.rows[0]);
+        if (sample) options.onSample?.(sample.rows[0], sample.rows);
         else if (group?.rows.length > 1) {
           symbols.picker(group.rows, options.lang, row => options.onSelect?.(row.key));
         } else if (group) options.onSelect?.(group.rows[0].key);
@@ -592,7 +774,7 @@
         case 'Home': reset(); break;
         case 'Enter':
           pause();
-          symbols.picker([...projected.values()], options.lang, row => options.onSelect?.(row.key));
+          symbols.picker([...projected.values()], options.lang, row => options.onSelect?.(row.key, true));
           break;
         default: return;
       }
@@ -624,15 +806,18 @@
     return {
       visible: key => projected.has(key),
       point: key => projected.get(key) || null,
-      focus: (latitude, longitude) => move(latitude, longitude, zoom),
+      focus,
       zoomBy, reset, setMarkers, setSamples, pause,
       destroy() {
         if (destroyed) return;
         destroyed = true;
+        cancelFlight();
+        clearInterval(lightTimer);
+        preferences.disconnect();
         cancelAnimationFrame(frame);
         observer.disconnect();
         visibility?.disconnect();
-        document.removeEventListener('visibilitychange', updateSpin);
+        document.removeEventListener('visibilitychange', visibilityChanged);
         motion.removeEventListener('change', motionChange);
         cancelAnimationFrame(spinFrame);
         sky.remove();
@@ -653,5 +838,5 @@
       }
     };
   }
-  root.NDHazardGlobe = { mount, createEarth, drawSpace, rotateLabels };
+  root.NDHazardGlobe = { mount, createEarth, drawSpace, rotateLabels, caption, subsolar };
 })(window);

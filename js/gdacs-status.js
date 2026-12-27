@@ -40,7 +40,11 @@
   }
   function quakeSnapshotFresh(snapshot, now) {
     var checked = time(snapshot && snapshot.fetchedAt);
-    return Number.isFinite(checked) && checked <= now + 300000 && now - checked < 3600000;
+    // Legacy snapshots use the upstream time as fetchedAt. Newer publications
+    // also carry a separate generation clock, which may be older.
+    var generated = snapshot?.generatedAt == null ? checked : time(snapshot.generatedAt);
+    return Number.isFinite(checked) && checked <= now + 300000 && now - checked < 3600000 &&
+      Number.isFinite(generated) && generated <= checked + 300000 && now - generated < 3600000;
   }
   function quakeWindow(snapshot, now) {
     var checkedAt = time(snapshot && snapshot.fetchedAt);

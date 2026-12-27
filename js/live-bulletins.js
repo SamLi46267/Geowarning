@@ -125,7 +125,10 @@
     return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
   }
   function stamp(value) {
-    return typeof value === 'string' && /(?:Z|[+-]\d\d:\d\d)$/i.test(value) ? Date.parse(value) : NaN;
+    if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d.*(?:Z|[+-]\d\d:\d\d)$/i.test(value)) return NaN;
+    const day = value.slice(0, 10);
+    const start = Date.parse(day + 'T00:00:00Z');
+    return Number.isFinite(start) && new Date(start).toISOString().startsWith(day) ? Date.parse(value) : NaN;
   }
   function upcomingRows(feed, now) {
     const earliest = new Map();
@@ -237,12 +240,41 @@
     return result;
   }
 
+  // Apply publication integrity rules before assigning a successful check time.
+  // readFeed also parses historical fixtures, which have a separate lifecycle.
+  function validateCheck(payload, at) {
+    const updated = stamp(payload?.updated);
+    if (!(updated > 0) || updated > at + 300000 || at - updated >= freshAge ||
+        !Array.isArray(payload?.features) ||
+        payload.pagination != null && (typeof payload.pagination !== 'object' ||
+          Array.isArray(payload.pagination) || payload.pagination.next != null)) {
+      throw Error('NWS feed partial or out of date');
+    }
+    const ids = new Set();
+    for (const feature of payload.features) {
+      const p = feature?.properties;
+      const id = typeof p?.id === 'string' && p.id.trim();
+      if (!id || ids.has(id) || !['Actual','Test','Exercise','System','Draft'].includes(p.status)) {
+        throw Error('Invalid or duplicate NWS bulletin');
+      }
+      ids.add(id);
+      if (p.status === 'Actual' && (!['Alert','Update','Cancel'].includes(p.messageType) ||
+          !(stamp(p.sent) <= at + 300000) ||
+          (p.messageType !== 'Cancel' && !(stamp(p.effective) < stamp(p.expires))))) {
+        throw Error('Invalid NWS bulletin validity');
+      }
+    }
+  }
+
   async function loadBulletins(area, signal, fetcher = fetch, now = Date.now, publishedOnly = false) {
     async function get(url, timeout, options) {
       const response = await fetcher(url, {
         ...options, cache: 'no-cache', signal: AbortSignal.any([signal, AbortSignal.timeout(timeout)])
       });
-      if (!response.ok) throw Error('NWS data HTTP ' + response.status);
+      if (response.status !== 200) throw Error('NWS data HTTP ' + response.status);
+      const age = response.headers?.get('Age');
+      if (url === endpoint && age != null && (!/^\d+$/.test(age) || Number(age) * 1000 >= freshAge))
+        throw Error('Stale NWS response');
       return response.json();
     }
 
@@ -253,6 +285,7 @@
         });
         if (payload?.pagination?.next) throw Error('Use the complete published NWS snapshot');
         const checkedAt = now();
+        validateCheck(payload, checkedAt);
         const result = { ...readFeed(payload, checkedAt, area), checkedAt, published: false };
         root.NDCore?.recordDataCheck?.('NWS', checkedAt);
         return result;
@@ -267,6 +300,7 @@
         checkedAt > readAt + 300000 || readAt - checkedAt >= maxSnapshotAge) {
       throw Error('NWS snapshot unavailable, partial or too old');
     }
+    validateCheck(payload, checkedAt);
     const result = {
       ...readFeed(payload, readAt, Object.hasOwn(areas, area) ? area : ''),
       checkedAt, published: true
@@ -278,6 +312,7 @@
   function newestBulletins(previous, received, now) {
     if (!previous || now - previous.checkedAt >= maxSnapshotAge) return received;
     if (!received || received.checkedAt < previous.checkedAt ||
+        (received.updated && previous.updated && received.updated < previous.updated) ||
         (received.checkedAt === previous.checkedAt && received.published && !previous.published)) {
       return { ...previous, retained: true };
     }
@@ -327,12 +362,12 @@
       .replace('{territories}', territories).replace('{other}', rows.length - states - territories);
   }
 
-  function summaryHtml(rows, t) {
+  function summaryHtml(rows, t, verified = true) {
     const total = rows ? rows.length : null;
     const counts = { extreme: 0, severe: 0, moderate: 0, minor: 0, unspecified: 0 };
     for (const row of rows || []) counts[row.severity || 'unspecified']++;
     const item = (key, label, value) => '<div class="us-metric" data-level="' + key + '">' +
-      '<dt>' + esc(label) + '</dt><dd>' + (rows ? value : '—') + '</dd>' +
+      '<dt>' + esc(label) + '</dt><dd>' + (rows && (verified || value) ? value : '—') + '</dd>' +
       '<i aria-hidden="true" style="--share:' + (total ? value / total : 0) + '"></i></div>';
     return item('all', t.mapCount, total) + severityLevels.map(level =>
       item(level, t.severity[level], counts[level])).join('') +
@@ -475,6 +510,8 @@
       (row.instruction && !row.cancelled ? '<div class="agency-instructions" lang="en"><strong lang="' + lang + '">' + revisions.text('instructions', lang) +
         '</strong><p class="bulletin-text">' + esc(row.instruction) + '</p></div>' : '') +
       actionsHtml +
+      (root.NDReports ? '<a class="bulletin-report-link" href="' + esc(root.NDReports.href({source:'nws', id:row.id, at:row.sent})) +
+        '">' + esc(root.NDReports.t('open', lang)) + ' →</a>' : '') +
       '<a href="https://api.weather.gov/alerts/' + encodeURIComponent(row.id) + '" target="_blank" rel="noopener noreferrer">' + t.agency + ' ' + externalIcon + '</a>' +
       (row.headline ? '<p><strong>' + esc(row.headline) + '</strong></p>' : '') +
       (row.issuer ? '<p>' + t.issuer + ' · ' + esc(row.issuer) + '</p>' : '') +
@@ -494,8 +531,8 @@
     const t = messages[lang] || messages.en;
     const select = section.querySelector('select'), button = section.querySelector('.bulletin-actions button');
     const metrics = section.querySelector('.us-metrics');
-    function updateMetrics(rows) {
-      const html = summaryHtml(rows, t);
+    function updateMetrics(rows, verified) {
+      const html = summaryHtml(rows, t, verified);
       if (metrics.lastHtml !== html) {
         metrics.innerHTML = html;
         metrics.lastHtml = html;
@@ -584,13 +621,14 @@
       if (!map) return;
       const summaries = stateSummaries(valid || []);
       unknown.hidden = Boolean(valid);
-      const clear = section.dataset.freshness === 'current' ? t.mapClear : t.noMatches;
+      const confirmed = section.dataset.freshness === 'current';
+      const clear = confirmed ? t.mapClear : t.mapUnknown;
       const legend = section.querySelector('.bulletin-map-legend [data-map-level="clear"]');
       legend.textContent = clear;
       legend.hidden = !valid;
       function stateDescription(state) {
         const place = areas[state] + (savedCodes.has(state) ? ' · ' + root.ndwPlaces.savedLabel() : '');
-        if (!valid) return place + ' · ' + t.mapUnknown;
+        if (!valid || !confirmed && !summaries[state]) return place + ' · ' + t.mapUnknown;
         const summary = summaries[state];
         const level = summary ? (t.severity[summary.severity] || t.mapSeverityUnknown) : clear;
         return place + ' · ' + level + ' · ' + t.mapCount + ' ' + (summary?.count || 0);
@@ -600,7 +638,7 @@
       section.querySelectorAll('.bulletin-map [data-state], .bulletin-territory-maps [data-state]').forEach(node => {
         const state = node.dataset.state;
         const summary = summaries[state];
-        node.dataset.mapLevel = !valid ? 'unavailable' : summary ? (summary.severity || 'unspecified') : 'clear';
+        node.dataset.mapLevel = !valid || !confirmed && !summary ? 'unavailable' : summary ? (summary.severity || 'unspecified') : 'clear';
         node.classList.toggle('is-selected', select.value === state);
         node.classList.toggle('is-saved', savedCodes.has(state));
         const description = stateDescription(state);
@@ -671,7 +709,7 @@
       const valid = snapshot?.rows || [];
       const baseScoped = select.value ? valid.filter(row => row.states.includes(select.value)) : valid;
       const scoped = majorOnly ? baseScoped.filter(row => row.severity === 'extreme' || row.severity === 'severe') : baseScoped;
-      updateMetrics(tooOld ? null : baseScoped);
+      updateMetrics(tooOld ? null : baseScoped, !!snapshot?.fresh);
       if (coverage) {
         coverage.hidden = tooOld || Boolean(select.value) || !valid.length;
         coverage.textContent = coverage.hidden ? '' : mapBreakdown(valid, lang);
@@ -707,9 +745,9 @@
       if (!select.value) listTitle.textContent = verified ? t.bulletinsTitle : t.lastTitle;
       section.dataset.freshness = tooOld ? 'unavailable' : verified ? 'current' : 'previous';
       const html = visible.map(row => rowHtml(row, t, clock, lang, verified)).join('') ||
-        '<p class="bulletin-list-empty">' + (tooOld ? t.mapUnknown : t.empty) + '</p>';
-      listTotal.textContent = tooOld ? '' : visible.length < scoped.length ? visible.length + ' / ' + scoped.length : String(scoped.length);
-      updateMap(tooOld ? null : valid);
+        '<p class="bulletin-list-empty">' + (!verified ? t.mapUnknown : t.empty) + '</p>';
+      listTotal.textContent = !verified && !scoped.length ? '—' : visible.length < scoped.length ? visible.length + ' / ' + scoped.length : String(scoped.length);
+      updateMap(!verified && !valid.length ? null : valid);
       updatePolygons(tooOld ? null : scoped);
       if (html !== lastHtml) {
         const openIds = new Set(Array.from(list.querySelectorAll('details[open]'), item => item.dataset.id));
@@ -733,7 +771,7 @@
         return;
       }
       const source = feed.published && !feed.retained ? t.published : '';
-      const delayed = now - feed.checkedAt >= freshAge ? t.overdue : '';
+      const delayed = !verified ? t.overdue : '';
       statusLine.innerHTML = [source, delayed, root.__modules.reliability.text('lastChecked', lang) + ' ' + clock(feed.checkedAt),
         feed.updated ? t.updated + ' ' + clock(feed.updated) : ''].filter(Boolean).join(' · ');
       expiryTimer = setTimeout(updateRows, snapshot.nextChange - now + 1);
@@ -912,7 +950,8 @@
     const rows = activeRows(feed, now);
     let nextChange = feed.checkedAt + maxSnapshotAge;
     const consider = time => { if (time > now && time < nextChange) nextChange = time; };
-    consider(feed.checkedAt + freshAge);
+    const checked = Number.isFinite(feed.updated) ? Math.min(feed.updated, feed.checkedAt) : feed.checkedAt;
+    consider(checked + freshAge);
     for (const row of feed.reports.values()) {
       if (row.effective < row.expires) consider(row.effective);
       consider(row.expires);
@@ -924,10 +963,10 @@
     for (const replacement of feed.replacements) consider(replacement.at);
     return { rows, nextChange, count: rows.length, checkedAt: feed.checkedAt,
       priority: rows.filter(row => row.severity === 'extreme' || row.severity === 'severe').length,
-      fresh: root.navigator?.onLine !== false && !feed.retained && now - feed.checkedAt < freshAge };
+      fresh: root.navigator?.onLine !== false && !feed.retained && now - checked < freshAge };
   }
 
-  const api = { render, mount, unmount, loadCurrentBulletins, activeRows, maxSnapshotAge, areas, severityLabel, severityLabels, status };
+  const api = { render, mount, unmount, latest: () => lastBulletins, loadCurrentBulletins, activeRows, maxSnapshotAge, areas, severityLabel, severityLabels, status };
   if (typeof module === 'object' && module.exports) module.exports = { ...api, upcomingRows, readFeed, loadBulletins, newestBulletins, stateSummaries, mapBreakdown, summaryHtml, mapHtml, territoryMapsHtml, rowHtml, messages };
   else root.NDLiveBulletins = api;
 })(typeof window === 'object' ? window : globalThis);

@@ -162,7 +162,8 @@
   }
   function describe(row, lang) {
     const date = row.at && new Date(row.at);
-    return [row.source, date && Number.isFinite(+date) ? date.toISOString().slice(0,16).replace('T',' ') + ' UTC' : '',
+    const stamp = date && Number.isFinite(+date) ? date.toISOString().slice(0,16).replace('T',' ') + ' UTC' : '';
+    return [row.source, stamp && [row.timeLabel, stamp].filter(Boolean).join(' '),
       row.overdue && root.__modules?.reliability.text('outdated', lang)].filter(Boolean).join(' · ');
   }
   function hover(node, group, lang, width, height) {
@@ -170,7 +171,7 @@
     if (!group) return;
     const row = group.rows[0];
     const text = [row.label, describe(row, lang),
-      group.rows.length > 1 ? title(lang) + ' · ' + group.rows.length : ''].filter(Boolean).join('\n');
+      group.rows.length > 1 ? (row.groupLabel || title(lang)) + ' · ' + group.rows.length : ''].filter(Boolean).join('\n');
     if (node.textContent !== text) node.textContent = text;
     node.style.left = Math.max(6, Math.min(group.x - node.offsetWidth / 2, width - node.offsetWidth - 6)) + 'px';
     const top = group.y - node.offsetHeight - 19;
@@ -180,10 +181,11 @@
     if (!rows.length) return;
     const dialog = document.createElement('dialog');
     dialog.className = 'hazard-choices';
-    dialog.setAttribute('aria-label', title(lang));
+    const groupTitle = rows[0].groupLabel || title(lang);
+    dialog.setAttribute('aria-label', groupTitle);
     const head = document.createElement('header');
     const heading = document.createElement('h2');
-    heading.textContent = title(lang) + ' · ' + rows.length;
+    heading.textContent = groupTitle + ' · ' + rows.length;
     const close = document.createElement('button');
     close.type = 'button';
     close.setAttribute('aria-label', root.NDCore?.T().close || 'Close');
@@ -215,7 +217,13 @@
       choice.type = 'button';
       choice.dataset.eventKey = row.key;
       choice.dataset.type = row.type || '';
-      choice.innerHTML = symbol(row.type);
+      if (row.kind === 'forecast') {
+        const diamond = document.createElement('i');
+        diamond.className = 'outlook-diamond';
+        diamond.style.backgroundColor = row.tint;
+        diamond.setAttribute('aria-hidden', 'true');
+        choice.append(diamond);
+      } else choice.innerHTML = symbol(row.type);
       const label = document.createElement('span');
       label.textContent = row.label || row.key;
       const small = document.createElement('small');

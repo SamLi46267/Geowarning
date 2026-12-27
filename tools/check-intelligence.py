@@ -60,7 +60,7 @@ def fixture_data(scenario):
         "/public-data/global-earthquakes.json": {"source": "USGS", "fetchedAt": stamp(0.1), "earthquakes": [
             {"id": "synthetic-quake", "magnitude": 5.1, "timestamp": timestamp(1), "latitude": 1, "longitude": 1}
         ]},
-        "/public-data/nws-active-alerts.json": {"type": "FeatureCollection", "checkedAt": stamp(0.1), "features": nws},
+        "/public-data/nws-active-alerts.json": {"type": "FeatureCollection", "checkedAt": stamp(0.1), "updated": stamp(0.1), "features": nws},
         "/public-data/warnings.json": {"version": 1, "entries": {
             "/alerts/v1/102255.json": {"checkedAt": timestamp(0.1), "data": [china_notice]},
             "/alerts/v1/101924.json": {"checkedAt": timestamp(0.1), "data": []},

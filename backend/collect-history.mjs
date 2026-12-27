@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mergeQuakeRows } from './alert-history.mjs';
+import { mergeQuakeRows, retainGdacsReport } from './alert-history.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -35,7 +35,7 @@ async function fetchJson(url) {
     headers: { 'User-Agent': 'GeoWarning/1.0 (+https://geowarning.cn)', Accept: 'application/json' },
     signal: AbortSignal.timeout(60000)
   });
-  if (!res.ok) { throw new Error(url + ' HTTP ' + res.status); }
+  if (res.status !== 200) { throw new Error(url + ' HTTP ' + res.status); }
   return res.json();
 }
 
@@ -61,11 +61,23 @@ export function usgsRows(collection) {
   return rows;
 }
 
+export function verifiedUsgsRows(collection) {
+  if (collection?.type !== 'FeatureCollection' || !Array.isArray(collection.features) ||
+      collection.metadata?.count !== collection.features.length || collection.pagination?.next) {
+    throw Error('Incomplete USGS catalog');
+  }
+  const rows = usgsRows(collection);
+  if (rows.length !== collection.features.length || rows.some(row => typeof row[7] !== 'string' || !row[7].trim()) ||
+      new Set(rows.map(row => row[7].trim())).size !== rows.length) throw Error('Invalid or duplicate USGS catalog row');
+  return rows;
+}
+
 async function collectRecent() {
   const end = new Date(NOW);
   const start = new Date(NOW.getTime() - 30 * DAY);
   const data = await fetchJson(usgsQuery(start, end));
-  const rows = usgsRows(data);
+  const rows = verifiedUsgsRows(data);
+  if (!rows.length) throw Error('Empty USGS 30-day result, retaining the previous catalog');
   rows.sort((a, b) => b[0] - a[0]);
   const out = {
     source: 'USGS',
@@ -96,14 +108,15 @@ async function collectEarthquakeArchive() {
     const month = d.toISOString().slice(0, 7);
     try {
       const data = await fetchJson(usgsQuery(d, usgsMonthEnd(d, end)));
-      incoming.push(...usgsRows(data));
+      incoming.push(...verifiedUsgsRows(data));
       console.log('USGS ' + month + ': ' + (data.features || []).length);
     } catch (err) {
       console.warn('USGS ' + month + ' failed: ' + (err.message || err));
     }
     await new Promise((r) => setTimeout(r, 120));
   }
-  const rows = mergeQuakeRows(existing.rows || [], incoming);
+  if (!Array.isArray(existing.rows) || !incoming.length) throw Error('Cannot refresh the earthquake archive');
+  const rows = mergeQuakeRows(existing.rows, incoming);
   writeJson(ARCHIVE_FILE, {
     source: /apizero/i.test(existing.source || '') ? 'USGS / APIZERO' : 'USGS',
     timezone: 'UTC',
@@ -114,12 +127,6 @@ async function collectEarthquakeArchive() {
   });
   console.log('USGS retained archive: ' + rows.length + ' rows');
 }
-
-const gdacsKey = feature => {
-  const p = feature?.properties;
-  if (!p?.eventtype || !p.eventid || p.eventid === '0') return null;
-  return [p.eventtype, p.eventid, p.episodeid].join(':');
-};
 
 export async function gdacsMonth(from, to, fetcher = fetchJson) {
   const features = new Map();
@@ -132,9 +139,7 @@ export async function gdacsMonth(from, to, fetcher = fetchJson) {
     if (!Array.isArray(data.features)) throw Error('Invalid GDACS result');
     const size = features.size;
     for (const f of data.features) {
-      const key = gdacsKey(f);
-      if (key) features.set(key, f);
-      else missingIdentity++;
+      if (!retainGdacsReport(features, f)) missingIdentity++;
     }
     if (data.features.length < 100) {
       if (missingIdentity) console.warn('GDACS ' + from + '–' + to + ': skipped ' + missingIdentity + ' reports with no usable event ID');
@@ -159,8 +164,7 @@ async function extendArchive(source) {
   let data;
   if (source === 'quake') {
     const collection = await fetchJson(usgsQuery(month, usgsMonthEnd(month, NOW)));
-    if (!Array.isArray(collection.features)) throw Error('Invalid USGS catalog');
-    data = {rows:mergeQuakeRows([], usgsRows(collection))};
+    data = {rows:mergeQuakeRows([], verifiedUsgsRows(collection))};
   } else {
     data = {features:await gdacsMonth(isoDate(month), isoDate(monthEnd(month)))};
   }
@@ -174,22 +178,25 @@ async function collectGdacsHistory() {
   const start = monthStart(new Date(Date.UTC(NOW.getUTCFullYear(), NOW.getUTCMonth() - 23, 1)));
   const existing = readJson(GDACS_FILE, { features: [] });
   const map = new Map();
-  (existing.features || []).forEach((f) => {
-    const p = f.properties || {};
-    map.set([p.eventtype, p.eventid, p.episodeid].join(':'), f);
-  });
+  if (!Array.isArray(existing.features)) throw Error('Invalid GDACS archive');
+  for (const f of existing.features) {
+    if (!retainGdacsReport(map, f)) throw Error('Invalid saved GDACS identity');
+  }
+  let completed = 0;
   for (let d = start; d <= NOW; d = nextMonth(d)) {
     const from = isoDate(d);
     const to = isoDate(monthEnd(d) > NOW ? NOW : monthEnd(d));
     try {
       const features = await gdacsMonth(from, to);
-      for (const f of features) map.set(gdacsKey(f), f);
+      for (const f of features) retainGdacsReport(map, f);
+      completed++;
       console.log('GDACS ' + from.slice(0, 7) + ': ' + features.length);
     } catch (err) {
       console.warn('GDACS ' + from.slice(0, 7) + ' failed: ' + (err.message || err));
     }
     await new Promise((r) => setTimeout(r, 150));
   }
+  if (!completed) throw Error('Cannot refresh the GDACS archive');
   const features = Array.from(map.values()).sort((a, b) => String((b.properties || {}).datemodified || '').localeCompare(String((a.properties || {}).datemodified || '')));
   const out = {
     source: 'GDACS',

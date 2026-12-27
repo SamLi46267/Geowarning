@@ -1,6 +1,7 @@
 /* Cache safety knowledge and application assets, never live warning snapshots. */
-const CACHE = 'ndw-shell-horizon6';
+const CACHE = 'ndw-shell-intel-c88f28ee22';
 const CORE_ASSETS = [
+  './css/briefing.css', './js/reports.js', './js/briefing.js', './js/report-view.js',
   './js/forecast-core.js', './js/forecast.js', './css/forecast.css', './css/forecast-map.css',
   './public-data/rescue-contacts.json',
   './css/hazard-globe.css', './css/hazard-monitor.css', './css/local-outlook.css', './css/source-health.css', './css/offline-guide.css', './css/archive-insights.css', './css/map-playback.css',

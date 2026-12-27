@@ -1138,14 +1138,14 @@
     var title = web('mainTitle');
     var accent = { en: 'it arrives.', zh: '提前一步。', es: 'de que llegue.', fr: 'avant qu’il n’arrive.', it: 'prima che arrivi.', ja: 'いち早く把握。' }[l];
     var split = title.endsWith(accent) ? title.length - accent.length : title.length;
-    var overview = ({
-      en: ['Scroll to explore', 'Latest reports'],
-      zh: ['向下滚动查看更多', '最新通报'],
-      es: ['Desplázate para explorar', 'Últimos informes'],
-      fr: ['Défiler pour explorer', 'Derniers rapports'],
-      it: ['Scorri per esplorare', 'Ultimi rapporti'],
-      ja: ['スクロールして見る', '最新の情報']
-    })[l] || ['Scroll to explore', 'Latest reports'];
+    var scrollHint = ({
+      en: 'Scroll to explore',
+      zh: '向下滚动查看更多',
+      es: 'Desplázate para explorar',
+      fr: 'Défiler pour explorer',
+      it: 'Scorri per esplorare',
+      ja: 'スクロールして見る'
+    })[l] || 'Scroll to explore';
     var html = '<div class="main-landing">' +
       '<section class="main-hero">' +
         '<div class="orbit-scene"><canvas id="bgGlobe" class="bg-globe" aria-hidden="true"></canvas>' +
@@ -1162,27 +1162,30 @@
           '</div>' +
         '</div></div>' +
         '<button class="hero-scroll" type="button" aria-controls="homeOverview">' +
-          esc(overview[0]) + '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5l6 6 6-6M4 10l6 6 6-6"/></svg>' +
+          esc(scrollHint) + '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5l6 6 6-6M4 10l6 6 6-6"/></svg>' +
         '</button>' +
       '</section>' +
       '<div class="main-landing-inner">' +
-        '<div class="home-intro"><h2 tabindex="-1" id="homeOverview">' + esc(overview[1]) + '</h2>' +
+        '<div class="home-intro"><h2 tabindex="-1" id="homeOverview">' + esc(window.NDReports.t('activity', l)) + '</h2>' +
         '<nav class="hero-jumps" aria-label="' + esc(web('mainTab')) + '">' +
           '<button type="button" data-jump=".home-monitors">' + SVG.iGlobe + esc(web('monitorNav')) + '</button>' +
           '<button type="button" data-jump="#homeForecast">' + SVG.iWind + esc(window.NDHeroOverlay.forecast(l)) + '</button>' +
           '<button type="button" data-jump="#mainHistory">' + SVG.iChart + esc(window.NDDatabaseHistory.title()) + '</button>' +
         '</nav></div>' +
-        '<section class="home-monitors" aria-label="' + esc(web('monitorNav')) + '"></section>' +
+        window.NDBriefing.skeleton(l) +
+        savedPlaces.panel() +
+        '<h2 class="home-region-title" id="homeRegions">' + esc(window.NDReports.t('regions', l)) + '</h2>' +
+        '<section class="home-monitors" aria-labelledby="homeRegions"></section>' +
         (window.NDRegionalFeeds ? window.NDRegionalFeeds.homeRowHtml(l) : '') +
         '<div class="main-source-badges"><span class="eyebrow" data-main-source data-feed="weathercn">' + esc(mainSourceLabel()) + '</span>' +
           [['GDACS', 'gdacs'], ['USGS', 'usgs'], ['NWS', 'nws']].map(function (source) {
             return '<span class="eyebrow" data-feed="' + source[1] + '">' + esc(source[0]) + '</span>';
           }).join('') +
           '<a href="#/settings?section=sources">' + esc(web('sourcesNav')) + ' →</a></div>' +
-        savedPlaces.panel() +
         '<section id="homeForecast"></section>' +
         '<div class="home-section-divider" aria-hidden="true"></div>' +
         '<section id="mainHistory" class="db-body" aria-label="' + esc(window.NDDatabaseHistory.title()) + '"></section><section id="forecastSkill"></section>' +
+        '<section id="homeSourceHealth"></section>' +
       '</div>' +
     '</div>';
     viewEl.innerHTML = html;
@@ -1215,6 +1218,7 @@
       if (item) focusDetails(item.dataset.jump);
     });
     window.NDRegionalFeeds?.hydrateHome?.(l);
+    window.NDSourceHealth?.mountHome?.(document.getElementById('homeSourceHealth'), l);
     window.NDAlertInbox?.updateBadges?.();
     explainView();
   }
@@ -1866,6 +1870,8 @@
           '</div>' +
         '</div>' +
         '<div class="city-status-line">' + localStatusSummary(local) +
+          (!s.loading && Number.isFinite(local.checkedAt) && local.checkedAt > 0 ?
+            '<p class="home-freshness city-checked">' + esc(safetyText('lastChecked') + ' · ' + reliability.beijingTime(local.checkedAt, l)) + '</p>' : '') +
           (lastIssued ? '<p class="home-freshness">' + esc(window.NDAlertTools.t('reported', l) + ' · ' + reliability.beijingTime(lastIssued, l)) + '</p>' : '') +
           '<a class="notice-jump" href="#/china?section=alerts">' + esc(safetyText('localNotices')) + ' →</a>' +
         '</div>' +
@@ -3349,6 +3355,8 @@
       return;
     }
     clearMainHistoryWatchers();
+    window.NDHomeMonitors.unmount(viewEl.querySelector('.home-monitors'));
+    window.NDReportView?.unmount();
     if (globe) { globe.destroy(); globe = null; }
     window.NDRealTimeData.unmount();
     window.NDDatabaseHistory.unmount();
@@ -3411,6 +3419,9 @@
         if (query.category) { dbState.category = query.category; dbState.q = query.q || ''; dbState.page = 1; }
         renderDatabase(); break;
       case '/map': renderExpandedMap(); break;
+      case '/event':
+        window.NDReportView.mount(viewEl, query, lang());
+        break;
       case '/detail':
         renderDetail(query.id);
         if (!preservePosition && query.section === 'hazards') { focusDetails('#warningHazards'); }
@@ -3459,7 +3470,7 @@
         renderMainPage();
         break;
     }
-    renderFooter(['/china', '/map', '/detail', '/global', '/disasters', '/real-time-data', '/bulletins', '/bulletins/all'].includes(path));
+    renderFooter(['/china', '/map', '/detail', '/event', '/global', '/disasters', '/real-time-data', '/bulletins', '/bulletins/all'].includes(path));
     updateConnectionNotice();
     renderAnalyticsPrompt();
     if (changedPage && !preservePosition) animateRoute();

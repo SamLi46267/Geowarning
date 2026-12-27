@@ -100,9 +100,9 @@ test('every supported language supplies all feed controls and status text', () =
 
 test('blocked direct access uses the published collection time and filters zones before limiting results', async () => {
   const features = Array.from({ length: 41 }, (_, index) =>
-    feature('tx-' + index, { sent: iso(-10000), geocode: { UGC: ['TXC001'] } }));
-  features.push(feature('pr', { sent: iso(-20000), geocode: { UGC: ['PRZ001', 'PRZ003', 'VIZ001', 'AMZ001', 'txZ001', 'FLinvalid'] } }));
-  const payload = { ...collection(features), checkedAt: iso(-3600000) };
+    feature('tx-' + index, { sent: iso(-3610000), geocode: { UGC: ['TXC001'] } }));
+  features.push(feature('pr', { sent: iso(-3620000), geocode: { UGC: ['PRZ001', 'PRZ003', 'VIZ001', 'AMZ001', 'txZ001', 'FLinvalid'] } }));
+  const payload = { ...collection(features), checkedAt: iso(-3600000), updated: iso(-3601000) };
   const calls = [];
   const fetcher = async url => {
     calls.push(url);

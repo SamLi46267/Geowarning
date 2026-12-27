@@ -8,6 +8,10 @@
   const MAX_FRESH_MS = 2 * 3600000;
   const portals = { europe: 'https://meteoalarm.org/', japan: 'https://www.jma.go.jp/' };
   const COPY = {
+    directory: ['更多官方预警网站', 'More official warning sites', 'Más sitios oficiales de alertas', 'Autres sites d’alerte officiels', 'Altri siti ufficiali di allerta', 'その他の公式警報サイト'],
+    external: ['外部链接，本站不监测这些来源。', 'These links open other agencies’ sites. GeoWarning does not monitor these feeds.', 'Enlaces externos. GeoWarning no supervisa estas fuentes.', 'Liens externes. GeoWarning ne surveille pas ces sources.', 'Link esterni. GeoWarning non monitora queste fonti.', '外部サイトが開きます。GeoWarning はこれらの情報源を監視していません。'],
+    worldwide: ['全球', 'Worldwide', 'Mundial', 'Monde', 'Mondo', '全世界'],
+    rain: ['强降雨', 'Heavy rain', 'Lluvias fuertes', 'Fortes pluies', 'Piogge intense', '大雨'],
     building: ['建设中', 'Under Construction', 'En construcción', 'En construction', 'In costruzione', '準備中'],
     guidance: ['请前往官方平台查看最新信息。', 'Check the official portal for the latest information.', 'Consulta el portal oficial para ver la información más reciente.', 'Consultez le portail officiel pour les dernières informations.', 'Consulta il portale ufficiale per gli ultimi aggiornamenti.', '最新情報は公式サイトでご確認ください。'],
     title: ['区域官方预警（欧洲 · 日本）', 'Regional official warnings (Europe · Japan)', 'Alertas oficiales regionales (Europa · Japón)', 'Alertes officielles régionales (Europe · Japon)', 'Allerte ufficiali regionali (Europa · Giappone)', '地域の公式警報（ヨーロッパ・日本）'],
@@ -80,6 +84,27 @@
       esc(t('building', lang)) + '</span>';
   }
 
+  // Navigation only. No prefetch, feed status, or implied monitoring coverage.
+  function directory(lang) {
+    const portals = [
+      ['', 'WMO', 'https://severeweather.wmo.int/'],
+      ['AU', 'BoM', 'https://www.bom.gov.au/weather-and-climate/warnings-and-alerts'],
+      ['CA', 'ECCC', 'https://weather.gc.ca/'],
+      ['SG', 'MSS · ' + t('rain',lang), 'https://www.weather.gov.sg/warning-heavy-rain/']
+    ];
+    const names = typeof Intl.DisplayNames === 'function' && new Intl.DisplayNames([lang], {type:'region'});
+    return '<details class="regional-directory"><summary>' + esc(t('directory',lang)) + '</summary><p>' +
+      esc(t('external',lang)) + '</p><div>' + portals.map(([code,agency,url]) => {
+        const label = code ? (names ? names.of(code) : code) : t('worldwide',lang);
+        return '<a target="_blank" rel="noopener noreferrer" href="' + url + '">' +
+          esc(label + ' · ' + agency) + ' ↗</a>';
+      }).join('') + '</div></details>';
+  }
+  function reportLink(source, id, lang) {
+    const href = root.NDReports?.href({source,id});
+    return href ? '<a class="regional-detail" href="' + esc(href) + '">' + esc(root.NDReports.t('open',lang)) + ' →</a>' : '';
+  }
+
   function homeRowHtml(lang = 'en') {
     return '<section class="regional-monitor-row" data-regional-home aria-label="' + esc(t('title', lang)) + '">' +
       '<a class="regional-feed-card" href="#/regional?region=europe" data-regional-card="europe">' +
@@ -93,37 +118,57 @@
         '<div class="regional-feed-card-meta">' + esc(t('japanSub', lang)) + ' · <span data-reg-count="japan">—</span></div>' +
         '<div class="regional-feed-card-meta" data-jma-check hidden></div>' +
       '</a>' +
-    '</section>';
+    '</section>' + directory(lang);
   }
 
-  // Reclassify the loaded snapshot locally on expiry or staleness. Never poll JMA.
-  function watchJapan(data, connected, update) {
+  // Expiry, time away and offline mode must never turn an old empty snapshot
+  // into a current all-clear. Reclassify locally, with no additional requests.
+  function regionalView(key, data, now = Date.now()) {
+    const state = feedState(data, now);
+    const empty = {state:state === 'awaiting' ? state : 'unavailable', alerts:[], reports:[]};
+    if (state !== 'current' && state !== 'outdated') return empty;
+    if (key === 'japan') {
+      if (!jma) return empty;
+      const view = jma.view(data, now);
+      if (root.navigator?.onLine !== false || view.state === 'unavailable') return view;
+      return {state:'outdated', alerts:[], reports:[...view.reports,
+        ...view.alerts.map(item => ({...item, category:'unknown'}))]};
+    }
+    if (data.source !== 'MeteoAlarm' || data.alerts.some(a => !a.id || !a.event && !a.headline)) return empty;
+    const alerts = data.alerts.filter(a => !(Date.parse(a.expires) <= now));
+    const incomplete = alerts.length !== data.alerts.length || alerts.length >= 250 ||
+      alerts.some(a => !Number.isFinite(Date.parse(a.expires)));
+    return {state:root.navigator?.onLine === false ? 'outdated' :
+      state === 'current' && incomplete ? 'partial' : state, alerts, reports:[]};
+  }
+
+  function watchRegion(key, data, connected, update) {
     let timer, signature;
     function tick() {
       clearTimeout(timer);
       if (!connected()) {
         document.removeEventListener('visibilitychange', tick);
+        root.removeEventListener('offline', tick);
+        root.removeEventListener('online', tick);
         return;
       }
       const now = Date.now();
-      const state = feedState(data, now);
-      const view = jma && (state === 'current' || state === 'outdated')
-        ? jma.view(data, now)
-        : { state: state === 'awaiting' ? state : 'unavailable', alerts: [], reports: [] };
+      const view = regionalView(key,data,now);
       const next = JSON.stringify([view.state, view.alerts.map(a => a.id), view.reports.map(a => [a.id, a.category])]);
       if (signature !== next) {
         update(view);
         signature = next;
       }
-      if (view.state === 'current' || view.state === 'partial') {
-        const nextCheck = Math.min(now + 30000, Date.parse(data.checkedAt) + MAX_FRESH_MS + 1);
-        const deadline = view.alerts.reduce((ms, alert) => Math.min(ms, Date.parse(alert.expires)), nextCheck);
-        timer = setTimeout(tick, Math.max(1, deadline - now));
-      } else {
-        document.removeEventListener('visibilitychange', tick);
-      }
+      const deadline = view.alerts.reduce((ms, alert) => {
+        const expiry = Date.parse(alert.expires);
+        return expiry > now ? Math.min(ms, expiry) : ms;
+      }, now + 60000);
+      const stale = Date.parse(data?.checkedAt) + MAX_FRESH_MS + 1;
+      timer = setTimeout(tick, Math.max(1,(stale > now ? Math.min(stale,deadline) : deadline) - now));
     }
     document.addEventListener('visibilitychange', tick);
+    root.addEventListener('offline', tick);
+    root.addEventListener('online', tick);
     tick();
   }
 
@@ -147,6 +192,7 @@
         source:'JMA', title:a.headline || a.event, severity:t(a.level, lang), location:a.area,
         issued:a.issued || a.effective, expires:a.expires, instruction:a.description, url
       }, lang) + intel.localRescuePlaceholder('Japan', lang, '#/guide') : '') +
+      reportLink('jma', a.id, lang) +
       '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">JMA · ' + esc(t('officialSite', lang)) + ' ↗</a>' +
     '</article>';
   }
@@ -177,7 +223,7 @@
       loadJson('public-data/' + key + '-alerts.json').then(data => {
         if (!host.isConnected) return;
         if (key === 'japan') {
-          watchJapan(data, () => host.isConnected, ({state, alerts}) => {
+          watchRegion(key, data, () => host.isConnected, ({state, alerts}) => {
             const checked = host.querySelector('[data-jma-check]');
             checked.hidden = state === 'unavailable' || state === 'awaiting';
             if (!checked.hidden) checked.textContent = t('lastCheck', lang) + ' · ' + fmt(data.checkedAt, lang);
@@ -187,11 +233,11 @@
           });
           return;
         }
-        const st = feedState(data);
-        host.querySelector('[data-reg-status="' + key + '"]').textContent = t(st, lang);
-        host.querySelector('[data-reg-count="' + key + '"]').textContent =
-          st === 'current' || (st === 'outdated' && data.alerts.length) ?
-            data.alerts.length + ' ' + t('alertsCount', lang) : '—';
+        watchRegion(key, data, () => host.isConnected, ({state,alerts}) => {
+          host.querySelector('[data-reg-status="' + key + '"]').textContent = t(state, lang);
+          host.querySelector('[data-reg-count="' + key + '"]').textContent =
+            state === 'current' || alerts.length ? alerts.length + ' ' + t('alertsCount', lang) : '—';
+        });
       });
     }
   }
@@ -208,7 +254,7 @@
       '<aside class="regional-notice">' + constructionSign(lang) + '<span>' + esc(t('guidance', lang)) + '</span>' +
         '<a data-reg-portal target="_blank" rel="noopener noreferrer">' + esc(t('officialSite', lang)) + ' ↗</a></aside>' +
       '<p class="global-meta" data-reg-meta role="status">…</p>' +
-      '<div class="regional-alert-list" data-reg-list></div>' +
+      '<div class="regional-alert-list" data-reg-list></div>' + directory(lang) +
     '</div></section>';
 
     const tabs = el.querySelector('.regional-tabs');
@@ -227,38 +273,39 @@
       const data = await loadJson('public-data/' + key + '-alerts.json');
       if (!tabs.isConnected || request !== sequence) return;
       if (key === 'japan') {
-        watchJapan(data, () => tabs.isConnected && request === sequence,
+        watchRegion(key, data, () => tabs.isConnected && request === sequence,
           view => renderJapan(data, view, meta, listEl, lang));
         return;
       }
-      const st = feedState(data);
-      const checked = st === 'current' || st === 'outdated';
-      const alerts = checked ? data.alerts : [];
-      meta.innerHTML = '<strong>' + esc(t(st, lang)) + '</strong> · ' +
-        esc(t('lastCheck', lang)) + ' · ' + esc(checked ? fmt(data.checkedAt, lang) : '—');
-      if (!checked) return;
-      if (!alerts.length) {
-        listEl.innerHTML = '<div class="state-box">' + esc(st === 'current' ? t('emptyFresh', lang) : t(st, lang)) + '</div>';
-        return;
-      }
-      const intel = root.NDAlertIntel;
-      listEl.innerHTML = alerts.map(a =>
-        '<article class="regional-alert-card">' +
-          '<div class="regional-feed-card-top"><strong>' + esc(a.headline || a.event) + '</strong>' +
-            '<span class="cap-chip" data-cap-tone="' + (a.severity === 'extreme' ? 'urgent' : a.severity === 'severe' ? 'warn' : 'info') + '">' + esc(a.severity || 'info') + '</span></div>' +
-          '<div class="regional-feed-card-meta">' + esc([a.country, a.area, a.effective ? fmt(a.effective, lang) : ''].filter(Boolean).join(' · ')) + '</div>' +
-          (intel ? intel.capBadgesHtml(a, lang) : '') +
-          (intel && a.expires ? '<div>' + intel.countdownHtml(Date.parse(a.expires), lang) + '</div>' : '') +
-          (a.description ? '<p style="margin:0;font-size:.86rem;color:var(--text-mid)">' + esc(a.description) + '</p>' : '') +
-          (intel ? intel.actionBarHtml({
-            source: data.source, title: a.headline || a.event, severity: a.severity,
-            location: [a.country, a.area].filter(Boolean).join(', '), issued: a.effective, expires: a.expires,
-            instruction: a.description, url: a.url
-          }, lang) : '') +
-          (intel ? intel.localRescuePlaceholder(activeRegion === 'japan' ? 'Japan' : (a.country || 'Europe'), lang, '#/guide') : '') +
-          (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t('officialSite', lang)) + ' ↗</a>' : '') +
-        '</article>'
-      ).join('');
+      watchRegion(key, data, () => tabs.isConnected && request === sequence, ({state:st,alerts}) => {
+        const checked = ['current','outdated','partial'].includes(st);
+        meta.innerHTML = '<strong>' + esc(t(st, lang)) + '</strong> · ' +
+          esc(t('lastCheck', lang)) + ' · ' + esc(checked ? fmt(data.checkedAt, lang) : '—');
+        if (!checked) return;
+        if (!alerts.length) {
+          listEl.innerHTML = '<div class="state-box">' + esc(st === 'current' ? t('emptyFresh', lang) : t(st, lang)) + '</div>';
+          return;
+        }
+        const intel = root.NDAlertIntel;
+        listEl.innerHTML = alerts.map(a =>
+          '<article class="regional-alert-card">' +
+            '<div class="regional-feed-card-top"><strong>' + esc(a.headline || a.event) + '</strong>' +
+              '<span class="cap-chip" data-cap-tone="' + (a.severity === 'extreme' ? 'urgent' : a.severity === 'severe' ? 'warn' : 'info') + '">' + esc(a.severity || 'info') + '</span></div>' +
+            '<div class="regional-feed-card-meta">' + esc([a.country, a.area, a.effective ? fmt(a.effective, lang) : ''].filter(Boolean).join(' · ')) + '</div>' +
+            (intel ? intel.capBadgesHtml(a, lang) : '') +
+            (intel && a.expires ? '<div>' + intel.countdownHtml(Date.parse(a.expires), lang) + '</div>' : '') +
+            (a.description ? '<p style="margin:0;font-size:.86rem;color:var(--text-mid)">' + esc(a.description) + '</p>' : '') +
+            (intel ? intel.actionBarHtml({
+              source: data.source, title: a.headline || a.event, severity: a.severity,
+              location: [a.country, a.area].filter(Boolean).join(', '), issued: a.effective, expires: a.expires,
+              instruction: a.description, url: a.url
+            }, lang) : '') +
+            (intel ? intel.localRescuePlaceholder(activeRegion === 'japan' ? 'Japan' : (a.country || 'Europe'), lang, '#/guide') : '') +
+            reportLink('meteoalarm', a.id, lang) +
+            (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t('officialSite', lang)) + ' ↗</a>' : '') +
+          '</article>'
+        ).join('');
+      });
     }
     tabs.addEventListener('click', event => {
       const btn = event.target.closest('[data-reg-tab]');
@@ -271,7 +318,7 @@
     paint();
   }
 
-  const api = { t, feedState, homeRowHtml, hydrateHome, render };
+  const api = { t, feedState, regionalView, homeRowHtml, hydrateHome, render };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.NDRegionalFeeds = api;
 })(typeof window === 'object' ? window : globalThis);

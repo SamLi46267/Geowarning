@@ -176,3 +176,96 @@
   border-radius: 8px;
 }
 .hazard-choices button[hidden] { display: none; }
+.hazard-choices .outlook-diamond {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-inline: 6px;
+  transform: rotate(45deg);
+  border: 1.5px solid #07151a;
+}
+.hazard-choices .outlook-diamond + span { white-space: pre-line; }
+.global-page .outlook-period {
+  line-height: 1.45;
+  color: var(--text-mid);
+  font-variant-numeric: tabular-nums;
+  font-size: .8rem;
+  text-wrap: balance;
+}
+.global-page .global-map-wrap :is(.glegend, .gdacs-legend) {
+  background: color-mix(in srgb, var(--card-solid) 94%, transparent);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+/* The generic #view outline button is transparent over both map surfaces. */
+#view .global-page .gmap-help .map-control-toggle.btn.btn-outline {
+  background: var(--card-solid);
+  color: var(--text);
+}
+#view .global-page .gmap-help .map-control-toggle.btn.btn-outline:is(.is-active, :hover) {
+  border-color: var(--holo);
+  background: var(--card-solid);
+}
+.global-page .gmap-summary {
+  max-height: min(var(--summary-room, 100%), calc(100% - var(--watch-height, 0px) - 16px));
+  overscroll-behavior: contain;
+}
+.global-page .gmap-summary-close { width: 40px; height: 40px; top: 0; right: 0; }
+.global-page .gmap-summary .map-detail-link { max-width: 100%; text-align: start; }
+.global-page .gmap-summary :is(.map-detail-link, a):focus-visible { outline-offset: 2px; }
+.global-page [data-earth-note] {
+  display: block;
+  line-height: 1.55;
+  margin-block: 3px;
+  color: var(--text-mid);
+  font-variant-numeric: tabular-nums;
+  font-size: .78rem;
+}
+.global-page .g-event-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 5px 11px;
+  margin: 7px 10px 5px 0;
+  font-size: .84rem;
+  font-weight: 650;
+  color: var(--holo-bright);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--holo-line);
+  background: var(--holo-soft);
+}
+.global-page .g-event-link:is(:hover, :focus-visible) { border-color: currentColor; text-decoration: underline; }
+.orbit-scene .orbit-cloud-credit {
+  position: absolute;
+  pointer-events: none;
+  color: var(--text-mid);
+  top: 19px;
+  right: max(122px, 50% - 546px);
+  max-width: 15ch;
+  text-align: end;
+  text-wrap: balance;
+  font: 500 .7rem/1.4 system-ui, sans-serif;
+  text-shadow: 0 1px 3px var(--bg);
+}
+@media (max-width: 760px) {
+  /* The upper left is a live marker label slot on a phone. */
+  .orbit-scene .orbit-cloud-credit {
+    inset: auto 0 0;
+    max-width: none;
+    text-align: center;
+    line-height: 18px;
+    background: linear-gradient(transparent, var(--bg));
+  }
+  .main-hero .orbit-scene:has(.orbit-cloud-credit:not([hidden])) :is(.orbit-reports, .orbit-toggle) {
+    bottom: 20px;
+  }
+  .global-page .g-event-link { min-height: 44px; }
+  .global-page .map-projection button { min-height: 44px; }
+  .global-page .gmap-summary { width: min(288px, calc(100% - 64px)); padding: 9px 12px; }
+  .global-page .gmap-summary .gkicker { padding-inline-end: 28px; }
+  .global-page .gmap-summary h3 { font-size: 1rem; }
+  .global-page .gmap-summary .map-detail-link { margin-block: 0; font-size: .84rem; }
+}

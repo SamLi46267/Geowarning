@@ -38,6 +38,10 @@
     const index = ['zh', 'en', 'es', 'fr', 'it', 'ja'].indexOf(lang);
     const label = key => labels[key]?.[index] || labels[key]?.[1] || root.NDAlertTools.t(key, lang);
 
+    // Never promote a stale or incomplete zero into an all-clear.
+    function measured(value, fresh) {
+      return fresh || value > 0 ? value : null;
+    }
     function metric(value, name) {
       return '<span class="hm-metric"><strong class="hm-value" data-home-kpi>' + esc(value ?? '—') +
         '</strong><span class="hm-metric-label">' + esc(label(name)) + '</span></span>';
@@ -78,8 +82,8 @@
       const q = root.GdacsStatus.quakeWindow(earthquakeData, now);
       const gdacs = feeds.gdacsWindow(disasterData, now);
       const events = gdacs?.events;
-      const quakesCurrent = online && q?.fresh && (earthquakeData !== sources.quakes?.data || sources.quakes.fetched);
-      const eventsCurrent = online && gdacs?.fresh && (disasterData !== sources.gdacs?.data || sources.gdacs.fetched);
+      const quakesCurrent = online && !!sources.quakes && q?.fresh && (earthquakeData !== sources.quakes?.data || sources.quakes.fetched);
+      const eventsCurrent = online && !!sources.gdacs && gdacs?.fresh && (disasterData !== sources.gdacs?.data || sources.gdacs.fetched);
       const city = online && api.cityOverview(sources.china, cities, now);
       const us = nws.status(undefined, now);
       const loading = key => online && sources[key] === undefined;
@@ -90,13 +94,13 @@
         city.confirmed < city.total ? 'partial' : 'current';
       const usState = loading('us') ? 'loading' : !us ? 'unavailable' : online && us.fresh ? 'current' : 'previous';
       card('global', web('globalTab'), icons.iGlobe, globalState,
-        metric(q?.quakes.length, 'quakes') + metric(events?.length, 'events'),
+        metric(measured(q?.quakes.length, quakesCurrent), 'quakes') + metric(measured(events?.length, eventsCurrent), 'events'),
         '<span>' + esc(quakeSource) + ' ' + stamp(q?.checkedAt) + '</span><span>GDACS ' + stamp(gdacs?.checkedAt) + '</span>');
       card('china', web('chinaStatus'), icons.iPin, chinaState,
-        metric(city?.warned, 'warned') + metric(city ? city.confirmed + ' / ' + city.total : null, 'confirmedCities'),
+        metric(measured(city?.warned, chinaState === 'current'), 'warned') + metric(city ? city.confirmed + ' / ' + city.total : null, 'confirmedCities'),
         '<span>WeatherCN · ' + esc(label('latest')) + ' ' + stamp(city?.latest) + '</span>');
       card('bulletins', web('bulletinsNav'), icons.iBell, usState,
-        metric(us?.count, 'notices') + metric(us?.priority, 'priority'),
+        metric(measured(us?.count, usState === 'current'), 'notices') + metric(measured(us?.priority, usState === 'current'), 'priority'),
         '<span>NWS · ' + esc(label('latest')) + ' ' + stamp(us?.checkedAt) + '</span>');
       // Build markers and headline counts from the same read. A WeatherCN
       // position represents a monitored city, not an individual storm track.
@@ -113,6 +117,16 @@
         });
       }
       context.setMarkers(markers);
+      const briefing = document.getElementById('homeActivity');
+      if (briefing && root.NDReports) {
+        const items = root.NDReports;
+        root.NDBriefing.paint(briefing, lang, {
+          quakes: (q?.quakes || []).map(item => items.quake(item, earthquakeData, quakesCurrent)),
+          events: (events || []).map(item => items.disaster(item, gdacs.checkedAt, eventsCurrent)),
+          quakeAvailable: !!quakesCurrent && /^usgs$/i.test(quakeSource), eventAvailable: !!eventsCurrent,
+          quakePending: loading('quakes'), eventPending: loading('gdacs')
+        });
+      }
       // Notice expiry can fall between polls. Repaint locally without a fetch.
       clearTimeout(grid.expiryTimer);
       if (us && us.nextChange > now && us.nextChange - now < 60000 && !document.hidden) {
@@ -148,5 +162,15 @@
     read('us', feeds.interval, () => nws.loadCurrentBulletins(new AbortController().signal), paint);
   }
 
-  root.NDHomeMonitors = { refresh };
+  function unmount(grid) {
+    if (!grid) return;
+    clearTimeout(grid.expiryTimer);
+    const watch = grid._watcher;
+    if (watch) {
+      clearInterval(watch.timer);
+      document.removeEventListener('visibilitychange', watch.onVisible);
+      delete grid._watcher;
+    }
+  }
+  root.NDHomeMonitors = { refresh, unmount };
 })(window);

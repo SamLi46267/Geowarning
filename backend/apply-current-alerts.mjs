@@ -8,7 +8,7 @@ import { mergeQuakeRows } from './alert-history.mjs';
 import { mergeEvents, verifyCurrentFeed } from './collect-gdacs.mjs';
 import { mergeAlertObservations, recordAlertObservations } from './alert-observations.mjs';
 import { writeAnalysisCatalogs } from './analysis-catalogs.mjs';
-import bulletins from '../js/live-bulletins.js';
+import { checkNws, checkQuakes, providerTime } from './snapshot-integrity.mjs';
 import gdacs from '../js/gdacs-status.js';
 
 const feeds = {
@@ -27,20 +27,14 @@ function stamp(value) {
 
 export function newerSnapshot(key, next, previous, now = Date.now()) {
   const [,clock,provider] = feeds[key];
-  const checked = stamp(next[clock]);
-  const issued = stamp(next[provider]);
+  const checked = providerTime(next[clock]);
+  const issued = providerTime(next[provider]);
   requireValid(checked <= now + 300000 && issued <= checked + 300000);
   if (checked <= stamp(previous[clock]) ||
       (previous[provider] && issued < stamp(previous[provider]))) return false;
   requireValid(now - checked < 1800000);
   if (key === 'quake') {
-    const rows = next.earthquakes;
-    requireValid(next.source === 'USGS' && next.period === 'day' && Array.isArray(rows) &&
-      rows.length > 0 && rows.length === next.summary?.count && rows.length === next.summary.total &&
-      checked - issued < 3600000 && rows.every(q => q.id && Number.isFinite(q.magnitude) &&
-        Number.isFinite(q.longitude) && Math.abs(q.longitude) <= 180 &&
-        Number.isFinite(q.latitude) && Math.abs(q.latitude) <= 90 &&
-        Number.isSafeInteger(q.timestamp) && q.timestamp > 0 && q.timestamp <= checked + 300000));
+    checkQuakes(next, checked, previous.source === 'USGS' ? previous : null);
   } else if (key === 'gdacs') {
     verifyCurrentFeed({ publishedAt: next.feedPublishedAt }, checked);
     const points = mergeAlertObservations('global', null, [next], checked).observations;
@@ -51,9 +45,7 @@ export function newerSnapshot(key, next, previous, now = Date.now()) {
         Number.isFinite(coords[1]) && Math.abs(coords[1]) <= 90;
     }));
   } else {
-    bulletins.readFeed(next, checked);
-    requireValid(next.features.every(f => f.properties.id) &&
-      new Set(next.features.map(f => f.properties.id)).size === next.features.length);
+    checkNws(next, checked);
   }
   return true;
 }

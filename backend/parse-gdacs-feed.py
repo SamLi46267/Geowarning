@@ -14,11 +14,16 @@ for item in root.findall('./channel/item'):
         if tag in ('lat', 'long', 'point'):
             fields[tag] = (node.text or '').strip()
     kind, eventid = fields.get('eventtype'), fields.get('eventid')
+    if not kind:
+        raise ValueError('Missing GDACS event type')
     if kind not in ('WF','FL','TC','DR','VO','TS'):
         continue
-    if not eventid:
+    if not eventid or eventid == '0':
         raise ValueError('Missing GDACS event ID')
-    if fields.get('iscurrent', 'true').lower() == 'false':
+    current = fields.get('iscurrent', 'true').lower()
+    if current not in ('true', 'false'):
+        raise ValueError('Invalid GDACS event status')
+    if current == 'false':
         continue
     if fields.get('point'):
         lat, lon = map(float, fields['point'].split())

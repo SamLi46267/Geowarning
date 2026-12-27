@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const {esc} = root.NDCore;
-  const palette = ['#4c8df6','#24c1e0','#34a853','#f9ab00','#a142f4','#fa7b17','#f538a0','#7cb342'];
+  const palette = ['#229e95','#588ce7','#df8b3c','#ad7bed','#42a064','#d56c9f','#44a7c4','#ab9540'];
   const severityColors = {red:'#ea4335',orange:'#fa7b17',yellow:'#f9ab00',green:'#34a853',blue:'#4c8df6',
     extreme:'#d93025',severe:'#e8710a',moderate:'#f29900',minor:'#1a73e8'};
   const severityOrder = ['extreme','red','severe','orange','moderate','yellow','minor','blue','green','unknown'];
@@ -29,6 +29,7 @@
   }
 
   function numericTicks(peak, whole = true) {
+    if (!Number.isFinite(peak) || peak<=0) return [];
     const target = peak/5;
     const scale = 10**Math.floor(Math.log10(target));
     const step = [1,2,2.5,5,10].map(n=>n*scale).find(n=>n>=target);
@@ -124,6 +125,13 @@
     return ' data-chart-value="' + label + '" aria-label="' + label + '" tabindex="-1"';
   }
 
+  // Leave room for both endpoint labels. Dates remain unrotated for small
+  // screens, and only the actual populated buckets receive ticks.
+  function dateTick(index,length,step,precision) {
+    const interval = Math.ceil((precision===10 ? 96 : 75)/step);
+    return index===length-1 || (index%interval===0 && length-1-index>=interval);
+  }
+
   function draw({rows,x,y,kind,label,measure,display,word}) {
     if (!rows.length) return '<p>' + esc(word('noData')) + '</p>';
     const {xs,ys,cells,sources,precision,limited} = aggregate(rows,x,y,label);
@@ -131,21 +139,30 @@
     const numeric = y === 'value', time = x === 'time';
     const max = Math.max(1,...xs.flatMap(a=>ys.map(b=>cells.get(a)?.get(b) || 0)));
     const step = time ? Math.max(18,528/xs.length) : Math.max(75,528/xs.length);
-    const left = numeric ? 68 : 148, top = 36;
+    const left = numeric ? 88 : 148, top = 36;
     const height = numeric ? 218 : Math.max(110,ys.length*34);
-    const bottom = top + height, width = left + xs.length * step + 30;
+    const bottom = top + height, width = left + xs.length * step + (time ? 43 : 78);
+    const axisBottom = bottom+(time ? 52 : 101);
     const marks = [], axes = [], data = [];
     const xText = label('axis',x) + (time ? ' · UTC' : '');
     const yText = numeric ? measure : label('axis',y);
-    const abbreviated = (s,n) => esc(s.length > n ? s.slice(0,n-1)+'…' : s);
+    const abbreviated = (s,n) => {
+      let size = 0, part = '';
+      for (const ch of s) {
+        size += ch.codePointAt(0)>255 ? 2 : 1;
+        if (size>n) return esc(part+'…');
+        part += ch;
+      }
+      return esc(part);
+    };
     axes.push('<text x="12" y="18">' + esc(yText) + '</text>');
-    axes.push('<text x="' + (width-12) + '" y="' + (bottom+112) + '" text-anchor="end">' + esc(xText) + '</text>');
+    axes.push('<text x="' + (width-12) + '" y="' + axisBottom + '" text-anchor="end">' + esc(xText) + '</text>');
     const levels = numeric ? numericTicks(max) : ys;
     for (const [i,b] of levels.entries()) {
       const py = numeric ? bottom-b/max*height : top+(i+.5)*height/ys.length;
       const tick = numeric ? display(b,rows.length,4) : label(y,b);
       axes.push('<line x1="' + left + '" x2="' + (width-22) + '" y1="' + py + '" y2="' + py + '"/>' +
-        '<text x="' + (left-8) + '" y="' + (py+4) + '" text-anchor="end"><title>' + esc(tick) + '</title>' + abbreviated(tick,21) + '</text>');
+        '<text x="' + (left-8) + '" y="' + (py+4) + '" text-anchor="end"><title>' + esc(tick) + '</title>' + (numeric ? esc(tick) : abbreviated(tick,16)) + '</text>');
     }
     const paths = [];
     const linked = kind === 'line' || kind === 'area';
@@ -153,8 +170,10 @@
     for (const [i,a] of xs.entries()) {
       const px = left+(i+.5)*step;
       const tick = label(x,a);
-      if (!time || i%Math.max(1,Math.ceil(72/step)) === 0 || i === xs.length-1) {
-        axes.push('<text transform="translate(' + px + ' ' + (bottom+12) + ') rotate(42)"><title>' + esc(tick) + '</title>' + abbreviated(tick,16) + '</text>');
+      if (time && dateTick(i,xs.length,step,precision)) {
+        axes.push('<text x="'+px+'" y="'+(bottom+24)+'" text-anchor="middle"><title>'+esc(tick)+'</title>'+esc(tick)+'</text>');
+      } else if (!time) {
+        axes.push('<text transform="translate(' + px + ' ' + (bottom+12) + ') rotate(40)"><title>' + esc(tick) + '</title>' + abbreviated(tick,12) + '</text>');
       }
       if (linked && !adjacentDates(xs[i-1],a)) {
         if (segment.length > 1) paths.push(segment);
@@ -189,7 +208,7 @@
           '<text class="hist-plot-small-count" x="' + px + '" y="' + (py-8) + '" text-anchor="middle" aria-hidden="true">' +
           esc(value) + '</text>' : '';
         const breakdown = [...(sources.get(a) || [])];
-        const detail = breakdown.length > 1 ? name + ' · ' +
+        const detail = breakdown.length ? name + ' · ' +
           breakdown.map(([feed,count])=>label('feed',feed) + ' ' + count).join(' · ') : name;
         marks.push('<g' + markAttributes(detail) + ' role="button">' + shape + smallCount + '</g>');
         data.push('<tr><th scope="row">' + esc(tick) + '</th>' + (numeric ? '' : '<td>' + esc(label(y,b)) + '</td>') +
@@ -199,8 +218,8 @@
     if (segment.length>1) paths.push(segment);
     return (time ? '<p>' + esc(word('gap')) + '</p>' : '') +
       '<div class="hist-plot-scroll" tabindex="0" role="region" aria-label="' + esc(word('plot')) + '">' +
-      '<svg class="hist-plot" role="img" aria-label="' + esc(yText + ' / ' + xText) + '" viewBox="0 0 ' + width + ' ' +
-      (bottom+119) + '" style="width:' + width + 'px">' + axes.join('') + '<g class="hist-plot-marks">' +
+      '<svg class="hist-plot" role="group" aria-label="' + esc(yText + ' / ' + xText) + '" viewBox="0 0 ' + width + ' ' +
+      (axisBottom+12) + '" style="width:' + width + 'px">' + axes.join('') + '<g class="hist-plot-marks">' +
       paths.map(points=>trendShape(points,palette[0],kind === 'area' ? bottom : null,false)).join('') +
       marks.join('') + '</g></svg></div>' +
       (!numeric ? '<p>' + esc(kind === 'heat' ? word('heatKey') : word('dotKey')) + ' · ' + esc(measure) + '</p>' : '') +
@@ -222,7 +241,9 @@
     const precision = timePrecision(series.map(side => side.matching));
     const percent = mode === 'percent';
     const value = (n,total) => percent ? 100*n/total : n;
-    const format = (n) => n.toLocaleString(lang,{maximumFractionDigits:percent ? 3 : 0}) + (percent ? '%' : '');
+    const format = n => percent ? (n>0 && n<.0005 ? '<' : '') +
+      ((n>0 && n<.0005 ? .001 : n)/100).toLocaleString(lang,{style:'percent',maximumFractionDigits:3}) :
+      n.toLocaleString(lang,{maximumFractionDigits:0});
     const models = series.map(({name,scope,matching},i)=>{
       const counts = new Map();
       for (const row of matching) {
@@ -233,11 +254,17 @@
     const dates = [...new Set(models.flatMap(m=>[...m.counts.keys()]))].sort();
     if (!dates.length) return '';
     const measure = word(mode);
-    const step = Math.max(24,500/dates.length), left = 73, top = 33, bottom = 218;
-    const width = left + dates.length*step + 21;
+    const step = Math.max(24,500/dates.length), left = 73, top = 33+models.length*20, bottom = top+190;
+    const width = left + dates.length*step + 43;
     const max = Math.max(0.001,...models.flatMap(m=>[...m.counts.values()].map(n=>value(n,m.total))));
     const levels = numericTicks(max,!percent);
     const axes = ['<text x="12" y="18">' + esc(measure) + '</text>'];
+    models.forEach((m,i)=>{
+      const y = 39+i*20;
+      const title = m.name.length>54 ? m.name.slice(0,53)+'…' : m.name;
+      axes.push('<rect x="13" y="'+(y-9)+'" width="10" height="10" rx="2" fill="'+m.accent+'"/>'+
+        '<text x="31" y="'+y+'"><title>'+esc(m.name)+'</title>'+esc(title)+'</text>');
+    });
     for (const tick of levels) {
       const y = bottom-tick/max*(bottom-top);
       axes.push('<line x1="' + left + '" x2="' + (width-12) + '" y1="' + y + '" y2="' + y +
@@ -252,8 +279,8 @@
     };
     for (const [i,key] of dates.entries()) {
       const x = left+(i+.5)*step;
-      if (i%Math.ceil(72/step)===0 || i===dates.length-1) {
-        axes.push('<text transform="translate(' + x + ' ' + (bottom+12) + ') rotate(42)">' + esc(key) + '</text>');
+      if (dateTick(i,dates.length,step,precision)) {
+        axes.push('<text x="'+x+'" y="'+(bottom+24)+'" text-anchor="middle">'+esc(key)+'</text>');
       }
       if (!adjacentDates(dates[i-1],key)) models.forEach((_,j)=>finish(j));
       const cells = [];
@@ -264,7 +291,7 @@
         const y = bottom-amount/max*(bottom-top);
         const name = key + ' · ' + m.name + ' · ' + format(amount);
         const title = '<title>' + esc(name) + '</title>';
-        const group = '<g' + markAttributes(name) + '>';
+        const group = '<g' + markAttributes(name) + ' role="button">';
         if (kind==='bar') {
           const w = Math.min(32,step*.76/models.length);
           marks.push(group + '<rect class="hist-plot-bar" x="' + (x+(j-models.length/2)*w) + '" y="' + y + '" width="' + (w-1) +
@@ -278,10 +305,10 @@
       table.push('<tr><th scope="row">' + esc(key) + '</th>' + cells.join('') + '</tr>');
     }
     models.forEach((_,i)=>finish(i));
-    axes.push('<text x="' + (width-12) + '" y="' + (bottom+101) + '" text-anchor="end">' + esc(word('time')) + ' · UTC</text>');
+    axes.push('<text x="' + (width-12) + '" y="' + (bottom+52) + '" text-anchor="end">' + esc(word('time')) + ' · UTC</text>');
     return '<p>' + esc(word('gap')) + '</p><div class="hist-plot-scroll" tabindex="0" role="region" aria-label="' + esc(word('compare')) +
-      '"><svg class="hist-plot hist-comparison" role="img" aria-label="' + esc(models.map(m=>m.name).join(' / ')) +
-      '" viewBox="0 0 ' + width + ' ' + (bottom+110) + '" style="width:' + width + 'px">' + axes.join('') +
+      '"><svg class="hist-plot hist-comparison" role="group" aria-label="' + esc(models.map(m=>m.name).join(' / ')) +
+      '" viewBox="0 0 ' + width + ' ' + (bottom+64) + '" style="width:' + width + 'px">' + axes.join('') +
       '<g class="hist-plot-marks">' + paths.join('') + marks.join('') + '</g></svg></div>' +
       '<details class="hist-plot-values"><summary>' + esc(word('plotValues')) + '</summary><div class="hist-values-scroll">' +
       '<table><thead><tr><th scope="col">' + esc(word('time')) + '</th>' +
@@ -294,8 +321,9 @@
     const days = Math.min(now.getUTCDate()-1,new Date(Date.UTC(year,month,0)).getUTCDate());
     if (days===0) {
       return {
-        current:{first:'',last:'',count:0,bySource:new Map()},
-        previous:{first:'',last:'',count:0,bySource:new Map()},
+        days,
+        current:{first:'',last:'',count:0,days:0,bySource:new Map()},
+        previous:{first:'',last:'',count:0,days:0,bySource:new Map()},
         change:null
       };
     }
@@ -305,20 +333,25 @@
     const pLast = new Date(Date.UTC(year, month-1, days)).toISOString().slice(0,10);
     const current = {first:cFirst,last:cLast,count:0,bySource:new Map()};
     const previous = {first:pFirst,last:pLast,count:0,bySource:new Map()};
+    const currentDays = new Set(), previousDays = new Set();
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i], d = row.day;
       if (!d) continue;
       if (d >= cFirst && d <= cLast) {
+        currentDays.add(d);
         current.count++;
         current.bySource.set(row.feed,(current.bySource.get(row.feed) || 0)+1);
       } else if (d >= pFirst && d <= pLast) {
+        previousDays.add(d);
         previous.count++;
         previous.bySource.set(row.feed,(previous.bySource.get(row.feed) || 0)+1);
       }
     }
     const sameSources = current.bySource.size === previous.bySource.size &&
       [...current.bySource.keys()].every(feed=>previous.bySource.has(feed));
-    return {current,previous,change: current.count && previous.count && sameSources ? current.count-previous.count : null};
+    current.days = currentDays.size;
+    previous.days = previousDays.size;
+    return {days,current,previous,change: current.count && previous.count && sameSources ? current.count-previous.count : null};
   }
 
   root.NDHistoryPlots = {draw, comparison, monthlyChange, formats, color, keysFor, numericTicks};
