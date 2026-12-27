@@ -19,6 +19,15 @@
     pixels.setAttribute('aria-hidden','true');
     host.insertBefore(pixels, disc);
     const c = pixels.getContext('2d');
+    // Only the contour strip can cross into Global activity. Keep the sky,
+    // markers, camera and all pointer targets clipped to the globe scene.
+    const wave = document.createElement('canvas');
+    wave.className='orbit-wave';
+    wave.setAttribute('aria-hidden','true');
+    const wash = wave.getContext('2d');
+    if (wash) hero.insertBefore(wave,host);
+    signal.addEventListener('abort',()=>wave.remove());
+    let stripHeight;
     const tau = Math.PI*2;
     const trail = [];
     let columns, weights, cells;
@@ -155,13 +164,12 @@
       surface.restore();
     }
 
-    // Layered contour lines with a traveling crest. Thin smoothly on scroll without dimming.
-    function terrain(t, scroll, waveSpan = 1) {
+    // Both the main wave and its smaller mobile echo use the same phase.
+    function terrain(c, height, t, waveSpan, fullDepth, tail=0) {
       if (waveSpan <= 0.008) return;
       const step=small?Math.max(7,Math.ceil(width/220)):Math.max(6,Math.ceil(width/260));
-      const fullDepth=small?height*.22:Math.min(150,height*.28);
       const depth=fullDepth*waveSpan;
-      const base=height-(small?4:8)*(1-waveSpan*.4);
+      const base=height-tail-(small?4:8)*(1-waveSpan*.4);
       const scan=(t*.108%1.52)-.26;
       const drift=panX*10;
       const activeRows=1+6*waveSpan;
@@ -220,7 +228,7 @@
         }
       }
       // Feather only the very bottom edge proportionally to wave depth.
-      const edgeH=small?Math.min(14,depth*.22):Math.min(34,depth*.24);
+      const edgeH=tail+(small?Math.min(14,depth*.22):Math.min(34,depth*.24));
       if (edgeH>=2) {
         c.save();
         c.globalCompositeOperation='destination-out';
@@ -279,6 +287,13 @@
         pixels.width=Math.round(w*density);
         pixels.height=Math.round(h*density);
         c.setTransform(density,0,0,density,0,0);
+        if (wash) {
+          stripHeight=small?76:194;
+          wave.width=pixels.width;
+          wave.height=Math.round(stripHeight*density);
+          wave.style.height=stripHeight+'px';
+          wash.setTransform(density,0,0,density,0,0);
+        }
         reset(true);
         trail.length=0;
       },
@@ -286,7 +301,13 @@
         if (!c) return;
         c.clearRect(0,0,width,height);
         c.save();
-        terrain(elapsed/1000,scroll,waveSpan);
+        if (small || !wash) terrain(c,height,elapsed/1000,waveSpan,height*.22);
+        if (wash) {
+          wash.clearRect(0,0,width,stripHeight);
+          // Phones keep the primary wave at the globe, above the copy.
+          // A shallow second crest joins the bottom of the hero to the feed.
+          terrain(wash,stripHeight,elapsed/1000,waveSpan,small?36:150,32);
+        }
         orbit(r,cy,elapsed/1000);
         if (enabled) cursor(rafTime ?? performance.now(),surface,r,cy);
         c.restore();
@@ -358,7 +379,9 @@
       const x = trigger?.cx ?? group.x;
       const y = trigger?.cy ?? group.y;
       const gap = trigger ? trigger.offsetHeight / 2 + 8 : 16;
-      const left = Math.min(width-tw-8,Math.max(small ? 8 : width * .54,x-tw/2));
+      const rail = host.querySelector('.orbit-layers[data-layout=rail]');
+      const right = rail ? rail.offsetLeft-12 : width-8;
+      const left = Math.min(right-tw,Math.max(small ? 8 : width * .54,x-tw/2));
       const top = y > th+gap+6 ? y-th-gap : y+gap;
       tooltip.style.left = left + 'px';
       const clampedTop = Math.max(6,Math.min(height-th-6,top));
@@ -410,14 +433,19 @@
       tags.push(tag);
     }
 
+    // Use the same rightmost label position for drawing and layout, even
+    // while a particular longitude has no reports to label.
+    const inset = () => small ? 9 : Math.max(20,(width - 1360)/2);
+    const labelWidth = () => Math.round(small ? Math.min(131,width*.34) : Math.min(158,width*.17));
+    const rightEdge = r => Math.min(width-inset(), center+r+labelWidth()*.55);
+
     function draw(c, groups, r, cy, scroll, elapsed, rafTime, waveSpan = 1) {
       art.paint(r,cy,scroll,elapsed,c,rafTime,waveSpan);
       const max = small ? 2 : width < 1100 ? 3 : 4;
       const used = new Set();
-      const pad = small ? 9 : Math.max(20,(width - 1360)/2);
-      const tagWidth = Math.round(small ? Math.min(131,width*.34) : Math.min(158,width*.17));
-      const left = small ? pad : Math.max(width * .54,center-r-tagWidth*.55);
-      const right = Math.min(width-pad-tagWidth,center+r-tagWidth*.45);
+      const tagWidth = labelWidth();
+      const left = small ? inset() : Math.max(width * .54,center-r-tagWidth*.55);
+      const right = rightEdge(r)-tagWidth;
       const positions = small ? [[left,-.65],[right,.38]] :
         [[left,-.6],[right,-.36],[left,.53],[right,.54]];
       tags.forEach((tag,i) => {
@@ -429,9 +457,11 @@
         const near = groups.filter(g => g.x >= x-18 && g.x <= x+tagWidth+18);
         const slots = small ? [0,-8,8,-16,16,-24,24,-32,32,-40,40,-48,48,-56,56,-64,64,-72,72,-80,80] :
           [0,-20,20,-40,40,-60,60,-80,80];
+        // On narrow screens the layer picker sits below the zoom buttons.
+        const minY = x === left ? 23 : small && host.classList.contains('earth-ready') ? 126 : 83;
         const shift = [tag.shift || 0, ...slots].find(d => {
           const y = ideal+d;
-          return y >= (x === left ? 23 : 83) && y <= height-76 &&
+          return y >= minY && y <= height-76 &&
             (small || (offset < 0 ? y < cy-24 : y > cy+24)) &&
             near.every(g => Math.abs(g.y-y) > 38);
         });
@@ -508,7 +538,7 @@
       });
     }
     return {
-      draw, hide, show, leave,
+      draw, hide, show, leave, rightEdge,
       active: () => art.active(),
       motion(on) {
         animate = on;

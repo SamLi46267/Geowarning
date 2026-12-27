@@ -12,19 +12,21 @@ base = sys.argv[1].rstrip('/')
 # materials. A changed menu label alone cannot verify a surface transition.
 trace = """
 window.blends = [];
+window.clouds = [];
 for (const gl of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
     if (!gl) continue;
     const proto = gl.prototype;
-    const locations = new WeakSet();
+    const locations = new WeakMap();
     const lookup = proto.getUniformLocation;
     const upload = proto.uniform1f;
     proto.getUniformLocation = function(program, name) {
         const result = lookup.call(this,program,name);
-        if (name==='mapMix' && result) locations.add(result);
+        if (name==='mapMix' && result) locations.set(result,blends);
+        if (name==='cloudOpacity' && result) locations.set(result,clouds);
         return result;
     };
     proto.uniform1f = function(location,value) {
-        if (locations.has(location)) blends.push(value);
+        locations.get(location)?.push(value);
         return upload.call(this,location,value);
     };
 }
@@ -37,7 +39,7 @@ def open_map(browser, route, mobile=False):
     page.on('pageerror',lambda err:errors.append(str(err)))
     page.on('console',lambda m:errors.append(m.text) if 'Shader Error' in m.text else None)
     page.route('**/*',lambda r:r.continue_() if r.request.url.startswith((base+'/','blob:','data:')) else r.abort())
-    if route=='global':
+    if route in ('global','home'):
         page.add_init_script(trace)
     page.goto(base+'/#/'+route)
     decline = page.locator('#analyticsPrompt[open] [data-value=decline]')
@@ -116,9 +118,74 @@ def check_flat(page, selector):
     choose(page,'relief')
     expect(page.locator('.mt-outgoing')).to_have_count(0)
 
+def check_blend(page,kind,errors):
+    for _ in range(40):
+        values = page.evaluate('blends.slice()')
+        if values and 0 in values and values[-1]==1:
+            break
+        page.wait_for_timeout(100)
+    print(kind,len(set(values)),'mix levels',flush=True)
+    assert values and values[-1]==1 and any(0<v<1 for v in values), (kind,values,errors)
+
+
+def check_home(browser, mobile):
+    page, errors = open_map(browser, 'home', mobile)
+    slot = page.locator('.orbit-layers')
+    spin = page.locator('.orbit-toggle')
+    credit = page.locator('.orbit-cloud-credit')
+    expect(slot).to_have_attribute('data-map-type','satellite')
+    expect(slot.locator('.mt-tile')).to_have_count(11)
+    expect(credit).to_contain_text('NASA 2002',timeout=15000)
+    expect(page.locator('.orbit-reports')).to_be_visible()
+    def keys():
+        page.locator('.orbit-reports').click()
+        rows = page.locator('.hazard-choices[open] [data-event-key]')
+        expect(rows.first).to_be_attached()
+        ids = rows.evaluate_all('items=>items.map(node=>node.dataset.eventKey)')
+        page.keyboard.press('Escape')
+        return ids
+    original = keys()
+    # Loading the geometry is optional and must never blank the existing globe.
+    pattern = '**/assets/world-countries.geojson'
+    page.route(pattern, lambda r:r.abort())
+    slot.locator('.mt-toggle').click()
+    slot.locator('[data-type=borders]').click()
+    expect(slot.locator('.mt-error')).to_contain_text('unavailable')
+    expect(slot).to_have_attribute('data-map-type','satellite')
+    page.unroute(pattern)
+    for kind in ('topo','borders','satellite'):
+        if kind=='borders':
+            spin.click()
+        page.evaluate('blends.length=0')
+        choose(page,kind)
+        check_blend(page,kind,errors)
+        expect(spin).to_have_attribute('data-paused',str(kind!='topo').lower())
+        assert abs(page.evaluate('clouds.at(-1)')-(.78 if kind=='satellite' else 0))<.001
+    assert keys()==original
+    page.emulate_media(reduced_motion='reduce')
+    page.evaluate('blends.length=0')
+    for kind in ('relief elevation contours slope depth night cover density'.split() if not mobile else ['night']):
+        choose(page,kind)
+        expect(slot.locator('.mt-tile[aria-pressed=true]')).to_have_attribute('data-type',kind)
+        expect(slot.locator('.mt-quick[aria-pressed=true]')).to_have_attribute('data-layer',kind)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert not page.evaluate('blends.some(v=>v<1)')
+    saved=slot.get_attribute('data-map-type')
+    page.evaluate("location.hash='#/global'")
+    expect(page.locator('[data-world-layers]')).to_have_attribute('data-map-type','satellite',timeout=18000)
+    page.evaluate("location.hash='#/home'")
+    expect(slot).to_have_attribute('data-map-type',saved,timeout=18000)
+    assert not errors,errors
+    page.close()
+    print('PASS home globe, reports, failed layer, reduced motion and independent selection',
+          'mobile' if mobile else 'desktop',flush=True)
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROME_BIN','/usr/bin/chromium'),
                                  args=['--enable-unsafe-swiftshader'])
+    for mobile in (False,True):
+        check_home(browser,mobile)
     for route,selector,mobile in [('regional?region=europe','.rm-stage',True),
                                   ('regional?region=japan','.rm-stage',False),
                                   ('china','.china-svg',True),('map','.china-svg',False),
@@ -136,13 +203,7 @@ with sync_playwright() as pw:
             spin.click()
         page.evaluate('blends.length=0')
         choose(page,kind)
-        for _ in range(40):
-            values = page.evaluate('blends.slice()')
-            if values and 0 in values and values[-1]==1:
-                break
-            page.wait_for_timeout(100)
-        print(kind,len(set(values)),'mix levels',flush=True)
-        assert values and values[-1]==1 and any(0<v<1 for v in values), (kind,values,errors)
+        check_blend(page,kind,errors)
         expect(spin).to_have_attribute('data-rotating',auto)
     print('PASS spinning and paused GPU blends',flush=True)
     choose(page,'elevation')

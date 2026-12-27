@@ -211,6 +211,7 @@ def check_hover_motion(browser):
 def check_home(page, mobile, reference, fallback):
     if not fallback:
         expect(page.locator('.orbit-scene')).to_have_class(re.compile('earth-ready'))
+    expect(page.locator('.orbit-layers')).to_have_count(0 if fallback else 1)
     wait_map(page, 'orbit-points')
     # Reduced motion keeps the reporting surface and controls, with no sky animation.
     expect(page.locator('.main-hero')).to_have_class(re.compile('orbit-still'))

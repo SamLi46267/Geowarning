@@ -3,19 +3,31 @@
 (function (root) {
   'use strict';
   let manuallyPaused = false;
+  let boundaries;
+  async function loadBorders() {
+    if (boundaries) return boundaries;
+    const response = await fetch('assets/world-countries.geojson');
+    if (!response.ok) throw Error('Boundaries unavailable');
+    const data = await response.json();
+    if (!data?.features?.length) throw Error('Missing boundaries');
+    boundaries = data;
+    return boundaries;
+  }
 
   function create(host, lang) {
     const hero = host.closest('.main-hero');
     const intro = hero.parentElement.querySelector('.home-intro');
     const cards = hero.parentElement.querySelector('.home-monitors');
-    const copy = hero.querySelector('.main-copy');
     let openingHeight = 0, targetReveal = 0, smoothReveal = 0, revealTime = 0, targetScroll = 0, scrollTime = 0;
     const smoothstep = v => { const x = Math.max(0, Math.min(1, v)); return x * x * (3 - 2 * x); };
     function applyReveal(r) {
       const dep = smoothstep(r);
       hero.style.setProperty('--departure', dep.toFixed(4));
-      copy.style.setProperty('--departure', dep.toFixed(4));
-      intro?.style.setProperty('--arrival', (1 - smoothstep(r / .44)).toFixed(4));
+      // Carry the trailing contours through the seam while the heading rises.
+      // These properties also update after the phone globe leaves the screen.
+      hero.style.setProperty('--wave-travel', smoothstep(r/.52).toFixed(4));
+      hero.style.setProperty('--wave-opacity', (1-smoothstep((r-.03)/.57)).toFixed(4));
+      intro?.style.setProperty('--arrival', (1 - smoothstep(r / .40)).toFixed(4));
       cards?.style.setProperty('--lift', (1 - smoothstep(r / .6)).toFixed(4));
     }
     const sky = host.querySelector('#bgGlobe');
@@ -52,7 +64,7 @@
     const tilt = 23 * radians;
     const controls = globe.rotateLabels[lang] || globe.rotateLabels.en;
     let earth, ready = false, disposed = false, frame = 0, last = 0;
-    let radius, ratio, centerX, centerY, light, height;
+    let radius, ratio, centerX, centerY, light, height, sceneWidth;
     let markers = [], groups = [], holding = false, picking = false;
     let renderedLongitude = null;
     let visible = !root.IntersectionObserver;
@@ -76,6 +88,7 @@
       control.setAttribute('aria-label',root.NDCore.web(direction > 0 ? 'zoomIn' : 'zoomOut'));
       control.onclick = () => {
         targetZoom = Math.max(.8,Math.min(1.2,targetZoom + direction * .1));
+        fitLayers();
         zoomTime = performance.now();
         overlay.hide();
         schedule();
@@ -83,11 +96,67 @@
       zoomControls.append(control);
     }
     host.append(zoomControls);
+    const layers = document.createElement('div');
+    layers.className = 'mt-slot orbit-layers';
+    layers.addEventListener('click', clearHover);
+    function repaintSurface() {
+      renderedLongitude = null;
+      schedule();
+    }
+    const layerObserver = new ResizeObserver(fitLayers);
+    function fitLayers() {
+      if (!ready || disposed || !layers.isConnected || !radius) return;
+      const focused = document.activeElement?.closest('.mt-quick');
+      const gap = 12, inset = 20, w = host.clientWidth, h = host.clientHeight;
+      // On rotation WebKit can fire the viewport event before the scene resizes.
+      if (w===sceneWidth && h===height && !narrow.matches &&
+          (root.visualViewport?.scale ?? 1)<=1) {
+        // Reserve the full marker touch radius and label sweep throughout zoom.
+        // Use layout offsets so scrolling and rotating never change the fit.
+        const r = radius * Math.max(zoom,targetZoom);
+        const edge = Math.max(centerX+r+24,overlay.rightEdge(r),
+          ...[zoomControls,button,reports,attribution].map(el=>el.offsetLeft+el.offsetWidth));
+        const width = Math.min(196,Math.floor(w-edge-gap-inset));
+        if (width>=166) {
+          layers.dataset.layout='rail';
+          layers.style.setProperty('--choice-width',width+'px');
+          layers.style.setProperty('--choice-right',inset+'px');
+          // offsetTop is relative to the landing container below the header.
+          const sceneTop = host.getBoundingClientRect().top + root.scrollY;
+          const available = Math.min(h,document.documentElement.clientHeight-sceneTop);
+          const listHeight = layers.offsetHeight;
+          if (listHeight+2*gap<=available && [...layers.querySelectorAll('.mt-quick,.mt-toggle')].every(
+            tile => tile.scrollWidth<=tile.clientWidth && tile.scrollHeight<=tile.clientHeight)) {
+            layers.style.setProperty('--choice-top',Math.floor((available-listHeight)/2)+'px');
+            return;
+          }
+        }
+      }
+      delete layers.dataset.layout;
+      if (focused && layers.contains(focused)) layers.querySelector('.mt-toggle').focus({preventScroll:true});
+    }
+    function mountLayers() {
+      if (!root.NDMapTypes) return;
+      host.insertBefore(layers, zoomControls);
+      // Reuse the already decoded satellite surface. Only Borders needs
+      // country geometry, and the homepage has independent view preferences.
+      root.NDMapTypes.mount(layers,'global',lang,({type,bitmap,duration,countries,label,source}) => {
+        earth.setBasemap(type,bitmap,duration,{countries},repaintSurface);
+        if (earth.referenceMap) {
+          attribution.hidden = false;
+          attribution.textContent = label + ' · ' + source;
+        }
+      }, null, {scope:'home',satelliteImage:earth.satelliteImage,loadBorders});
+      for (const el of [zoomControls,button,reports,attribution,layers.querySelector('.mt-error')]) layerObserver.observe(el);
+      document.fonts?.ready.then(fitLayers);
+      root.visualViewport?.addEventListener('resize',fitLayers);
+    }
     function layout() {
       if (disposed || !host.clientWidth || !host.clientHeight) return;
       const w = host.clientWidth, h = host.clientHeight;
       light = document.documentElement.dataset.theme === 'light';
       height = h;
+      sceneWidth = w;
       renderedLongitude = null;
       ratio = Math.min(root.devicePixelRatio || 1, 2, Math.sqrt(2800000 / (w * h)));
       centerX = w / 2 + (narrow.matches ? 0 : Math.min(w, 1360) * .249);
@@ -125,6 +194,7 @@
       }
       ctx.restore();
       overlay.resize(w,h,centerX,centerY,radius,ratio,light,narrow.matches);
+      fitLayers();
       if (!ready) drawFallback();
       updateScroll();
       schedule();
@@ -235,7 +305,10 @@
           const dt = Math.max(0,time-zoomTime);
           zoomTime = time;
           zoom += (targetZoom-zoom)*(1-Math.exp(-dt/75));
-          if (paused() || !ready || Math.abs(targetZoom-zoom)<.001) zoom=targetZoom;
+          if (paused() || !ready || Math.abs(targetZoom-zoom)<.001) {
+            zoom=targetZoom;
+            fitLayers();
+          }
         }
         if (spin) {
           if (last) elapsed += Math.min(100, time - last);
@@ -250,9 +323,12 @@
           renderedLongitude = lon;
         }
         const dive = reduced ? 0 : scroll;
-        const dy = dive * height * .5;
+        // Move down only as far as shrinking the sphere frees space. Keep
+        // the lower limb in view after the contours move into the next section.
         const scale = zoom * (1 - .64 * dive);
-        const waveSpan = reduced ? 1 : (1 - smoothstep(smoothReveal / .84));
+        const margin = Math.max(0,height-centerY-radius*zoom-16);
+        const dy = Math.min(dive * height * .5, radius*(zoom-scale) + dive*margin);
+        const waveSpan = reduced ? 1 : 1 - .78 * smoothstep(smoothReveal / .6);
         disc.style.transform = 'translate3d(0,' + dy + 'px,0) scale(' + scale + ')';
         project(lon, scale, dy, time, waveSpan);
         dirty = false;
@@ -270,7 +346,7 @@
     }
     function clearHover() { overlay.hide(); }
     function startDrag(event) {
-      if (event.target.closest('button,.orbit-detail') || !event.isPrimary || event.button !== 0) return;
+      if (event.target.closest('button,.orbit-detail,.mt-slot') || !event.isPrimary || event.button !== 0) return;
       moved = false;
       const box = disc.getBoundingClientRect();
       if (Math.hypot(event.clientX-box.left-box.width/2,event.clientY-box.top-box.height/2) > box.width/2) return;
@@ -293,7 +369,7 @@
         schedule();
         return;
       }
-      if (event.pointerType !== 'mouse' || picking || event.target.closest('.orbit-tag,.orbit-detail')) return;
+      if (event.pointerType !== 'mouse' || picking || event.target.closest('.orbit-tag,.orbit-detail,.mt-slot')) return;
       const group = !event.target.closest('button') && symbols.hit(groups, event, points);
       if (group) overlay.show(group);
       else overlay.leave();
@@ -309,7 +385,7 @@
       });
     }
     function inspect(event) {
-      if (event.target.closest('button,.orbit-detail') || moved) return;
+      if (event.target.closest('button,.orbit-detail,.mt-slot') || moved) return;
       const group = symbols.hit(groups, event, points);
       if (!group) return;
       if (group.rows.length > 1) choose(group.rows);
@@ -341,6 +417,10 @@
     }
     function release() {
       if (!earth) return;
+      layerObserver.disconnect();
+      root.visualViewport?.removeEventListener('resize',fitLayers);
+      layers.querySelector('dialog[open]')?.close();
+      layers.remove();
       earth.renderer.domElement.removeEventListener('webglcontextlost', fallbackOnly);
       earth.renderer.domElement.remove();
       earth.dispose();
@@ -370,14 +450,16 @@
         earth.fail = fallbackOnly;
         earth.ready = () => earth.updateBorders(null, null);
         earth.redraw = () => {
-          attribution.hidden = !earth.cloudLayer;
-          attribution.textContent = globe.caption(lang, null, earth.cloudLayer);
-          renderedLongitude = null;
-          if (ready) return schedule();
+          if (!earth.referenceMap) {
+            attribution.hidden = !earth.cloudLayer;
+            attribution.textContent = globe.caption(lang, null, earth.cloudLayer);
+          }
+          if (ready) return repaintSurface();
           ready = true;
           disc.append(earth.renderer.domElement);
           fallback.hidden = true;
           host.classList.add('earth-ready');
+          mountLayers();
           layout();
           preference();
         };

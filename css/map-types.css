@@ -81,3 +81,86 @@
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
   html:not(.reduce-motion,.crisis-mode) #view .mt-tile:hover:not(:active) {transform:translateY(-2px)}
 }
+
+/* A compact surface control fits beside the homepage zoom buttons. Keep the
+   detailed legend in the picker, away from the moving report labels. */
+#view .orbit-layers {
+  position:absolute;top:16px;right:max(114px,50% - 554px);width:auto;z-index:2;
+}
+#view .orbit-layers .mt-toggle {
+  grid-template-columns:32px auto 12px;gap:8px;min-height:42px;padding:4px 10px 4px 5px;
+  background:#08222ef5;color:#f1fffe;border-radius:9px;font-size:.82rem;
+}
+[data-theme=light] #view .orbit-layers .mt-toggle {background:#fafffffa;color:#0b323d}
+#view .orbit-layers .mt-toggle:is(:hover,:focus-visible) {border-color:var(--holo)}
+#view .orbit-layers .mt-preview {height:32px;position:relative}
+#view .orbit-layers .mt-toggle .mt-thumb {transform:scale(1.86)}
+#view .orbit-layers .mt-preview::after {
+  content:"";position:absolute;inset:0;
+  background:#00121e66 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5'/%3E%3C/svg%3E") center/20px no-repeat;
+}
+#view .orbit-layers .mt-toggle :is(.mt-legend,em) {display:none}
+#view .mt-active-key .mt-legend {margin:0 0 12px;gap:4px 12px;font-size:.82rem}
+#view .mt-active-key strong {color:var(--text)}
+#view .mt-active-key .mt-scale {display:inline-flex;align-items:center;gap:5px}
+#view .orbit-layers .mt-error:not(:empty) {
+  position:absolute;right:0;width:max-content;max-width:min(240px,60vw);
+  padding:6px 9px;border-radius:6px;background:var(--card-solid);color:var(--text);
+}
+@media(min-width:761px) {
+  .orbit-scene:has(.orbit-layers) .orbit-cloud-credit {
+    top:auto;bottom:3px;right:max(24px,50% - 644px);max-width:none;
+  }
+}
+@media(max-width:1100px) {
+  #view .orbit-layers .mt-toggle {grid-template-columns:34px;width:44px;height:44px;padding:4px}
+  #view .orbit-layers .mt-preview {height:34px}
+  #view .orbit-layers .mt-info,#view .orbit-layers .mt-toggle::after {display:none}
+  #view .orbit-layers .mt-toggle[aria-busy=true] {border-color:var(--holo)}
+}
+@media(max-width:760px) {
+  #view .orbit-layers {top:56px;right:12px}
+}
+
+/* The homepage expands only into one column beside the globe. */
+#view .orbit-layers :is(.mt-shortcuts,.mt-key-label) {display:none}
+#view .orbit-layers[data-layout=rail] {
+  top:var(--choice-top);right:var(--choice-right);width:var(--choice-width);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:6px;
+  --tile-glass:rgba(7,26,43,.90);--tile-edge:#466276;--tile-ink:#e5f3fd;
+  --tile-current:#0c393e;--tile-accent:#74eddb;
+}
+[data-theme=light] #view .orbit-layers[data-layout=rail] {
+  --tile-glass:rgba(251,254,255,.94);--tile-edge:#98b3c1;--tile-ink:#173a48;
+  --tile-current:#d5f6ee;--tile-accent:#006451;
+}
+#view .orbit-layers[data-layout=rail] .mt-shortcuts {display:contents}
+#view .orbit-layers[data-layout=rail] :is(.mt-quick,.mt-toggle) {
+  display:flex;align-items:center;gap:10px;min-width:0;width:100%;height:auto;min-height:44px;
+  border:1px solid var(--tile-edge);border-radius:7px;padding:5px;text-align:start;
+  background:var(--tile-glass);color:var(--tile-ink);cursor:pointer;
+  font:550 .82rem/1.2 system-ui,sans-serif;letter-spacing:-.012em;white-space:normal;overflow-wrap:break-word;hyphens:auto;
+  transition:background-color var(--mt-pop),border-color var(--mt-pop);
+}
+#view .orbit-layers[data-layout=rail] .mt-quick[aria-pressed=true] {
+  background:var(--tile-current);color:var(--tile-accent);border-color:currentColor;
+}
+#view .orbit-layers[data-layout=rail] :is(.mt-quick,.mt-toggle):is(:hover,:focus-visible) {
+  border-color:var(--tile-accent);background:var(--tile-current);
+}
+#view .orbit-layers .mt-quick .mt-thumb {
+  position:relative;display:block;flex:0 1 50px;min-width:21px;margin:0;border-radius:3px;
+  box-shadow:inset 0 0 0 1px #c6eaff38;
+}
+#view .orbit-layers .mt-quick[aria-pressed=true] .mt-thumb::after {
+  content:"✓";position:absolute;bottom:-4px;right:-3px;width:14px;text-align:center;
+  background:#75efda;color:#032321;border-radius:50%;font:800 10px/14px system-ui;
+}
+#view .orbit-layers[data-layout=rail] .mt-toggle {justify-content:center}
+#view .orbit-layers[data-layout=rail] .mt-toggle :is(.mt-preview,.mt-info) {display:none}
+#view .orbit-layers[data-layout=rail] .mt-toggle .mt-key-label {display:inline}
+#view .orbit-layers[data-layout=rail] .mt-toggle::after {display:block;margin-inline-start:3px}
+#view .orbit-layers[data-layout=rail] .mt-error:not(:empty) {
+  position:static;grid-column:1/-1;margin:0;width:100%;max-width:100%;
+}
+#view .orbit-layers[data-layout=rail] .mt-error:empty {display:none}

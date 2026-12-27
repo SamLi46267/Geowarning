@@ -1,5 +1,5 @@
 /* Cache safety knowledge and application assets, never live warning snapshots. */
-const CACHE = 'ndw-shell-map-motion-1';
+const CACHE = 'ndw-shell-home-rail-1';
 const CORE_ASSETS = [
   './js/map-types.js', './css/map-types.css',
   './css/briefing.css', './js/reports.js', './js/briefing.js', './js/report-view.js',

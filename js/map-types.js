@@ -14,9 +14,11 @@
     cover:['土地覆盖','Land cover','Cobertura del suelo','Occupation du sol','Copertura del suolo','土地被覆'],
     density:['人口密度','Population density','Densidad de población','Densité de population','Densità di popolazione','人口密度'],
     borders:['边界','Borders','Fronteras','Frontières','Confini','境界'],
+    legend:['图例','Map key','Leyenda','Légende','Legenda','凡例'],
     close:['关闭','Close','Cerrar','Fermer','Chiudi','閉じる'],
     static:['静态参考图层，预警独立更新。','Static reference layers. Alerts update separately.','Capas estáticas. Los avisos se actualizan por separado.','Fonds statiques. Les alertes sont actualisées séparément.','Mappe statiche. Gli avvisi si aggiornano separatamente.','背景は静的な参考図です。警報は別途更新されます。'],
     failed:['图层不可用，已显示边界。','Layer unavailable. Showing borders.','Capa no disponible. Se muestran las fronteras.','Couche indisponible. Frontières affichées.','Livello non disponibile. Mostro i confini.','レイヤーを取得できないため境界を表示中。'],
+    unchanged:['图层不可用，已保留当前视图。','Layer unavailable. Current view retained.','Capa no disponible. Se mantiene la vista actual.','Couche indisponible. Vue actuelle conservée.','Livello non disponibile. Vista attuale mantenuta.','このレイヤーは表示できません。現在の表示を維持します。'],
     approximate:['近似值','Approximate','Aproximado','Approximatif','Indicativo','概算'],
     coverKey:['绿色为森林，红色为城区','Green forest · Red urban','Verde bosque · Rojo urbano','Vert forêt · Rouge urbain','Verde bosco · Rosso urbano','緑は森林・赤は市街地'],
     densityKey:['深红色表示人口密集','Deep red · Higher density','Rojo intenso · Mayor densidad','Rouge foncé · Densité élevée','Rosso scuro · Alta densità','濃い赤ほど高密度']
@@ -74,7 +76,7 @@
     fade.oncancel = fade.onfinish = cleanup;
   }
 
-  function mount(host,region,lang,apply,rasters) {
+  function mount(host,region,lang,apply,rasters,{scope=region,satelliteImage,loadBorders}={}) {
     if (!host) return;
     const ix = ['zh','en','es','fr','it','ja'].indexOf(lang);
     const t = key => names[key][ix] || names[key][1];
@@ -90,6 +92,9 @@
       satellite:'NASA Blue Marble', night:'NASA VIIRS · 2016',cover:'MODIS IGBP · 2024',density:'CIESIN GPWv4 · 2020',
       borders:region==='us'?'US Atlas':region==='china'?'DataV':'Natural Earth'
     };
+    // Inline shortcuts and the full legend dialog share one selection and
+    // loading sequence. Only the homepage can opt into the expanded layout.
+    const shortcuts = scope==='home' ? add(host,'div','mt-shortcuts') : null;
     const button = add(host,'button','mt-toggle');
     button.setAttribute('aria-haspopup','dialog');
     const preview = add(button,'span','mt-preview');
@@ -99,6 +104,24 @@
     const sample = (thumb,i) => {
       thumb.style.backgroundPosition=regions.indexOf(region)*25+'% '+i*100/9+'%';
     };
+
+    const quickOptions = [];
+    if (shortcuts) {
+      host.setAttribute('role','group');
+      host.setAttribute('aria-label',t('title'));
+      add(button,'span','mt-key-label',t('legend'));
+      types.forEach((id,i)=>{
+        const tile=add(shortcuts,'button','mt-quick');
+        tile.dataset.layer=id;
+        const thumb=add(tile,'span','mt-thumb');
+        thumb.setAttribute('aria-hidden','true');
+        if (id==='borders') thumb.classList.add('mt-outline');
+        else sample(thumb,i);
+        add(tile,'span','mt-name',t(id));
+        tile.onclick=()=>choose(id);
+        quickOptions.push(tile);
+      });
+    }
 
     // Stack the localized captions in one grid cell. Even a two-line legend
     // reserves its height before the first choice, so the map never shifts.
@@ -125,6 +148,15 @@
     const failure=add(host,'small','mt-error');
     failure.setAttribute('role','status');
     function captionFor(type,failed) {
+      if (satelliteImage) {
+        button.title = t('title')+' · '+t(type);
+        button.setAttribute('aria-label',button.title+' · '+t('legend'));
+        const details=captions.find(item=>item.id===type).key.cloneNode(true);
+        const name=document.createElement('strong');
+        name.textContent=t(type);
+        details.prepend(name);
+        legend.replaceChildren(details);
+      }
       for (const {id,caption,thumb,key} of captions) {
         caption.setAttribute('aria-hidden',String(id!==type));
         thumb.classList.toggle('mt-current',id===type);
@@ -140,6 +172,7 @@
     const close=add(top,'button','mt-close','×');
     close.setAttribute('aria-label',t('close'));
     close.onclick=()=>dialog.close();
+    const legend=satelliteImage && add(dialog,'div','mt-active-key');
     const grid=add(dialog,'div','mt-grid');
     add(dialog,'p','mt-foot',t('static'));
     const options=types.map((id,i)=>{
@@ -165,38 +198,58 @@
     function choose(type) {
       // A feed refresh can remount the map before the requested image decodes.
       // Keep the request across remounts. Only the current host may commit a fallback.
-      choices.set(region,type);
+      choices.set(scope,type);
       const token=++sequence;
       const path=url(region,type);
       button.setAttribute('aria-busy','true');
-      function show(id,bitmap,failed=false) {
-        if (!host.isConnected || sequence!==token) return;
-        if (failed) choices.set(region,id);
+      if (shortcuts) shortcuts.setAttribute('aria-busy','true');
+      const current=()=>host.isConnected && sequence===token;
+      function show(id,bitmap,failed=false,countries) {
+        if (!current()) return;
+        if (failed) choices.set(scope,id);
         const from=host.dataset.mapType;
         const animate=from && from!==id && !failed && motionAllowed();
-        const change=()=>apply({type:id,path:url(region,id),bitmap,source:credits[id] || 'SRTM15+ · GMT',
+        const change=()=>apply({type:id,path:url(region,id),bitmap,countries,label:t(id),source:credits[id] || 'SRTM15+ · GMT',
           duration:animate?duration:0});
         if (animate && rasters) swapRasters(rasters(),change,from,id);
         else change();
         captionFor(id,failed);
         button.setAttribute('aria-busy','false');
+        if (shortcuts) shortcuts.setAttribute('aria-busy','false');
         host.dataset.mapType=id;
+        for (const tile of quickOptions) tile.setAttribute('aria-pressed',String(tile.dataset.layer===id));
         for (const tile of options) tile.setAttribute('aria-pressed',String(tile.dataset.type===id));
+      }
+      function unavailable() {
+        if (!current()) return;
+        if (!satelliteImage) return show('borders',null,true);
+        // A homepage globe has no preloaded boundaries. Keep a working
+        // layer on screen even when both imagery and borders are offline.
+        choices.set(scope,host.dataset.mapType);
+        button.setAttribute('aria-busy','false');
+        if (shortcuts) shortcuts.setAttribute('aria-busy','false');
+        failure.textContent=t('unchanged');
+      }
+      if (satelliteImage && type==='satellite') return show(type,satelliteImage);
+      if (!path && loadBorders) {
+        loadBorders().then(data=>show(type,null,false,data),unavailable);
+        return;
       }
       if (!path) return show('borders',null);
       const image=new Image();
       image.onload=async ()=>{
         if (image.decode) {
           try { await image.decode(); }
-          catch { if (!image.naturalWidth) return show('borders',null,true); }
+          catch { if (!image.naturalWidth) return unavailable(); }
         }
         show(type,image);
       };
-      image.onerror=()=>show('borders',null,true);
+      image.onerror=unavailable;
       image.src=path;
     }
-    const initial=choices.get(region) || (['us','china'].includes(region)?'borders':'satellite');
-    captionFor(initial,false);
+    const initial=choices.get(scope) || (['us','china'].includes(region)?'borders':'satellite');
+    if (satelliteImage && initial!=='satellite') choose('satellite');
+    captionFor(host.dataset.mapType || initial,false);
     choose(initial);
   }
   root.NDMapTypes={mount,motionAllowed};

@@ -405,7 +405,11 @@
     // Snapshot only the three registered surface textures (body and polar caps).
     // A new choice mid-fade starts at the current mix, even on a spinning globe.
     const surfaces = [material,...caps.map(cap=>cap.mesh.material)];
-    let fromStyle = 0, toStyle = 0;
+    let fromStyle = 0, toStyle = 0, blendFrame = 0;
+    function updateClouds() {
+      sky.cloudOpacity.value = material.userData.clouds.value ?
+        (hero ? .78 : .22) * (1 - sky.referenceMap.value) : 0;
+    }
     function keepSurface(layer) {
       const previous = layer.userData.previous;
       const source = layer.map.image;
@@ -425,7 +429,7 @@
     function blend(progress) {
       sky.mapMix.value = progress;
       sky.referenceMap.value = fromStyle + progress * (toStyle - fromStyle);
-      sky.cloudOpacity.value = material.userData.clouds.value ? .22 * (1 - sky.referenceMap.value) : 0;
+      updateClouds();
       if (progress===1) {
         for (const layer of surfaces) {
           layer.userData.previous.value?.dispose();
@@ -437,16 +441,43 @@
     image.onerror = () => earth.fail?.();
     const earth = {
       renderer, globe, scene, camera, updateBorders, size, render, elapsed: 0,
-      blend,
-      setBasemap(type,bitmap,animate) {
+      satelliteImage: image,
+      finishBlend() {
+        if (!blendFrame) return;
+        cancelAnimationFrame(blendFrame);
+        blendFrame = 0;
+        blend(1);
+      },
+      // Blend only the registered textures. Each viewer owns its own camera,
+      // refresh loop and alert overlay, even when the globe is paused.
+      setBasemap(type,bitmap,duration,{countries,selectedCountry,plates},redraw) {
+        if (!duration && bitmap && earth.basemap?.src === bitmap.src) return;
+        if (!earth.basemap && type === 'satellite' && material.map) return;
+        cancelAnimationFrame(blendFrame);
+        blendFrame = 0;
+        const animate = duration > 0 && material.map && root.NDMapTypes.motionAllowed();
         if (animate) surfaces.forEach(keepSurface);
         earth.basemap = bitmap || 'borders';
         fromStyle = sky.referenceMap.value;
         toStyle = type === 'satellite' ? 0 : 1;
         blend(animate ? 0 : 1);
+        updateBorders(countries,selectedCountry,true,plates || null);
+        if (!animate) return;
+        let previous, elapsed = 0;
+        function advance(time) {
+          // A slow first texture upload must not consume the entire fade.
+          const delta = time - (previous ?? time);
+          previous = time;
+          elapsed += Math.min(delta, 80);
+          const t = !root.NDMapTypes.motionAllowed() || delta>1000 ? 1 : Math.min(1,elapsed/duration);
+          blend(t*t*(3-2*t));
+          redraw();
+          blendFrame = t<1 ? requestAnimationFrame(advance) : 0;
+        }
+        blendFrame = requestAnimationFrame(advance);
       },
       get referenceMap() { return Boolean(toStyle); },
-      get cloudLayer() { return sky.cloudOpacity.value > 0; },
+      get cloudLayer() { return !toStyle && Boolean(material.userData.clouds.value); },
       sky: document.createElement('canvas'),
       countryAt(x, y) {
         const z2 = 1 - x * x - y * y;
@@ -459,6 +490,7 @@
         }
       },
       dispose() {
+        earth.finishBlend();
         image.onload = image.onerror = null;
         if (clouds) clouds.onload = null;
         material.userData.clouds.value?.dispose();
@@ -486,7 +518,7 @@
         texture.wrapS = THREE.RepeatWrapping;
         texture.needsUpdate = true;
         material.userData.clouds.value = texture;
-        sky.cloudOpacity.value = hero ? .78 : .22 * (1 - sky.referenceMap.value);
+        updateClouds();
         if (material.map) earth.redraw?.();
       };
       clouds.src = 'assets/earth-clouds.webp';
@@ -523,7 +555,6 @@
     const sky = earth.sky;
     sky.setAttribute('aria-hidden', 'true');
     const note = host.closest('.global-page')?.querySelector('[data-earth-note]');
-    let blendFrame = 0;
     let solarDay = options.day;
     const lightingTime = () => solarDay ? Date.parse(solarDay + 'T12:00:00Z') : Date.now();
     let captionKey;
@@ -867,36 +898,14 @@
       zoomBy, reset, setMarkers, setSamples, pause,
       setBasemap(type,bitmap,duration) {
         if (destroyed || failed) return;
-        // The default artwork is already loaded by createEarth. Reused
-        // contexts also retain the active image across filter updates.
-        if (!duration && bitmap && earth.basemap?.src === bitmap.src) return;
-        if (!earth.basemap && type === 'satellite' && globe.material.map) return;
-        cancelAnimationFrame(blendFrame);
-        blendFrame = 0;
-        const animate = duration > 0 && !reduced() && Boolean(globe.material.map);
-        earth.setBasemap(type,bitmap,animate);
-        earth.updateBorders(options.countries,options.selectedCountry,true,options.plates || null);
-        if (!animate) return;
-        let previous, elapsed = 0;
-        function advance(time) {
-          // A slow first texture upload must not consume the entire fade.
-          const delta = time - (previous ?? time);
-          previous = time;
-          elapsed += Math.min(delta, 80);
-          const t = reduced() || document.hidden || delta>1000 ? 1 : Math.min(1,elapsed/duration);
-          earth.blend(t*t*(3-2*t));
-          // Rotation already draws the globe. With motion paused, update just
-          // the surface, without repainting markers or moving the camera.
+        earth.setBasemap(type,bitmap,duration,options,() => {
           if (!spinning && !frame) earth.render(lightingTime(),earth.elapsed);
-          blendFrame = t<1 ? requestAnimationFrame(advance) : 0;
-        }
-        blendFrame = requestAnimationFrame(advance);
+        });
       },
       destroy() {
         if (destroyed) return;
         destroyed = true;
-        cancelAnimationFrame(blendFrame);
-        if (blendFrame) earth.blend(1);
+        earth.finishBlend();
         cancelFlight();
         clearInterval(lightTimer);
         preferences.disconnect();
