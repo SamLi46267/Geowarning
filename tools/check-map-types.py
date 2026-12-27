@@ -60,6 +60,20 @@ with sync_playwright() as pw:
                 expect(page.locator('.hazard-globe canvas').first).to_be_visible()
                 for kind in layers if width>500 else ('night','satellite'):
                     switch(page,kind)
+            if route=='china':
+                # Refresh the dashboard with the dialog open, then again in the
+                # same task as a choice, before the image load event can fire.
+                slot.locator('.mt-toggle').click()
+                slot.locator('[data-type=night]').focus()
+                page.evaluate("window.dispatchEvent(new Event('offline'))")
+                expect(slot.locator('dialog')).to_be_visible()
+                expect(slot.locator('[data-type=night]')).to_be_focused()
+                slot.locator('[data-type=night]').evaluate("""el=>{
+                    el.click();
+                    window.dispatchEvent(new Event('offline'));
+                }""")
+                expect(slot).to_have_attribute('data-map-type','night')
+                expect(page.locator(selector)).to_have_attribute('href','assets/layers/china-night.webp')
             if route=='bulletins':
                 # A decoded image can be reused without a request. Start a fresh document.
                 page.goto('about:blank')

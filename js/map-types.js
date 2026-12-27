@@ -86,12 +86,15 @@
     });
     let sequence=0;
     function choose(type) {
+      // A feed refresh can remount the map before the requested image decodes.
+      // Keep the request across remounts. Only the current host may commit a fallback.
+      choices.set(region,type);
       const token=++sequence;
       const path=url(region,type);
       button.setAttribute('aria-busy','true');
       function show(id,bitmap,failed=false) {
         if (!host.isConnected || sequence!==token) return;
-        choices.set(region,id);
+        if (failed) choices.set(region,id);
         value.textContent=t(id);
         button.setAttribute('aria-busy','false');
         host.dataset.mapType=id;

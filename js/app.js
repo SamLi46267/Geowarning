@@ -1921,6 +1921,8 @@
     var refreshParent = focusedRefresh?.closest('.hero, .national-panel, .local-panel');
     updateChinaMapSheet.dispose?.();
     var previousSheet = viewEl.querySelector('.national-panel .map-alert-sheet');
+    var layerPickerOpen = viewEl.querySelector('[data-china-layers] dialog[open]');
+    var focusedLayer = layerPickerOpen && document.activeElement.dataset.type;
     var focusedMapRow = previousSheet?.contains(document.activeElement) && document.activeElement.dataset.mapRow;
     var focusedMarker = document.activeElement.closest('#chinaMapWrap .ch-city')?.dataset.city;
     var sheetWasFocused = document.activeElement === previousSheet?.querySelector('summary');
@@ -1946,6 +1948,10 @@
       });
       updateChinaMapStatus();
       mountChinaLayers(wrap);
+      if (layerPickerOpen) {
+        viewEl.querySelector('[data-china-layers] .mt-toggle')?.click();
+        if (focusedLayer) viewEl.querySelector('[data-china-layers] [data-type="' + CSS.escape(focusedLayer) + '"]')?.focus();
+      }
       hydrateNationalStatus();   /* 立即显示上次扫描结果 */
       sweepNationalStatus();
       mountChinaMapSheet(wrap, wrap);
