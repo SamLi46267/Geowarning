@@ -58,6 +58,7 @@ with sync_playwright() as pw:
         expect(page.locator('.rm-stage svg')).not_to_have_attribute('viewBox','0 0 1000 800')
         page.locator('.mt-toggle').click()
         page.locator('.mt-tile[data-type=borders]').click()
+        expect(page.locator('.rm-stage .mt-outgoing')).to_have_count(0)
         expect(page.locator('.rm-stage image')).to_be_hidden()
         page.locator('.reg-filter button').click()
         expect(page.locator('.rm-stage svg')).to_have_attribute('viewBox','0 0 1000 800')

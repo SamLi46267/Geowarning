@@ -18,7 +18,7 @@
 
   let globe, disposeMonitor, disposePlayback;
   let projection = '3d';
-  let flatBase = 'satellite';
+  let worldBase = {type:'satellite',path:'assets/world-satellite.webp'};
   let globeView = { lat: 15, lon: 115, zoom: 1 };
   let playbackDate = null;
   let frame = null;
@@ -355,7 +355,10 @@
         return false;
       }
       window.NDMapTypes.mount(state.el.querySelector('[data-world-layers]'),'global',lang(),
-        (type,path,bitmap)=>globe?.setBasemap(type,bitmap));
+        ({type,path,bitmap,duration})=>{
+          worldBase = {type,path};
+          globe?.setBasemap(type,bitmap,duration);
+        });
       return true;
     }
     if (threeUnavailable) { fallback(); return false; }
@@ -830,8 +833,11 @@
 
   function mapSvg(quakes) {
     var parts = [];
+    // Playback also replaces this SVG. Start with the selected layer instead
+    // of flashing a satellite image between frames or on projection changes.
+    const base = worldBase.path ? 'href="' + esc(worldBase.path) + '"' : 'style="display:none"';
     parts.push('<g id="gmapViewport" transform="translate(' + state.panX + ' ' + state.panY + ') scale(' + state.zoom + ')">');
-    parts.push('<image id="gmapBase" href="assets/world-satellite.webp" x="0" y="0" width="' + W + '" height="' + H + '" preserveAspectRatio="none"></image>');
+    parts.push('<image id="gmapBase" ' + base + ' x="0" y="0" width="' + W + '" height="' + H + '" preserveAspectRatio="none"></image>');
     parts.push('<image id="gmapHi" href="" x="0" y="0" width="' + W + '" height="' + H + '" preserveAspectRatio="none" style="display:none"></image>');
     parts.push('<image id="gmapWms" href="" x="0" y="0" width="0" height="0" preserveAspectRatio="none" style="display:none"></image>');
     parts.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="transparent"></rect>');
@@ -903,7 +909,7 @@
     parts.push('</g>');
     flatRows = symbols.prepare(globeMarkers(quakes, currentGdacs()).filter(row => row.kind !== 'place'));
     parts.push('</g>');
-    return '<svg class="gmap" data-map-custom-gestures viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(web('globalTitle')) + '">' + parts.join('') + '</svg>';
+    return '<svg class="gmap' + (worldBase.path ? '' : ' mt-plain') + '" data-map-custom-gestures viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(web('globalTitle')) + '">' + parts.join('') + '</svg>';
   }
 
   // The actual SVG matrix includes letterboxing, pan, fullscreen and zoom.
@@ -972,7 +978,7 @@
     }
     var hi = state.el.querySelector('#gmapHi');
     if (hi) {
-      if (flatBase === 'satellite' && state.zoom >= 2) {
+      if (worldBase.type === 'satellite' && state.zoom >= 2) {
         if (!hi.getAttribute('href')) { hi.setAttribute('href', 'assets/world-satellite-hi.webp'); }
         hi.style.display = '';
       } else {
@@ -1051,7 +1057,7 @@
     if (!state.el) { return; }
     var img = state.el.querySelector('#gmapWms');
     if (!img) { return; }
-    if (flatBase !== 'satellite' || state.zoom < 8) {
+    if (worldBase.type !== 'satellite' || state.zoom < 8) {
       clearTimeout(wms.timer);
       img.style.display = 'none';
       wms.key = '';
@@ -1617,14 +1623,14 @@
     const host = el.querySelector('.hazard-globe');
     if (host && !mountEarth(host, quakes, currentGdacs())) return;
     if (!host) {
-      const base = el.querySelector('#gmapBase');
-      window.NDMapTypes.mount(el.querySelector('[data-world-layers]'),'global',lang(),(type,path)=>{
-        flatBase = type;
+      window.NDMapTypes.mount(el.querySelector('[data-world-layers]'),'global',lang(),({type,path})=>{
+        worldBase = {type,path};
+        const base = el.querySelector('#gmapBase');
         if (path) base.setAttribute('href',path);
         base.style.display = path ? '' : 'none';
         base.closest('svg').classList.toggle('mt-plain',!path);
         applyView();
-      });
+      },()=>[...el.querySelectorAll('#gmapBase,#gmapHi,#gmapWms')]);
     }
     if (!host && window.ResizeObserver) {
       flatResize = new ResizeObserver(() => { if (projection === '2d') applyView(); });
@@ -1735,11 +1741,21 @@
         return;
       }
       if (k === 'projection') {
+        if (v === projection) return;
         projection = v;
         unavailable3D = false;
         stopMapAnimation();
         paint();
         if (state.selected) centerSelected();
+        const panel = state.el;
+        panel.querySelector('[data-g="projection"][aria-pressed=true]')?.focus({preventScroll:true});
+        if (window.NDMapTypes.motionAllowed()) {
+          // The two projections have different coordinates. Reveal only the
+          // incoming geography so no report appears on both surfaces.
+          for (const layer of panel.querySelectorAll('.gmap, .hazard-globe canvas:not(.hazard-points)')) {
+            layer.animate?.({opacity:[.24,1]}, {duration:340,easing:'ease-out'});
+          }
+        }
         return;
       }
       if (k === 'saved-place') {

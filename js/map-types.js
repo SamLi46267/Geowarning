@@ -33,7 +33,48 @@
     if (type==='borders') return '';
     return 'assets/'+(type==='satellite' && satellite[region] || 'layers/'+region+'-'+type+'.webp');
   }
-  function mount(host,region,lang,apply) {
+  const duration = 440;
+  const motionAllowed = () => !document.hidden &&
+    !document.documentElement.matches('.reduce-motion,.crisis-mode') &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Keep the outgoing pixels in map coordinates, below every label and hit target.
+  // This also keeps an in-progress fade registered while the user pans or zooms.
+  function swapRasters(images,change,from,to) {
+    const [base] = images;
+    if (!base?.animate) return change();
+    const options = {duration,easing:'cubic-bezier(.333,0,.667,1)'};
+    const svg = base.ownerSVGElement;
+    const old = document.createElementNS(svg.namespaceURI,'g');
+    old.setAttribute('aria-hidden','true');
+    old.setAttribute('pointer-events','none');
+    old.classList.add('mt-outgoing');
+    if (from!=='borders') {
+      for (const image of images) {
+        if (image.style.display==='none' || !image.getAttribute('href')) continue;
+        const copy = image.cloneNode(false);
+        copy.removeAttribute('id');
+        copy.removeAttribute('class');
+        // Preserve the current blend on a rapid second selection.
+        copy.style.opacity = getComputedStyle(image).opacity;
+        old.append(copy);
+      }
+    }
+    // Keep higher-detail satellite tiles with their base until the handoff.
+    images.at(-1).after(old);
+    change();
+    const incoming = from==='borders' || (to==='depth' && base.classList.contains('ch-nasa'));
+    if (incoming) base.before(old); // China depth expands beyond the coastline clip.
+    if (incoming) {
+      for (const tile of images.slice(1)) tile.animate({opacity:[0,1]},options);
+    }
+    const target = incoming ? base : old;
+    const fade = target.animate({opacity:incoming?[0,1]:[1,0]},options);
+    const cleanup = () => old.remove();
+    fade.oncancel = fade.onfinish = cleanup;
+  }
+
+  function mount(host,region,lang,apply,rasters) {
     if (!host) return;
     const ix = ['zh','en','es','fr','it','ja'].indexOf(lang);
     const t = key => names[key][ix] || names[key][1];
@@ -47,15 +88,51 @@
     };
     const credits = {
       satellite:'NASA Blue Marble', night:'NASA VIIRS · 2016',cover:'MODIS IGBP · 2024',density:'CIESIN GPWv4 · 2020',
-      borders:region==='us'?'US Atlas':region==='china'?t('borders'):'Natural Earth'
+      borders:region==='us'?'US Atlas':region==='china'?'DataV':'Natural Earth'
     };
     const button = add(host,'button','mt-toggle');
     button.setAttribute('aria-haspopup','dialog');
-    button.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5Z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg>';
-    add(button,'b','',t('title'));
-    const value=add(button,'em','');
-    const key=add(host,'small','mt-key');
-    key.setAttribute('role','status');
+    const preview = add(button,'span','mt-preview');
+    preview.setAttribute('aria-hidden','true');
+    const panel = add(button,'span','mt-info');
+    panel.setAttribute('aria-live','polite');
+    const sample = (thumb,i) => {
+      thumb.style.backgroundPosition=regions.indexOf(region)*25+'% '+i*100/9+'%';
+    };
+
+    // Stack the localized captions in one grid cell. Even a two-line legend
+    // reserves its height before the first choice, so the map never shifts.
+    const captions=types.map((id,i)=>{
+      const thumb = add(preview,'span','mt-thumb');
+      if (id==='borders') thumb.classList.add('mt-outline');
+      else sample(thumb,i);
+      const caption = add(panel,'span','mt-caption');
+      const title = add(caption,'span','mt-title');
+      add(title,'b','',t('title'));
+      add(title,'em','',t(id));
+      const key = add(caption,'small','mt-legend');
+      if (ranges[id]) {
+        const scale=add(key,'span','mt-scale');
+        add(scale,'b','',ranges[id][0]);
+        add(scale,'i','mt-ramp');
+        add(scale,'b','',ranges[id][1]);
+      }
+      const label = id==='contours'?'500 m · '+t('approximate'):id==='slope'?t('approximate'):
+        id==='density'?t('densityKey'):id==='cover'?t('coverKey'):'';
+      add(key,'span','',[label, credits[id] || 'SRTM15+ · GMT'].filter(Boolean).join(' · '));
+      return {id,caption,thumb,key};
+    });
+    const failure=add(host,'small','mt-error');
+    failure.setAttribute('role','status');
+    function captionFor(type,failed) {
+      for (const {id,caption,thumb,key} of captions) {
+        caption.setAttribute('aria-hidden',String(id!==type));
+        thumb.classList.toggle('mt-current',id===type);
+        key.classList.toggle('mt-key',id===type && !failed);
+      }
+      failure.classList.toggle('mt-key',failed);
+      failure.textContent=failed?t('failed'):'';
+    }
     const dialog=add(host,'dialog','mt-dialog');
     dialog.setAttribute('aria-label',t('title'));
     const top=add(dialog,'div','mt-top');
@@ -69,7 +146,7 @@
       const tile=add(grid,'button','mt-tile');
       tile.dataset.type=id;
       const thumb=add(tile,'div','mt-thumb');
-      thumb.style.backgroundPosition=regions.indexOf(region)*25+'% '+i*100/9+'%';
+      sample(thumb,i);
       add(tile,'b','',t(id));
       add(tile,'small','',id==='contours'?'500 m':credits[id] || 'SRTM15+');
       tile.onclick=()=>{dialog.close();choose(id);};
@@ -95,31 +172,32 @@
       function show(id,bitmap,failed=false) {
         if (!host.isConnected || sequence!==token) return;
         if (failed) choices.set(region,id);
-        value.textContent=t(id);
+        const from=host.dataset.mapType;
+        const animate=from && from!==id && !failed && motionAllowed();
+        const change=()=>apply({type:id,path:url(region,id),bitmap,source:credits[id] || 'SRTM15+ · GMT',
+          duration:animate?duration:0});
+        if (animate && rasters) swapRasters(rasters(),change,from,id);
+        else change();
+        captionFor(id,failed);
         button.setAttribute('aria-busy','false');
         host.dataset.mapType=id;
         for (const tile of options) tile.setAttribute('aria-pressed',String(tile.dataset.type===id));
-        key.replaceChildren();
-        if (failed) key.textContent=t('failed');
-        else if (id!=='borders') {
-          if (ranges[id]) {
-            add(key,'b','',ranges[id][0]);
-            add(key,'i','mt-ramp');
-            add(key,'b','',ranges[id][1]);
-          }
-          const label = id==='contours'?'500 m · '+t('approximate'):id==='slope'?t('approximate'):
-            id==='density'?t('densityKey'):id==='cover'?t('coverKey'):'';
-          add(key,'span','',[label, credits[id] || 'SRTM15+ · GMT'].filter(Boolean).join(' · '));
-        }
-        apply(id,url(region,id),bitmap,credits[id] || 'SRTM15+ · GMT');
       }
       if (!path) return show('borders',null);
       const image=new Image();
-      image.onload=()=>show(type,image);
+      image.onload=async ()=>{
+        if (image.decode) {
+          try { await image.decode(); }
+          catch { if (!image.naturalWidth) return show('borders',null,true); }
+        }
+        show(type,image);
+      };
       image.onerror=()=>show('borders',null,true);
       image.src=path;
     }
-    choose(choices.get(region) || (['us','china'].includes(region)?'borders':'satellite'));
+    const initial=choices.get(region) || (['us','china'].includes(region)?'borders':'satellite');
+    captionFor(initial,false);
+    choose(initial);
   }
-  root.NDMapTypes={mount};
+  root.NDMapTypes={mount,motionAllowed};
 })(window);

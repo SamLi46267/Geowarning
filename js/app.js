@@ -438,12 +438,12 @@
   function mountChinaLayers(container) {
     var svg = container.querySelector('.china-svg');
     var image = svg.querySelector('.ch-nasa');
-    window.NDMapTypes.mount(viewEl.querySelector('[data-china-layers]'), 'china', lang(), function (type, path) {
+    window.NDMapTypes.mount(viewEl.querySelector('[data-china-layers]'), 'china', lang(), function ({type, path}) {
       if (path) image.setAttribute('href', path);
       if (type === 'depth') image.removeAttribute('clip-path');
       else image.setAttribute('clip-path', 'url(#chinaClip)');
       setChinaBase(type === 'borders' ? 'holo' : 'nasa');
-    });
+    }, () => [image]);
   }
 
   var homeState = {

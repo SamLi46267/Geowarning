@@ -575,11 +575,11 @@
             raster.setAttribute(attr,value);
           }
           svg.prepend(raster);
-          root.NDMapTypes.mount(section.querySelector('[data-us-layers]'),'us',lang,(type,path)=>{
+          root.NDMapTypes.mount(section.querySelector('[data-us-layers]'),'us',lang,({path})=>{
             svg.classList.toggle('mt-raster',Boolean(path));
             if (path) raster.setAttribute('href',path);
             else raster.removeAttribute('href');
-          });
+          },()=>[raster]);
           if (feed) updateRows();
           else updateMap(null);
         }).catch(() => {

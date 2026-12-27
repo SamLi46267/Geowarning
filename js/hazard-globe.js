@@ -103,22 +103,30 @@
   function surfaceMaterial(THREE, hero, sky, cap = false) {
     const material = new THREE.MeshBasicMaterial({ color: 0x153550 });
     const clouds = material.userData.clouds = { value: null };
+    const previous = material.userData.previous = { value: null };
     material.onBeforeCompile = shader => {
       Object.assign(shader.uniforms, sky);
       shader.uniforms.cloudMap = clouds;
+      shader.uniforms.previousMap = previous;
       shader.uniforms.polar = { value: cap };
       shader.uniforms.artwork = { value: hero ? 1 : 0 };
       shader.vertexShader = 'varying vec3 sphereNormal;\n' + shader.vertexShader.replace(
         '#include <begin_vertex>', '#include <begin_vertex>\n sphereNormal = normalMatrix * normal;');
       shader.fragmentShader = `
         varying vec3 sphereNormal;
-        uniform float artwork, cloudOpacity, referenceMap;
+        uniform float artwork, cloudOpacity, referenceMap, mapMix;
         uniform bool polar;
         uniform vec3 sunDirection, cloudOffset;
-        uniform sampler2D cloudMap;
+        uniform sampler2D cloudMap, previousMap;
       ` +
         shader.fragmentShader.replace('#include <map_fragment>', `
           #include <map_fragment>
+          #ifdef USE_MAP
+          if (mapMix < 1.0) {
+            vec3 prior = mapTexelToLinear(texture2D(previousMap, vUv)).rgb;
+            diffuseColor.rgb = mix(prior, diffuseColor.rgb, mapMix);
+          }
+          #endif
           vec3 n = normalize(sphereNormal);
           float sun = dot(n, sunDirection);
           float day = smoothstep(-0.18, 0.20, sun);
@@ -254,7 +262,8 @@
       sunDirection: { value: new THREE.Vector3(1, 0, 0) },
       cloudOffset: { value: new THREE.Vector3(0, 1, 0) },
       cloudOpacity: { value: 0 },
-      referenceMap: { value: 0 }
+      referenceMap: { value: 0 },
+      mapMix: { value: 1 }
     };
     const caps = [polarCap(THREE, true, edge, hero, sky), polarCap(THREE, false, edge, hero, sky)];
     const material = surfaceMaterial(THREE, hero, sky);
@@ -393,16 +402,50 @@
       }
       earth.redraw?.();
     }
+    // Snapshot only the three registered surface textures (body and polar caps).
+    // A new choice mid-fade starts at the current mix, even on a spinning globe.
+    const surfaces = [material,...caps.map(cap=>cap.mesh.material)];
+    let fromStyle = 0, toStyle = 0;
+    function keepSurface(layer) {
+      const previous = layer.userData.previous;
+      const source = layer.map.image;
+      if (!previous.value) {
+        const copy = document.createElement('canvas');
+        copy.width = source.width;
+        copy.height = source.height;
+        previous.value = new THREE.CanvasTexture(copy);
+        previous.value.wrapS = layer.map.wrapS;
+        previous.value.anisotropy = layer.map.anisotropy;
+      }
+      const ctx = previous.value.image.getContext('2d');
+      ctx.globalAlpha = sky.mapMix.value;
+      ctx.drawImage(source,0,0);
+      previous.value.needsUpdate = true;
+    }
+    function blend(progress) {
+      sky.mapMix.value = progress;
+      sky.referenceMap.value = fromStyle + progress * (toStyle - fromStyle);
+      sky.cloudOpacity.value = material.userData.clouds.value ? .22 * (1 - sky.referenceMap.value) : 0;
+      if (progress===1) {
+        for (const layer of surfaces) {
+          layer.userData.previous.value?.dispose();
+          layer.userData.previous.value = null;
+        }
+      }
+    }
     image.onload = () => earth.ready?.();
     image.onerror = () => earth.fail?.();
     const earth = {
       renderer, globe, scene, camera, updateBorders, size, render, elapsed: 0,
-      setBasemap(type,bitmap) {
+      blend,
+      setBasemap(type,bitmap,animate) {
+        if (animate) surfaces.forEach(keepSurface);
         earth.basemap = bitmap || 'borders';
-        sky.referenceMap.value = type === 'satellite' ? 0 : 1;
-        sky.cloudOpacity.value = !sky.referenceMap.value && material.userData.clouds.value ? .22 : 0;
+        fromStyle = sky.referenceMap.value;
+        toStyle = type === 'satellite' ? 0 : 1;
+        blend(animate ? 0 : 1);
       },
-      get referenceMap() { return Boolean(sky.referenceMap.value); },
+      get referenceMap() { return Boolean(toStyle); },
       get cloudLayer() { return sky.cloudOpacity.value > 0; },
       sky: document.createElement('canvas'),
       countryAt(x, y) {
@@ -443,7 +486,7 @@
         texture.wrapS = THREE.RepeatWrapping;
         texture.needsUpdate = true;
         material.userData.clouds.value = texture;
-        sky.cloudOpacity.value = sky.referenceMap.value ? 0 : hero ? .78 : .22;
+        sky.cloudOpacity.value = hero ? .78 : .22 * (1 - sky.referenceMap.value);
         if (material.map) earth.redraw?.();
       };
       clouds.src = 'assets/earth-clouds.webp';
@@ -480,7 +523,9 @@
     const sky = earth.sky;
     sky.setAttribute('aria-hidden', 'true');
     const note = host.closest('.global-page')?.querySelector('[data-earth-note]');
+    let blendFrame = 0;
     let solarDay = options.day;
+    const lightingTime = () => solarDay ? Date.parse(solarDay + 'T12:00:00Z') : Date.now();
     let captionKey;
     host.replaceChildren(sky, renderer.domElement, canvas, spin, tooltip);
 
@@ -601,7 +646,7 @@
       globe.rotation.set(lat * rad, -(lon + 90) * rad, 0);
       // A daily playback bin has no single report time. Use its UTC noon
       // and display that exact lighting time separately from alert times.
-      const utc = solarDay ? Date.parse(solarDay + 'T12:00:00Z') : Date.now();
+      const utc = lightingTime();
       earth.render(utc, earth.elapsed, tick);
       const key = Math.floor(utc / 60000) * 3 + Number(earth.cloudLayer) + 2 * Number(earth.referenceMap);
       if (note && key !== captionKey) {
@@ -820,14 +865,38 @@
       point: key => projected.get(key) || null,
       focus,
       zoomBy, reset, setMarkers, setSamples, pause,
-      setBasemap(type,bitmap) {
-        if (destroyed) return;
-        earth.setBasemap(type,bitmap);
+      setBasemap(type,bitmap,duration) {
+        if (destroyed || failed) return;
+        // The default artwork is already loaded by createEarth. Reused
+        // contexts also retain the active image across filter updates.
+        if (!duration && bitmap && earth.basemap?.src === bitmap.src) return;
+        if (!earth.basemap && type === 'satellite' && globe.material.map) return;
+        cancelAnimationFrame(blendFrame);
+        blendFrame = 0;
+        const animate = duration > 0 && !reduced() && Boolean(globe.material.map);
+        earth.setBasemap(type,bitmap,animate);
         earth.updateBorders(options.countries,options.selectedCountry,true,options.plates || null);
+        if (!animate) return;
+        let previous, elapsed = 0;
+        function advance(time) {
+          // A slow first texture upload must not consume the entire fade.
+          const delta = time - (previous ?? time);
+          previous = time;
+          elapsed += Math.min(delta, 80);
+          const t = reduced() || document.hidden || delta>1000 ? 1 : Math.min(1,elapsed/duration);
+          earth.blend(t*t*(3-2*t));
+          // Rotation already draws the globe. With motion paused, update just
+          // the surface, without repainting markers or moving the camera.
+          if (!spinning && !frame) earth.render(lightingTime(),earth.elapsed);
+          blendFrame = t<1 ? requestAnimationFrame(advance) : 0;
+        }
+        blendFrame = requestAnimationFrame(advance);
       },
       destroy() {
         if (destroyed) return;
         destroyed = true;
+        cancelAnimationFrame(blendFrame);
+        if (blendFrame) earth.blend(1);
         cancelFlight();
         clearInterval(lightTimer);
         preferences.disconnect();

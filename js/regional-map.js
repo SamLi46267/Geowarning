@@ -81,14 +81,14 @@
     node('small',host,'rm-hint',txt('hint'));
     let items = [], current = '', geometry, scale=1, x=500, y=400, drag;
     const clamp = (value,low,high)=>Math.max(low,Math.min(high,value));
-    root.NDMapTypes.mount(modes,region,lang,(type,path,bitmap,source)=>{
+    root.NDMapTypes.mount(modes,region,lang,({type,path,source})=>{
       const plain=type==='borders';
       photo.style.display = plain ? 'none' : '';
       if (path) photo.setAttribute('href',path);
       imagery.hidden = plain;
       imagery.textContent=txt('static')+' · '+source+' / ';
       stage.classList.toggle('rm-plain',plain);
-    });
+    },()=>[photo]);
     const base = () => Math.min(stage.clientWidth/1000,stage.clientHeight/800) || 1;
     function setView(k,cx,cy) {
       scale = clamp(k,1,8);
