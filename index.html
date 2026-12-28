@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gibs.earthdata.nasa.gov; font-src 'self' data:; connect-src 'self' https://api.weather.gov https://api.open-meteo.com https://geocoding-api.open-meteo.com https://ensemble-api.open-meteo.com https://flood-api.open-meteo.com https://earthquake.usgs.gov https://www.gdacs.org https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gibs.earthdata.nasa.gov; font-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com/SamLi46267/ndw/main/public-data/europe-alerts.json https://raw.githubusercontent.com/SamLi46267/ndw/main/public-data/japan-alerts.json https://raw.githubusercontent.com/SamLi46267/ndw/main/public-data/warnings.json https://raw.githubusercontent.com/SamLi46267/ndw/main/public-data/forecasts.json https://noaa-mrms-pds.s3.amazonaws.com https://api.weather.gov https://api.open-meteo.com https://previous-runs-api.open-meteo.com https://geocoding-api.open-meteo.com https://ensemble-api.open-meteo.com https://flood-api.open-meteo.com https://earthquake.usgs.gov https://www.gdacs.org https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071320">
   <meta name="description" content="GeoWarning 汇集中国气象预警、全球地震与 GDACS 灾害报告、美国天气预警及应急防御工具。">
@@ -38,12 +38,18 @@
   <link rel="stylesheet" href="css/archive-insights.css?v=f392065876">
   <link rel="stylesheet" href="css/map-playback.css?v=earth1">
   <link rel="stylesheet" href="css/site-layout.css?v=header-dropdowns">
-  <link rel="stylesheet" href="css/redesign.css?v=606423fe02">
+  <link rel="stylesheet" href="css/redesign.css?v=1d64f56673">
   <link rel="stylesheet" href="css/world-class.css?v=regional2">
   <link rel="stylesheet" href="css/forecast.css?v=8a581fc115">
   <link rel="stylesheet" href="css/forecast-map.css?v=outlook22">
-  <link rel="stylesheet" href="css/briefing.css?v=67b98411d8">
+  <link rel="stylesheet" href="css/weather-panel.css?v=aa8d4847c6">
+  <link rel="stylesheet" href="css/briefing.css?v=9eae783399">
   <link rel="stylesheet" href="css/map-types.css?v=a9cca350a9">
+  <link rel="stylesheet" href="css/alert-visuals.css?v=0e9bc422a7">
+  <link rel="stylesheet" href="css/predictions.css?v=318dfdbddd">
+  <link rel="stylesheet" href="css/cinematic.css?v=motion1">
+  <link rel="stylesheet" href="css/regions-outlook.css?v=1">
+  <link rel="stylesheet" href="css/workbench.css?v=1">
 </head>
 <body>
   <div id="app">
@@ -77,13 +83,13 @@
   <script src="js/api.js?v=orbit1" defer></script>
   <!-- 全息视觉模块 -->
   <script src="js/globe-land.js?v=20261114n" defer></script>
-  <script src="js/hero-overlay.js?v=e0edd1f7b1" defer></script>
+  <script src="js/hero-overlay.js?v=16d5fb32df" defer></script>
   <script src="js/holo-globe.js?v=1d328a9a84" defer></script>
   <script src="js/map-types.js?v=11cf290dc3" defer></script>
   <script src="js/china-holo.js?v=perf2" defer></script>
   <script src="js/charts.js?v=chart-values" defer></script>
   <!-- 网页主控：共享层 + 路由 + 视图渲染 -->
-  <script src="js/app-core.js?v=ja1" defer></script>
+  <script src="js/app-core.js?v=ba5ed914c9" defer></script>
   <script src="js/alert-revisions.js?v=ja1" defer></script>
   <script src="js/alert-tools.js?v=ja1" defer></script>
   <script src="js/alert-audio.js?v=ja1" defer></script>
@@ -91,10 +97,11 @@
   <script src="js/alert-inbox.js?v=ja1" defer></script>
   <script src="js/crisis-mode.js?v=ja1" defer></script>
   <script src="js/jma.js?v=cb1b6ceb01" defer></script>
-  <script src="js/regional-map.js?v=73ff76131f" defer></script>
-  <script src="js/regional-feeds.js?v=ca879f1951" defer></script>
+  <script src="js/regional-map.js?v=107f6a9e1b" defer></script>
+  <script src="js/alert-visuals.js?v=cf32dc2b95" defer></script>
+  <script src="js/regional-feeds.js?v=463a65cb1d" defer></script>
   <script src="js/ui.js?v=20261114n" defer></script>
-  <script src="js/icons.js?v=20261114n" defer></script>
+  <script src="js/icons.js?v=edde958fee" defer></script>
   <script src="js/views/products.js?v=cover4" defer></script>
   <script src="js/search.js?v=sticky-layout" defer></script>
   <script src="js/gdacs-status.js?v=47ef6aaaa5" defer></script>
@@ -102,31 +109,38 @@
   <script src="js/hazard-markers.js?v=800d4ad118" defer></script>
   <script src="js/hazard-globe.js?v=de188e9dee" defer></script>
   <script src="js/hazard-monitor.js?v=ja1" defer></script>
-  <script src="js/source-health.js?v=baa1554435" defer></script>
+  <script src="js/source-health.js?v=ff38ef1814" defer></script>
   <script src="js/archive-insights.js?v=d68bbc5bdb" defer></script>
   <script src="js/map-playback.js?v=ja1" defer></script>
   <script src="js/forecast-core.js?v=outlook22" defer></script>
-  <script src="js/forecast.js?v=3dc3c38d75" defer></script>
-  <script src="js/global.js?v=c2c17c2772" defer></script>
+  <script src="js/weather-model.js?v=6c6c05483e" defer></script>
+  <script src="js/weather-fusion.js?v=167cbc4467" defer></script>
+  <script src="js/weather-storms.js?v=04c076a801" defer></script>
+  <script src="js/weather-panel.js?v=fd05f4d1e9" defer></script>
+  <script src="js/disaster-outlook.js?v=1" defer></script>
+  <script src="js/predictions.js?v=50b9b2d23a" defer></script>
+  <script src="js/forecast.js?v=5335d9ae15" defer></script>
+  <script src="js/global.js?v=73f429e7b5" defer></script>
   <script src="js/unit-help.js?v=20261114n" defer></script>
   <script src="js/directory-search.js?v=ja1" defer></script>
-  <script src="js/disaster-list.js?v=wc1" defer></script>
+  <script src="js/disaster-list.js?v=4993bfca45" defer></script>
   <script src="js/rescue.js?v=perf1" defer></script>
   <script src="js/source-guide.js?v=ja1" defer></script>
-  <script src="js/live-bulletins.js?v=2342ffa7a4" defer></script>
+  <script src="js/live-bulletins.js?v=69e1e95122" defer></script>
   <script src="js/reports.js?v=f95733983b" defer></script>
-  <script src="js/briefing.js?v=408a37691b" defer></script>
-  <script src="js/report-view.js?v=424c2bff36" defer></script>
-  <script src="js/home-monitors.js?v=c8f136ab0a" defer></script>
+  <script src="js/briefing.js?v=4aadd8d0f3" defer></script>
+  <script src="js/report-view.js?v=15eb48baa0" defer></script>
+  <script src="js/home-monitors.js?v=0aa123f568" defer></script>
   <script src="js/monitor-observations.js?v=verified-monitoring" defer></script>
   <script src="js/real-time-data.js?v=ja1" defer></script>
-  <script src="js/saved-places.js?v=c39d0ab669" defer></script>
+  <script src="js/saved-places.js?v=683d9a77f9" defer></script>
   <script src="js/analytics.js?v=ja1" defer></script>
   <script src="js/history-plots.js?v=deba25fcd5" defer></script>
   <script src="js/history-geography.js?v=ja1" defer></script>
-  <script src="js/database-history.js?v=7c4a06156f" defer></script>
+  <script src="js/database-history.js?v=b1b5034edc" defer></script>
   <script src="js/offline.js?v=ja1" defer></script>
+  <script src="js/cinematic.js?v=motion1" defer></script>
   <script src="js/ui-motion.js?v=rd2" defer></script>
-  <script src="js/app.js?v=e01ca4ff29" defer></script>
+  <script src="js/app.js?v=0261050fc9" defer></script>
 </body>
 </html>

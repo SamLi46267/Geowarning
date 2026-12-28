@@ -35,7 +35,7 @@
     if (type==='borders') return '';
     return 'assets/'+(type==='satellite' && satellite[region] || 'layers/'+region+'-'+type+'.webp');
   }
-  const duration = 440;
+  const duration = 400;
   const motionAllowed = () => !document.hidden &&
     !document.documentElement.matches('.reduce-motion,.crisis-mode') &&
     !matchMedia('(prefers-reduced-motion: reduce)').matches;

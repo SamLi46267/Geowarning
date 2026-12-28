@@ -27,7 +27,8 @@
   const symbols = window.NDHazardMarkers;
   let flatRows = [], flatGroups = [];
   const flatVisible = new Map();
-  let flatResize;
+  let flatResize, flatEntrance, flatFrame;
+  let modeVersion = 0;
   // Retained records remain inspectable. A missed refresh or an overdue
   // publication cannot establish a zero, even after a filter is applied.
   const checks = { quake: false, gdacs: false };
@@ -47,6 +48,8 @@
     globe?.destroy();
     globe = null;
     flatResize?.disconnect();
+    cancelAnimationFrame(flatFrame);
+    flatFrame = 0;
     flatResize = null;
     flatVisible.clear();
     flatGroups = flatRows = flatSamples = [];
@@ -56,11 +59,21 @@
   }
 
   // Forecast samples never join the alert arrays, country filters or counts.
-  const outlook = { hours: 0, field: 'rain', rows: [], pending: false, request: 0 };
+  // Keep the live collection intact when changing what the map displays.
+  const outlook = { hours: 0, field: 'rain', rows: [], pending: false, request: 0, playing:false };
+  const periods = window.NDForecastCore?.windows || [6,12,24,48,72,168];
+  const forecasting = () => state.mode === 'live' && outlook.hours > 0 && !state.ctx?.embedded;
+  const mapLayer = () => forecasting() ? 'forecast' : state.mode;
+  let playTimer, staleTimer;
   let flatSamples = [], projectedOutlookRows = [];
   const outlookText = {
     title: ['预报图层', 'Forecast layer', 'Capa de previsión', 'Couche de prévision', 'Livello previsioni', '予報レイヤー'],
-    off: ['关闭', 'Off', 'Desactivar', 'Désactiver', 'Disattiva', 'オフ'],
+    live: ['当前', 'Current', 'Actual', 'Actuel', 'Attuale', '現在'],
+    forecast: ['预报', 'Forecast', 'Pronóstico', 'Prévisions', 'Previsioni', '予報'],
+    off: ['关闭预报', 'Forecast off', 'Sin previsión', 'Sans prévision', 'Senza previsioni', '予報オフ'],
+    play: ['播放', 'Play', 'Reproducir', 'Lecture', 'Riproduci', '再生'],
+    stop: ['停止', 'Stop', 'Detener', 'Arrêter', 'Interrompi', '停止'],
+    model: ['天气预报 · 模式估算','Weather forecast · Model estimates','Previsión meteorológica · Modelo','Prévisions météo · Modèle','Previsioni meteo · Modello','天気予報 · モデル推定'],
     rain: ['累计降雨', 'Rain total', 'Lluvia acumulada', 'Cumul de pluie', 'Pioggia totale', '総雨量'],
     peakRain: ['最大小时雨量', 'Peak hourly rain', 'Máxima lluvia horaria', 'Pluie horaire maximale', 'Pioggia oraria massima', '最大1時間雨量'],
     chance: ['最大小时降水概率', 'Peak hourly chance of precipitation', 'Probabilidad horaria máxima de precipitación', 'Probabilité horaire maximale de précipitations', 'Probabilità oraria massima di precipitazioni', '1時間降水確率の最大値'],
@@ -98,19 +111,33 @@
   function outlookPeriod(hours) {
     return hours === 168 ? outlookLabel('week') : hours ? hours + ' h' : outlookLabel('off');
   }
+  function layerSwitch() {
+    const modes = state.ctx.embedded || !window.NDForecast?.points ? ['live','history'] : ['live','forecast','history'];
+    return '<div class="global-mode" role="group" aria-label="' + esc(web('layers')) + '">' +
+      modes.map(mode => {
+        const active = mapLayer() === mode;
+        return '<button type="button" class="' + (active ? 'active' : '') + '" data-g="mode" data-v="' + mode +
+          '" aria-pressed="' + active + '">' + esc(mode === 'history' ? web('history') : outlookLabel(mode)) + '</button>';
+      }).join('') + '</div>';
+  }
+  function playerLabel() {
+    return '<span aria-hidden="true">' + (outlook.playing ? '■' : '▶') + '</span> ' +
+      outlookLabel(outlook.playing ? 'stop' : 'play');
+  }
   function outlookControls() {
     if (state.mode !== 'live' || state.ctx.embedded || !window.NDForecast?.points) return '';
     return '<section class="map-outlook" aria-labelledby="outlook-heading"><b id="outlook-heading">' + outlookLabel('title') + '</b>' +
-      '<div class="map-outlook-times" role="group" aria-labelledby="outlook-heading">' + [0,6,12,24,48,72,168].map(h =>
+      '<div class="map-outlook-times" role="group" aria-labelledby="outlook-heading">' + [0,...periods].map(h =>
         '<button type="button" data-g="outlook-time" data-v="' + h + '" aria-pressed="' +
         (outlook.hours === h) + '">' + esc(outlookPeriod(h)) + '</button>').join('') + '</div>' +
+      '<button type="button" data-g="outlook-play">' + playerLabel() + '</button>' +
       '<select data-outlook-field aria-label="' + outlookLabel('title') + '">' +
       Object.keys(outlookUnits).map(key => '<option value="' + key + '"' +
         (outlook.field === key ? ' selected' : '') + '>' + outlookLabel(key) + ' · ' + outlookUnits[key] + '</option>').join('') +
       '</select><div class="map-outlook-key" role="status"></div></section>';
   }
   function outlookRows() {
-    if (!outlook.hours || state.mode !== 'live' || state.ctx.embedded) return [];
+    if (!forecasting()) return [];
     const { field, hours } = outlook;
     const rows = outlook.rows.filter(row => Number.isFinite(row[field]));
     const values = rows.map(row => row[field]);
@@ -133,6 +160,10 @@
   function outlookKey(rows) {
     const node = state.el.querySelector('.map-outlook-key');
     if (!node) return;
+    const tag = state.el.querySelector('[data-period-tag]');
+    tag.hidden = !forecasting();
+    if (!tag.hidden) tag.textContent = '◇ ' + outlookLabel(outlook.field) + ' · ' + outlookPeriod(outlook.hours) +
+      (outlook.pending ? ' …' : rows.length ? '' : ' · ' + web('dataUnavailable'));
     if (!outlook.hours) { node.replaceChildren(); return; }
     if (outlook.pending) { node.textContent = window.NDAlertTools.t('checking', lang()) + '…'; return; }
     if (!rows.length) {
@@ -155,38 +186,45 @@
       '<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · ' +
       outlookLabel('checked') + ' ' + oldest + '</small>';
   }
-  function drawOutlook(ctx, rows) {
+  function drawOutlook(ctx, rows, progress = 1) {
     // Do not interpolate isolated forecast points into region-wide hazard zones.
-    const groups = symbols.group(outlook.field === 'low' ? rows : rows.slice().reverse(), 19);
+    const groups = symbols.group(outlook.field === 'low' ? rows : rows.slice().reverse(), 24);
     ctx.save();
     ctx.lineWidth = 1.65;
     ctx.strokeStyle = '#07151a';
     for (const {x, y, rows: group} of groups) {
+      ctx.save();
+      ctx.translate(x,y);
+      symbols.halo(ctx, progress, 9, group[0].tint);
       ctx.fillStyle = group[0].tint;
-      ctx.globalAlpha = .14;
+      ctx.globalAlpha = .26;
       ctx.beginPath();
-      ctx.arc(x, y, 8, 0, Math.PI * 2);
+      ctx.arc(0, 0, 11, 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = 1;
       ctx.beginPath();
-      ctx.moveTo(x, y - 6);
-      ctx.lineTo(x + 6, y);
-      ctx.lineTo(x, y + 6);
-      ctx.lineTo(x - 6, y);
+      ctx.moveTo(0, -8);
+      ctx.lineTo(8, 0);
+      ctx.lineTo(0, 8);
+      ctx.lineTo(-8, 0);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
       if (group.length > 1) {
         ctx.beginPath();
-        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+        ctx.arc(0, 0, 2.6, 0, Math.PI * 2);
         ctx.fillStyle = '#07151a';
         ctx.fill();
       }
+      ctx.restore();
     }
     ctx.restore();
     return groups;
   }
   function inspectSample(row, group) {
+    if (!forecasting() || row.from !== Math.floor(Date.now()/3600000)*3600000 ||
+        row.to !== row.from + outlook.hours*3600000 || !projectedOutlookRows.some(point => point.id === row.id)) return;
+    stopOutlook();
     if (group?.length > 1) return symbols.picker(group, lang(), inspectSample);
     if (window.NDForecast.open) window.NDForecast.open(row.lat, row.lon, row.name, outlook.hours, row.id);
     else if (globe) globe.focus(row.lat, row.lon);
@@ -196,6 +234,47 @@
       animateView(zoom, W / 2 - zoom * point.x, H / 2 - zoom * point.y);
     }
   }
+  function updatePointForecast(el) {
+    const chosenArea = cache.paths?.find(c=>c.name===state.country);
+    const area = chosenArea ? window.NDPredictions.areaKey(chosenArea.name,chosenArea.iso) : '';
+    const target = state.selected;
+    const point = target && {lat:target.lat,lon:target.lon,name:target.place || target.name || target.country || window.NDPredictions.t(lang(),'station')};
+    if (point && el.querySelector('[data-event-outlook]')) window.NDPredictions.link(el.querySelector('[data-event-outlook]'),point,outlook.hours||24);
+    window.NDPredictions.compact(el.querySelector('[data-global-forecast]'),lang(),
+      point || area,outlook.hours||undefined,point?'':state.country);
+    const link = el.querySelector('[data-country-outlook]');
+    if (link && area) window.NDPredictions.link(link,{id:area},outlook.hours||24);
+  }
+  function stopOutlook() {
+    clearTimeout(playTimer);
+    if (!outlook.playing) return;
+    outlook.playing = false;
+    const button = state.el?.querySelector('[data-g="outlook-play"]');
+    if (button) button.innerHTML = playerLabel();
+  }
+  function resetOutlook() {
+    stopOutlook();
+    clearTimeout(staleTimer);
+    ++outlook.request;
+    outlook.hours = 0;
+    outlook.pending = false;
+    projectedOutlookRows = outlook.rows = [];
+  }
+  function playOutlook() {
+    if (outlook.playing) return stopOutlook();
+    outlook.playing = true;
+    state.el.querySelector('[data-g="outlook-play"]').innerHTML = playerLabel();
+    loadOutlook(periods[0]);
+  }
+  function queuePeriod(request) {
+    if (!outlook.playing) return;
+    const next = periods[periods.indexOf(outlook.hours)+1];
+    if (!next || !projectedOutlookRows.length || !globalPageVisible() || document.hidden) return stopOutlook();
+    playTimer = setTimeout(() => {
+      if (!outlook.playing || request !== outlook.request || !globalPageVisible() || document.hidden) return stopOutlook();
+      loadOutlook(next);
+    }, 2400);
+  }
   function refreshOutlook() {
     const bar = state.el.querySelector('.map-outlook');
     if (!bar) return;
@@ -204,17 +283,41 @@
     }
     const rows = projectedOutlookRows = outlookRows();
     outlookKey(rows);
+    flatEntrance = symbols.entrance();
     globe?.setSamples(rows);
     const vp = state.el.querySelector('#gmapViewport');
     if (vp) drawFlat(vp);
+    if (outlook.pending && window.NDMapTypes.motionAllowed()) {
+      bar.querySelector('.map-outlook-times [aria-pressed=true]')?.animate(
+        [{scale:'.89'}, {scale:'1.11',offset:.52}, {scale:'.98',offset:.8}, {scale:'1'}],
+        {duration:390,easing:'ease-out'});
+    }
   }
   async function loadOutlook(hours) {
+    if (hours && !periods.includes(hours)) return;
+    clearTimeout(playTimer);
+    clearTimeout(staleTimer);
+    const entering = !forecasting();
+    if (!hours) {
+      resetOutlook();
+      if (!entering) paint();
+      return;
+    }
     const request = ++outlook.request;
     outlook.hours = hours;
     outlook.rows = [];
-    outlook.pending = Boolean(hours);
-    refreshOutlook();
-    if (!hours) return;
+    outlook.pending = true;
+    if (entering) {
+      modeVersion++;
+      state.mode = 'live';
+      state.selected = playbackDate = null;
+      state.error = '';
+      state.loading = false;
+      paint();
+    } else {
+      updatePointForecast(state.el);
+      refreshOutlook();
+    }
     try {
       const data = await window.NDForecast.points(hours);
       if (request !== outlook.request) return;
@@ -230,6 +333,16 @@
       if (request === outlook.request) {
         outlook.pending = false;
         refreshOutlook();
+        queuePeriod(request);
+        // Roll at the next UTC boundary or the earliest source expiry.
+        if (outlook.rows.length) {
+          const until = Math.min(outlook.rows[0].from + 3600000, ...outlook.rows.map(p => p.at + 12*3600000));
+          staleTimer = setTimeout(() => {
+            if (request !== outlook.request || !globalPageVisible() || document.hidden) return;
+            stopOutlook();
+            loadOutlook(hours);
+          }, Math.max(0, until - Date.now()) + 10);
+        }
       }
     }
   }
@@ -249,7 +362,8 @@
     return '<div class="map-projection">' + ['3d', '2d'].map(mode =>
       '<button type="button" data-g="projection" data-v="' + mode + '" aria-pressed="' + (mode === projection) + '">' + mode.toUpperCase() + '</button>'
     ).join('') + '<div class="mt-slot" data-world-layers></div><span class="' + (unavailable3D ? 'is-fallback-note' : '') + '">' + (projection === '3d' || unavailable3D ? hints[index] : '') + '</span>' +
-      (country ? '<button type="button" data-g="clear-country">' + esc(country) + ' ×</button>' : '') +
+      (country ? '<button type="button" data-g="clear-country">' + esc(country) + ' ×</button>' +
+        '<a data-country-outlook>' + esc(window.NDPredictions.t(lang(),'title')) + ' →</a>' : '') +
       '<button type="button" class="urgent-filter-chip" data-g="toggle-major" aria-pressed="' + Boolean(state.majorOnly) + '">' + esc(majorLabel) + '</button>' +
       '<button type="button" class="nws-layer-toggle" data-g="toggle-plates" aria-pressed="' + Boolean(state.layers.plates) + '">' + esc(plateLabel) + '</button>' +
       '<button type="button" class="nws-layer-toggle" data-g="toggle-radii" aria-pressed="' + Boolean(state.layers.radii) + '">' + esc(radiiLabel) + '</button>' +
@@ -286,6 +400,7 @@
   }
 
   function globeMarkers(quakes, gdacs) {
+    if (forecasting()) return [];
     const now = Date.now();
     const live = state.mode === 'live';
     const staleQuakes = live && !currentSource('quake', now);
@@ -324,7 +439,7 @@
           countries: cache.countries, selectedCountry: state.country, onCountry: selectCountry,
           ...globeView, day: playbackDate, lang: lang(), markers: globeMarkers(quakes, gdacs),
           samples: outlookRows(), drawSamples: drawOutlook, onSample: inspectSample,
-          cities: state.layers.cities ? cache.cities : [],
+          cities: !forecasting() && state.layers.cities ? cache.cities : [],
           plates: state.layers.plates ? cache.plates : null,
           onView(view, spinning, moving) {
             globeView = view;
@@ -388,6 +503,7 @@
     state.selected = null;
     const el = state.el;
     el.querySelector('.gmap-summary')?.remove();
+    updatePointForecast(el);
     const quakes = day?.quakes || allQuakes;
     const gdacs = day?.gdacs || allGdacs;
     if (globe) globe.setMarkers(globeMarkers(quakes, gdacs), playbackDate);
@@ -789,15 +905,13 @@
     }
     var controls = '<div class="global-head">' +
         '<div class="global-head-main">' +
-          '<div class="feed-kicker">' + window.ND_ICONS.iGlobe + esc(source) + (state.layers.gdacs ? ' · GDACS' : '') + '</div>' +
+          '<div class="feed-kicker">' + window.ND_ICONS.iGlobe +
+            (forecasting() ? esc(outlookLabel('model')) : esc(source) + (state.layers.gdacs ? ' · GDACS' : '')) + '</div>' +
           '<h1>' + esc(web('globalTitle')) + '</h1>' + globalOverview() + '</div>' +
         '<div class="global-head-actions">' +
           refreshControls() +
           '<button type="button" class="btn btn-green global-live-list-btn" data-g="live-list">' + esc(web('liveDisasterList')) + '</button>' +
-          '<div class="global-mode">' +
-            '<button type="button" class="' + (isLive ? 'active' : '') + '" data-g="mode" data-v="live">' + esc(web('live')) + '</button>' +
-            '<button type="button" class="' + (!isLive ? 'active' : '') + '" data-g="mode" data-v="history">' + esc(web('history')) + '</button>' +
-          '</div>' +
+          layerSwitch() +
         '</div>' +
       '</div>' +
       (isLive ? '<div class="global-refresh-status" role="status">' +
@@ -853,7 +967,7 @@
       parts.push('<text x="' + c.x.toFixed(1) + '" y="' + c.y.toFixed(1) + '" text-anchor="middle">' + esc(p.name) + '</text>');
     });
     parts.push('</g>');
-    if (state.layers.cities) {
+    if (!forecasting() && state.layers.cities) {
       parts.push('<g class="gcities">');
       (cache.cities || []).forEach(function (c) {
         var p = proj(c.lon, c.lat);
@@ -886,7 +1000,7 @@
       });
       parts.push('</g>');
     }
-    if (state.layers.radii) {
+    if (!forecasting() && state.layers.radii) {
       parts.push('<g class="gmap-radii" aria-hidden="true" pointer-events="none">');
       (window.ndwPlaces?.mapPlaces('global') || []).forEach(function (place) {
         var p = proj(place.lon, place.lat);
@@ -900,13 +1014,14 @@
       parts.push('</g>');
     }
     parts.push('<g class="gmap-saved-places">');
-    (window.ndwPlaces?.mapPlaces('global') || []).forEach(function (place) {
+    (forecasting() ? [] : window.ndwPlaces?.mapPlaces('global') || []).forEach(function (place) {
       var p = proj(place.lon, place.lat);
       parts.push('<g data-saved-place="' + esc(place.id) + '" transform="translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) +
         ')"><g class="gmarker-inner"><circle class="gmap-saved-outer" r="8"/><circle class="gmap-saved-inner" r="5"/>' +
         '<title>' + esc(place.name + ' · ' + window.ndwPlaces.savedLabel()) + '</title></g></g>');
     });
     parts.push('</g>');
+    flatEntrance = symbols.entrance();
     flatRows = symbols.prepare(globeMarkers(quakes, currentGdacs()).filter(row => row.kind !== 'place'));
     parts.push('</g>');
     return '<svg class="gmap' + (worldBase.path ? '' : ' mt-plain') + '" data-map-custom-gestures viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(web('globalTitle')) + '">' + parts.join('') + '</svg>';
@@ -914,7 +1029,7 @@
 
   // The actual SVG matrix includes letterboxing, pan, fullscreen and zoom.
   // Drawing in CSS pixels keeps symbols readable and targets the same size.
-  function drawFlat(vp) {
+  function drawFlat(vp, revealing = false) {
     const canvas = state.el.querySelector('.flat-points');
     const matrix = vp.getScreenCTM();
     if (!canvas || !matrix) return;
@@ -934,7 +1049,8 @@
       const y = p.x * matrix.b + p.y * matrix.d + matrix.f - top;
       if (x >= 0 && x <= width && y >= 0 && y <= height) visibleSamples.push({ ...row, x, y });
     }
-    flatSamples = drawOutlook(ctx, visibleSamples);
+    const progress = flatEntrance();
+    flatSamples = drawOutlook(ctx, visibleSamples, progress);
     for (const row of flatRows) {
       const p = proj(row.lon, row.lat);
       row.x = p.x * matrix.a + p.y * matrix.c + matrix.e - left;
@@ -942,8 +1058,14 @@
       if (row.x >= 0 && row.x <= width && row.y >= 0 && row.y <= height) flatVisible.set(row.key, row);
     }
     flatGroups = symbols.group(flatVisible.values(), width < 500 ? 34 : 32);
-    symbols.draw(ctx, flatGroups, width < 500);
-    state.el.querySelector('.flat-label').hidden = true;
+    symbols.draw(ctx, flatGroups, width < 500, progress);
+    if (!revealing) state.el.querySelector('.flat-label').hidden = true;
+    if (progress < 1 && !flatFrame && (flatGroups.length || flatSamples.length)) {
+      flatFrame = requestAnimationFrame(() => {
+        flatFrame = 0;
+        if (vp.isConnected) drawFlat(vp, true);
+      });
+    }
   }
 
   function pickFlat(event, map) {
@@ -1392,13 +1514,28 @@
       '</div>';
   }
 
-  function quakeItem(q) {
-    return '<button type="button" class="gitem" data-quake="' + esc(q.id) + '"><b style="color:' + window.NDCore.magnitudeColor(q.mag, true) + '">' + esc(web('earthquakeType')) + ' · M' + q.mag.toFixed(1) + '</b><span>' + esc(q.place) + '</span><small>' + esc(fmt(q.time)) + '</small></button>';
+  function reportState(kind, now) {
+    if (state.mode === 'history' || frame) return 'archived';
+    if (navigator.onLine === false || !checks[kind]) return 'unavailable';
+    return currentSource(kind, now) ? 'current' : 'delayed';
   }
-  function gdacsItem(g) {
-    const urgent = state.mode === 'live' && String(g.alert).toLowerCase() === 'red' && currentSource('gdacs', Date.now()) &&
+  function quakeItem(q, sourceState) {
+    const source = state.mode === 'live' ? state.live?.source || q.source : q.source;
+    return '<button type="button" class="gitem av-row" data-quake="' + esc(q.id) + '">' +
+      window.NDAlertVisuals.hazard('EQ') + '<b>' + esc(web('earthquakeType')) + ' · M' + q.mag.toFixed(1) + '</b>' +
+      '<span>' + esc(q.place) + '</span><small>' + window.ND_ICONS.iClock + esc(fmt(q.time)) +
+      window.NDAlertVisuals.status(sourceState, lang(), source) + '</small></button>';
+  }
+  function gdacsItem(g, sourceState) {
+    const urgent = sourceState === 'current' && g.alert === 'red' &&
       GdacsStatus.active(g.status, Date.now()) && GdacsStatus.fresh(g.status, Date.now());
-    return '<button type="button" class="gitem gitem-gdacs"' + (urgent ? ' data-urgency="red"' : '') + ' data-gdacs="' + esc(g.id) + '"><b style="color:' + gdacsColor(g.type, true) + '">' + esc(gdacsTypeLabel(g.type)) + '</b><span>' + esc(g.name) + '</span><small>' + esc(gdacsAlertLabel(g.alert)) + ' · ' + esc(web('gdacsUpdated')) + ' ' + esc(fmt(GdacsStatus.reportTime(g.status))) + '</small></button>';
+    const country = g.country && !String(g.name).includes(g.country) ? g.country : '';
+    return '<button type="button" class="gitem av-row gitem-gdacs"' + (urgent ? ' data-urgency="red"' : '') +
+      ' data-gdacs="' + esc(g.id) + '">' + window.NDAlertVisuals.hazard(g.type) +
+      '<b>' + esc(gdacsTypeLabel(g.type)) + ' · ' + esc(gdacsAlertLabel(g.alert)) + '</b>' +
+      '<span>' + esc([g.name,country].filter(Boolean).join(' · ')) +
+      '</span><small>' + window.ND_ICONS.iClock + esc(web('gdacsUpdated')) + ' ' + esc(fmt(GdacsStatus.reportTime(g.status))) +
+      window.NDAlertVisuals.status(sourceState,lang(),'GDACS') + '</small></button>';
   }
 
   function mapSummary(event) {
@@ -1418,6 +1555,7 @@
       '<p>' + (location ? (gdacs ? '<strong class="ghazard-place">' + esc(location) + '</strong>' : esc(location)) + ' · ' : '') + esc(fmt(time)) + '</p>' +
       '<p>' + esc(gdacs ? 'GDACS' : event.source) + (overdue ? ' · ' + esc(window.__modules.reliability.text('outdated', lang())) : '') + '</p>' +
       reportLink(event) +
+      '<a class="map-detail-link" data-event-outlook>'+esc(window.NDPredictions.t(lang(),'live'))+' →</a>' +
       '<button type="button" class="map-detail-link" data-g="detail">' + esc(gdacs ? web('gdacsReport') : web('quakeDetail')) + ' ↓</button>' +
       (event.url ? '<p><a href="' + esc(event.url) + '" target="_blank" rel="noopener noreferrer">' +
         esc(window.NDLocale.phrase('官方报告','Official report',lang())) +
@@ -1455,10 +1593,11 @@
         '</div>' : '<span>' + esc(sub) + '</span>') + '</div>';
     const empty = '<div class="ops-empty">' + esc(window.NDLocale.phrase('没有匹配记录。','No matching records.',lang())) + '</div>';
     function list(key, title, available, rows, item) {
+      const sourceState = reportState(key, now);
       return '<div class="glist" data-list-source="' + key + '"' + (both && key !== selected ? ' hidden' : '') + '>' +
         '<div class="glist-label">' + esc(title) + '</div>' +
         (!available ? '<div class="ops-empty">' + esc(web('dataUnavailable')) + '</div>' :
-          rows.length ? rows.map(item).join('') : empty) + '</div>';
+          rows.length ? rows.map(row => item(row, sourceState)).join('') : empty) + '</div>';
     }
     if (showGdacs) {
       html += list('gdacs', web('gdacsEvents') + ' · ' + (gdacsAvailable ? gs.length : '—'), gdacsAvailable, gs, gdacsItem);
@@ -1473,16 +1612,18 @@
   function mountMapSheet(quakes) {
     var sheet = state.el.querySelector('.map-alert-sheet');
     var wrap = state.el.querySelector('.global-map-wrap');
+    const now = Date.now();
+    const quakeState = reportState('quake', now);
+    const gdacsState = reportState('gdacs', now);
     var events = [
-      ...quakes.map(event => [event, 'quake', quakeItem(event)]),
-      ...currentGdacs().map(event => [event, 'gdacs', gdacsItem(event)])
+      ...quakes.map(event => [event, 'quake', quakeItem(event, quakeState)]),
+      ...currentGdacs().map(event => [event, 'gdacs', gdacsItem(event, gdacsState)])
     ];
     var visibleRows = events.map(function ([event, kind, html]) {
       var selected = state.selected?.kind === kind && state.selected.id === event.id;
       return { key: kind + ':' + event.id, html: html.replace('<button ', '<button data-map-row="' + esc(kind + ':' + event.id) +
         '" aria-pressed="' + Boolean(selected) + '" ') };
     });
-    const now = Date.now();
     const verified = (!['all', 'EQ'].includes(state.gdacsType) || currentSource('quake', now)) &&
       (!state.layers.gdacs || state.gdacsType === 'EQ' || currentSource('gdacs', now));
     updateMapSheet = window.NDAlertTools.mountMapList(sheet, wrap, function () {
@@ -1526,7 +1667,7 @@
     var compactOptions = el.querySelector('.global-map-options[data-compact]');
     if (compactOptions) state.mobileOptionsOpen = compactOptions.open;
     if (state.loading) {
-      el.innerHTML = '<section class="global-page"><div class="container"><div class="global-head"><div><h1>' + esc(web('globalTitle')) + '</h1>' + globalOverview() + '</div></div><div class="state-box"><div class="spinner"></div>' + esc(web('live')) + '…</div></div></section>';
+      el.innerHTML = '<section class="global-page"><div class="container"><div class="global-head"><div><h1>' + esc(web('globalTitle')) + '</h1>' + globalOverview() + '</div>' + (state.live && cache.paths ? layerSwitch() : '') + '</div><div class="state-box"><div class="spinner"></div>' + esc(web(state.mode)) + '…</div></div></section>';
       return;
     }
     if (state.error && (!state.live || (state.mode === 'history' && !state.history))) {
@@ -1579,7 +1720,7 @@
       ? '<div class="global-status-strip" role="status"><p class="history-notice">' + statusItems.join(' · ') + '</p>' +
         (statusNotes.length ? help('global-feed-status', web('globalStatus'), statusNotes) : '') + '</div>'
       : '';
-    el.innerHTML = '<section class="global-page"><div class="container">' +
+    el.innerHTML = '<section class="global-page" data-map-layer="' + mapLayer() + '"><div class="container">' +
       overview.controls +
       '<div class="global-timing">' + overview.metadata + statusStrip + '</div>' +
       (window.ndwPlaces?.mapNav('global') || '') +
@@ -1588,7 +1729,8 @@
       '<div class="global-layout' + (state.sideCollapsed ? ' is-side-collapsed' : '') + '"><div id="globalMapControls" data-map-control class="global-map-wrap' + (state.fullscreen ? ' gfull' : '') + '">' +
         (projection === '3d' ? '<div class="hazard-globe"></div>' :
           mapSvg(quakes) + '<canvas class="flat-points" aria-hidden="true"></canvas><div class="hazard-globe-label flat-label" hidden></div>') +
-        (state.fullscreen ? '<div class="hazard-monitor" data-map-engage></div>' : '') +
+        (state.fullscreen && !forecasting() ? '<div class="hazard-monitor" data-map-engage></div>' : '') +
+        '<span class="map-period-tag" data-period-tag hidden></span>' +
         mapSummary(state.selected) +
         '<div class="gzoom" data-map-engage>' +
           '<button type="button" data-g="zoom" data-v="in" aria-label="' + esc(web('zoomIn')) + '" title="' + esc(web('zoomIn')) + '">+</button>' +
@@ -1610,6 +1752,7 @@
       '</div>' + (state.fullscreen ? '' : window.NDAlertTools.mapList(lang())) + '<aside class="global-side' + (state.mobileSheetOpen ? ' is-sheet-expanded' : '') + '"><button type="button" class="gside-mobile-toggle" data-g="toggle-sheet" aria-expanded="' + Boolean(state.mobileSheetOpen) + '"><span class="gside-handle" aria-hidden="true"></span><span>' + esc(label('list')) + '</span></button>' +
       '<div class="gside-body">' + sideHtml(quakes) + '</div>' +
       '<nav class="disaster-list-actions" aria-label="' + (window.NDLocale.phrase('灾害列表','Disaster lists',lang())) + '"><a class="btn btn-green" href="#/disasters?mode=' + state.mode + '">' + (state.mode === 'live' ? (window.NDLocale.phrase('查看全部当前灾害','View all live disasters',lang())) : (window.NDLocale.phrase('查看灾害历史','Browse disaster history',lang()))) + ' →</a></nav></aside></div>' +
+      '<div data-global-forecast></div>' +
       '<p class="global-foot global-credits">' + esc(web('credits')) + ': ' +
         '<a href="https://www.gdacs.org" target="_blank" rel="noopener noreferrer">GDACS</a> (EU JRC / UN OCHA) · ' +
         '<a href="https://apizero.cn" target="_blank" rel="noopener noreferrer">极数本源 apizero.cn</a> · ' +
@@ -1618,6 +1761,7 @@
         (projection === '3d' ? '<small data-earth-note></small>' : '') +
       '</p>' +
       '</div></section>';
+    updatePointForecast(el);
     projectedOutlookRows = outlookRows();
     outlookKey(projectedOutlookRows);
     const host = el.querySelector('.hazard-globe');
@@ -1640,7 +1784,7 @@
       disposePlayback = window.NDMapPlayback.mount(el.querySelector('.map-playback'), days, playbackDate, lang(),
         day => showFrame(day, allQuakes, allGdacs));
     }
-    if (state.fullscreen) {
+    if (state.fullscreen && !forecasting()) {
       disposeMonitor = window.NDHazardMonitor.mount(el.querySelector('.hazard-monitor'), {
         quakes, gdacs: currentGdacs(), lang: lang(), live: state.mode === 'live',
         quakeAvailable: ['all', 'EQ'].includes(state.gdacsType) && countKnown('quake', quakes, Date.now()),
@@ -1659,8 +1803,8 @@
     if (focusedPlace) el.querySelector('[data-g="saved-place"][data-v="' + CSS.escape(focusedPlace) + '"]')?.focus({ preventScroll: true });
     if (refreshFocused) el.querySelector('[data-g="refresh"]')?.focus({ preventScroll: true });
     var sheet = el.querySelector('.map-alert-sheet');
-    sheet.open = Boolean(sheetWasOpen);
-    mountMapSheet(quakes);
+    sheet.open = !forecasting() && Boolean(sheetWasOpen);
+    if (!forecasting()) mountMapSheet(quakes);
     if (focusedMapRow || sheetWasFocused) requestAnimationFrame(function () {
       if (!sheet.isConnected) return;
       var row = focusedMapRow && sheet.querySelector('[data-map-row="' + CSS.escape(focusedMapRow) + '"]');
@@ -1691,7 +1835,13 @@
     var g = e.target.closest('[data-g]');
     if (g) {
       var k = g.getAttribute('data-g'), v = g.getAttribute('data-v');
-      if (k === 'outlook-time') { loadOutlook(+v); return; }
+      if (k === 'outlook-play') { playOutlook(); return; }
+      if (k === 'outlook-time') {
+        stopOutlook();
+        loadOutlook(+v);
+        if (!g.isConnected) state.el.querySelector('[data-g="outlook-time"][aria-pressed=true]')?.focus({preventScroll:true});
+        return;
+      }
       if (k === 'list-source') {
         state.listSource = v;
         const side = g.closest('.global-side');
@@ -1803,11 +1953,20 @@
         openLiveDisasterDialog();
         return;
       }
-      if (k === 'mode' && v && (v !== state.mode || state.error)) {
+      if (k === 'mode' && v && (v !== mapLayer() || state.error)) {
+        if (v === 'forecast') {
+          loadOutlook(24);
+          state.el.querySelector('[data-g="mode"][data-v="forecast"]')?.focus({preventScroll:true});
+          return;
+        }
+        const version = ++modeVersion;
+        const sameFeed = v === state.mode;
         if (state.error && !cache.paths) return render(state.el, state.ctx);
         state.error = ''; playbackDate = null;
-        if (v !== state.mode) loadOutlook(0);
-        state.mode = v; state.selected = null; state.country = null;
+        resetOutlook();
+        state.loading = false;
+        state.mode = v; state.selected = null;
+        if (!sameFeed) state.country = null;
         if (v === 'history') { state.gdacsType = 'all'; state.gdacsAlert = 'all'; }
         if (v === 'history' && !state.history) {
           state.loading = true; paint();
@@ -1815,6 +1974,7 @@
             fetchJson('public-data/global-quakes-recent.json'),
             loadMapArchive()
           ]).then(function (res) {
+            if (version !== modeVersion) return;
             cache.history = res[0];
             state.history = res[0];
             if (res[1]) {
@@ -1823,8 +1983,12 @@
             }
             state.loading = false;
             paint();
-          }).catch(function (err) { state.loading = false; state.error = String(err); paint(); });
-        } else { paint(); if (v === 'live') refreshData(); }
+          }).catch(function (err) {
+            if (version !== modeVersion) return;
+            state.loading = false; state.error = String(err); paint();
+          });
+        } else { paint(); if (v === 'live' && !sameFeed) refreshData(); }
+        state.el.querySelector('[data-g="mode"].active')?.focus({preventScroll:true});
         return;
       }
       if (['hmin', 'historyrange', 'layer'].includes(k)) playbackDate = null;
@@ -1887,6 +2051,7 @@
 
   function onChange(e) {
     if (e.target.matches('[data-outlook-field]')) {
+      stopOutlook();
       outlook.field = e.target.value;
       if (outlook.hours) refreshOutlook();
       else loadOutlook(24);
@@ -1939,7 +2104,7 @@
       }
     }).finally(function () {
       dataRefresh = null;
-      if (globalPageVisible()) paint();
+      if (globalPageVisible() && !forecasting()) paint();
     });
     return dataRefresh;
   }
@@ -2000,11 +2165,13 @@
     }
     gesture = null;
     paintAfterGesture = false;
+    const version = ++modeVersion;
+    stopOutlook();
     state.el = viewEl;
     state.ctx = ctx;
     var requestedMode = new URLSearchParams((location.hash || '').split('?')[1] || '').get('mode');
-    if ((requestedMode === 'live' || requestedMode === 'history') && requestedMode !== state.mode) {
-      loadOutlook(0);
+    if ((requestedMode === 'live' || requestedMode === 'history') && requestedMode !== mapLayer()) {
+      resetOutlook();
       state.mode = requestedMode; state.selected = null; state.country = null; state.gdacsType = 'all'; state.gdacsAlert = 'all';
     }
     state.loading = !state.live || !cache.paths || (state.mode === 'history' && !state.history);
@@ -2038,13 +2205,13 @@
         }
       });
       window.addEventListener('hashchange', function () {
+        stopOutlook();
+        if (document.body.classList.contains('forecast-mode')) return;
         if ((location.hash || '').split('?')[0] !== '#/global') {
           closeLiveDisasterDialog(false);
           disposeMap();
-          outlook.request++;
-          outlook.hours = 0;
-          outlook.pending = false;
-          projectedOutlookRows = outlook.rows = [];
+          modeVersion++;
+          resetOutlook();
           stopMapAnimation();
           gesture = null;
           paintAfterGesture = false;
@@ -2071,7 +2238,7 @@
       }
       // Forecast windows roll at the top of each UTC hour.
       window.setInterval(function () {
-        if (outlook.rows.length && outlook.rows[0].from !== Math.floor(Date.now()/3600000)*3600000) checkOutlook();
+        if (outlook.rows.some(p => p.from !== Math.floor(Date.now()/3600000)*3600000 || p.at + 12*3600000 <= Date.now())) checkOutlook();
       }, 60000);
       window.setInterval(function () {
         if (!state.el || !state.el.isConnected || document.hidden) { return; }
@@ -2079,6 +2246,7 @@
       }, feeds.interval);
       document.addEventListener('visibilitychange', function () {
         if (!document.hidden) { refreshData(); checkOutlook(); }
+        else stopOutlook();
       });
       bound = true;
     }
@@ -2092,6 +2260,7 @@
         fetchJson('public-data/global-quakes-recent.json'), loadMapArchive()
       ]) : Promise.resolve(null)
     ]).then(function(res) {
+      if (version !== modeVersion) return;
       state.live = res[0].data; cache.live = state.live;
       if (state.mode === 'live') checks.quake = res[0].fetched;
       if (res[3]) {
@@ -2101,7 +2270,10 @@
         cache.gdacsHistory = res[3][1] ? normalizeGdacs(res[3][1]) : null;
       }
       state.loading = false; paint();
-    }).catch(function(err) { state.loading = false; state.error = String(err.message || err); paint(); });
+    }).catch(function(err) {
+      if (version !== modeVersion) return;
+      state.loading = false; state.error = String(err.message || err); paint();
+    });
   }
 
   window.NDGlobal = {

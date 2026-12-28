@@ -176,6 +176,7 @@ test('service worker only intercepts shell assets, never warning snapshots, and 
   });
 
   assert.equal((await sw.dispatchFetch('https://geowarning.cn/public-data/warnings.json?updated=1')).intercepted, false);
+  assert.equal((await sw.dispatchFetch('https://geowarning.cn/public-data/disaster-outlook.json')).intercepted, false);
   assert.equal((await sw.dispatchFetch('https://example.com/other')).intercepted, false);
 
   const exactJs = await sw.dispatchFetch('https://geowarning.cn/js/app.js?v=1');
@@ -209,8 +210,12 @@ test('service worker serves rescue directory network-first with offline fallback
   const live = await sw.dispatchFetch('https://geowarning.cn/public-data/rescue-contacts.json');
   assert.equal(live.response.revision, 'network');
   assert.equal(sw.fetched[0].cache, 'no-cache');
+  const directoryUrl = 'https://geowarning.cn/public-data/emergency-directory.json';
+  assert.equal((await sw.dispatchFetch(directoryUrl)).response.revision, 'network');
+  assert.equal(sw.fetched.at(-1).cache, 'no-cache');
 
   online = false;
+  assert.equal((await sw.dispatchFetch(directoryUrl)).response.revision, 'network');
   const offline = await sw.dispatchFetch('https://geowarning.cn/public-data/rescue-contacts.json');
   assert.equal(offline.response.revision, 'network');
 
@@ -258,6 +263,7 @@ test('service worker install precaches exact versioned URLs and activate cleans 
   assert.ok(sw.cacheStore.has('https://geowarning.cn/index.html'));
   assert.ok(sw.cacheStore.has('https://geowarning.cn/'));
   assert.ok(sw.cacheStore.has('https://geowarning.cn/js/app.js?v=rel2'));
+  assert.ok(sw.cacheStore.has('https://geowarning.cn/public-data/emergency-directory.json'));
   assert.ok(sw.cacheStore.has('https://geowarning.cn/css/interface.css?v=rel2'));
   assert.ok(!sw.cacheStore.has('https://geowarning.cn/js/app.js'));
 
@@ -326,9 +332,27 @@ test('bundleSite builds valid hashed CSS/JS bundles and updates index.html and s
     assert.ok(sw.includes("'./" + bundled.jsBundle + "'"));
     assert.ok(sw.includes("const LAZY_ASSETS = ["));
     assert.ok(sw.includes("networkFirstPaths"));
+    const [core, lazy] = sw.split('const LAZY_ASSETS = [');
+    const manifest = JSON.parse(jsBundleSource.match(/^window\.NDRouteChunks=(.+);/)[1]);
+    assert.deepEqual(Object.values(manifest).map(entry => entry.url), bundled.routes);
+    for (const group of ['analytics', 'outlook', 'hero', 'globe', 'regional', 'china']) {
+      assert.ok(manifest[group], group);
+    }
+    for (const [group, { url }] of Object.entries(manifest)) {
+      assert.match(url, /^js\/route-[a-z]+\.[a-f0-9]{8}\.js$/);
+      assert.ok(!core.includes(url) && lazy.includes(url), url);
+      const source = fs.readFileSync(path.join(tmpDir, url), 'utf8');
+      new vm.Script(source, { filename:url });
+      assert.ok(source.includes('window.NDRouteChunks.' + group + '.ready = true;'));
+    }
+    const outlookSource = fs.readFileSync(path.join(tmpDir, 'js/disaster-outlook.js'), 'utf8');
+    assert.ok(!jsBundleSource.includes(outlookSource));
+    assert.ok(fs.readFileSync(path.join(tmpDir, manifest.outlook.url), 'utf8').includes(outlookSource));
 
     const checked = checkSite(tmpDir, { requireFresh: false });
     assert.equal(checked.version.length, 16);
+    fs.appendFileSync(path.join(tmpDir, manifest.analytics.url), '\n/* incomplete upload */');
+    assert.throws(() => checkSite(tmpDir, { requireFresh: false }), /Invalid route asset/);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

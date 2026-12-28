@@ -1,0 +1,184 @@
+/* GeoWarning regional dashboards and multi-hazard outlooks */
+
+/* Keep the geographic selection in view while reading a long list of notices. */
+#view .reg-page .reg-workspace {
+  display:grid;grid-template-columns:minmax(0,1.42fr) minmax(360px,1fr);
+  align-items:start;gap:clamp(14px,1.6vw,24px);min-width:0;margin-top:4px
+}
+#view .reg-workspace>* {min-width:0}
+#view .reg-workspace .rm-panel {margin:0;background:var(--bg-card);border-color:var(--scene-line,var(--border))}
+#view .reg-workspace .rm-body {display:block}
+#view .reg-workspace .rm-side {border:0}
+#view .reg-workspace .rm-selected {flex-direction:row;gap:8px;justify-content:space-between;padding:8px}
+#view .reg-workspace .rm-selected button {padding:6px 10px;line-height:1.28;min-height:42px}
+#view .reg-workspace .rm-selected button:last-child {flex:1}
+#view .reg-workspace .rm-rows {
+  display:flex;overflow:auto;scroll-snap-type:x proximity;scrollbar-width:thin;flex:none;
+  padding:8px;gap:6px;overscroll-behavior-x:contain
+}
+#view .reg-workspace .rm-rows button {
+  flex:0 0 auto;width:auto;max-width:85%;border:1px solid var(--border);
+  border-radius:8px;padding:8px 12px;scroll-snap-align:start;font-size:.86rem;min-height:44px
+}
+#view .reg-workspace .rm-rows button[aria-pressed=true] {border-color:var(--holo);box-shadow:none}
+#view .reg-workspace .rm-head h2 {font-size:clamp(1.05rem,1.55vw,1.3rem);letter-spacing:-.025em}
+#view .reg-workspace .rm-hint {font-size:.78rem;line-height:1.5}
+#view .reg-workspace .rm-legend {padding-top:10px}
+#view .reg-workspace .rm-stage {border-block:1px solid var(--scene-line,var(--border))}
+#view .reg-rail {
+  display:flex;flex-direction:column;gap:12px;max-height:clamp(680px,61vw,872px);overflow:auto;
+  padding-inline-end:6px;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent
+}
+#view .reg-rail>* {flex:none}
+#view .reg-rail:focus-visible {outline:2px solid var(--holo);outline-offset:3px}
+#view .reg-rail .pred-compact {margin:0;padding:14px 16px;border-radius:12px;gap:6px 12px;background:var(--bg-alt)}
+#view .reg-rail .pred-mini-title {flex:1 1 170px}
+#view .reg-rail .pred-mini-actions {flex-basis:100%;justify-content:space-between}
+#view .reg-rail [data-results] {display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+#view .reg-context {display:grid;gap:7px;padding:2px 0 10px;border-bottom:1px solid var(--border)}
+#view .reg-context>div,#view .reg-context>div>span,#view .reg-context small {display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#view .reg-context>div {justify-content:space-between;color:var(--holo);font-weight:650}
+#view .reg-context>div svg {width:17px;height:17px}
+#view .reg-context button {
+  min-height:40px;cursor:pointer;padding:6px 10px;border-radius:8px;
+  font-size:.84rem;color:var(--text);background:var(--bg-alt);border:1px solid var(--border)
+}
+#view .reg-page .reg-context h2 {
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;
+  font-size:clamp(1.1rem,1.7vw,1.48rem);line-height:1.15;letter-spacing:-.025em
+}
+#view .reg-page .reg-context h2 strong {font-size:1.45em;font-variant-numeric:tabular-nums}
+#view .reg-page .reg-context small {font-size:.8rem}
+#view .reg-rail .reg-grid {grid-template-columns:minmax(0,1fr);gap:10px}
+#view .reg-rail .reg-grid .reg-item {padding:16px;gap:8px;background:var(--bg-card);box-shadow:none}
+#view .reg-rail .reg-grid .reg-item .reg-where {color:var(--text);font-size:.94rem}
+#view .reg-rail .reg-grid .reg-item .reg-time {gap:6px 10px}
+#view .reg-rail .reg-item .av-heading {align-items:center;font-size:1.1rem;letter-spacing:-.015em}
+#view .reg-rail .reg-item .reg-links {margin-top:3px}
+#view .reg-rail .reg-item details summary {padding:10px 0 0}
+#view .reg-rail .reg-item .av-instructions {font-size:.92rem;line-height:1.5}
+#view .reg-page .reg-filter>*:focus {border-color:var(--holo)}
+#view .reg-page .reg-filter button {background:var(--holo-soft);border-color:var(--holo-line)}
+#view .reg-page .reg-summary {padding:8px 0}
+#view .reg-page .reg-summary strong {font-size:clamp(1.65rem,2.5vw,2.25rem);letter-spacing:-.04em}
+#view .reg-page .reg-national {border-color:var(--scene-line)}
+#view .reg-page .reg-national small {color:var(--holo);font-weight:650}
+#view .reg-page .reg-national h2 {font-size:1.12rem}
+@media (max-width:920px) {
+  #view .reg-page .reg-workspace {grid-template-columns:minmax(0,1fr)}
+  #view .reg-page .reg-rail {max-height:none;overflow:visible;padding:0}
+  #view .reg-page .reg-rail .pred-mini-actions {flex:1 1 auto}
+}
+@media (min-width:700px) and (max-width:920px) {
+  #view .reg-rail .reg-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:580px) {
+  #view .reg-rail .reg-grid .reg-item {padding:14px}
+  #view .reg-workspace .rm-selected {padding:5px;gap:5px}
+  #view .reg-workspace .rm-selected button {font-size:.83rem}
+  #view .reg-page .reg-summary>div {display:flex}
+  #view .reg-page .reg-coverage:not([open]) {margin-inline-start:auto}
+  #view .reg-page .reg-summary {gap:4px;padding:6px 0}
+  #view .reg-page .reg-national h2 {font-size:1rem}
+  #view .reg-workspace .rm-hint {font-size:.76rem}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.reduce-motion,.crisis-mode) #view .reg-rail .reg-item:nth-child(-n+4) {animation:region-appear .46s cubic-bezier(.18,.95,.32,1.26) backwards}
+  html:not(.reduce-motion,.crisis-mode) #view .reg-rail .reg-item:nth-child(2) {animation-delay:55ms}
+  html:not(.reduce-motion,.crisis-mode) #view .reg-rail .reg-item:nth-child(3) {animation-delay:105ms}
+  html:not(.reduce-motion,.crisis-mode) #view .reg-rail .reg-item:nth-child(4) {animation-delay:145ms}
+  html:not(.reduce-motion,.crisis-mode) #view .reg-rail .reg-context strong {animation:region-appear .4s var(--scene-spring)}
+}
+@keyframes region-appear {from {opacity:.35;transform:translateY(11px) scale(.98)} to {opacity:1;transform:none}}
+
+
+/* An outlook can refer to another grid cell. Keep the reference beside the numbers. */
+:is(#view,#predictionPage) #predictionHazards {
+  --hz:#7cceff;scroll-margin-top:90px;padding:clamp(14px,2vw,26px);
+  border:1px solid var(--border);background:var(--bg-card);border-radius:16px;min-width:0;
+  font-variant-numeric:tabular-nums
+}
+:is(#view,#predictionPage) #predictionHazards[data-hazard=drought] {--hz:#fac06e}
+:is(#view,#predictionPage) #predictionHazards[data-hazard=cyclone] {--hz:#b7a2ff}
+:is(#view,#predictionPage) #predictionHazards[data-hazard=quake] {--hz:#ff9f98}
+:root[data-theme=light] :is(#view,#predictionPage) #predictionHazards {--hz:#096591}
+:root[data-theme=light] :is(#view,#predictionPage) #predictionHazards[data-hazard=drought] {--hz:#874700}
+:root[data-theme=light] :is(#view,#predictionPage) #predictionHazards[data-hazard=cyclone] {--hz:#6142ae}
+:root[data-theme=light] :is(#view,#predictionPage) #predictionHazards[data-hazard=quake] {--hz:#a83228}
+#predictionHazards :is(header,footer) {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px}
+:is(#view,#predictionPage) #predictionHazards h2 {font-size:clamp(1.42rem,2.5vw,2.2rem);margin:0;letter-spacing:-.03em}
+#predictionHazards :is(p,small,footer,label) {color:var(--text-mid);font-size:.86rem;line-height:1.5}
+#predictionHazards button {border:0;background:none;font:inherit;line-height:1.2;cursor:pointer;color:var(--text);border-radius:8px}
+#predictionHazards button:focus-visible {outline:2px solid var(--holo);outline-offset:-2px}
+#predictionHazards button[aria-pressed=true] {box-shadow:none}
+#predictionHazards a {color:var(--holo)}
+#predictionHazards footer {border-top:1px solid var(--border);padding-top:12px}
+.hz-choices {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--bg-alt);padding:5px;border:1px solid var(--border);border-radius:12px;margin:18px 0}
+#predictionHazards .hz-choices button {display:flex;justify-content:center;align-items:center;gap:9px;min-height:48px;padding:7px;font-weight:620;font-size:.97rem;overflow-wrap:anywhere}
+#predictionHazards .hz-choices button:hover,#predictionHazards .hz-series button:hover {background:var(--holo-soft)}
+#predictionHazards :is(.hz-choices,.hz-series) button[aria-pressed=true] {background:color-mix(in srgb,var(--hz) 14%,transparent);outline:1px solid var(--hz);outline-offset:-1px;color:var(--hz)}
+.hz-choices svg {fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:23px;height:23px;flex:none}
+.hz-data {display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.hz-geo {min-width:0;overflow:hidden;border-radius:12px;border:1px solid var(--border)}
+.hz-earth {
+  position:relative;aspect-ratio:2;isolation:isolate;
+  background:linear-gradient(#081d3842,#061b3099),url("../assets/world-satellite.webp") center/100% 100%;
+  --pin:color-mix(in srgb,var(--hz) 64%,white)
+}
+.hz-earth span {position:absolute;bottom:5px;left:6px;font-size:.75rem;border-radius:4px;background:#061526d9;color:white;padding:4px 7px;pointer-events:none}
+.hz-earth svg {position:absolute;inset:0;width:100%;height:100%;stroke:var(--pin);stroke-width:1.1;fill:none}
+#predictionHazards .hz-earth button {
+  position:absolute;width:28px;height:28px;padding:0;transform:translate(-50%,-50%);
+  display:grid;place-items:center
+}
+.hz-earth button:before {
+  content:"";border-radius:50%;width:9px;height:9px;box-shadow:0 0 0 1.5px #011221;background:var(--pin)
+}
+.hz-earth button:is([aria-pressed=true],:hover,:focus-visible) {z-index:1}
+.hz-earth button:is([aria-pressed=true],:hover,:focus-visible):before {width:15px;height:15px;background:var(--pin);border:2px solid #fff;box-shadow:0 0 0 6px #001326aa,0 0 0 7px var(--pin)}
+.hz-readout {display:grid;gap:16px;min-width:0;overflow-wrap:anywhere}
+:is(#view,#predictionPage) .hz-readout select {font:inherit;font-size:1rem;font-weight:600;display:block;margin-top:6px;width:100%;min-width:0;color:var(--text);background:var(--bg-alt);border:1px solid var(--border-strong);border-radius:8px;padding:9px;min-height:46px;text-overflow:ellipsis}
+.hz-readout>* {min-width:0}
+.hz-readout strong {display:block;margin:4px 0;font-size:clamp(2rem,4.4vw,4.35rem);color:var(--hz);line-height:1.1;letter-spacing:-.045em}
+.hz-readout em {font:inherit;letter-spacing:0;font-size:.42em}
+.hz-readout>div>div {margin:8px 0;font-size:.93rem}
+.hz-series {display:flex;margin:16px 0 0;gap:5px;padding:4px 0;overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity}
+#predictionHazards .hz-series button {flex:1 0 92px;scroll-snap-align:start;display:grid;gap:6px;padding:10px;background:var(--bg-alt);text-align:start}
+#predictionHazards[data-hazard=cyclone] .hz-series button {flex-basis:134px}
+.hz-series span {font-size:.79rem}
+.hz-series i {height:5px;background:linear-gradient(to right,var(--hz) var(--pct),var(--border) var(--pct));border-radius:3px;transform-origin:left}
+.hz-series [data-negative=true] {transform-origin:right;background:linear-gradient(to left,var(--hz) var(--pct),var(--border) var(--pct))}
+:is(#view,#predictionPage) .pred-jump button {min-width:0;overflow-wrap:anywhere}
+@media (max-width:900px){
+  :is(#view,#predictionPage) .pred-title .pred-jump {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%}
+  :is(#view,#predictionPage) .pred-title .pred-jump button {background:var(--bg-alt);min-height:44px;padding-inline:4px}
+  .hz-data {grid-template-columns:minmax(0,1fr)}
+  .hz-choices {grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
+  #predictionHazards .hz-choices button {font-size:.86rem;gap:5px;padding-inline:4px}
+  .hz-choices svg {width:18px}
+  .hz-readout {gap:8px}
+  .hz-series {margin-top:8px}
+  #predictionHazards .hz-series button {flex-basis:78px;padding:9px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.reduce-motion,.crisis-mode) #predictionHazards .hz-series i {animation:hz-bar .52s var(--scene-spring)}
+  html:not(.reduce-motion,.crisis-mode) #predictionHazards .hz-earth [aria-pressed=true]:before {animation:hz-select .6s var(--scene-spring)}
+  html:not(.reduce-motion,.crisis-mode) #predictionHazards .hz-readout strong {animation:region-appear .4s var(--scene-spring)}
+  html:not(.reduce-motion,.crisis-mode) #predictionHazards .hz-choices button {transition:background-color .22s,color .22s,transform .28s var(--scene-spring)}
+  html:not(.reduce-motion,.crisis-mode) #predictionHazards .hz-choices button:active {transform:scale(.94)}
+}
+@keyframes hz-bar {from{transform:scaleX(.05)}}
+@keyframes hz-select {0% {transform:scale(.35)} 65% {transform:scale(1.36)}}
+
+ :is(#view,#predictionPage) #predictionHazards {margin-top:clamp(24px,3vw,52px)}
+#predictionHazards .hz-display>p {margin-block:16px}
+.hz-summary {display:flex;justify-content:space-between;gap:6px;font-size:.9rem;color:var(--text-mid);align-items:center}
+.hz-summary b {font-size:1.04rem;color:var(--text);white-space:nowrap}
+@media(max-width:550px) {#predictionHazards .hz-display>footer {font-size:.77rem}}
+
+
+/* WebKit exposes long native option text beyond the select's own border box. */
+.hz-readout {grid-template-columns:minmax(0,1fr)}
+.hz-readout label {display:block;min-width:0;overflow:hidden;padding:3px;margin:-3px}
+.hz-readout select:focus-visible {outline:2px solid var(--holo);outline-offset:-2px}
+.hz-location {font-size:.98rem;line-height:1.45}

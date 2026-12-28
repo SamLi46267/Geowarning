@@ -1,0 +1,122 @@
+/* Status describes a feed. Urgency remains an independent agency attribute. */
+.av-icon, .av-heading svg, .av-facts svg { flex: none; vertical-align: middle; }
+.av-heading, .av-status, .av-facts, .bulletin-row .bulletin-meta,
+.regional-feed-card-top > strong {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+}
+.av-heading, .regional-feed-card-top > .av-heading {
+  font-size: 1rem;
+  line-height: 1.32;
+  font-weight: 720;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.av-heading, .regional-feed-card-top > strong { flex: 1 1 10rem; }
+.av-heading .av-icon, .bulletin-event .av-icon, .regional-feed-card-top > strong > .av-icon,
+.disaster-record .rescue-type .av-icon { color: var(--holo); }
+.av-heading svg, .bulletin-event svg { width: 23px; height: 23px; }
+.av-status, .gitem.av-row .av-status {
+  gap: .32rem;
+  color: var(--text-mid);
+  font-size: .8rem;
+  font-weight: 550;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+.av-status .av-icon, .av-facts svg, .reg-time svg, .regional-feed-card-meta svg,
+.reg-page .global-meta svg, .bulletin-meta svg, .gitem.av-row small svg { width: 15px; height: 15px; flex: none; }
+.av-status[data-source-state=current] svg { color: var(--holo); }
+.av-status:is([data-source-state=partial],[data-source-state=delayed]) svg { color: var(--yellow); }
+.brief-feature .av-status { color: inherit; }
+.brief-feature .av-status[data-source-state=current] svg { color: #79e5d3; }
+.regional-feed-card-meta svg, .reg-page .global-meta svg, .bulletin-meta > span:first-child svg,
+.reg-time > span:not(.av-status) svg, .av-facts > span:not(.av-status) svg,
+.local-warning-card h3 svg, .reg-where svg, .bulletin-area svg, .disaster-record .rescue-type svg,
+[data-map-row] strong svg { margin-inline-end: .38rem; vertical-align: -.14em; }
+.av-facts, .bulletin-row .bulletin-meta {
+  flex-wrap: wrap;
+  gap: .4rem .85rem;
+  color: var(--text-mid);
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.av-details > summary {
+  padding-block: .7rem;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--holo);
+}
+.av-details > summary:focus-visible { outline: 2px solid var(--holo); outline-offset: 2px; }
+.av-details[open] { padding-bottom: .6rem; }
+.local-warning-card .alert-card-top, .bulletin-row .bulletin-event {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  align-items: center;
+}
+#view .local-panel .local-warning-card {
+  gap: .58rem;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  transform: none;
+}
+#view .local-panel .local-warning-card[data-urgency] {
+  border-inline-start: 4px solid var(--urgent-accent);
+}
+.local-warning-card .av-heading { flex-basis: 7rem; }
+.local-warning-card h3 { margin-block: 0; font-weight: 600; font-size: .96rem; }
+.local-warning-card h3 a:hover { text-decoration: underline; }
+.local-warning-card .av-details { border-block: 1px solid var(--border); margin-top: .6rem; }
+.local-warning-card .local-warning-links { margin-top: 0; font-size: .875rem; gap: 0 1rem; }
+.local-warning-card .local-warning-links a { color: var(--holo); }
+.local-warning-card > p { margin: 0; }
+.bulletin-row:not([data-urgency]) .alert-countdown[data-urgent=true] { color: inherit; }
+.bulletin-row .av-instructions { display: block; margin-top: .5rem; font-weight: 450; }
+.disaster-record .rescue-type { display: inline-flex; align-items: center; gap: .36rem; }
+.disaster-record .rescue-type > svg { display: inline; margin: 0; }
+.bulletin-row .bulletin-event strong { overflow-wrap: anywhere; }
+.bulletin-dashboard .bulletin-row .bulletin-meta { font-size: .82rem; color: var(--text-mid); }
+.bulletin-row .bulletin-meta { font-weight: 450; }
+.bulletin-row .bulletin-area svg, .reg-where svg, .local-warning-card h3 svg { color: var(--text-mid); }
+#view .bulletin-row:not([data-urgency]):is([data-accent=extreme],[data-accent=severe]) .bulletin-severity,
+#view .local-warning-card:not([data-urgency]):is(.lv-orange,.lv-red) .level-badge,
+#view .saved-warning:not([data-urgency]) .saved-warning-badge {
+  color: var(--text-mid); background: var(--bg-alt); border-color: var(--border-strong);
+}
+.reg-item .reg-links { gap: .25rem .85rem; }
+.reg-item .reg-links a { max-width: 100%; overflow-wrap: anywhere; }
+.reg-item .reg-where { font-weight: 550; }
+.av-instructions { line-height: 1.5; white-space: pre-line; font-size: .9rem; }
+.gitem.av-row {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .25rem .6rem;
+}
+.gitem.av-row > svg { grid-area: 1 / 1; width: 24px; height: 24px; }
+.gitem.av-row > b { grid-row: 1; color: var(--text); }
+.gitem.av-row > span, .gitem.av-row > small { grid-column: 1 / -1; }
+.global-page .global-side .gitem.av-row > span, .gitem.av-row > span {
+  font-size: .9rem; font-weight: 500; line-height: 1.35;
+}
+.gitem.av-row > small { display: flex; align-items: center; flex-wrap: wrap; gap: .28rem; font-variant-numeric: tabular-nums; }
+.global-page .gitem.av-row small .av-status { font-size: inherit; font-weight: 550; margin-inline-start: auto; }
+.bulletin-row > summary::after { width: 8px; }
+@media (max-width: 600px) {
+  .bulletin-row > summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .65rem;
+  }
+  .bulletin-row > summary::after { grid-area: 1 / 2; align-self: start; margin-top: .4rem; }
+  .bulletin-row > summary > span { grid-column: 1; min-width: 0; }
+  .bulletin-row > summary .bulletin-meta { grid-column: 1 / -1; }
+  .bulletin-row .bulletin-event strong { flex: 1 1 8rem; }
+  .bulletin-row .bulletin-meta { gap: .4rem .65rem; }
+  .reg-item .regional-feed-card-top { align-items: flex-start; }
+}

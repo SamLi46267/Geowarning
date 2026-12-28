@@ -76,6 +76,16 @@
     return { at, fresh, total, partial: partial || fresh < total };
   }
 
+  function regionalStatus(key, archive) {
+    const provider = key === 'japan' ? 'JMA' : 'MeteoAlarm';
+    if (archive?.source !== provider || !Array.isArray(archive.alerts)) return;
+    if (archive.checkedAt === null && !archive.alerts.length) return { at:null, awaiting:true };
+    const view = root.NDRegionalFeeds?.regionalView(key,archive,Date.now());
+    if (view && view.state !== 'unavailable') {
+      return { at:Date.parse(archive.checkedAt), partial:view.state === 'partial' };
+    }
+  }
+
   // A branch-based Pages rebuild can serve the raw observations without
   // the generated health summary. Reconstruct only checks we can verify.
   async function observationStatus() {
@@ -95,18 +105,18 @@
     }
     await Promise.allSettled([['china','WeatherCN'],['global','GDACS'],['us','NWS'],['global-earthquakes'],['europe-alerts'],['japan-alerts']].map(async ([key,source])=>{
       const name = source ? 'alert-observations/'+key : key;
-      const response = await fetch('public-data/'+name+'.json',{cache:'no-cache',signal:AbortSignal.timeout(8000)});
-      if (response.status !== 200) return;
-      const archive = await response.json();
-      if (key === 'japan-alerts' || key === 'europe-alerts') {
+      const regional = key === 'japan-alerts' || key === 'europe-alerts';
+      let archive;
+      if (regional && root.NDRegionalFeeds?.preview) {
+        archive = await root.NDRegionalFeeds.loadSnapshot(key.split('-')[0]);
+      } else {
+        const response = await fetch('public-data/'+name+'.json',{cache:'no-cache',signal:AbortSignal.timeout(8000)});
+        if (response.status !== 200) return;
+        archive = await response.json();
+      }
+      if (regional) {
         const provider = key === 'japan-alerts' ? 'JMA' : 'MeteoAlarm';
-        if (archive?.source !== provider || !Array.isArray(archive.alerts)) return;
-        if (archive.checkedAt === null && !archive.alerts.length) {
-          data[provider] = { at: null, awaiting: true };
-        } else {
-          const view = root.NDRegionalFeeds?.regionalView(provider === 'JMA' ? 'japan' : 'europe',archive,Date.now());
-          if (view && view.state !== 'unavailable') data[provider] = { at: Date.parse(archive.checkedAt), partial: view.state === 'partial' };
-        }
+        data[provider] = regionalStatus(key.split('-')[0], archive);
       } else if (!source) {
         const checked = root.GdacsStatus.quakeWindow(archive, Date.now());
         const generated = Date.parse(archive.generatedAt);
@@ -135,6 +145,13 @@
     const data = response.status === 200 ? await response.json() : await observationStatus();
     if (data?.version !== 1 || !Number.isSafeInteger(data.until) || data.until <= 0 ||
         data.until > Date.now() + 300000 || !data.cities || typeof data.cities !== 'object' || Array.isArray(data.cities)) throw Error('Invalid status');
+    if (response.status === 200 && root.NDRegionalFeeds?.preview) {
+      // The generated health summary was frozen alongside the preview shell.
+      await Promise.all(['europe','japan'].map(async key => {
+        const archive = await root.NDRegionalFeeds.loadSnapshot(key);
+        data[key === 'japan' ? 'JMA' : 'MeteoAlarm'] = regionalStatus(key,archive);
+      }));
+    }
     return { data, elapsed: Math.round(performance.now() - start), loaded: Date.now() };
   }
 

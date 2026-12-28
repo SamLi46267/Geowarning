@@ -3,7 +3,7 @@
   'use strict';
 
   function reducedMotion() {
-    return root.document?.documentElement?.classList.contains('reduce-motion') ||
+    return root.document?.documentElement?.matches('.reduce-motion,.crisis-mode') ||
       Boolean(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
@@ -33,6 +33,7 @@
 
   function syncAllIndicators() {
     document.querySelectorAll('.hist-tabs').forEach(function (nav) {
+      if (nav.querySelector('.hist-views')) return;
       syncIndicator(nav, 'button[aria-pressed="true"]');
     });
     document.querySelectorAll('.global-mode').forEach(function (mode) {

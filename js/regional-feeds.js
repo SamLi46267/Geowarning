@@ -3,11 +3,14 @@
 (function (root) {
   'use strict';
 
+  const visuals = root.NDAlertVisuals || (typeof require === 'function' && require('./alert-visuals.js'));
   const jma = root.NDJma || (typeof require === 'function' && require('./jma.js'));
   const LANGS = ['zh', 'en', 'es', 'fr', 'it', 'ja'];
   const MAX_FRESH_MS = 2 * 3600000;
   const portals = { europe: 'https://meteoalarm.org/', japan: 'https://www.jma.go.jp/' };
   const COPY = {
+    refresh: ['刷新', 'Refresh', 'Actualizar', 'Actualiser', 'Aggiorna', '更新'],
+    fallback: ['暂时无法更新，显示已保存的数据。', 'Update unavailable. Showing the last saved data.', 'No se pudo actualizar. Últimos datos guardados.', 'Actualisation indisponible. Dernières données enregistrées.', 'Aggiornamento non disponibile. Ultimi dati salvati.', '更新できません。保存済みのデータを表示しています。'],
     directory: ['更多官方预警网站', 'More official warning sites', 'Más sitios oficiales de alertas', 'Autres sites d’alerte officiels', 'Altri siti ufficiali di allerta', 'その他の公式警報サイト'],
     external: ['外部链接，本站不监测这些来源。', 'These links open other agencies’ sites. GeoWarning does not monitor these feeds.', 'Enlaces externos. GeoWarning no supervisa estas fuentes.', 'Liens externes. GeoWarning ne surveille pas ces sources.', 'Link esterni. GeoWarning non monitora queste fonti.', '外部サイトが開きます。GeoWarning はこれらの情報源を監視していません。'],
     worldwide: ['全球', 'Worldwide', 'Mundial', 'Monde', 'Mondo', '全世界'],
@@ -87,8 +90,61 @@
     if (!Number.isFinite(ms) || ms > now + 300000) return 'unavailable';
     return now - ms <= MAX_FRESH_MS ? 'current' : 'outdated';
   }
-  function loadJson(path) {
-    return fetch(path, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  // The separate Pages preview is a frozen build. Only there, read the two
+  // published collector outputs as well. Never contact providers from here.
+  const preview = root.location?.origin === 'https://samli46267.github.io' &&
+    root.location.pathname.startsWith('/Geowarning-preview/');
+  const published = 'https://raw.githubusercontent.com/SamLi46267/ndw/main/';
+  const snapshots = new Map();
+
+  async function loadJson(path) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch(path, { cache:'no-cache', credentials:'omit',
+        referrerPolicy:'no-referrer', signal:controller.signal });
+      return response.status === 200 ? await response.json() : null;
+    } catch (_) { return null; }
+    finally { clearTimeout(timeout); }
+  }
+
+  function validPublication(key, data) {
+    if (data?.version !== 2 || !['current','outdated'].includes(feedState(data))) return false;
+    // Reject truncated inventories. A failed country stays in the inventory
+    // with ok:false, so a genuine partial update can supersede an older one.
+    const eu = key === 'europe';
+    const areas = eu ? data.countries : data.prefectures;
+    if (!Array.isArray(areas) || areas.length < (eu ? 39 : 47) ||
+        areas.some(a => !a?.name || !(eu ? /^[A-Z]{2}$/ : /^\d{2}$/).test(a.code) ||
+          eu && typeof a.ok !== 'boolean') ||
+        new Set(areas.map(a => a.code)).size !== areas.length) return false;
+    if (eu) {
+      const names = new Set(areas.map(a => a.name));
+      if (data.alerts.some(a => !names.has(a.country) ||
+          !(Date.parse(a.effective) < Date.parse(a.expires)))) return false;
+    }
+    return regionalView(key,data).state !== 'unavailable';
+  }
+
+  async function loadSnapshot(key, force = false) {
+    if (!Object.hasOwn(portals,key)) return null;
+    const path = 'public-data/' + key + '-alerts.json';
+    if (!preview) return loadJson(path);
+    if (!snapshots.has(key)) snapshots.set(key, {next:0, data:null});
+    const entry = snapshots.get(key);
+    if (entry.pending) return entry.pending;
+    if (!force && Date.now() < entry.next) return entry.data;
+    entry.pending = Promise.all([entry.data || loadJson(path), loadJson(published + path)])
+      .then(([saved, remote]) => {
+        const usable = validPublication(key,remote);
+        const local = validPublication(key,saved) ? saved : null;
+        entry.data = usable && (!local || Date.parse(remote.checkedAt) >= Date.parse(local.checkedAt))
+          ? remote : local;
+        entry.fallback = entry.data !== remote && !!entry.data;
+        entry.next = Date.now() + (usable && feedState(entry.data) === 'current' ? 300000 : 60000);
+        return entry.data;
+      }).finally(() => { entry.pending = null; });
+    return entry.pending;
   }
   function fmt(val, lang) {
     const ms = Date.parse(val || '');
@@ -122,12 +178,12 @@
   function homeRowHtml(lang = 'en') {
     return '<section class="regional-monitor-row" data-regional-home aria-label="' + esc(t('title', lang)) + '">' +
       '<a class="regional-feed-card" href="#/regional?region=europe" data-regional-card="europe">' +
-        '<div class="regional-feed-card-top"><strong>' + esc(t('europe', lang)) + '</strong><span class="hm-status" data-reg-status="europe">' + esc(t('awaiting', lang)) + '</span></div>' +
+        '<div class="regional-feed-card-top"><strong>' + visuals.icon('storm') + esc(t('europe', lang)) + '</strong><span class="hm-status">' + visuals.icon('awaiting') + '<span data-reg-status="europe">' + esc(t('awaiting', lang)) + '</span></span></div>' +
         '<div class="regional-feed-card-meta">' + esc(t('europeSub', lang)) + ' · <span data-reg-count="europe">—</span></div>' +
         '<div class="regional-feed-card-meta" data-eu-check hidden></div>' +
       '</a>' +
       '<a class="regional-feed-card" href="#/regional?region=japan" data-regional-card="japan">' +
-        '<div class="regional-feed-card-top"><strong>' + esc(t('japan', lang)) + '</strong><span class="hm-status" data-reg-status="japan">' + esc(t('awaiting', lang)) + '</span></div>' +
+        '<div class="regional-feed-card-top"><strong>' + visuals.icon('notice') + esc(t('japan', lang)) + '</strong><span class="hm-status">' + visuals.icon('awaiting') + '<span data-reg-status="japan">' + esc(t('awaiting', lang)) + '</span></span></div>' +
         '<div class="regional-feed-card-meta">' + esc(t('japanSub', lang)) + ' · <span data-reg-count="japan">—</span></div>' +
         '<div class="regional-feed-card-meta" data-jma-check hidden></div>' +
       '</a>' +
@@ -176,8 +232,15 @@
   }
 
   function watchRegion(key, data, connected, update) {
-    let timer, signature;
-    function tick() {
+    let timer, signature, refreshing;
+    async function refresh(force = false) {
+      if (!preview || !connected() || refreshing) return;
+      refreshing = true;
+      try { data = await loadSnapshot(key,force); }
+      finally { refreshing = false; }
+      tick();
+    }
+    function tick(event) {
       clearTimeout(timer);
       if (!connected()) {
         document.removeEventListener('visibilitychange', tick);
@@ -186,10 +249,15 @@
         return;
       }
       const now = Date.now();
+      const entry = snapshots.get(key);
+      if (entry && !document.hidden && root.navigator?.onLine !== false) {
+        if (entry.data !== data) data = entry.data;
+        if (event?.type === 'online' || now >= entry.next) refresh(event?.type === 'online');
+      }
       const view = regionalView(key,data,now);
-      const next = JSON.stringify([view.state, view.weatherFresh, view.countries && [...view.countries.values()].map(c => c.fresh), view.alerts.map(a => a.id), view.reports.map(a => [a.id, a.category])]);
+      const next = JSON.stringify([data?.checkedAt, entry?.fallback, view.state, view.weatherFresh, view.countries && [...view.countries.values()].map(c => c.fresh), view.alerts.map(a => a.id), view.reports.map(a => [a.id, a.category])]);
       if (signature !== next) {
-        update(view);
+        update(view,data,entry?.fallback);
         signature = next;
       }
       const deadline = [...view.alerts, ...view.reports].reduce((ms, alert) => {
@@ -206,19 +274,22 @@
     root.addEventListener('offline', tick);
     root.addEventListener('online', tick);
     tick();
+    return () => refresh(true);
   }
 
-  function jmaCard(a, active, lang) {
+  function jmaCard(a, active, lang, sourceState) {
     const intel = root.NDAlertIntel;
     const url = jma.links[a.kind] || portals.japan;
     const stamp = (label, value) => value ? '<span>' + esc(t(label, lang)) +
       ' <time datetime="' + esc(value) + '">' + esc(fmt(value, lang)) + '</time></span>' : '';
     return '<article class="regional-alert-card jma-card">' +
-      '<div class="regional-feed-card-top"><strong>' + esc(a.headline || a.event || a.area) + '</strong>' +
-        (active ? '<span class="cap-chip" data-cap-tone="' + (a.level === 'advisory' ? 'warn' : 'urgent') + '">' + esc(t(a.level, lang)) + '</span>' : '') +
+      '<div class="regional-feed-card-top"><strong class="av-heading">' + visuals.hazard(a.kind === 'earthquake' ? 'EQ' : a.kind === 'tsunami' ? 'TS' : a.event) +
+        esc(a.headline || a.event || a.area) + '</strong>' +
+        (active ? '<span class="cap-chip" data-cap-tone="' + (a.level === 'advisory' ? 'warn' : 'urgent') + '">' + esc(t(a.level, lang)) + '</span>' :
+          '<span class="reg-level">' + esc(t(a.category,lang)) + '</span>') +
       '</div>' +
       (a.area && !(a.headline || '').includes(a.area) ? '<span>' + esc(a.area) + '</span>' : '') +
-      '<div class="regional-feed-card-meta">' +
+      '<div class="regional-feed-card-meta">' + visuals.status(sourceState,lang,'JMA') +
         stamp('issued', a.issued) +
         (a.issued === a.effective ? '' : stamp(a.kind === 'earthquake' ? 'eventTime' : a.issued ? 'effective' : 'issued', a.effective)) +
         stamp('expires', a.expires) +
@@ -241,14 +312,16 @@
     const host = typeof document !== 'undefined' && document.querySelector('[data-regional-home]');
     if (!host) return;
     for (const key of Object.keys(portals)) {
-      loadJson('public-data/' + key + '-alerts.json').then(data => {
+      loadSnapshot(key).then(data => {
         if (!host.isConnected) return;
         const card = host.querySelector('[data-regional-card="' + key + '"]');
         const checked = card.querySelector('[data-jma-check],[data-eu-check]');
-        watchRegion(key, data, () => card.isConnected, ({state,alerts}) => {
+        watchRegion(key, data, () => card.isConnected, ({state,alerts},snapshot) => {
           checked.hidden = ['unavailable','awaiting'].includes(state);
-          if (!checked.hidden) checked.textContent = t('lastCheck',lang) + ' · ' + fmt(data.checkedAt,lang);
-          card.querySelector('[data-reg-status]').textContent = t(state,lang);
+          if (!checked.hidden) checked.innerHTML = root.ND_ICONS.iClock + esc(t('lastCheck',lang) + ' · ' + fmt(snapshot.checkedAt,lang));
+          card.dataset.state = state;
+          card.querySelector('.hm-status').innerHTML = visuals.icon(visuals.stateKey(state)) +
+            '<span data-reg-status="' + key + '">' + esc(t(state,lang)) + '</span>';
           const count = countText(state,alerts.length);
           card.querySelector('[data-reg-count]').textContent = count === '—' ? count : count + ' ' + t('alertsCount',lang);
         });
@@ -285,15 +358,25 @@
       const status = severity(level(a));
       const intel = root.NDAlertIntel;
       const active = !a.category || a.category === 'active';
-      const times = ['issued','effective','expires'].filter(k => a[k] && (k !== 'effective' || a[k] !== a.issued))
-        .map(k => '<span>'+tr(k)+' · '+esc(fmt(a[k],lang))+'</span>').join('');
-      return '<article class="regional-alert-card reg-item" data-level="'+esc(active ? level(a) : '')+'">'+
-        '<div class="regional-feed-card-top"><strong>'+esc(event(a) || a.headline)+'</strong><span class="reg-level">'+esc(status)+'</span></div>'+
-        '<div class="reg-where">'+esc(where)+'</div><div class="reg-time">'+times+'</div>'+
+      // Feed coverage can differ by country or JMA product within one snapshot.
+      const sourceState = view.state === 'outdated' ? 'outdated' : a.category === 'retained' ? 'unavailable' :
+        (jp ? view.weatherFresh : loc?.fresh) ? 'current' : view.state;
+      const important = active && sourceState === 'current' && ['extreme','severe','warning','urgent','major'].includes(level(a));
+      const primary = a.category === 'upcoming' ? 'effective' : a.expires ? 'expires' : a.issued ? 'issued' : 'effective';
+      const stamp = k => '<span>'+tr(k)+' · '+esc(fmt(a[k],lang))+'</span>';
+      const times = ['issued','effective','expires'].filter(k => a[k] && (k !== 'effective' || a[k] !== a.issued)).map(stamp).join('');
+      return '<article class="regional-alert-card reg-item" data-notice="'+esc(a.id)+'" data-level="'+esc(active && sourceState === 'current' ? level(a) : '')+'">'+
+        '<div class="regional-feed-card-top"><strong class="av-heading">'+visuals.hazard(a.event)+
+        '<span>'+esc(event(a) || a.headline)+'</span></strong><span class="reg-level">'+esc(status)+'</span></div>'+
+        '<div class="reg-where">'+root.ND_ICONS.iPin+esc(where)+'</div>'+
+        '<div class="reg-time">'+(a[primary] ? '<span>'+root.ND_ICONS.iClock+stamp(primary)+'</span>' : '')+
+          visuals.status(sourceState,lang,data.source)+'</div>'+
+        (important && a.description ? '<p class="av-instructions">'+esc(a.description)+'</p>' : '')+
         '<div class="reg-links">'+reportLink(source,a.id,lang)+'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+
           esc(a.issuer || (lang === 'ja' && a.office) || data.source)+'</a></div>'+
-        '<details><summary>'+tr('tools')+'</summary><p>'+esc([where,a.office].filter(Boolean).join(' · '))+'</p>'+
-        (a.description ? '<p>'+esc(a.description)+'</p>' : '')+
+        '<details class="av-details"><summary>'+visuals.text('details',lang)+'</summary><p>'+esc([where,a.office].filter(Boolean).join(' · '))+'</p>'+
+        '<div class="reg-time">'+times+'</div>'+
+        (!important && a.description ? '<p>'+esc(a.description)+'</p>' : '')+
         (intel && active ? (jp ? '' : intel.capBadgesHtml(a,lang)) + intel.actionBarHtml({
           source:data.source,title:a.headline || event(a),severity:status,location:where,
           issued:a.issued || a.effective,expires:a.expires,instruction:a.description,url
@@ -314,7 +397,8 @@
       const results = chosen ? matching.filter(a=>place(a)===chosen) : matching;
       const state = view.state;
       const missing = jp ? !view.weatherFresh : chosen && !locations.get(chosen)?.fresh;
-      const status = missing && state !== 'outdated' ? 'unavailable' : state;
+      const status = missing && state !== 'outdated' ? 'unavailable' :
+        (jp && view.weatherFresh || chosen && locations.get(chosen)?.fresh) && state === 'partial' ? 'current' : state;
       const empty = status === 'current' ? (query || chosen || f.types.value || f.levels.value ? 'nothing' : 'emptyFresh') : status;
       const output = list.querySelector('[data-results]');
       const filtered = countText(status,results.length);
@@ -330,10 +414,32 @@
         if (!item.level || rank.indexOf(key)<rank.indexOf(item.level)) item.level=key;
       }
       updateMap?.([...areas.values()],chosen,filtered);
-      output.innerHTML = '<h2 aria-live="polite">'+tr('matches')+' · '+filtered+'</h2>'+
+      const area=locations.get(chosen);
+      const panel=filters.parentElement.querySelector('[data-reg-forecast]');
+      if(panel && panel.dataset.area!==chosen) {
+        panel.dataset.area=chosen;
+        root.NDPredictions.compact(panel,lang,area?(jp?'jp:':'iso:')+area.code:'',undefined,area?label(area):'');
+      }
+      const checked = jp ? data.weatherAsOf : area ? area.checkedAt : data.checkedAt;
+      const caption = area ? label(area) : t(regionKey,lang);
+      const clear = area ? '<button type="button" data-clear-area aria-label="'+tr(regionKey)+'">× '+tr(regionKey)+'</button>' : '';
+      const rail = output.closest('.reg-rail');
+      const selection = [chosen,query,f.types.value,f.levels.value].join('|');
+      const same = rail.dataset.selection === selection;
+      const scroll = same ? rail.scrollTop : 0;
+      rail.dataset.selection = selection;
+      output.innerHTML = '<header class="reg-context"><div><span>'+root.ND_ICONS.iPin+esc(caption)+'</span>'+clear+'</div>'+
+        '<h2 aria-live="polite">'+tr('matches')+' <strong>'+filtered+'</strong></h2>'+
+        '<small>'+visuals.status(status,lang,data.source)+(checked ? ' · '+tr('lastCheck')+' · '+esc(fmt(checked,lang)) : '')+'</small></header>'+
         (results.length ? '<div class="reg-grid">'+results.slice(0,limit).map(card).join('')+'</div>' :
           '<p class="state-box">'+tr(empty)+'</p>')+
         (results.length > limit ? '<button class="urgent-filter-chip" data-more>'+tr('more')+' · '+limit+' / '+results.length+'</button>' : '');
+      output.querySelector('[data-clear-area]')?.addEventListener('click', () => {
+        filters.elements[regionKey].value = '';
+        filters.oninput();
+        output.querySelector('h2').tabIndex = -1;
+        output.querySelector('h2').focus({preventScroll:true});
+      });
       output.querySelector('[data-more]')?.addEventListener('click', () => {
         const first = limit;
         limit += 12;
@@ -352,15 +458,24 @@
           output.append(details);
         }
       }
+      rail.scrollTop = scroll;
     }
-    return next => {
+    return (next,snapshot,fallback) => {
+      data = snapshot;
       view = next;
       const {state,alerts,reports} = view;
       const valid = !['unavailable','awaiting'].includes(state);
-      meta.innerHTML = '<strong>'+tr(state)+'</strong> · '+tr('lastCheck')+' · '+(valid ? esc(fmt(data.checkedAt,lang)) : '—');
+      meta.innerHTML = '<strong>'+visuals.icon(visuals.stateKey(state))+tr(state)+'</strong> · '+tr('lastCheck')+' · '+(valid ? esc(fmt(data.checkedAt,lang)) : '—');
+      if (valid && fallback) meta.append(' · ' + t('fallback',lang));
       if (!valid) { list.replaceChildren(); return; }
       const expanded = [...list.querySelectorAll('[data-jma-group][open]')].map(el=>el.dataset.jmaGroup);
+      const rail = list.querySelector('.reg-rail');
+      const scroll = rail?.scrollTop;
+      const expandedAlerts = [...list.querySelectorAll('.reg-item:has(details[open])')].map(n=>n.dataset.notice);
       const prev = filters && Object.fromEntries(new FormData(filters));
+      const viewport = updateMap?.viewport?.();
+      const coverageOpen = !!list.querySelector('.reg-coverage[open]');
+      const focused = filters?.contains(document.activeElement) && document.activeElement;
       const places = (jp ? [...(data.prefectures || [])] : [...view.countries.values()])
         .sort((a,b) => label(a).localeCompare(label(b),lang));
       locations.clear();
@@ -377,15 +492,17 @@
         sources.filter(s=>s[1] && state !== 'outdated').length+' / '+sources.length+'</summary>'+
         sources.map(([name,ok,date]) => '<div><b>'+esc(name)+'</b><span>'+
           tr(state === 'outdated' ? state : ok ? 'current' : 'unavailable')+' · '+esc(fmt(date,lang))+'</span></div>').join('')+'</details>';
+      const jmaState = a => state === 'outdated' ? state :
+        data.coverage?.[a.kind === 'earthquake' ? 'quake' : a.kind] === true ? 'current' : 'unavailable';
       const tsunami = alerts.filter(a => a.kind === 'tsunami');
       const national = jp ? '<div class="reg-national jma-active"><small>'+tr('nationwide')+'</small>'+
         '<h2>'+tr('tsunami')+' · '+countText(state,tsunami.length)+'</h2>'+
-        tsunami.map(a=>jmaCard(a,true,lang)).join('')+
+        tsunami.map(a=>jmaCard(a,true,lang,jmaState(a))).join('')+
         ['observation','forecast','unknown','cancelled','expired'].map(group => {
           const items = reports.filter(a=>a.category === group);
           if (!items.length && group !== 'observation') return '';
           return '<details data-jma-group="'+group+'"><summary>'+tr(group)+' · '+countText(state,items.length)+'</summary>'+
-            items.map(a=>jmaCard(a,false,lang)).join('')+'</details>';
+            items.map(a=>jmaCard(a,false,lang,jmaState(a))).join('')+'</details>';
         }).join('')+'</div>' : '';
       list.innerHTML = '<div class="reg-summary"><div><strong data-total>'+countText(state,alerts.length)+'</strong><span>'+
         tr('confirmed')+'</span></div>'+coverage+'</div><small>'+tr('units')+'</small>'+national+
@@ -395,8 +512,12 @@
         select(regionKey,places.map(c=>option(c.name,label(c))).join(''))+
         select('types',types.map(v=>option(v,Object.hasOwn(hazards,v) ? t(v,lang) : v)).join(''))+
         select('levels',rank.filter(v=>all.some(a=>level(a)===v)).map(v=>option(v,severity(v))).join(''))+
-        '<button type="reset">'+tr('reset')+'</button></form><div data-reg-map></div><div data-results></div>';
+        '<button type="reset">'+tr('reset')+'</button></form>'+
+        '<div class="reg-workspace"><div data-reg-map></div>'+
+        '<section class="reg-rail" tabindex="0" aria-label="'+tr('matches')+'">'+
+        '<div data-reg-forecast></div><div data-results></div></section></div>';
       for (const el of list.querySelectorAll('[data-jma-group]')) el.open = expanded.includes(el.dataset.jmaGroup);
+      list.querySelector('.reg-coverage').open = coverageOpen;
       filters = list.querySelector('form');
       if (prev) for (const [k,v] of Object.entries(prev)) filters.elements[k].value = v;
       filters.onsubmit = e => e.preventDefault();
@@ -415,6 +536,16 @@
         }
       });
       draw();
+      for (const item of list.querySelectorAll('.reg-item')) {
+        if (expandedAlerts.includes(item.dataset.notice)) item.querySelector('details').open = true;
+      }
+      if (scroll) list.querySelector('.reg-rail').scrollTop = scroll;
+      if (viewport && viewport[0] > 1) updateMap?.restore?.(...viewport);
+      if (focused?.name) {
+        const field = filters.elements[focused.name];
+        field.focus({preventScroll:true});
+        if (field.type === 'search') field.setSelectionRange(focused.selectionStart,focused.selectionEnd);
+      }
     };
   }
 
@@ -429,7 +560,8 @@
       '</div>' +
       '<aside class="regional-notice"><span>' + esc(t('guidance', lang)) + '</span>' +
         '<a data-reg-portal target="_blank" rel="noopener noreferrer">' + esc(t('officialSite', lang)) + '</a></aside>' +
-      '<p class="global-meta" data-reg-meta role="status">…</p>' +
+      '<div class="reg-status"><p class="global-meta" data-reg-meta role="status">…</p>' +
+      (preview ? '<button type="button" class="urgent-filter-chip" data-reg-refresh disabled>' + esc(t('refresh',lang)) + '</button>' : '') + '</div>' +
       '<div class="regional-alert-list" data-reg-list></div>' + directory(lang) +
     '</div></section>';
 
@@ -437,6 +569,7 @@
     const meta = el.querySelector('[data-reg-meta]');
     const listEl = el.querySelector('[data-reg-list]');
     const portal = el.querySelector('[data-reg-portal]');
+    const retry = el.querySelector('[data-reg-refresh]');
     let sequence = 0;
     async function paint() {
       const request = ++sequence;
@@ -445,11 +578,20 @@
       portal.href = portals[key];
       portal.textContent = (key === 'japan' ? 'JMA' : 'MeteoAlarm') + ' · ' + t('officialSite', lang);
       listEl.replaceChildren();
+      if (retry) retry.disabled = true;
       meta.textContent = '…';
-      const data = await loadJson('public-data/' + key + '-alerts.json');
+      const data = await loadSnapshot(key);
       if (!tabs.isConnected || request !== sequence) return;
       const display = dashboard(key,data,listEl,meta,lang);
-      watchRegion(key, data, () => tabs.isConnected && request === sequence, display);
+      const reload = watchRegion(key, data, () => tabs.isConnected && request === sequence, display);
+      if (retry) {
+        retry.disabled = false;
+        retry.onclick = async () => {
+          retry.disabled = true;
+          await reload();
+          if (request === sequence) retry.disabled = false;
+        };
+      }
     }
     tabs.addEventListener('click', event => {
       const btn = event.target.closest('[data-reg-tab]');
@@ -462,7 +604,7 @@
     paint();
   }
 
-  const api = { t, feedState, regionalView, homeRowHtml, hydrateHome, render };
+  const api = { t, feedState, regionalView, preview, loadSnapshot, homeRowHtml, hydrateHome, render };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.NDRegionalFeeds = api;
 })(typeof window === 'object' ? window : globalThis);

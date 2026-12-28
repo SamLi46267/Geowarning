@@ -14,6 +14,7 @@
     satellite:['卫星影像','Satellite','Satélite','Satellite','Satellite','衛星画像'],
     outline:['边界','Borders','Fronteras','Frontières','Confini','境界'],
     fit:['显示全图','Fit map','Ver todo','Vue complète','Mappa intera','全体表示'],
+    wheel:['滚动鼠标滚轮缩放。','Scroll to zoom.','Usa la rueda para acercar o alejar.','Zoomez avec la molette.','Usa la rotella per lo zoom.','ホイールで拡大・縮小。'],
     closer:['放大','Zoom in','Acercar','Agrandir','Ingrandisci','拡大'],
     farther:['缩小','Zoom out','Alejar','Réduire','Riduci','縮小'],
     key:['最高匹配级别','Highest matching level','Máximo nivel coincidente','Niveau maximal filtré','Livello massimo filtrato','該当する最高レベル'],
@@ -55,11 +56,7 @@
     const stage = node('div',body,'rm-stage');
     const map = svg('svg',stage,{viewBox:'0 0 1000 800','aria-hidden':'true'});
     const photo = svg('image',map,{width:1000,height:800,preserveAspectRatio:'none'});
-    const stripes = svg('pattern',svg('defs',map,{}),{id:'rm-missing',width:10,height:10,patternUnits:'userSpaceOnUse'});
-    svg('rect',stripes,{width:10,height:10,fill:'#3c4756'});
-    svg('path',stripes,{d:'M0 10L10 0',stroke:colors.missing,'stroke-width':3});
     const shapes = svg('g',map,{'fill-rule':'evenodd'});
-    const pins = svg('g',map,{});
     const controls = node('div',stage,'rm-controls');
     const plus = button(controls,txt('closer'),()=>zoom(1.6),'+');
     const minus = button(controls,txt('farther'),()=>zoom(1/1.6),'−');
@@ -74,11 +71,17 @@
     const go = button(selected,txt('matches'),()=>{
       results.tabIndex = -1;
       results.focus({preventScroll:true});
-      results.scrollIntoView({block:'start'});
+      const rail = results.closest('.reg-rail');
+      if (rail && rail.clientHeight < rail.scrollHeight) {
+        rail.scrollTop += results.getBoundingClientRect().top - rail.getBoundingClientRect().top - 10;
+        rail.scrollIntoView({block:'nearest'});
+      } else results.scrollIntoView({block:'start'});
     });
     const rows = node('div',sidebar,'rm-rows');
     const legend = node('div',host,'rm-legend');
-    node('small',host,'rm-hint',txt('hint'));
+    const hint = node('small',host,'rm-hint');
+    node('span',hint,'rm-wheel',txt('wheel')+' ');
+    hint.append(txt('hint'));
     let items = [], current = '', geometry, scale=1, x=500, y=400, drag;
     const clamp = (value,low,high)=>Math.max(low,Math.min(high,value));
     root.NDMapTypes.mount(modes,region,lang,({type,path,source})=>{
@@ -98,37 +101,34 @@
       stage.classList.toggle('rm-zoomed',scale>1);
       plus.disabled = scale>=8;
       minus.disabled = scale<=1;
-      tip.hidden=true;
-      drawPins();
+      highlight(null);
     }
     function zoom(factor) {
       const center = scale===1 && geometry?.[items.find(i=>i.name===current)?.code];
       setView(scale*factor,center ? center[0] : x,center ? center[1] : y);
     }
-    // Keep counts in screen pixels. Suppress colliding labels only, never areas or list entries.
-    function drawPins() {
-      pins.replaceChildren();
-      if (!geometry) return;
-      const ratio=base()*scale, used=[];
-      for (const i of items.slice().sort((a,b)=>Number(b.name===current)-Number(a.name===current) ||
-          rank.indexOf(a.level)-rank.indexOf(b.level) || b.count-a.count)) {
-        if (!Object.hasOwn(geometry,i.code) || (!i.count && i.name!==current)) continue;
-        const [px,py]=geometry[i.code], radius=i.count>99 ? 15 : 12;
-        if (Math.abs(px-x)>500/scale || Math.abs(py-y)>400/scale ||
-          used.some(([a,b,r])=>Math.hypot(px-a,py-b)*ratio<radius+r+4)) continue;
-        used.push([px,py,radius]);
-        const group=svg('g',pins,{transform:'translate('+px+' '+py+') scale('+1/ratio+')','data-area':i.code});
-        svg('circle',group,{r:radius,fill:'#071925',stroke:i.name===current?'white':i.color,'stroke-width':2});
-        svg('text',group,{y:4,'text-anchor':'middle',fill:'white','font-size':12,'font-weight':700}).textContent=i.total;
-      }
-    }
+    map.addEventListener('wheel',e=>{
+      // Leave browser zoom, horizontal gestures and scrolling past the limits alone.
+      if (!geometry || drag || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey ||
+          !e.deltaY || Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
+      const unit=e.deltaMode===1 ? 16 : e.deltaMode===2 ? stage.clientHeight : 1;
+      const next=clamp(scale*Math.exp(-clamp(e.deltaY*unit,-200,200)*0.0025),1,8);
+      if (next===scale) return;
+      const matrix=map.getScreenCTM();
+      if (!matrix) return;
+      e.preventDefault();
+      // Keep the same geographic point under the mouse, including after a pan.
+      const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
+      const shift=1-scale/next;
+      setView(next,x+(point.x-x)*shift,y+(point.y-y)*shift);
+    },{passive:false});
     let highlighted;
     function highlight(i) {
       if (highlighted===i) return;
       highlighted=i;
       for (const area of shapes.children) area.classList.toggle('rm-hover',area.dataset.area===i?.code);
       tip.hidden=!i;
-      if (i) tip.textContent = i.title;
+      if (i) tip.textContent = i.label+i.status;
     }
     function pick(i) {
       if (!i) return;
@@ -165,19 +165,19 @@
       shapes.replaceChildren();
       for (const i of items) {
         if (!Object.hasOwn(geometry,i.code)) continue;
-        const path=svg('path',shapes,{d:geometry[i.code][2],'data-area':i.code,fill:i.fresh?i.color:'url(#rm-missing)',
-          'fill-opacity':!i.fresh?0.8:i.count?0.44:0.16,stroke:i.count?i.color:'#b4cdd1','vector-effect':'non-scaling-stroke'});
+        // A missing feed affects the outline only. Transparent fills keep the
+        // whole area clickable without obscuring the underlying imagery.
+        const path=svg('path',shapes,{d:geometry[i.code][2],'data-area':i.code,
+          fill:i.fresh?i.color:'transparent',
+          stroke:i.count?i.color:'#b4cdd1','vector-effect':'non-scaling-stroke'});
+        if (i.count) path.classList.add('rm-alert');
+        if (!i.fresh) path.classList.add('rm-unavailable');
         if (current===i.name) path.classList.add('rm-active');
       }
       const active = shapes.querySelector('.rm-active');
       if (active) shapes.append(active);
-      drawPins();
     }
     setView(1,x,y);
-    if (root.ResizeObserver) {
-      const observer=new ResizeObserver(()=>{if (!host.isConnected) observer.disconnect(); else drawPins();});
-      observer.observe(stage);
-    }
     fetch('assets/'+region+'-map.json').then(r=>{if (!r.ok) throw Error();return r.json();}).then(data=>{
       if (!host.isConnected) return;
       geometry=data;
@@ -193,8 +193,8 @@
       items=places.map(item=>{
         const level=item.level || (item.fresh?'clear':'missing');
         const total=item.count || (item.fresh?'0':'—');
-        return {...item,total,color:colors[level],title:item.label+' · '+total+
-          (item.level?' · '+severity(item.level):item.fresh?'':' · '+txt('unavailable'))};
+        const status=item.level?' · '+severity(item.level):item.fresh?'':' · '+txt('unavailable');
+        return {...item,total,status,color:colors[level],title:item.label+' · '+total+status};
       }).sort((a,b)=>b.count-a.count || a.label.localeCompare(b.label,lang));
       const active=items.find(i=>i.name===chosen);
       if (changed && scale>1) {
@@ -203,7 +203,8 @@
       }
       reset.textContent=active?'× '+all:all;
       reset.disabled=!active;
-      go.textContent=(active?active.label:txt('matches'))+' · '+filtered+' ↓';
+      const arrow = results.getBoundingClientRect().left > stage.getBoundingClientRect().right ? ' →' : ' ↓';
+      go.textContent=(active?active.label:txt('matches'))+' · '+filtered+arrow;
       go.setAttribute('aria-label',go.textContent);
       go.setAttribute('aria-live','polite');
       const focus = rows.contains(document.activeElement) ? document.activeElement.dataset.name : null;
@@ -226,11 +227,14 @@
       for (const key of [...rank,'missing']) {
         if (!items.some(i=>key==='missing'?!i.fresh:i.level===key)) continue;
         const tag=node('span',legend,'',key==='missing'?txt('unavailable'):severity(key));
+        if (key==='missing') tag.classList.add('rm-unavailable');
         tag.style.setProperty('--rm-color',colors[key]);
       }
       highlight(null);
       paint();
     };
+    update.viewport = () => [scale,x,y];
+    update.restore = setView;
     update.fit = ()=>setView(1,500,400);
     return update;
   }

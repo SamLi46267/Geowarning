@@ -297,7 +297,8 @@
         reset(true);
         trail.length=0;
       },
-      paint(r,cy,scroll,elapsed,surface,rafTime,waveSpan=1) {
+      paint(r,cy,scroll,elapsed,surface,rafTime,waveSpan=1,projectedX=cx) {
+        cx=projectedX;
         if (!c) return;
         c.clearRect(0,0,width,height);
         c.save();
@@ -320,7 +321,9 @@
     const art = field(host,disc,sky,signal,wake);
     const symbols = root.NDHazardMarkers;
     const [details,close] = words[lang] || words.en;
+    const maxCards = 3;
     const tags = [];
+    let exiting;
     let active, timer, width, height, center, small, light, animate = false;
     tooltip.classList.add('orbit-detail');
     tooltip.setAttribute('role','group');
@@ -336,35 +339,56 @@
     dismiss.className = 'orbit-dismiss';
     dismiss.setAttribute('aria-label',close);
     dismiss.textContent = '×';
-    tooltip.append(heading,label,position,source,action,dismiss);
+    const forecastLink=document.createElement('a');
+    forecastLink.className='orbit-forecast';
+    forecastLink.textContent=root.NDPredictions.t(lang,'title')+' →';
+    tooltip.append(heading,label,position,source,action,forecastLink,dismiss);
+    function cancelExit() {
+      if (!exiting) return;
+      exiting.onfinish = null;
+      exiting.cancel();
+      exiting = null;
+    }
     function hide() {
       clearTimeout(timer);
       if (!active) return;
+      cancelExit();
       active = null;
       tooltip.hidden = true;
       host.removeAttribute('data-hover');
       freeze(false);
+      wake();
     }
     function leave() {
       clearTimeout(timer);
       if (active && !active.pinned && !tooltip.contains(document.activeElement)) timer = setTimeout(hide,260);
     }
-    function show(group, pinned = false, trigger) {
+    function show(group, pinned = false, trigger, keyboard = false) {
       clearTimeout(timer);
-      if (active && active.group.rows[0] === group.rows[0]) {
-        if (pinned && !active.pinned) {
-          active.pinned = true;
-          active.trigger = trigger;
-          freeze(true);
-        }
-        return;
-      }
       if (!pinned && active?.pinned) return;
-      active = {group,pinned,trigger};
+      if (active?.group.rows[0] === group.rows[0] && (!pinned || active.pinned)) return;
+      cancelExit();
+      // Reserve a slot for the whole interaction, even if rotation makes
+      // another label eligible while the detail card is open.
+      const reserved = small ? null : tags.find(tag => tag.hidden) || tags
+        .filter(tag => tag !== trigger && tag !== document.activeElement && tag.group.rows[0] !== group.rows[0])
+        .sort((a,b) => b.priority - a.priority)[0];
+      active = {group,pinned,trigger,reserved};
       // Only an explicit selection holds the Earth still. A hover card
       // keeps its own report and screen position as the surface turns.
       if (pinned) freeze(true);
       host.setAttribute('data-hover','');
+      if (reserved && !reserved.hidden && animate && !keyboard && reserved.animate) {
+        // Finish the exit before exposing the detail, including to keyboard users.
+        exiting = reserved.animate({opacity: 0}, {duration: 100, easing: 'ease-out', fill: 'forwards'});
+        exiting.onfinish = revealDetail;
+      } else revealDetail();
+    }
+    function revealDetail() {
+      cancelExit();
+      const {group,trigger,reserved} = active;
+      if (reserved) reserved.hidden = true;
+      wake();
       const row = group.rows[0];
       heading.textContent = row.typeLabel;
       label.textContent = row.label;
@@ -372,6 +396,8 @@
         Math.abs(row.lon).toFixed(2)+'° '+(row.lon<0?'W':'E');
       source.textContent = symbols.describe(row,lang);
       action.textContent = (group.rows.length > 1 ? symbols.title(lang) + ' · ' + group.rows.length : details) + ' →';
+      forecastLink.hidden=group.rows.length!==1;
+      if(!forecastLink.hidden)root.NDPredictions.link(forecastLink,{name:row.label,lat:row.lat,lon:row.lon},24);
       tooltip.hidden = false;
       const tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
       // Open next to a label, never beneath the pointer that opened it.
@@ -414,7 +440,7 @@
     host.addEventListener('focusout',e => {
       if (active && !tooltip.contains(e.relatedTarget) && !e.relatedTarget?.closest('.orbit-tag')) hide();
     },{signal});
-    for (let i=0;i<4;i++) {
+    for (let i=0;i<maxCards;i++) {
       const tag = document.createElement('button');
       tag.type = 'button';
       tag.hidden = true;
@@ -424,7 +450,7 @@
       tag.onpointermove = e => { if (e.pointerType === 'mouse') show(tag.group,false,tag); };
       tag.onpointerleave = leave;
       tag.onclick = e => {
-        show(tag.group,true,tag);
+        show(tag.group,true,tag,!e.detail);
         if (!e.detail) action.focus({preventScroll:true});
       };
       tag.onfocus = () => { if (tag.matches(':focus-visible')) freeze(true); };
@@ -437,19 +463,21 @@
     // while a particular longitude has no reports to label.
     const inset = () => small ? 9 : Math.max(20,(width - 1360)/2);
     const labelWidth = () => Math.round(small ? Math.min(131,width*.34) : Math.min(158,width*.17));
-    const rightEdge = r => Math.min(width-inset(), center+r+labelWidth()*.55);
+    const rightEdge = (r,x=center) => Math.min(width-inset(), x+r+labelWidth()*.55);
 
-    function draw(c, groups, r, cy, scroll, elapsed, rafTime, waveSpan = 1) {
-      art.paint(r,cy,scroll,elapsed,c,rafTime,waveSpan);
-      const max = small ? 2 : width < 1100 ? 3 : 4;
+    function draw(c, groups, r, cy, scroll, elapsed, rafTime, waveSpan = 1, projectedX=center) {
+      art.paint(r,cy,scroll,elapsed,c,rafTime,waveSpan,projectedX);
       const used = new Set();
       const tagWidth = labelWidth();
-      const left = small ? inset() : Math.max(width * .54,center-r-tagWidth*.55);
-      const right = rightEdge(r)-tagWidth;
+      const left = small ? inset() : Math.max(width * .54,projectedX-r-tagWidth*.55);
+      const right = rightEdge(r,projectedX)-tagWidth;
       const positions = small ? [[left,-.65],[right,.38]] :
-        [[left,-.6],[right,-.36],[left,.53],[right,.54]];
+        [[left,-.6],[right,-.36],[left,.53]];
       tags.forEach((tag,i) => {
-        if (i>=max || scroll>.27 || !groups.length) { tag.hidden=true; return; }
+        if (i>=positions.length || scroll>.27 || !groups.length || (!tooltip.hidden && tag===active?.reserved)) {
+          tag.hidden=true;
+          return;
+        }
         const [x,offset] = positions[i];
         // Find a free slot along the limb. Retain it during rotation unless
         // a marker would slide behind the label. Always favor the marker.
@@ -470,7 +498,7 @@
         const y = ideal+shift;
         const end = x===left ? x+tagWidth : x;
         const eligible = g => !used.has(g) && Math.abs(g.y-y) < r*.88 &&
-          (x===left ? g.x > end+10 && g.x < center+r*.25 : g.x < end-10 && g.x > center-r*.25);
+          (x===left ? g.x > end+10 && g.x < projectedX+r*.25 : g.x < end-10 && g.x > projectedX-r*.25);
         // Keep each label stable while its geographic anchor moves.
         let group = groups.find(g => g.rows[0].key===tag.key && eligible(g));
         if (!group) group = groups.find(g=>eligible(g) && !g.rows[0].overdue) || groups.find(eligible);
@@ -479,6 +507,8 @@
         used.add(group);
         tag.group=group;
         const row=group.rows[0];
+        // The marker renderer already orders groups by urgency and recency.
+        tag.priority = groups.indexOf(group) + (row.overdue ? groups.length : 0);
         const focused=active?.group.rows[0].key===row.key || document.activeElement===tag;
         if (tag.classList.contains('is-tracked') !== focused) tag.classList.toggle('is-tracked',focused);
         if (tag.key!==row.key || tag.row!==row) {
@@ -552,7 +582,7 @@
         light=day;
         art.resize(w,h,cx,ratio,day,mobile);
       },
-      destroy() { clearTimeout(timer); abort.abort(); }
+      destroy() { clearTimeout(timer); cancelExit(); abort.abort(); }
     };
   }
   root.NDHeroOverlay={ create, forecast:lang=>(words[lang]||words.en)[2] };

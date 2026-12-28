@@ -343,6 +343,7 @@ body.main-page .orbit-scene .bg-globe, [data-theme="light"] body.main-page .orbi
 }
 .high-contrast .orbit-scene { visibility: hidden; }
 .main-copy {
+  container-type: inline-size;
   width: 52%; padding: 34px 0; max-width: 680px; pointer-events: auto;
 }
 .main-copy :is(h1, p), [data-theme="light"] .main-copy :is(h1, p) { text-shadow: none; }
@@ -354,13 +355,27 @@ body.main-page .orbit-scene .bg-globe, [data-theme="light"] body.main-page .orbi
 .monitor-kicker svg { width: 36px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .main-copy h1 {
   margin: 18px 0;
-  font: 720 clamp(2.95rem, 5.4vw, 5.05rem)/1.04 system-ui, sans-serif;
-  letter-spacing: -.058em;
+  font: 700 clamp(1.65rem, 5.4vw, 5rem)/1.05 "Orbitron", system-ui, sans-serif;
+  letter-spacing: -.025em;
   text-wrap: balance;
 }
-.main-copy h1 span { display: block; color: var(--holo); }
-:lang(zh) .main-copy h1 { letter-spacing: .01em; line-height: 1.16; }
-.main-copy p { color: var(--text-mid); font-size: clamp(1rem, 1.23vw, 1.15rem); line-height: 1.55; max-width: 52ch; }
+.main-copy h1 span { display: block; color: var(--holo); font-size: 1.18em; font-weight: 800; }
+.main-copy h1:is(:lang(zh), :lang(ja)) { font-family: system-ui, sans-serif; letter-spacing: .01em; line-height: 1.16; }
+/* Size both lines from the actual column next to the globe. Allow wrapping
+   if a visitor uses a larger minimum font or overrides the display face. */
+@supports (font-size: 1cqi) {
+  .main-copy h1 { font-size: clamp(1.375rem, var(--title-scale, 11.75cqi), 5rem); }
+  @media (min-width: 761px) {
+    .main-copy h1:lang(en) { --title-scale: 11.2cqi; }
+  }
+  @media (min-width: 761px) and (max-width: 860px) {
+    .main-copy h1:lang(en) { --title-scale: 10.7cqi; }
+  }
+  .main-copy h1:lang(es) { --title-scale: 9.9cqi; }
+  .main-copy h1:lang(fr) { --title-scale: 7.8cqi; }
+  .main-copy h1:lang(it) { --title-scale: 9.6cqi; }
+}
+.main-copy p { text-wrap: balance; color: var(--text-mid); font-size: clamp(1rem, 1.23vw, 1.15rem); line-height: 1.55; max-width: 52ch; }
 .main-actions {
   margin-top: 25px; gap: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 492px);
 }
@@ -396,7 +411,7 @@ body.main-page .orbit-scene .bg-globe, [data-theme="light"] body.main-page .orbi
 .hm-status {
   font-size: .72rem; font-weight: 600; color: var(--text-mid); gap: 6px;
 }
-.hm-status::before { content: ""; background: currentColor; width: 6px; height: 6px; border-radius: 50%; }
+.hm-status .av-icon { width: 16px; height: 16px; }
 [data-state="current"] .hm-status { color: var(--ok); }
 [data-state="partial"] .hm-status, [data-state="previous"] .hm-status { color: var(--yellow); }
 .hm-body { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -417,7 +432,7 @@ body.main-page .orbit-scene .bg-globe, [data-theme="light"] body.main-page .orbi
 }
 .main-landing .saved-places:not(:has(.saved-places-grid)) > * { margin: 0; }
 .main-landing .saved-places:not(:has(.saved-places-grid)) .saved-places-actions { grid-area: 1 / 2 / 3; }
-.main-landing [data-add-place]::before { content: "+"; font-size: 1.2em; }
+.main-landing [data-add-place] svg { color: var(--holo); }
 .main-landing .saved-place-status:empty { display: none; }
 
 @media (max-width: 1060px) {
@@ -431,7 +446,8 @@ body.main-page .orbit-scene .bg-globe, [data-theme="light"] body.main-page .orbi
   .hm-top { flex-direction: row; }
   .hm-metric { display: flex; gap: 10px; align-items: center; }
   .home-monitor-card { gap: 12px; }
-  .main-actions .btn svg { display: none; }
+  .main-actions .btn { gap: 6px; }
+  .main-actions .btn svg { width: 17px; height: 17px; }
   .main-copy { width: 54%; }
 }
 @media (max-width: 760px) {
@@ -442,7 +458,10 @@ body.main-page .orbit-scene .bg-globe, [data-theme="light"] body.main-page .orbi
   .high-contrast .orbit-scene { display: none; }
   .orbit-toggle { bottom: 10px; right: 12px; }
   .main-copy { width: 100%; max-width: none; padding: 8px 0 24px; text-align: center; }
-  .main-copy h1 { font-size: clamp(2.15rem, 9vw, 3rem); margin: 12px 0; line-height: 1.04; }
+  .main-copy h1 { margin: 12px 0; }
+  @supports not (font-size: 1cqi) {
+    .main-copy h1 { font-size: clamp(1.5rem, 9vw, 3rem); }
+  }
   .main-copy p { font-size: .97rem; margin-inline: auto; }
   .main-actions { margin: 18px auto 0; gap: 8px; }
   .main-actions .btn { justify-content: center; text-align: center; }
@@ -1083,20 +1102,6 @@ body.main-page .orbit-scene .bg-globe, [data-theme="light"] body.main-page .orbi
   border: 1px solid var(--border);
   border-inline-start-width: 3px;
   padding: 16px;
-}
-.alert-card-freshness {
-  margin-inline-start: auto;
-  padding: 2px 8px;
-  border-radius: var(--pill);
-  border: 1px solid var(--border);
-  background: var(--bg-alt);
-  color: var(--text-mid);
-  font-size: .7rem;
-  font-weight: 550;
-}
-.alert-card-freshness[data-freshness="available"] {
-  color: var(--ok);
-  border-color: color-mix(in srgb, var(--ok) 35%, var(--border));
 }
 .local-agency-instructions, .agency-instructions {
   padding: 10px 12px;

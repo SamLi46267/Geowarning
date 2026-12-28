@@ -4,6 +4,7 @@
   const explanations = typeof module === 'object' && module.exports ? require('./explanations.js') : root.__modules.explanations;
   const tools = typeof module === 'object' && module.exports ? require('./alert-tools.js') : root.NDAlertTools;
   const revisions = typeof module === 'object' && module.exports ? require('./alert-revisions.js') : root.NDAlertRevisions;
+  const visuals = root.NDAlertVisuals || (typeof require === 'function' && require('./alert-visuals.js'));
   const endpoint = 'https://api.weather.gov/alerts/active';
   const pollInterval = 2 * 60000;
   const mapPath = 'assets/us-states-map.json?v=5ba72d7f1080';
@@ -404,12 +405,12 @@
     const polyLabel = ['预警多边形', 'Warning polygons', 'Polígonos de alerta', 'Polygones d’alerte', 'Poligoni di allerta', '警報ポリゴン'][locale];
     return '<section class="bulletin-map-card" aria-labelledby="nwsMapTitle">' +
         '<div class="bulletin-map-heading"><h2 id="nwsMapTitle">' + (root.ND_ICONS?.iGlobe || '') + t.mapTitle + '</h2>' +
-        explanations.disclosure(lang, 'us-map-controls', t.mapTitle, [tools.t('activateHint', lang), t.mapHelp, t.mapPan]) +
+        explanations.disclosure(lang, 'us-map-controls', t.mapTitle, [t.mapHelp, tools.t('controls', lang) + ' · ' + t.mapPan]) +
         '<button type="button" class="nws-layer-toggle" data-nws-polygons aria-pressed="false">' + esc(polyLabel) + '</button>' +
         tools.mapControlButton('nwsMapViewport', lang) + '</div>' +
         '<div class="mt-slot" data-us-layers></div>' +
         '<div data-nws-saved-places></div><div class="bulletin-state-alerts" hidden></div>' +
-        '<div class="bulletin-map-viewport" id="nwsMapViewport" data-map-control data-map-surface tabindex="0" role="region" aria-labelledby="nwsMapTitle"><div class="bulletin-map"></div></div>' + tools.mapList(lang) +
+        '<div class="bulletin-map-viewport" id="nwsMapViewport" data-map-control data-map-surface data-map-explicit tabindex="0" role="region" aria-labelledby="nwsMapTitle"><div class="bulletin-map"></div></div>' + tools.mapList(lang) +
         '<p class="bulletin-map-coverage" hidden></p>' +
         '<p class="bulletin-map-selection" role="status" hidden></p>' +
         '<div class="bulletin-map-legend"><strong>' + t.mapHighest + '</strong>' +
@@ -441,7 +442,7 @@
           '<text x="991" y="' + row + '">' + code + '</text></g>');
       } else if (size > 1700 || insets[code]) {
         const [labelX, labelY] = insets[code] || [Number(x), Number(y)];
-        labels.push('<text x="' + labelX + '" y="' + labelY + '">' + code + '</text>');
+        labels.push('<text data-state-label="' + code + '" x="' + labelX + '" y="' + labelY + '">' + code + '</text>');
       }
     }
     const [left, top, width, height] = data.viewBox;
@@ -474,13 +475,11 @@
     return summaries;
   }
 
-  function rowHtml(row, t, clock, lang = 'en', verified = false) {
+  function rowHtml(row, t, clock, lang = 'en', verified = false, upcoming = false) {
     const severity = severityLevels.includes(row.severity) ? row.severity : '';
-    // Older published snapshots did not preserve CAP severity. Highlight their
-    // named bulletin type without presenting it as a reported severity.
-    const type = /\b(warning|watch|advisory|statement)\s*$/i.exec(row.event)?.[1].toLowerCase();
-    const accent = severity || ({ warning: 'severe', watch: 'moderate', advisory: 'minor', statement: 'minor' })[type] || 'unknown';
-    const urgent = verified && !row.cancelled ? { extreme: 'red', severe: 'orange' }[severity] : '';
+    const accent = severity || 'unknown';
+    const sourceState = root.navigator?.onLine === false ? 'unavailable' : verified ? 'current' : 'delayed';
+    const urgent = sourceState === 'current' && !upcoming && !row.cancelled ? { extreme: 'red', severe: 'orange' }[severity] : '';
     const intel = root.NDAlertIntel;
     const capHtml = intel ? intel.capBadgesHtml(row, lang) : '';
     const countdown = intel && !row.cancelled && Number.isFinite(row.expires) ? intel.countdownHtml(row.expires, lang) : '';
@@ -498,17 +497,21 @@
     const rescueHtml = intel ? intel.localRescuePlaceholder(stateName, lang, '#/guide') : '';
     return '<details class="bulletin-row" data-accent="' + accent + '"' +
       (urgent ? ' data-urgency="' + urgent + '"' : '') + ' data-id="' + esc(row.id) + '"><summary><span>' +
-      '<span class="bulletin-event"><strong>' + esc(row.event) + '</strong>' +
+      '<span class="bulletin-event">' + visuals.hazard(row.event) + '<strong>' + esc(row.event) + '</strong>' +
       (severity ? '<span class="bulletin-severity">' + esc(t.severity[severity]) + '</span>' : '') +
       (row.changes?.length || row.cancelled ? '<span class="bulletin-change">' + revisions.text(row.cancelled ? 'cancelled' : row.changes[0], lang) + '</span>' : '') +
-      '</span><span class="bulletin-area">' + esc(row.area) + '</span></span><span class="bulletin-meta">' +
-      t.issued + ' · ' + clock(row.sent) + (countdown ? ' · ' + countdown : '') + '</span></summary><div class="bulletin-detail">' +
+      '</span><span class="bulletin-area">' + (root.ND_ICONS?.iPin || '') + esc(row.area) + '</span>' +
+      (urgent && row.instruction ? '<span class="av-instructions" lang="en"><strong lang="' + lang + '">' +
+        revisions.text('instructions',lang) + '</strong> ' + esc(row.instruction) + '</span>' : '') +
+      '</span><span class="bulletin-meta">' +
+      '<span>' + (root.ND_ICONS?.iClock || '') + t.issued + ' · ' + clock(row.sent) + (countdown ? ' · ' + countdown : '') + '</span>' +
+      visuals.status(sourceState,lang,'NWS') + '</span></summary><div class="bulletin-detail">' +
       capHtml +
       '<dl class="alert-facts"><div><dt>' + revisions.text('area', lang) + '</dt><dd>' + esc(row.area) + '</dd></div>' +
       (Number.isFinite(row.effective) && !row.cancelled ? '<div><dt>' + revisions.text('starts', lang) + '</dt><dd>' + clock(row.effective) + '</dd></div>' : '') +
       (Number.isFinite(row.expires) && !row.cancelled ? '<div><dt>' + t.expires + '</dt><dd>' + clock(row.expires) + '</dd></div>' : '') +
       '</dl>' + revisions.html(row.cancelled ? ['cancelled'] : row.changes, lang) +
-      (row.instruction && !row.cancelled ? '<div class="agency-instructions" lang="en"><strong lang="' + lang + '">' + revisions.text('instructions', lang) +
+      (row.instruction && !row.cancelled && !urgent ? '<div class="agency-instructions" lang="en"><strong lang="' + lang + '">' + revisions.text('instructions', lang) +
         '</strong><p class="bulletin-text">' + esc(row.instruction) + '</p></div>' : '') +
       actionsHtml +
       (root.NDReports ? '<a class="bulletin-report-link" href="' + esc(root.NDReports.href({source:'nws', id:row.id, at:row.sent})) +
@@ -530,7 +533,7 @@
     const section = container.querySelector('[data-nws-bulletins]');
     if (!section) return;
     const t = messages[lang] || messages.en;
-    const select = section.querySelector('select'), button = section.querySelector('.bulletin-actions button');
+    const select = section.querySelector('select'), button = section.querySelector('.bulletin-actions button.btn');
     const metrics = section.querySelector('.us-metrics');
     function updateMetrics(rows, verified) {
       const html = summaryHtml(rows, t, verified);
@@ -608,27 +611,39 @@
         const state = row.states.includes(select.value) && visible.has(select.value) ? select.value :
           row.states.find(code => savedCodes.has(code) && visible.has(code)) || row.states.find(code => visible.has(code));
         return { html: '<button type="button" data-map-row="' + esc(row.id) + '" data-nws-area="' + state +
-          '" aria-pressed="' + (row.id === selectedAlert || (!selectedAlert && row.states.includes(select.value))) + '"><strong>' + esc(row.event) + '</strong><span>' +
+          '" aria-pressed="' + (row.id === selectedAlert || (!selectedAlert && row.states.includes(select.value))) + '"><strong>' + visuals.hazard(row.event) + esc(row.event) + '</strong><span>' +
           esc(row.severity ? t.severity[row.severity] + ' · ' + areas[state] : areas[state]) + '</span></button>' };
       });
     }, lang);
 
     function updateSave() {
-      root.NDForecast?.mount(section.querySelector('[data-us-forecast]'), lang, 'us', select.value && 'us:' + select.value);
+      const panel=section.querySelector('[data-us-forecast]');
+      if (panel) {
+        records.querySelector('.bulletin-records-heading').after(panel);
+        root.NDPredictions.compact(panel,lang,select.value && 'us:'+select.value);
+      }
       saveSlot.innerHTML = select.value ? root.ndwPlaces?.markButton('us-' + select.value) || '' : '';
     }
     updateSave();
 
+    const stacked = root.matchMedia('(max-width: 870px)');
     function positionRecords() {
       listTitle.textContent = select.value ? areas[select.value] : t.bulletinsTitle;
       if (!stateAlerts) return;
-      const selectedState = Boolean(select.value);
-      const destination = selectedState ? stateAlerts : dashboard;
-      if (records.parentElement !== destination) destination.append(records);
-      stateAlerts.hidden = !selectedState;
-      dashboard.classList.toggle('has-state-alerts', selectedState);
+      // Reuse the same list and its focus. A state only moves the list
+      // above the map on the single-column layout.
+      const inline = stacked.matches && Boolean(select.value);
+      const destination = inline ? stateAlerts : dashboard;
+      const focused = records.contains(document.activeElement) && document.activeElement;
+      stateAlerts.hidden = !inline;
+      dashboard.classList.toggle('has-state-alerts', inline);
+      if (records.parentElement !== destination) {
+        destination.append(records);
+        if (focused) focused.focus({preventScroll:true});
+      }
     }
     positionRecords();
+    if (stateAlerts) stacked.addEventListener?.('change', positionRecords);
 
     function updateMap(valid) {
       if (!map) return;
@@ -739,7 +754,7 @@
       const canceledRows = tooOld ? [] : feed.cancellations.filter(row =>
         row.effective <= now && now - row.sent < maxSnapshotAge && (!select.value || row.states.includes(select.value)));
       const canceledHtml = canceledRows.length ? '<details class="nws-cancellations"><summary>' + revisions.text('cancellations', lang) +
-        ' · ' + canceledRows.length + '</summary>' + canceledRows.map(row => rowHtml(row, t, clock, lang)).join('') + '</details>' : '';
+        ' · ' + canceledRows.length + '</summary>' + canceledRows.map(row => rowHtml(row, t, clock, lang, !!snapshot?.fresh)).join('') + '</details>' : '';
       if (cancellations.savedHtml !== canceledHtml) {
         const wasOpen = cancellations.firstElementChild?.open;
         cancellations.innerHTML = canceledHtml;
@@ -752,7 +767,7 @@
         (!majorOnly || ['extreme','severe'].includes(row.severity))) : [];
       const upcomingHtml = future.length ? '<details><summary>NWS · ' +
         esc(root.__modules.reliability.text('upcoming',lang)) + ' · ' + future.length + '</summary>' +
-        future.map(row=>rowHtml(row,t,clock,lang,false)).join('') + '</details>' : '';
+        future.map(row=>rowHtml(row,t,clock,lang,verified,true)).join('') + '</details>' : '';
       if (upcoming.savedHtml !== upcomingHtml) {
         upcoming.innerHTML = upcomingHtml;
         upcoming.savedHtml = upcomingHtml;
@@ -856,14 +871,18 @@
       if (!selectedAlert) list.scrollTop = 0;
     }
     function selectState(event) {
-      const path = event.target.closest('[data-state]');
+      const label = event.target.closest('[data-state-label]');
+      const path = label ? map.querySelector('path[data-state="' + label.dataset.stateLabel + '"]') :
+        event.target.closest('[data-state]');
       if (!path) return;
       select.value = select.value === path.dataset.state ? '' : path.dataset.state;
       selectedAlert = '';
       openSelected = false;
       changeArea();
-      if (map.contains(path)) tools.centerInScroll(path, viewport);
-      if (select.value) records.scrollIntoView({ block: 'start' });
+      if (map.contains(path) && viewport.hasAttribute('data-map-active')) tools.centerInScroll(path, viewport);
+      if (select.value && (stacked.matches || !map.contains(path) || records.getBoundingClientRect().top < 0)) {
+        records.scrollIntoView({ block: 'start' });
+      }
     }
     function selectMapAlert(event) {
       const row = event.target.closest('[data-nws-area]');
@@ -932,6 +951,7 @@
       updateSheet.dispose?.();
       clearInterval(poll);
       mapRequest?.abort();
+      stacked.removeEventListener?.('change', positionRecords);
       map?.removeEventListener('click', selectState);
       territoryMaps?.removeEventListener('click', selectState);
       clearTimeout(expiryTimer);

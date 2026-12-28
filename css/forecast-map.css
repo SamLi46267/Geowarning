@@ -39,3 +39,73 @@
   .outlook-scale {width:100%}
   .outlook-scale i {flex:1}
 }
+
+/* A map selection is separate from an explicit request to pan or enlarge. */
+.live-bulletins .bulletin-state-map text[data-state-label] {pointer-events:visiblePainted;cursor:pointer}
+@media(min-width:871px){
+  .live-bulletins .bulletin-dashboard > .bulletin-records {min-width:0;scroll-margin-top:calc(var(--nav-h) + 12px)}
+}
+#view .global-page .global-mode {
+  display:flex;align-items:stretch;gap:3px;padding:4px;min-width:0;max-width:100%;
+  border-radius:12px;background:var(--bg-alt);font-variant-numeric:tabular-nums
+}
+#view .global-page .global-mode button {
+  flex:1 1 auto;min-width:0;min-height:44px;border-radius:8px;
+  padding:8px clamp(7px,1.2vw,16px);font-size:.9rem;overflow-wrap:anywhere;color:var(--text-mid)
+}
+#view .global-page .global-mode button.active {color:var(--text);background:var(--holo-soft);box-shadow:inset 0 0 0 1px var(--holo-line)}
+#view .global-page .global-mode button[data-v=forecast].active {background:color-mix(in srgb,#9c8dff 22%,var(--card-solid))}
+#view .global-mode button[data-v=forecast]::before {content:'◇';margin-inline-end:5px;font-weight:800}
+#view .global-page[data-map-layer=forecast] .map-outlook {order:0}
+#view .global-page .map-outlook {
+  margin:10px 0 14px;gap:10px 14px;background:var(--bg-alt);
+  border-radius:12px;padding:12px;min-width:0
+}
+#view .global-page .map-outlook-times {min-width:0;gap:4px;background:var(--bg)}
+#view .global-page .map-outlook-times button {padding:6px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#view .global-page .map-outlook-times button[aria-pressed=true] {
+  background:var(--holo);color:var(--bg);box-shadow:none;border-color:transparent
+}
+#view .map-outlook [data-g=outlook-play] {color:var(--holo);font-weight:650;white-space:nowrap}
+#view .map-outlook [data-outlook-field] {flex:1 1 10rem;width:10rem}
+#view .map-outlook [data-outlook-point] {max-width:min(100%,25rem)}
+#view .map-outlook .outlook-period {font-variant-numeric:tabular-nums}
+#view .global-page[data-map-layer=live] .map-outlook :is([data-g=outlook-play],[data-outlook-field]) {display:none}
+#view .global-page[data-map-layer=forecast] :is(.global-timing,.global-refresh-status,.global-live-list-btn,
+  .global-refresh,.global-kpis,.global-map-options,.map-saved-places,.glegend,.gdacs-legend,
+  .global-side,.map-alert-sheet,.global-side-toggle,[data-g=toggle-major],[data-g=toggle-radii],
+  .map-projection>span:not(.is-fallback-note),.gmap-help .compact-help) {display:none}
+#view .global-page[data-map-layer=forecast] .global-layout {grid-template-columns:minmax(0,1fr)}
+#view .global-page[data-map-layer=forecast] .global-map-wrap.gfull {--watch-height:0px}
+.map-period-tag {
+  position:absolute;z-index:4;pointer-events:none;bottom:12px;left:50%;transform:translateX(-50%);
+  max-width:calc(100% - 36px);text-align:center;padding:7px 12px;border-radius:8px;
+  background:#091b31ef;color:#e9f4ff;border:1px solid #b7b4fb85;font-size:.85rem;font-weight:650;
+  font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+@media(max-width:740px){
+  #view .global-page .global-head-actions {width:100%;flex-wrap:wrap}
+  #view .global-page .global-mode {flex:1 1 100%}
+  #view .global-page .global-mode button {font-size:.82rem}
+  #view .global-page .map-outlook {padding:8px;gap:8px}
+  #view .map-outlook [data-outlook-point] {max-width:100%}
+}
+@container (max-width:730px){
+  #view .global-page .map-outlook-times {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #view .global-page .map-outlook-times button {padding-inline:4px}
+  #view .global-page .map-outlook-times [data-v="0"] {grid-column:span 2;white-space:normal;overflow-wrap:anywhere}
+}
+@keyframes map-period-pop {
+  0% {scale:.87;opacity:.66}
+  55% {scale:1.09;opacity:1}
+  80% {scale:.98}
+  100% {scale:1}
+}
+@media(prefers-reduced-motion:no-preference){
+  :root:not(.reduce-motion,.crisis-mode) .global-page :is(.global-mode button.active,.map-period-tag:not([hidden])) {
+    animation:map-period-pop .47s cubic-bezier(.24,.77,.32,1)
+  }
+  :root:not(.reduce-motion,.crisis-mode) .global-page .map-outlook-times button {
+    transition:color .24s,background-color .24s,border-color .24s
+  }
+}

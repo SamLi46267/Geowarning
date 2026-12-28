@@ -37,6 +37,15 @@ TRACE = """() => {
             set(value) { api = decorate(value); } });
     };
     window.maps = {};
+    // Observe visibility changes between Playwright actions too, including
+    // the handoff from a fading label to a detail card.
+    window.cardPeak = 0;
+    new MutationObserver(records => {
+        if (records.some(r => r.target.matches('.orbit-tag,.orbit-detail'))) {
+            const open = document.querySelectorAll('.orbit-tag:not([hidden]),.orbit-detail:not([hidden])');
+            window.cardPeak = Math.max(cardPeak, open.length);
+        }
+    }).observe(document, {subtree:true, attributes:true, attributeFilter:['hidden']});
     observe('NDHazardMarkers', api => ({
         ...api,
         draw(ctx, groups, compact) {
@@ -193,8 +202,11 @@ def check_hover_motion(browser):
         expect(card).to_contain_text('UTC')
         # Check the projected longitude of a real point, not only the toggle.
         sample = page.evaluate("""s => {
-            const {groups,trace} = maps[s];
-            const center = maps[s].canvas.clientWidth / 2;
+            const {groups,trace,canvas} = maps[s];
+            // On desktop the homepage canvas spans the whole hero. Its midpoint
+            // is at the globe's limb, where projected x barely moves during rotation.
+            const disc = (s==='orbit-points' ? document.querySelector('.orbit-earth') : canvas).getBoundingClientRect();
+            const center = disc.left + disc.width / 2 - canvas.getBoundingClientRect().left;
             const {key,x} = groups.flatMap(g=>g.rows).filter(r=>Math.abs(r.lat)<70)
                 .sort((a,b)=>Math.abs(a.x-center)-Math.abs(b.x-center))[0];
             return {s,key,x,trace};
@@ -202,6 +214,9 @@ def check_hover_motion(browser):
         until(page, """({s,key,x,trace}) => maps[s].trace > trace+2 &&
             maps[s].groups.some(g=>g.rows.some(r=>r.key===key && Math.abs(r.x-x)>.05))""", sample)
         expect(card).to_be_visible()
+        if surface == 'orbit-points':
+            assert page.locator('.orbit-tag:visible').count() <= 2
+            assert page.evaluate('cardPeak') <= 3
         page.mouse.move(1, 1)
     assert not errors, errors
     page.close()
@@ -253,10 +268,17 @@ def check_home(page, mobile, reference, fallback):
     # Every one must refer to an actual report in the same snapshot.
     tags = page.locator('.orbit-tag:visible')
     assert set(tags.evaluate_all('tags=>tags.map(tag=>tag.group.rows[0].key)')) <= set(all_keys)
+    before_tags = tags.evaluate_all('tags=>tags.map(tag=>tag.group.rows[0].key)')
+    assert len(before_tags) <= (2 if page.viewport_size['width'] <= 760 else 3)
     if tags.count():
         tag = tags.first
         detail = page.locator('.orbit-detail')
+        before_points = keys(page, 'orbit-points')
         tag.tap() if mobile else tag.hover()
+        expect(detail).to_be_visible()
+        expect(tags).to_have_count(min(2,len(before_tags)))
+        assert tag.evaluate('el=>el.group.rows[0].key') == before_tags[0]
+        assert keys(page, 'orbit-points') == before_points
         expect(detail).to_contain_text(tag.evaluate('el=>el.group.rows[0].source'))
         expect(detail).to_contain_text(tag.evaluate('el=>el.group.rows[0].label'))
         lat, lon = tag.evaluate('el=>[el.group.rows[0].lat,el.group.rows[0].lon]')
@@ -268,9 +290,12 @@ def check_home(page, mobile, reference, fallback):
         expect(detail).to_contain_text('UTC')
         page.keyboard.press('Escape')
         expect(detail).to_be_hidden()
+        expect(tags).to_have_count(len(before_tags))
+        assert tags.evaluate_all('tags=>tags.map(tag=>tag.group.rows[0].key)') == before_tags
         tag.focus()
         page.keyboard.press('Enter')
         expect(detail.locator('.orbit-open')).to_be_focused()
+        expect(tags).to_have_count(min(2,len(before_tags)))
         page.keyboard.press('Escape')
         expect(tag).to_be_focused()
     before = page.locator('.orbit-earth').bounding_box()['width']
@@ -328,6 +353,7 @@ def check_home(page, mobile, reference, fallback):
     page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
     until(page, 'w=>Math.abs(document.querySelector(".orbit-earth").getBoundingClientRect().width-w)<1', arg=before)
     page.emulate_media(reduced_motion='reduce')
+    assert page.evaluate('cardPeak') <= 3
     print('PASS homepage', 'mobile' if mobile else 'desktop', 'fallback' if fallback else 'WebGL',
           len(all_keys), 'positions, shrink/reverse, reduced motion, layout and registration', round(error, 3))
     return {k for k in all_keys if not k.startswith('city:')}

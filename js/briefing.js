@@ -83,26 +83,32 @@
   function locator(row) {
     return R.hasPoint(row) ? '<canvas class="brief-locator" width="600" height="600" aria-hidden="true"></canvas>' : '';
   }
+  function reportStatus(row, lang) {
+    const state = row.archived ? 'archived' : root.navigator.onLine === false ? 'unavailable' : row.fresh ? 'current' : 'delayed';
+    return root.NDAlertVisuals.status(state,lang,row.source.toUpperCase());
+  }
+  function agencyLevel(row) {
+    if (row.source !== 'gdacs' || !['green','orange','red'].includes(row.level)) return '';
+    return ' · ' + web('gdacs' + row.level[0].toUpperCase() + row.level.slice(1));
+  }
   function itemHtml(row, l, distance) {
     const value = typeLabel(row);
     const second = row.area || row.title || '';
-    return '<a class="brief-item" href="' + esc(R.href(row)) + '">' + root.NDHazardMarkers.symbol(row.type) +
-      '<span class="brief-item-copy"><strong>' + esc(value) + '</strong> ' + esc(second === value ? '' : second) +
-      '<small>' + esc(row.source.toUpperCase()) + ' · ' + stamp(row.at,l,true) +
-      (row.fresh || row.archived ? '' : ' · ' + esc(R.t('delayed',l))) +
+    return '<a class="brief-item" href="' + esc(R.href(row)) + '">' + root.NDAlertVisuals.hazard(row.type === 'EQ' ? 'EQ' : row.raw?.event || row.type) +
+      '<span class="brief-item-copy"><strong>' + esc(value + agencyLevel(row)) + '</strong> ' + esc(second === value ? '' : second) +
+      '<small>' + reportStatus(row,l) + ' · ' + stamp(row.at,l,true) +
       (Number.isFinite(distance) ? ' · ' + (distance < 1 ? '&lt;1' : Math.round(distance)) + ' km' : '') + '</small></span>' + arrow() + '</a>';
   }
   function leadHtml(row, lang) {
     const priority = row.source === 'gdacs' && ['orange','red'].includes(row.level);
-    const priorityText = priority ? ' · ' + web(row.level === 'red' ? 'gdacsRed' : 'gdacsOrange') : '';
+    const priorityText = agencyLevel(row);
     const tag = row.source === 'usgs' ? row.fresh ? 'latestQuake' : 'largest' : 'featured';
     return '<a class="brief-feature" href="' + esc(R.href(row)) + '"' +
       (row.fresh && priority ? ' data-level="' + row.level + '"' : '') + '>' + locator(row) +
       '<span class="brief-tag">' + esc(R.t(tag,lang) + priorityText) + '</span>' +
       '<span class="brief-headline">' + root.NDHazardMarkers.symbol(row.type) + esc(typeLabel(row)) + '</span>' +
       '<strong class="brief-place">' + esc(row.title) + '</strong>' +
-      '<span class="brief-byline">' + esc(row.source.toUpperCase()) + ' · ' + stamp(row.at,lang,true) +
-        (row.fresh ? '' : ' · <b>' + esc(R.t('delayed',lang)) + '</b>') + '</span>' +
+      '<span class="brief-byline">' + reportStatus(row,lang) + ' · ' + stamp(row.at,lang,true) + '</span>' +
       '<span class="brief-cta">' + esc(R.t('open',lang)) + arrow() + '</span>' +
       '<span class="brief-fix">' + esc(coordinates(row)) + '</span></a>';
   }

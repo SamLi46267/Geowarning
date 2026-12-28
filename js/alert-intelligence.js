@@ -33,7 +33,9 @@
     stopReading: ['停止朗读', 'Stop reading', 'Detener lectura', 'Arrêter la lecture', 'Interrompi lettura', '読み上げ停止'],
     audioUnavailable: ['当前浏览器不支持朗读', 'Read aloud is unavailable in this browser', 'La lectura no está disponible', 'Lecture vocale indisponible', 'Lettura vocale non disponibile', 'このブラウザでは音声読み上げを利用できません'],
     majorOnly: ['仅看严重/紧急', 'Major / Urgent only', 'Solo graves/urgentes', 'Graves/urgents seuls', 'Solo gravi/urgenti', '重大・緊急のみ'],
-    localRescue: ['当地核验救援与应急入口', 'Local verified rescue & safety links', 'Rescate local verificado y seguridad', 'Secours locaux vérifiés et sécurité', 'Soccorso locale verificato e sicurezza', '地域の確認済み救助・防災リンク'],
+    localRescue: ['救援资源与安全指南', 'Rescue directory & safety', 'Directorio de ayuda y seguridad', 'Annuaire de secours et sécurité', 'Elenco soccorsi e sicurezza', '救助団体・防災情報'],
+    directory: ['官方名录','Official directory','Directorio oficial','Annuaire officiel','Elenco ufficiale','公式ディレクトリ'],
+    unverified: ['联系方式未核实','Contact unverified','Contacto sin verificar','Contact non vérifié','Contatto non verificato','連絡先未確認'],
     openDirectory: ['查看完整救援名录', 'Open full rescue directory', 'Ver directorio completo', 'Voir tout l’annuaire', 'Apri elenco completo', '救助ディレクトリ全体を見る'],
     openGuide: ['查看离线防御指南', 'Open offline safety guide', 'Ver guía sin conexión', 'Guide hors ligne', 'Guida offline', 'オフライン防災ガイドを見る'],
     noLocalMatch: ['当前名录暂未收录该地区直属队伍，请使用官方应急电话或查看完整名录。', 'No direct regional team listed yet; use official emergency numbers or open the full directory.', 'No hay equipo directo registrado aún; usa emergencias oficiales o el directorio.', 'Aucune équipe locale enregistrée ; appelez les urgences ou consultez l’annuaire.', 'Nessuna squadra locale in elenco; usa i numeri di emergenza o l’elenco completo.', '該当地域の直接登録団体は未掲載です。公式の緊急電話番号または全体ディレクトリをご利用ください。'],
@@ -211,6 +213,9 @@
   function matchRescueRecords(records, needle) {
     const q = String(needle || '').trim().toLowerCase();
     if (!q || !Array.isArray(records)) return [];
+    const exact = records.find(r => r.entryType==='national-directory' &&
+      [r.iso,r.region,...(r.aliases||[]),...(root.NDDirectorySearch?.names(r.iso)||[])].some(v=>v && v.toLowerCase()===q));
+    if(exact) return [exact,...records.filter(r=>r!==exact && r.iso===exact.iso)].slice(0,5);
     return records.filter(r => {
       const hay = [r.country, r.iso, r.state, r.region, r.city, r.organization, ...(r.aliases || [])]
         .filter(Boolean).join(' ').toLowerCase();
@@ -227,15 +232,21 @@
     content.dataset.loaded = '1';
     loadRescue().then(records => {
       const matches = matchRescueRecords(records, needle);
+      const country = matches.find(r=>r.entryType==='national-directory' && r.iso && [
+        r.iso,r.region,...(r.aliases||[]),...(root.NDDirectorySearch?.names(r.iso)||[])
+      ].some(v=>v && v.toLowerCase()===needle.trim().toLowerCase()));
+      const destination = country ? '?iso='+encodeURIComponent(country.iso) : needle ? '?region='+encodeURIComponent(needle) : '';
       const listHtml = matches.length
         ? '<ul class="local-rescue-list">' + matches.map(r => {
-          const contact = r.phone ? '<a href="tel:' + esc(String(r.phone).replace(/[^+\d]/g, '')) + '">' + esc(r.phone) + '</a>' :
-            (r.website && /^https?:\/\//i.test(r.website) ? '<a href="' + esc(r.website) + '" target="_blank" rel="noopener noreferrer">' + esc(r.city || r.region || r.iso || '↗') + ' ↗</a>' : '');
+          const href = r.directory || r.website || '';
+          const contact = r.contactStatus==='not-verified' ? '<small>'+esc(t('unverified',lang))+'</small>' :
+            (/^https?:\/\//i.test(href) ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
+              esc(t('directory',lang)) + ' ↗</a>' : '');
           return '<li><span><strong>' + esc(r.organization) + '</strong>' + (r.city ? ' · ' + esc(r.city) : '') + '</span>' + contact + '</li>';
         }).join('') + '</ul>'
         : '<p style="font-size:.82rem;color:var(--text-dim);margin:8px 0">' + esc(t('noLocalMatch', lang)) + '</p>';
       content.innerHTML = listHtml + '<div class="local-rescue-footer">' +
-        '<a href="#/rescue' + (needle ? '?q=' + encodeURIComponent(needle) : '') + '">' + esc(t('openDirectory', lang)) + ' →</a>' +
+        '<a href="#/rescue' + destination + '">' + esc(t('openDirectory', lang)) + ' →</a>' +
         '<a href="' + esc(guideHref) + '">' + esc(t('openGuide', lang)) + ' →</a></div>';
     });
   }

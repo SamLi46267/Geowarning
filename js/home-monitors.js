@@ -63,7 +63,7 @@
       }
       const text = state === 'loading' ? t.loading : labels[state] ? label(state) : safety(state);
       const html = '<div class="hm-top"><span class="hm-kicker">' + icon + esc(title) + '</span>' +
-        '<span class="hm-status">' + esc(text) + '</span></div>' +
+        '<span class="hm-status">' + root.NDAlertVisuals.icon(root.NDAlertVisuals.stateKey(state)) + esc(text) + '</span></div>' +
         '<div class="hm-body">' + metrics + '</div><div class="hm-meta">' + icons.iClock + metadata + '</div>';
       if (link.savedHtml !== html) {
         link.dataset.state = state;
@@ -96,10 +96,10 @@
       card('global', web('globalTab'), icons.iGlobe, globalState,
         metric(measured(q?.quakes.length, quakesCurrent), 'quakes') + metric(measured(events?.length, eventsCurrent), 'events'),
         '<span>' + esc(quakeSource) + ' ' + stamp(q?.checkedAt) + '</span><span>GDACS ' + stamp(gdacs?.checkedAt) + '</span>');
-      card('china', web('chinaStatus'), icons.iPin, chinaState,
+      card('china', web('heroChina'), root.NDAlertVisuals.icon('storm'), chinaState,
         metric(measured(city?.warned, chinaState === 'current'), 'warned') + metric(city ? city.confirmed + ' / ' + city.total : null, 'confirmedCities'),
         '<span>WeatherCN · ' + esc(label('latest')) + ' ' + stamp(city?.latest) + '</span>');
-      card('bulletins', web('bulletinsNav'), icons.iBell, usState,
+      card('bulletins', web('heroUS'), icons.iBell, usState,
         metric(measured(us?.count, usState === 'current'), 'notices') + metric(measured(us?.priority, usState === 'current'), 'priority'),
         '<span>NWS · ' + esc(label('latest')) + ' ' + stamp(us?.checkedAt) + '</span>');
       // Build markers and headline counts from the same read. A WeatherCN

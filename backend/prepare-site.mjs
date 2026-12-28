@@ -12,6 +12,19 @@ export function checkSite(root, options = {}) {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const assets = [...new Set([...html.matchAll(/(?:src|href)="([^"?#]+\.(?:js|css|svg))(?:\?[^"]*)?"/g)].map(match => match[1]))].sort();
   const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  // A partial upload must not pass the release check just because its
+  // entry bundle exists. The split assets are referenced by that bundle.
+  const entry = assets.find(file => /^js\/app\.[a-f0-9]{8}\.js$/.test(file));
+  if (entry) {
+    const manifest = fs.readFileSync(path.join(root, entry), 'utf8').match(/^window\.NDRouteChunks=(.+);/);
+    if (manifest) for (const { url } of Object.values(JSON.parse(manifest[1]))) {
+      const hash = /^js\/route-[a-z]+\.([a-f0-9]{8})\.js$/.exec(url);
+      if (!hash || shortHash(fs.readFileSync(path.join(root, url))) !== hash[1]) {
+        throw Error('Invalid route asset ' + url);
+      }
+      assets.push(url);
+    }
+  }
   const digest = crypto.createHash('sha256');
   for (const asset of ['index.html', ...assets]) {
     if (path.isAbsolute(asset) || asset.includes('..') || asset.includes('://')) throw Error('Unexpected public asset');
@@ -91,6 +104,44 @@ function shortHash(content) {
   return crypto.createHash('sha256').update(content).digest('hex').slice(0, 8);
 }
 
+// Keep the source checkout's ordinary ordered script tags. Published builds
+// split only independent views; shared APIs, search, rescue, the emergency
+// guide and first aid stay in the offline shell. The order inside a group is
+// always the one declared by index.html.
+const routeGroups = {
+  hero: ['globe-land', 'holo-globe'],
+  globe: ['hazard-globe'],
+  world: ['global'],
+  maps: ['hazard-monitor', 'map-playback', 'disaster-list'],
+  china: ['china-geo', 'china-holo'],
+  regional: ['regional-map'],
+  observations: ['monitor-observations', 'real-time-data'],
+  event: ['report-view'],
+  products: ['views/products'],
+  outlook: ['disaster-outlook'],
+  analytics: ['archive-insights', 'history-plots', 'history-geography', 'database-history']
+};
+
+function splitScripts(root, files) {
+  const assigned = new Map();
+  const chunks = {};
+  const combine = parts => parts.map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n;\n');
+  for (const [group, names] of Object.entries(routeGroups)) {
+    for (const name of names) assigned.set('js/' + name + '.js', group);
+    const parts = files.filter(file => assigned.get(file) === group);
+    if (!parts.length) continue;
+    const content = combine(parts) + '\n;window.NDRouteChunks.' + group + '.ready = true;\n';
+    const url = 'js/route-' + group + '.' + shortHash(content) + '.js';
+    fs.writeFileSync(path.join(root, url), content);
+    chunks[group] = { url };
+  }
+  // Embed the allowlist so a deep link starts its view without another
+  // manifest round trip. Any changed chunk also revises the shell hash.
+  const core = 'window.NDRouteChunks=' + JSON.stringify(chunks) + ';\n' +
+    combine(files.filter(file => !assigned.has(file)));
+  return {core, routes: Object.values(chunks).map(entry => entry.url)};
+}
+
 export function bundleSite(root) {
   const indexPath = path.join(root, 'index.html');
   const workerPath = path.join(root, 'sw.js');
@@ -117,7 +168,7 @@ export function bundleSite(root) {
   const scriptRegex = /<script\s+src="(js\/[^"?]+)(?:\?[^"]*)?"[^>]*><\/script>/g;
   const scriptMatches = [...bodySlice.matchAll(scriptRegex)].filter(m => m[1] !== 'js/theme-init.js');
   const jsFiles = scriptMatches.map(m => m[1]);
-  const jsCombined = jsFiles.map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n;\n');
+  const {core: jsCombined, routes} = splitScripts(root, jsFiles);
   const jsBundle = 'js/app.' + shortHash(jsCombined) + '.js';
   fs.writeFileSync(path.join(root, jsBundle), jsCombined);
 
@@ -151,9 +202,11 @@ export function bundleSite(root) {
     }
     return 'const CORE_ASSETS = [\n  ' + kept.map(item => "'" + item + "'").join(', ') + '\n];';
   });
+  worker = worker.replace('const LAZY_ASSETS = [', 'const LAZY_ASSETS = [\n  ' +
+    routes.map(file => "'./" + file + "'").join(', ') + ',');
   fs.writeFileSync(workerPath, worker);
 
-  return { cssBundle, jsBundle, themeBundle, cssCount: cssFiles.length, jsCount: jsFiles.length };
+  return { cssBundle, jsBundle, themeBundle, routes, cssCount: cssFiles.length, jsCount: jsFiles.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

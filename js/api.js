@@ -98,16 +98,47 @@ function applySnapshot(snapshot) {
   return snapshot;
 }
 
+// The isolated Pages preview is a static export. Read only the existing public
+// collector output there; production always stays on its same-origin snapshot.
+async function publishedChina() {
+  const location = window.location;
+  const preview = location?.origin === 'https://samli46267.github.io' &&
+    location.pathname.startsWith('/Geowarning-preview/');
+  const read = async (url, timeout) => {
+    const response = await fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
+      signal: AbortSignal.timeout(timeout) });
+    if (!response.ok) throw Error('Shared snapshot unavailable');
+    return response.json();
+  };
+  const local = read('public-data/warnings.json?updated=' + snapshotLoadedAt, 10000);
+  if (!preview) return local;
+  const [packaged, published] = await Promise.all([
+    local.catch(() => null),
+    read('https://raw.githubusercontent.com/SamLi46267/ndw/main/public-data/warnings.json', 4000).catch(() => null)
+  ]);
+  const entries = Object.create(null);
+  // Choose by the original per-city check time. A failed city must never
+  // inherit a neighbour's freshness, or become a successful empty check.
+  for (const item of [packaged, published]) {
+    if (item?.version !== 1 || !item.entries || !Number.isSafeInteger(item.generatedAt) ||
+        item.generatedAt > Date.now()+300000) continue;
+    for (const [path,entry] of Object.entries(item.entries)) {
+      if (!/^\/alerts\/v1\/\d+\.json$/.test(path) || !validEntry(entry) ||
+          !Number.isSafeInteger(entry.checkedAt) || entry.checkedAt <= 0 ||
+          entry.checkedAt > item.generatedAt || entry.checkedAt <= (entries[path]?.checkedAt || 0)) continue;
+      entries[path] = entry;
+    }
+  }
+  if (!Object.keys(entries).length) throw Error('No valid China publication');
+  return {version:1,entries,generatedAt:Math.max(...Object.values(entries).map(e=>e.checkedAt))};
+}
+
 function loadSharedSnapshot() {
   restoreSnapshotHistory();
   if (!snapshotPromise || Date.now() - snapshotLoadedAt >= 60000) {
     snapshotLoadedAt = Date.now();
     try { wx.setStorageSync('shared_snapshot_reads', (Number(wx.getStorageSync('shared_snapshot_reads')) || 0) + 1); } catch (e) { /* Local statistics must not block downloads. */ }
-    snapshotPromise = fetch('public-data/warnings.json?updated=' + snapshotLoadedAt, { cache: 'no-store', signal: AbortSignal.timeout(10000) })
-      .then(function (res) {
-        if (!res.ok) { throw new Error('Shared snapshot unavailable'); }
-        return res.json();
-      }).then(function (snapshot) {
+    snapshotPromise = publishedChina().then(function (snapshot) {
         var applied = applySnapshot(snapshot);
         snapshotInfo.fromCache = false;
         try {

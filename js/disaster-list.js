@@ -45,7 +45,8 @@
   var intel=window.NDAlertIntel;
   view.querySelector('[data-disaster-rows]').innerHTML=filtered.slice((page-1)*perPage,page*perPage).map(function(r){
    var magnitudeStyle=r.kind==='quake'?' style="color:'+window.NDCore.magnitudeColor(r.mag, true)+'"':'';
-   var urgent = mode === 'live' && r.kind === 'gdacs' && r.alert === 'red' && !r.overdue && navigator.onLine !== false;
+   var sourceState=mode==='history'?'archived':navigator.onLine===false?'unavailable':r.sourceState;
+   var urgent = sourceState === 'current' && r.kind === 'gdacs' && r.alert === 'red';
    var impactHtml = r.kind==='quake'&&intel ? intel.quakeImpactHtml(r, language) : '';
    var actionsHtml = intel ? intel.actionBarHtml({
     source: r.source, title: r.name || typeName(r.type), severity: r.summary || r.alert,
@@ -53,7 +54,7 @@
     instruction: r.body ? String(r.body).replace(/<[^>]+>/g,' ') : '', url: GdacsStatus.reportUrl(r.url)
    }, language) : '';
    var rescueHtml = intel ? intel.localRescuePlaceholder(r.country || '', language, r.type==='EQ'?'#/guide?topic=earthquake':'#/guide') : '';
-   return '<details class="disaster-record"' + (urgent ? ' data-urgency="red"' : '') + ' data-event-id="' + esc(r.id) + '" data-hazard="' + esc(r.type) + '" data-alert="' + esc(r.alert || 'unknown') + '"><summary><span class="rescue-type">'+esc(typeName(r.type))+'</span><h2>'+esc(r.name||'—')+'</h2><span>'+(r.country?esc(r.country)+' · ':'')+esc(date(r.time))+'</span><strong'+magnitudeStyle+'>'+esc(r.summary||'')+'</strong><span class="record-open">'+t('查看详情','View details')+' +</span></summary><div class="disaster-record-body">'+(r.overdue?'<p class="history-notice">'+t('上次报告；当前状态等待更新确认。','Last reported; current status awaits a fresh update.')+'</p>':'')+impactHtml+(r.kind==='gdacs'?'<div data-gdacs-revisions></div>':'')+actionsHtml+sourceLink(r.url)+'<dl><dt>'+t('来源','Source')+'</dt><dd>'+esc(r.source)+'</dd><dt>'+t('坐标','Coordinates')+'</dt><dd>'+coordinates(r)+'</dd>'+
+   return '<details class="disaster-record"' + (urgent ? ' data-urgency="red"' : '') + ' data-event-id="' + esc(r.id) + '" data-hazard="' + esc(r.type) + '" data-alert="' + esc(r.alert || 'unknown') + '"><summary><span class="rescue-type">'+window.NDAlertVisuals.hazard(r.type)+esc(typeName(r.type))+'</span><h2>'+esc(r.name||'—')+'</h2><span>'+(r.country?esc(r.country)+' · ':'')+esc(date(r.time))+' '+window.NDAlertVisuals.status(sourceState,language,r.provider)+'</span><strong'+magnitudeStyle+'>'+esc(r.summary||'')+'</strong><span class="record-open">'+t('查看详情','View details')+' +</span></summary><div class="disaster-record-body">'+(r.overdue?'<p class="history-notice">'+t('上次报告；当前状态等待更新确认。','Last reported; current status awaits a fresh update.')+'</p>':'')+impactHtml+(r.kind==='gdacs'?'<div data-gdacs-revisions></div>':'')+actionsHtml+sourceLink(r.url)+'<dl><dt>'+t('来源','Source')+'</dt><dd>'+esc(r.source)+'</dd><dt>'+t('坐标','Coordinates')+'</dt><dd>'+coordinates(r)+'</dd>'+
      (r.kind==='quake'?'<dt>'+t('深度','Depth')+'</dt><dd>'+(Number.isFinite(r.depth)?esc(r.depth)+' km':'—')+'</dd>':
       '<dt>'+t('报告时间范围','Reported period')+'</dt><dd>'+esc(date(r.from))+' → '+esc(date(r.to))+'</dd>')+
      '</dl>'+rescueHtml+(r.body?'<p class="rescue-type">'+t('来源原文','Original source text')+'</p><p class="disaster-original">'+esc(r.body)+'</p>':'')+'</div></details>';}).join('')||'<p>'+t('没有匹配记录。','No matching records.')+'</p>';
@@ -149,7 +150,13 @@
      }
      return source;
     }).filter(Boolean).join('  /  ');
+    var states = mode === 'live' ? [GdacsStatus.quakeSnapshotFresh(snapshots[0],now),
+     NDGlobalFeeds.gdacsWindow(snapshots[1],now)?.fresh].map(function(fresh,i) {
+      return !sources[i].fetched ? 'unavailable' : fresh ? 'current' : 'delayed';
+     }) : [];
     rows=normalise(snapshots[0],0).concat(normalise(snapshots[1],1)).map(function(r){
+     r.provider = r.kind === 'quake' ? snapshots[0]?.source || r.source : 'GDACS';
+     r.sourceState = states[r.kind==='quake'?0:1];
      r.search=NDDirectorySearch.fold([r.id,r.name,r.country,r.summary,typeName(r.type),r.type].join(' '));
      return r;
     }).sort(function(a,b){return b.time-a.time;});

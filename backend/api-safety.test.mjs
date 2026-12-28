@@ -151,3 +151,43 @@ test('WeatherCN home markers and city lists count the same notices without infer
   assert.equal(modules.api.cityOverview(snapshot, places.slice(2), now).warned, null);
   assert.equal(modules.api.cityOverview(snapshot, places, now + 250000).markers.length, 0);
 });
+
+test('isolated Pages preview resolves per-city check times without making provider requests', async () => {
+  const modules = {}, seen = [], cache = new Map();
+  const location = {origin:'https://samli46267.github.io',pathname:'/Geowarning-preview/'};
+  let fallback, published;
+  const context = vm.createContext({
+    window: { __modules: modules, location }, navigator: { onLine: true }, URL, AbortSignal,
+    wx: {getStorageSync:key=>cache.get(key),setStorageSync:(k,v)=>cache.set(k,v),
+      getStorageInfoSync:()=>({keys:[...cache.keys()]}),removeStorageSync:k=>cache.delete(k)},
+    __require:name=>modules[name],
+    fetch:async url=>{
+      seen.push(url);
+      const body = url.startsWith('https:') ? published : fallback;
+      return {ok:!!body,json:async()=>body};
+    }
+  });
+  for (const name of ['config','data','cities','i18n','reliability','api'])
+    vm.runInContext(fs.readFileSync(new URL('../js/'+name+'.js',import.meta.url),'utf8'), context);
+  const route=city=>'/alerts/v1/'+modules.cities.getLocationKey(city)+'.json';
+  const [a,b,c,d]=['广州市','上海市','北京市','南京市'].map(route);
+  const now=Date.now(), old=now-7*3600000;
+  const entry=checkedAt=>({checkedAt,data:[]});
+  fallback={version:1,generatedAt:now,entries:{[a]:entry(old),[b]:entry(now),[c]:entry(old)}};
+  published={version:1,generatedAt:now,entries:{[a]:entry(now),[b]:entry(old),[c]:{checkedAt:now,data:[{}]},[d]:entry(now+1)}};
+  const result=await modules.api.loadSnapshot();
+  assert.equal(result.entries[a].checkedAt,now);
+  assert.equal(result.entries[b].checkedAt,now);
+  assert.equal(result.entries[c].checkedAt,old);
+  assert.equal(result.entries[d],undefined);
+  assert.equal(modules.api.getSnapshotCoverage(result).fresh,2);
+  assert.equal(seen.length,2);
+  assert.equal(seen[1],'https://raw.githubusercontent.com/SamLi46267/ndw/main/public-data/warnings.json');
+  published=null;
+  modules.api.refreshSnapshot();
+  assert.equal((await modules.api.loadSnapshot()).entries[a].checkedAt,old);
+  location.origin='https://geowarning.cn';
+  modules.api.refreshSnapshot();
+  await modules.api.loadSnapshot();
+  assert.equal(seen.filter(s=>s.startsWith('https:')).length,2);
+});

@@ -639,9 +639,20 @@
     updateSpin();
     const cities = (options.cities || []).map(toPoint);
     let samples = (options.samples || []).map(toPoint), sampleHits = [];
+    let reveal = symbols.entrance();
+    let revealFrame;
+    function newLayer() {
+      reveal = symbols.entrance();
+      groups = [];
+      sampleHits = [];
+      projected.clear();
+      tooltip.hidden = true;
+      canvas.removeAttribute('data-hover');
+      ctx.clearRect(0, 0, width || 0, height || 0);
+    }
     function setSamples(rows) {
       samples = rows.map(toPoint);
-      sampleHits = [];
+      newLayer();
       schedule();
     }
     function toPoint(marker) {
@@ -655,6 +666,7 @@
     function setMarkers(rows, day = solarDay) {
       solarDay = day;
       markers = symbols.prepare(rows).map(toPoint);
+      newLayer();
       if (markers.some(row => row.selected)) pause();
       schedule();
     }
@@ -684,6 +696,12 @@
         captionKey = key;
         note.textContent = earth.referenceMap ? '' : caption(options.lang, utc, earth.cloudLayer);
       }
+      drawPoints();
+      options.onView?.({ lat, lon, zoom }, automatic === true, !!flight);
+    }
+    function drawPoints() {
+      if (destroyed || failed || !width || !height || !radius) return;
+      const progress = reveal();
       ctx.clearRect(0, 0, width, height);
       const x = width / 2, y = height / 2;
       const atmosphere = ctx.createRadialGradient(x, y, radius * .99, x, y, radius * 1.13);
@@ -709,7 +727,7 @@
         });
       }
       // Draw and pick the exact same diamonds, including grouped stations.
-      if (samples.length) sampleHits = options.drawSamples(ctx, samples.filter(project));
+      sampleHits = samples.length ? options.drawSamples(ctx, samples.filter(project), progress) : [];
       projected.clear();
       for (const marker of markers) {
         if (!project(marker)) continue;
@@ -717,8 +735,14 @@
       }
       const compact = width < 500;
       groups = symbols.group(projected.values(), compact ? 34 : 32);
-      symbols.draw(ctx, groups, compact);
-      options.onView?.({ lat, lon, zoom }, automatic === true, !!flight);
+      symbols.draw(ctx, groups, compact, progress);
+      // When rotation is paused, animate the 2D marker overlay only.
+      if (progress < 1 && !revealFrame && !spinning && !flight && (samples.length || markers.length)) {
+        revealFrame = requestAnimationFrame(() => {
+          revealFrame = 0;
+          if (!frame && !spinning && !flight) drawPoints();
+        });
+      }
     }
     function schedule() {
       if (!tooltip.hidden) { tooltip.hidden = true; updateSpin(); }
@@ -862,7 +886,9 @@
         case 'Home': reset(); break;
         case 'Enter':
           pause();
-          symbols.picker([...projected.values()], options.lang, row => options.onSelect?.(row.key, true));
+          if (sampleHits.length && !markers.length) {
+            symbols.picker(sampleHits.flatMap(group => group.rows), options.lang, row => options.onSample?.(row));
+          } else symbols.picker([...projected.values()], options.lang, row => options.onSelect?.(row.key, true));
           break;
         default: return;
       }
@@ -910,6 +936,7 @@
         clearInterval(lightTimer);
         preferences.disconnect();
         cancelAnimationFrame(frame);
+        cancelAnimationFrame(revealFrame);
         observer.disconnect();
         visibility?.disconnect();
         document.removeEventListener('visibilitychange', visibilityChanged);

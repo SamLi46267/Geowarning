@@ -1,10 +1,15 @@
 /* Cache safety knowledge and application assets, never live warning snapshots. */
-const CACHE = 'ndw-shell-home-rail-1';
+const CACHE = 'ndw-shell-atlas-1';
 const CORE_ASSETS = [
+  './css/regions-outlook.css', './css/workbench.css', './js/disaster-outlook.js',
+  './css/cinematic.css', './js/cinematic.js',
+  './js/alert-visuals.js', './css/alert-visuals.css',
   './js/map-types.js', './css/map-types.css',
   './css/briefing.css', './js/reports.js', './js/briefing.js', './js/report-view.js',
+  './js/predictions.js', './css/predictions.css', './assets/forecast-places.json',
+  './js/weather-model.js', './js/weather-fusion.js', './js/weather-storms.js', './js/weather-panel.js', './css/weather-panel.css',
   './js/forecast-core.js', './js/forecast.js', './css/forecast.css', './css/forecast-map.css',
-  './public-data/rescue-contacts.json',
+  './public-data/rescue-contacts.json', './public-data/emergency-directory.json',
   './css/hazard-globe.css', './css/hazard-monitor.css', './css/local-outlook.css', './css/source-health.css', './css/offline-guide.css', './css/archive-insights.css', './css/map-playback.css',
   './js/hazard-markers.js', './js/hazard-globe.js', './js/hazard-monitor.js', './js/source-health.js', './js/archive-insights.js', './js/map-playback.js',
   './', './index.html', './favicon.svg', './manifest.webmanifest', './css/styles.css', './css/interface.css', './css/site-layout.css', './css/theme.css', './css/redesign.css', './css/world-class.css', './assets/orbitron-display.woff2',
@@ -31,7 +36,8 @@ const allowedPaths = new Set(ASSETS.map(asset => new URL(asset, self.location.hr
 const indexUrl = new URL('./index.html', self.location.href).href;
 const rootUrl = new URL('./', self.location.href).href;
 const htmlPaths = new Set([rootUrl, indexUrl].map(asset => new URL(asset).pathname));
-const networkFirstPaths = new Set(['./public-data/rescue-contacts.json'].map(asset => new URL(asset, self.location.href).pathname));
+const networkFirstPaths = new Set(['./public-data/rescue-contacts.json', './public-data/emergency-directory.json'].map(asset => new URL(asset, self.location.href).pathname));
+const fingerprinted = value => /\.[0-9a-f]{8}\.(?:js|css)$/.test(value);
 const VERSIONED_REFERENCE = /(?:src|href)="([^"#]+\?[^"#]*)"/g;
 
 // index.html pins each script and stylesheet with ?v=. The precache stores those exact
@@ -111,7 +117,10 @@ self.addEventListener('install', event => {
     const html = await readText(page.clone());
     await cache.put(indexUrl, page.clone());
     await cache.put(rootUrl, page);
-    await cache.addAll(shellUrls(html).filter(url => !htmlPaths.has(new URL(url).pathname)).map(url => new Request(url, { cache: 'reload' })));
+    // Let the browser reuse the just-loaded, content-addressed shell. Keep
+    // enforcing a fresh read of the emergency directories on every install.
+    await cache.addAll(shellUrls(html).filter(url => !htmlPaths.has(new URL(url).pathname))
+      .map(url => new Request(url, { cache: fingerprinted(url) ? 'default' : 'reload' })));
     await self.skipWaiting();
   })());
 });
@@ -149,6 +158,7 @@ self.addEventListener('fetch', event => {
     // must never answer a request for a newer one.
     const cached = await cachedResponse(cache, event.request);
     if (cached) {
+      if (fingerprinted(url.pathname)) return cached;
       event.waitUntil(fetch(event.request).then(response => {
         if (!response.ok) throw Error('Asset unavailable');
         store(cache, event.request, response);

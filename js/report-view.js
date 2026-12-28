@@ -139,7 +139,9 @@
       }
     } else if (q.source === 'jma' || q.source === 'meteoalarm') {
       // Re-evaluate the loaded regional publication locally as it ages.
-      session.regional ??= local(q.source === 'jma' ? 'japan-alerts' : 'europe-alerts',signal);
+      const region = q.source === 'jma' ? 'japan' : 'europe';
+      session.regional ??= root.NDRegionalFeeds.preview
+        ? root.NDRegionalFeeds.loadSnapshot(region) : local(region + '-alerts',signal);
       const data = await session.regional;
       if (!data) session.regional = null;
       result = fromRegional(q,data);

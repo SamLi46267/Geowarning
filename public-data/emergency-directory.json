@@ -1,0 +1,31 @@
+{
+  "verifiedAt": "2026-12-27",
+  "entries": [
+    {"codes":["CN"],"numbers":{"medical":"120","fire":"119","police":"110"},"authority":"北京市人民政府","url":"https://english.beijing.gov.cn/travellinginbeijing/quickguideontravelservices/traveltips/202108/t20210811_2466839.html"},
+    {"codes":["JP"],"numbers":{"fireMedical":"119","police":"110"},"authority":"JNTO","url":"https://www.japan.travel/en/plan/hotline/"},
+    {"codes":["US"],"numbers":{"emergency":"911"},"authority":"911.gov","url":"https://www.911.gov/calling-911/"},
+    {"codes":["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE"],"numbers":{"emergency":"112"},"authority":"European Commission","url":"https://digital-strategy.ec.europa.eu/en/policies/112"},
+    {"codes":["GB"],"numbers":{"emergency":"999"},"authority":"GOV.UK","url":"https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers"},
+    {"codes":["CH"],"numbers":{"emergency":"112"},"authority":"ch.ch","url":"https://www.ch.ch/de/sicherheit-und-recht/gefahren-und-notfalle/"},
+    {"codes":["ME"],"numbers":{"emergency":"112"},"authority":"Vlada Crne Gore","url":"https://www.gov.me/clanak/obiljezen-evropski-dan-broja-112"},
+    {"codes":["MK"],"numbers":{"emergency":"112"},"authority":"Smartraveller","url":"https://www.smartraveller.gov.au/destinations/europe/north-macedonia"},
+    {"codes":["NO"],"numbers":{"medical":"113","fire":"110","police":"112"},"authority":"FCDO · GOV.UK","url":"https://www.gov.uk/foreign-travel-advice/norway/getting-help"},
+    {"codes":["AD"],"numbers":{"medical":"116","fire":"118","police":"110"},"authority":"FCDO · GOV.UK","url":"https://www.gov.uk/foreign-travel-advice/andorra/getting-help"},
+    {"codes":["BA"],"numbers":{"medical":"124","fire":"123","police":"122"},"authority":"FCDO · GOV.UK","url":"https://www.gov.uk/foreign-travel-advice/bosnia-and-herzegovina/getting-help"},
+    {"codes":["IS"],"numbers":{"emergency":"112"},"authority":"FCDO · GOV.UK","url":"https://www.gov.uk/foreign-travel-advice/iceland/getting-help"},
+    {"codes":["IL"],"numbers":{"medical":"101","fire":"102","police":"100"},"authority":"FCDO · GOV.UK","url":"https://www.gov.uk/foreign-travel-advice/israel/getting-help"},
+    {"codes":["MD"],"numbers":{"emergency":"112"},"authority":"FCDO · GOV.UK","url":"https://www.gov.uk/foreign-travel-advice/moldova/getting-help"},
+    {"codes":["RS"],"numbers":{"emergency":"112"},"authority":"FCDO · GOV.UK","url":"https://www.gov.uk/foreign-travel-advice/serbia/getting-help"},
+    {"codes":["UA"],"numbers":{"medical":"103","fire":"101","police":"102"},"authority":"FCDO · GOV.UK","url":"https://www.gov.uk/foreign-travel-advice/ukraine/getting-help"},
+    {"codes":["AU"],"numbers":{"emergency":"000"},"authority":"FCDO · GOV.UK","url":"https://www.gov.uk/foreign-travel-advice/australia/getting-help"},
+    {"codes":["IN"],"numbers":{"emergency":"112"},"authority":"FCDO · GOV.UK","url":"https://www.gov.uk/foreign-travel-advice/india/getting-help"},
+    {"codes":["MX"],"numbers":{"emergency":"911"},"authority":"FCDO · GOV.UK","url":"https://www.gov.uk/foreign-travel-advice/mexico/getting-help"},
+    {"codes":["ZA"],"numbers":{"fireMedical":"10177","police":"10111"},"authority":"FCDO · GOV.UK","url":"https://www.gov.uk/foreign-travel-advice/south-africa/getting-help"},
+    {"codes":["BR"],"numbers":{"medical":"192","fire":"193","police":"190"},"authority":"São Paulo · Educação","url":"https://www.educacao.sp.gov.br/uresul2/rede_protetiva/telefones_de_emergencia"},
+    {"codes":["NZ"],"numbers":{"emergency":"111"},"authority":"New Zealand Police","url":"https://www.police.govt.nz/call-111"},
+    {"codes":["KR"],"numbers":{"fireMedical":"119","police":"112"},"authority":"Seoul Metropolitan Government","url":"https://english.seoul.go.kr/service/living/disaster-evacuation-tips-citizens/emergency-ready-app/"},
+    {"codes":["SG"],"numbers":{"fireMedical":"995","police":"999"},"authority":"Gov.sg","url":"https://www.gov.sg/contact-us/"},
+    {"codes":["HK"],"numbers":{"emergency":"999"},"authority":"GovHK","url":"https://www.gov.hk/en/nonresidents/visitinghk/usefulinfo/emergency.htm"},
+    {"codes":["CA"],"numbers":{"covered":"911"},"authority":"CRTC","url":"https://crtc.gc.ca/eng/phone/911/can.htm"}
+  ]
+}

@@ -60,10 +60,14 @@ def check_navigation(page, width, height):
     expect(page.locator(".main-copy h1")).to_be_visible()
     page.locator(".nav-lang-select").select_option("en")
     expect(core.locator('a[href="#/rescue"]')).to_be_visible()
+    expect(core.locator('a[href="#/predictions"]')).to_be_visible()
     expect(core.locator('a[href="#/rescue"].emergency-action')).to_have_count(0)
     expect(page.locator('.main-actions a')).to_have_text([
-        "China weather & alerts →", "Open Global Alerts →", "U.S. weather alerts →", "Analytics ↓"
+        "China Alerts", "Global Alerts", "U.S. Alerts", "Analytics"
     ])
+    expect(page.locator(".main-actions a svg")).to_have_count(4)
+    for icon in page.locator(".main-actions a svg").all():
+        expect(icon).to_be_visible()
     expect(page.locator('#mainHistory')).to_have_attribute("aria-label", "Analytics")
     page.locator('.main-actions a[href="#/bulletins"]').click()
     expect(page).to_have_url(BASE + "/#/bulletins")

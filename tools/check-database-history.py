@@ -77,7 +77,9 @@ with sync_playwright() as pw:
         page.on('pageerror', lambda err: errors.append(str(err)))
         page.add_init_script("localStorage.setItem('app_lang',JSON.stringify('en'));")
         page.goto(base+'/#/database')
-        page.locator('#analyticsPrompt [data-value=decline]').click()
+        # The isolated Pages preview deliberately has analytics disabled.
+        if page.evaluate("Boolean(window.__require('config').cloudflareWebAnalyticsToken)"):
+            page.locator('#analyticsPrompt [data-value=decline]').click()
         expect(page.locator('[data-action=db-cat][data-v=earthquake]')).to_have_attribute('aria-pressed','true')
         expect(page.locator('[data-action=db-cat][data-v=analytics], .hist-panel')).to_have_count(0)
         page.goto(base+'/#/home')
@@ -179,6 +181,7 @@ with sync_playwright() as pw:
 
         page.locator('.hist-map [data-place="Russia"]').first.click()
         count(4)
+        expect(page.locator('[data-history-forecast] .pred-mini-title')).to_contain_text('Moscow')
         clear_region = page.get_by_role('button',name='Show all regions')
         expect(clear_region).to_be_focused()
         page.locator('.hist-geo [data-hist=place][value=Russia]').click()
@@ -194,6 +197,9 @@ with sync_playwright() as pw:
         expect(page.locator('[data-filter=place]')).to_have_value('')
         action('reset')
 
+        period = page.locator('.hist-period')
+        if not period.evaluate('el => el.open'):
+            period.locator('summary').click()
         start = page.locator('[data-filter=from]')
         end = page.locator('[data-filter=to]')
         start.fill('2024-01-04')

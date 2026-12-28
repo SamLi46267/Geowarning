@@ -2,19 +2,26 @@
   'use strict';
   const {ensemble,flow,sampleCountry,hour,windows,fields,validPoint,parse,summarize,eligible} = root.NDForecastCore;
   const cache = new Map();
-  async function json(url) {
+  async function json(url,signal) {
     const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),12000);
+    const stop=()=>ctrl.abort();
+    if(signal?.aborted) stop();
+    else signal?.addEventListener('abort',stop,{once:true});
     try {
       const response=await fetch(url,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-cache'});
       if(response.status!==200) throw Error('Forecast unavailable');
       return await response.json();
-    } finally {clearTimeout(timer);}
+    } finally {clearTimeout(timer);signal?.removeEventListener('abort',stop);}
   }
-  function cached(key,load,ttl=hour) {
+  function peek(key) {
     const hit=cache.get(key);
     if(hit && Date.now()<hit.until) return hit.value;
+  }
+  function cached(key,load,ttl=hour) {
+    const hit=peek(key);
+    if(hit) return hit;
     if(cache.size>=36) cache.delete(cache.keys().next().value);
-    const value=load().catch(e=>{cache.delete(key);throw e;});
+    const value=load().catch(e=>{if(cache.get(key)?.value===value) cache.delete(key);throw e;});
     cache.set(key,{value,until:Date.now()+ttl});
     return value;
   }
@@ -25,7 +32,28 @@
       return data[field];
     },hour/4);
   }
-  const snapshot=()=>file('forecasts','points');
+  const snapshot=()=>{
+    if(root.location?.origin!=='https://samli46267.github.io' ||
+       !root.location.pathname.startsWith('/Geowarning-preview/')) return file('forecasts','points');
+    return cached('preview-points',async()=>{
+      const [local,remote]=await Promise.all([
+        file('forecasts','points').catch(()=>[]),
+        json('https://raw.githubusercontent.com/SamLi46267/ndw/main/public-data/forecasts.json',
+          AbortSignal.timeout(4000)).catch(()=>null)
+      ]);
+      // Resolve matching point IDs separately when only some batches succeed.
+      const base=new Map(local.map(p=>[p.id,p]));
+      if(remote?.version===1 && Array.isArray(remote.points)){
+        for(const p of remote.points){
+          if(typeof p?.id!=='string'||typeof p.name!=='string'||!validPoint(p)||!summarize(p,6))continue;
+          const old=base.get(p.id);
+          if(!old || (p.lat===old.lat && p.lon===old.lon && p.at>old.at))base.set(p.id,p);
+        }
+      }
+      if(!base.size)throw Error('Forecast unavailable');
+      return [...base.values()];
+    },hour/4);
+  };
   const skill=()=>file('forecast-skill','groups').then(validationGroups).catch(()=>null);
   async function points(hours) {
     const now=Date.now();
@@ -255,24 +283,26 @@
       '<div class="fc-map-value" role="status">'+(active?esc(label(active))+' · '+active[metric]+' '+units[metric]:t('coverage'))+'</div>'+
       '<svg viewBox="0 0 600 320" aria-label="'+t('places')+'"><path d="'+path+'" fill="var(--holo-soft)" stroke="var(--text-mid)" fill-rule="evenodd"/>'+dots+'</svg><small>Open-Meteo · '+t('fetched')+' '+new Date(Math.min(...visible.map(p=>p.at))).toISOString().slice(0,16).replace('T',' ')+' UTC · Natural Earth</small></div>';
   }
-  function mount(host,l,scope='',initial='',custom=null) {
-    if(!host || (!custom && root.NDCrisisMode?.enabled?.())) return;
+  function mount(host,l,scope='',initial='',custom=null,options={}) {
+    if(!host || (!options.hub && !custom && root.NDCrisisMode?.enabled?.())) return;
     const t=translator(l);
     host.classList.add('fc');
     const home=!scope && !custom;
+    let hours=windows.includes(options.hours)?options.hours:24;
     const instance=host.fcInstance=Symbol();
     const saved=()=>home?(root.ndwPlaces?.mapPlaces('global')||[]).map(p=>({...p,id:p.id.replace(/^(cn|us)-/,'$1:')})):[];
     host.innerHTML='<div class="fc-head"><div><span class="fc-kicker">'+t('model')+'</span><h2>'+t('title')+'</h2></div><div class="fc-tabs" role="group" aria-label="'+t('title')+'">'+windows.map(h=>
-      '<button type="button" data-hours="'+h+'" aria-pressed="'+(h===24)+'">'+(h===168?t('days'):h+' h')+'</button>').join('')+'</div></div>'+
+      '<button type="button" data-hours="'+h+'" aria-pressed="'+(h===hours)+'">'+(h===168?t('days'):h+' h')+'</button>').join('')+'</div></div>'+
       (custom?'':'<div class="fc-row"><select aria-label="'+t('select')+'"></select>'+
         (home?'<form><input autocomplete="off" enterkeyhint="search" type="search" required maxlength="90" aria-label="'+t('city')+'" placeholder="'+t('city')+'"><button>'+t('search')+'</button></form>':'')+'</div>')+
       (home?'<small><a href="https://open-meteo.com/en/docs/geocoding-api" rel="noreferrer" target="_blank">'+t('search')+' · Open-Meteo / GeoNames</a></small><div class="fc-results" role="status"></div>':'')+
-      '<div class="fc-output" aria-live="polite"></div><div class="fc-rank"></div>';
+      '<div class="wx-panel" hidden></div><div class="fc-output" aria-live="polite"></div><div class="fc-rank"></div>';
     const out=host.querySelector('.fc-output'),select=host.querySelector('select'),results=host.querySelector('.fc-results');
+    const risks=root.NDWeatherPanel?.attach(host.querySelector('.wx-panel'),l,{t,esc,json,cached,peek});
     let geometry=null,metric='rain';
-    let hours=24, current=null, list=[],groups=[],request=0,search=0,personal=saved();
+    let current=null, list=[],groups=[],request=0,search=0,personal=saved();
     const compare=new Intl.Collator(l,{sensitivity:'base',numeric:true});
-    const label=p=>l==='zh' && p.id?.startsWith('cn:')?root.__modules.districts.getCityGeo(p.id.slice(3))?.name||p.name:p.name;
+    const label=p=>options.label?.(p)||(l==='zh' && p.id?.startsWith('cn:')?root.__modules.districts.getCityGeo(p.id.slice(3))?.name||p.name:p.name);
     function choices() {
       if(!select) return;
       personal=saved();
@@ -280,13 +310,22 @@
       select.innerHTML=option('',t('select'))+[...options.values()].map(p=>option(p.id,label(p))).join('');
       select.value=current?.id||'';
     }
+    function weather(direct=false) {
+      if(!risks) return;
+      const samples=home && !current?['cn:110100','world:tokyo','world:london','us:NC']
+        .map(id=>list.find(p=>p.id===id)).filter(Boolean).map(p=>({id:p.id,name:label(p)})):[];
+      risks(current?{id:current.id,name:label(current),lat:current.lat,lon:current.lon}:null,hours,samples,direct);
+    }
     function draw() {
+      weather();
       if(current?.values) {
-        const markup=report({...current,name:label(current)},hours,groups,l);
+        const point={...current,name:label(current)};
+        const details=report(point,hours,groups,l);
+        const markup=options.overview ? options.overview(point,hours,l,details) : details;
         if(out.lastReport!==markup || !out.querySelector('.fc-details')) {
           out.innerHTML=markup;
           out.lastReport=markup;
-          if(out.querySelector('.fc-details')) extras(out,current,hours,l);
+          if(out.querySelector('.fc-details')) extras(out.querySelector('.pred-details')||out,current,hours,l);
         }
       }
       const rank=host.querySelector('.fc-rank');
@@ -301,9 +340,11 @@
       const variable=rank.querySelector('[data-metric]');
       if(variable) variable.onchange=()=>{metric=variable.value;draw();rank.querySelector('[data-metric]')?.focus({preventScroll:true});};
     }
-    async function choose(p,consent=false) {
+    async function choose(p,consent=false,direct=false) {
       const rev=++request;
       current=p;
+      options.changed?.(p,hours);
+      weather(direct);
       if(select) select.value=p?.id||'';
       if(home && p && p.id) host.querySelector('input[type=search]').value='';
       if(!p){
@@ -339,6 +380,7 @@
       if(!b) return;
       if(b.dataset.hours) {
         hours=Number(b.dataset.hours);
+        options.changed?.(current,hours);
         host.querySelectorAll('[data-hours]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));
         if(current?.values && !summarize(current,hours)) choose(current);
         else draw();
@@ -462,24 +504,30 @@
       choices();
       if(request) return draw();
       const active=custom?list.find(p=>p.lat===custom.lat && p.lon===custom.lon)||custom:
-        byId(initial)||byId(personal[0]?.id);
-      choose(active);
+        byId(initial)||options.point||(!initial && (byId(personal[0]?.id)||byId(options.defaultId)));
+      const direct=Boolean(home && initial && active && list.includes(active) && active.id===initial);
+      choose(active,false,direct);
+      if(!active && initial) out.textContent=t('fail');
+      if(home && initial) host.dispatchEvent(new Event('forecast-ready'));
     }).catch(()=>{
       if(request) return;
       const code=initial.slice(3);
       const c=scope==='cn'?root.__modules.districts.getCityGeo(code):null;
       const us=scope==='us'?root.NDSavedPlaces.usPoints[code]:null;
-      const fallback=custom||personal[0]||(c?{name:c.name,lat:c.lat,lon:c.lng}:us?{name:code,lat:us[0],lon:us[1]}:null);
+      const fallback=custom||options.point||(!initial && personal[0])||(c?{name:c.name,lat:c.lat,lon:c.lng}:us?{name:code,lat:us[0],lon:us[1]}:null);
       if(fallback) choose(fallback);
       else out.textContent=t('fail');
+      if(home && initial) host.dispatchEvent(new Event('forecast-ready'));
     });
     skill().then(data=>{if(host.fcInstance===instance){groups=data||[];draw();}});
+    host.selectPoint=p=>choose(byId(p.id)||p);
     host.chooseSaved=id=>{
       host.querySelector('[data-hours="24"]').click();
       choose(byId(id.replace(/^(cn|us)-/,'$1:')));
     };
     let checkedHour=Math.floor(Date.now()/hour);
     host.recheck=async()=>{
+      weather();
       const now=Date.now();
       if(checkedHour===Math.floor(now/hour) && (!current?.values || now-current.at<6*hour)) return;
       checkedHour=Math.floor(now/hour);
@@ -607,13 +655,21 @@
     dialog.firstChild.onclick=()=>dialog.close();
     dialog.onclose=()=>dialog.remove();
     document.body.append(dialog);
-    mount(dialog.lastChild,l,'','',{id,lat,lon,name});
-    if(windows.includes(hours)) dialog.querySelector('[data-hours="'+hours+'"]').click();
+    root.NDPredictions.compact(dialog.lastChild,l,{id,lat,lon,name},hours);
+    dialog.lastChild.addEventListener('click',e=>{if(e.target.closest('a[href^="#/predictions"]')) dialog.close();});
     dialog.showModal();
   }
-  root.addEventListener('ndw-saved-places-changed',()=>document.getElementById('homeForecast')?.refreshSaved?.());
-  const refresh=()=>{if(!document.hidden) document.querySelectorAll('.fc').forEach(el=>el.recheck?.());};
+  root.addEventListener('ndw-saved-places-changed',()=>{
+    document.getElementById('predictionForecast')?.refreshSaved?.();
+    document.getElementById('homeForecast')?.refreshSaved?.();
+  });
+  const refresh=()=>{if(!document.hidden) document.querySelectorAll('.fc,.pred-compact').forEach(el=>el.recheck?.());};
   document.addEventListener('visibilitychange',refresh);
   setInterval(refresh,5*60000);
-  root.NDForecast={mount,points,open,performancePanel};
+  // One boundary timer for every view. Never retain a detached forecast dialog.
+  if(root.NDWeatherPanel) {
+    const rollover=()=>setTimeout(()=>{refresh();rollover();},hour-Date.now()%hour+10);
+    rollover();
+  }
+  root.NDForecast={mount,points,open,performancePanel,snapshot,regionalMap,translator,json,cached};
 })(window);

@@ -71,7 +71,7 @@ test('NWS escapes upstream text and retains the official link', () => {
   assert.match(html, /class="bulletin-severity">Severe</);
   const olderRow = bulletins.readFeed(collection([feature('older', { event: 'Wind Advisory' })]), now).rows[0];
   const olderHtml = bulletins.rowHtml(olderRow, bulletins.messages.en, value => iso(value - now));
-  assert.match(olderHtml, /data-accent="minor"/);
+  assert.match(olderHtml, /data-accent="unknown"/);
   assert.doesNotMatch(olderHtml, /class="bulletin-severity"/);
 });
 
@@ -80,6 +80,14 @@ test('only verified, uncancelled bulletins with reported high severity receive u
     id: 'fixture', event: 'Flood Warning', area: 'Example County', severity, sent: now, cancelled
   }, bulletins.messages.en, () => iso(0), 'en', verified);
   assert.match(render('extreme', true), /data-urgency="red"/);
+  assert.match(render('extreme', true), /data-source-state="current"/);
+  assert.match(render('extreme', false), /data-source-state="delayed"/);
+  assert.match(render('', true), /data-accent="unknown"/);
+  const upcoming = bulletins.rowHtml({
+    id: 'future', event: 'Flood Warning', area: 'Example County', severity: 'extreme', sent: now
+  }, bulletins.messages.en, () => iso(0), 'en', true, true);
+  assert.match(upcoming, /data-source-state="current"/);
+  assert.doesNotMatch(upcoming, /data-urgency=/);
   assert.match(render('severe', true), /data-urgency="orange"/);
   for (const html of [render('severe', false), render('extreme', true, true), render('moderate', true), render('', true)]) {
     assert.doesNotMatch(html, /data-urgency=/);

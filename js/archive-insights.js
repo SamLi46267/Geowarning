@@ -394,7 +394,10 @@
       }
       if (current.trim()) lines.push(current.trim());
     }
-    const top = 16+20*lines.length;
+    // The responsive key lives outside the scrolling graphic on screen.
+    // Recreate its colors inside the SVG so downloaded charts retain the key.
+    const series = Array.from(svg.closest('.hist-plot-scroll')?.previousElementSibling?.querySelectorAll('.hist-source-key span') || []);
+    const top = 16+20*(lines.length+series.length);
     copy.removeAttribute('style');
     copy.removeAttribute('class');
     copy.setAttribute('viewBox','0 -'+top+' '+width+' '+(height+top));
@@ -407,6 +410,19 @@
       title.setAttribute('y',22-top+i*20);
       return title;
     });
+    for (const [i,entry] of series.entries()) {
+      const y=22-top+(lines.length+i)*20;
+      const key=document.createElementNS(svg.namespaceURI,'circle');
+      key.setAttribute('cx','18');
+      key.setAttribute('cy',y-4);
+      key.setAttribute('r',5);
+      key.setAttribute('fill',entry.querySelector('i').style.backgroundColor);
+      const name=document.createElementNS(svg.namespaceURI,'text');
+      name.setAttribute('x',31);
+      name.setAttribute('y',y);
+      name.textContent=entry.textContent;
+      captions.push(key,name);
+    }
     const style = document.createElementNS(svg.namespaceURI,'style');
     style.textContent = 'text{font:13px sans-serif;fill:#e5f1ff} line{stroke:#405569;stroke-dasharray:3 4} polyline{fill:none;stroke-width:2.5;stroke-linejoin:round}';
     const background = document.createElementNS(svg.namespaceURI,'rect');

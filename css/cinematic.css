@@ -1,0 +1,577 @@
+/* Shared visual and motion language. Keep all feed-specific severity colors. */
+:root {
+  --scene-spring:cubic-bezier(.19,.94,.27,1.17);
+  --scene-ease:cubic-bezier(.19,.82,.25,1);
+  --scene-gap:clamp(68px,7vw,116px);
+  --scene-title:clamp(2.65rem,4.1vw,4.35rem);
+  --scene-line:color-mix(in srgb,var(--text) 13%,transparent);
+}
+:root:not([data-theme=light],.high-contrast) {
+  --bg:#050d18; --bg-alt:#0a192a; --card:#10263a; --card-solid:#10263a;
+  --card-hover:#163149; --panel:#10263a; --text:#f3f8fc; --text-mid:#a9bdce;
+  --holo:#63e6d2; --scene-accent:#559fff;
+}
+:root[data-theme=light]:not(.high-contrast) {
+  --bg:#f2f7fa; --bg-alt:#e6eff5; --card:#fff; --card-solid:#fff;
+  --text:#102435; --text-mid:#425c70; --holo:#006e6a; --scene-accent:#1465a6;
+}
+#view :is(h1,h2,h3) { text-wrap:balance; }
+#view :is(time,.stat-num,.gkpi b,.us-metric b,.pred-temp,.pred-mini-now,.hist-panel strong,.hm-body) {
+  font-variant-numeric:tabular-nums;
+}
+:root:not(.high-contrast) #navbar {
+  isolation:isolate;
+}
+:root:not(.high-contrast) #navbar::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:color-mix(in srgb,var(--bg) 91%,transparent);
+  backdrop-filter:blur(18px) saturate(130%); -webkit-backdrop-filter:blur(18px) saturate(130%);
+  border-color:var(--scene-line);
+}
+#navbar .site-nav-link { position:relative; }
+#navbar :is(.site-desktop-nav,.site-bottom-nav) .site-nav-link[aria-current=page] {
+  background:transparent; color:var(--holo); border-color:transparent;
+}
+.cinema-indicator {
+  position:absolute; pointer-events:none; background:var(--holo); height:2px;
+  width:24px; bottom:1px; left:calc(50% - 12px); border-radius:2px;
+}
+.site-bottom-nav .cinema-indicator {top:0;bottom:auto}
+.site-bottom-nav [aria-current=page] svg {translate:0 -2px}
+.site-dropdown-panel .cinema-indicator {display:none}
+#navbar .site-dropdown-panel,.site-drawer {
+  background:var(--card-solid); box-shadow:0 24px 60px #0003; border-color:var(--scene-line);
+  transform-origin:top left;
+}
+.site-top-controls .site-dropdown-panel,.site-drawer {transform-origin:top right}
+#navbar .site-bottom-nav {background:var(--bg);border-color:var(--scene-line)}
+#view :is(.pred-title h1,.global-head h1,.reg-page h1,.bulletin-heading-row h1,
+  .home-dashboard .hero h1,.rescue-page-head h1,.report-page h1) {
+  font-size:clamp(2.2rem,3.55vw,3.5rem); line-height:1.08; letter-spacing:-.042em;
+  margin-block:6px 12px; font-weight:760; overflow-wrap:anywhere;
+}
+#view :is(.main-landing .home-intro h2,.activity-title,.home-region-title,#mainHistory .hist-heading h2) {
+  font-size:var(--scene-title); line-height:1.06; letter-spacing:-.045em; font-weight:740;
+  color:var(--text); margin:0; overflow-wrap:anywhere;
+}
+#view :is(h1,h2):is(:lang(ja),:lang(zh)):not(.main-copy h1) {line-height:1.22;letter-spacing:.005em}
+#view .main-landing > .main-landing-inner {padding-bottom:32px;}
+#view .main-landing .home-intro {padding-top:clamp(32px,4vw,64px); margin-bottom:24px;gap:18px;}
+#view .main-landing h2:is(.activity-title,#homeRegions) {margin-block:var(--scene-gap) 24px;}
+#view .main-landing .main-source-badges {margin-block:26px 0;gap:8px}
+.main-landing .home-section-divider {margin-block:calc(var(--scene-gap) * .6)}
+.main-copy h1 span {text-shadow:0 10px 50px color-mix(in srgb,var(--holo) 14%,transparent)}
+.main-hero .main-copy .main-actions {gap:10px}
+.main-hero .main-copy p {max-width:46ch}
+.main-hero .main-copy .btn {min-height:48px;border-radius:9px;}
+.main-hero .main-copy .btn svg {width:20px;height:20px}
+@media(min-width:1550px) {
+  .main-hero .main-copy {max-width:745px}
+  .main-hero .main-copy h1 {font-size:clamp(1.375rem,var(--title-scale,11.75cqi),6.1rem)}
+}
+
+/* Weather and saved places share one reading order at all screen sizes. */
+.outlook-stage {display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.outlook-stage>* {min-width:0}
+.outlook-stage:has(.saved-places-grid), .outlook-stage:has(#homeForecast:empty) {grid-template-columns:minmax(0,1fr)}
+.outlook-stage #homeForecast:empty {display:none}
+#view .outlook-stage .saved-places {margin:0;padding:clamp(18px,2.5vw,36px);border-radius:14px}
+#view .outlook-stage .saved-places:not(:has(.saved-places-grid)) {
+  display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:20px;
+  background:var(--bg-alt);border:1px solid var(--scene-line)
+}
+#view .outlook-stage .saved-places header {gap:12px;flex-wrap:wrap}
+#view .outlook-stage .saved-places header :is(h2,h3,strong) {font-size:clamp(1.35rem,2vw,2rem);letter-spacing:-.035em}
+#view .outlook-stage .saved-places-actions {margin:0}
+#homeForecast.pred-compact {
+  isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;flex-wrap:wrap;
+  padding:clamp(20px,2.5vw,38px);gap:20px 32px;min-height:256px;
+  margin:0;border-radius:14px;background:var(--card);border:1px solid var(--scene-line)
+}
+#homeForecast[data-sky=night],#view .pred-sky[data-sky=night],#predictionPage .pred-sky[data-sky=night] {
+  background:radial-gradient(ellipse at 85% 10%,#265681 0,transparent 67%),linear-gradient(112deg,#091931,#0c2b4c)
+}
+#homeForecast[data-sky=day],#view .pred-sky[data-sky=day],#predictionPage .pred-sky[data-sky=day] {
+  background:radial-gradient(ellipse at 95% 3%,#3588a2 0,transparent 58%),linear-gradient(116deg,#062c48,#0a4c68)
+}
+#homeForecast .pred-mini-title {flex:1 1 100%;gap:6px}
+#homeForecast .pred-mini-title>b {font-size:clamp(1.6rem,2.7vw,2.8rem);letter-spacing:-.04em;line-height:1.14;overflow-wrap:anywhere}
+#homeForecast .pred-mini-now {flex:1 1 auto;gap:14px}
+#homeForecast .pred-mini-now strong {font-size:clamp(2rem,3.4vw,3.8rem);letter-spacing:-.05em;line-height:1.1}
+#homeForecast .pred-mini-now .pred-symbol {width:62px;height:62px;background:transparent;padding:0}
+#homeForecast .pred-mini-range b {font-size:1.32rem}
+#homeForecast .pred-mini-actions {flex:1 1 100%;gap:16px}
+#homeForecast:has(.pred-land) {--text:#f3faff;--text-mid:#d2e9fa;--holo:#90f9e9;color:var(--text)}
+#homeForecast:has(.pred-land) small {color:#d3e6f6}
+#homeForecast:has(.pred-land) .pred-mini-actions a {color:#fff}
+#homeForecast:has(.pred-land) .pred-mini-actions .pred-open {color:#05252b;background:#74ecdb;border-color:transparent}
+#homeForecast .pred-mini-actions .pred-open {min-height:44px}
+#homeForecast[data-sky=night]::before,.pred-sky[data-sky=night]::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.58;
+  background:radial-gradient(circle at 37% 61%,#d7edff 0 .8px,transparent 1.4px) 0 0/81px 101px,
+    radial-gradient(circle at 27% 21%,#b8d8fc 0 .7px,transparent 1.3px) 17px 13px/53px 79px;
+  mask-image:linear-gradient(110deg,transparent 25%,#000);
+}
+[data-weather]:is([data-weather=wet],[data-weather=showers],[data-weather=storm],[data-weather=drizzle],[data-weather=snow],[data-weather=ice])::after {
+  content:"";position:absolute;inset:-25% 0 0 38%;pointer-events:none;z-index:-1;opacity:.42;
+  background:linear-gradient(105deg,transparent 39%,#bdecff 41% 43%,transparent 45%) 0 0/41px 22px;
+  mask-image:linear-gradient(85deg,transparent,#000);
+}
+[data-weather][data-weather=snow]::after,[data-weather][data-weather=ice]::after {
+  background:radial-gradient(circle,#fff 0 1.5px,transparent 2px) 0 0/34px 34px;
+}
+#view .main-landing .brief-feature {border-radius:14px;}
+#view .main-landing .home-monitors,#view .main-landing .regional-monitor-row {gap:16px;margin:0 0 16px;}
+.main-landing :is(.home-monitor-card,.regional-feed-card) {
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;
+  padding:clamp(18px,1.75vw,28px);border-radius:14px;
+  background:var(--bg-alt);border:1px solid var(--scene-line);
+}
+.main-landing [data-monitor=global] {--satellite:url("../assets/real-time-global.webp")}
+.main-landing [data-monitor=china] {--satellite:url("../assets/china-nasa.webp")}
+.main-landing [data-monitor=bulletins] {--satellite:url("../assets/layers/us-satellite.webp")}
+.main-landing [data-regional-card=europe] {--satellite:url("../assets/europe-map.jpg")}
+.main-landing [data-regional-card=japan] {--satellite:url("../assets/japan-map.jpg")}
+.main-landing :is(.home-monitor-card,.regional-feed-card)::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--satellite) center 42%/cover;
+  mask-image:linear-gradient(30deg,transparent 5%,#000 100%);opacity:.27;
+}
+.main-landing .regional-feed-card {min-height:160px;justify-content:space-between}
+#view .main-landing :is(.hm-kicker,.regional-feed-card-top strong) {font-size:1.13rem;color:var(--text)}
+#view .main-landing :is(.hm-status,.hm-meta,.regional-feed-card-meta) {color:var(--text-mid)}
+:root[data-theme=light] .main-landing :is(.home-monitor-card,.regional-feed-card)::before {opacity:.14}
+@media(max-width:960px) {
+  :root {--scene-title:clamp(1.9rem,6.4vw,3.2rem);--scene-gap:56px;}
+  .outlook-stage {grid-template-columns:minmax(0,1fr);gap:14px}
+  #view .main-landing .home-intro {padding-top:24px;margin-bottom:16px;flex-wrap:wrap;}
+  #homeForecast.pred-compact {min-height:210px;gap:15px;padding:18px}
+  #homeForecast .pred-mini-now .pred-symbol {width:48px;height:48px}
+  #homeForecast .pred-mini-range b {font-size:1.1rem}
+  #view .outlook-stage .saved-places:not(:has(.saved-places-grid)) {gap:12px}
+  .main-landing .regional-feed-card {min-height:125px}
+  #view .main-landing .home-monitors,#view .main-landing .regional-monitor-row {gap:12px;margin-bottom:12px}
+  #view .main-landing :is(.activity-title,.home-region-title) {margin-bottom:18px}
+}
+@media(max-width:700px) {
+  #view :is(.pred-title h1,.global-head h1,.reg-page h1,.bulletin-heading-row h1,.home-dashboard .hero h1,.rescue-page-head h1,.report-page h1) {
+    font-size:clamp(1.74rem,7.4vw,2.35rem); margin-block:4px 8px
+  }
+  .main-hero .main-copy .btn {min-height:44px}
+}
+
+/* Outlook and analytical tools */
+#view .pred-page, #predictionPage .pred-page {max-width:1340px;padding-block:clamp(24px,3vw,54px) 64px}
+#predictionPage .pred-title h1 {font-size:clamp(1.8rem,3.55vw,3.5rem);line-height:1.08;letter-spacing:-.042em}
+.pred-page .pred-title {margin-bottom:24px;align-items:center}
+.pred-page .pred-sky {min-height:clamp(254px,25vw,358px);padding:clamp(20px,2.7vw,38px)}
+.pred-page .pred-point h2 {font-size:clamp(1.6rem,2.5vw,2.6rem);line-height:1.15;letter-spacing:-.025em}
+.pred-page .pred-temp strong {font-size:clamp(4rem,6vw,6.7rem);letter-spacing:-.06em;line-height:1.05}
+.pred-page .pred-temp .pred-symbol {width:clamp(68px,7.2vw,106px);height:auto}
+.pred-page .pred-metrics b {font-size:clamp(1.28rem,2vw,2.1rem);line-height:1.18}
+.pred-page :is(.pred-hours,.pred-summary,.pred-sky,.wx-panel,.fc-rank) {border-radius:14px}
+.pred-page .pred-scroll {scroll-padding-inline:14px;overscroll-behavior-inline:contain;}
+.pred-page #predictionMap,.pred-page #forecastSkill {margin-top:clamp(32px,4vw,70px)}
+.pred-page :is(#predictionMap,.wx-panel) h2 {font-size:clamp(1.45rem,2.3vw,2.35rem);line-height:1.17;letter-spacing:-.028em}
+#mainHistory .hist-panel {background:transparent;border:0;padding:0;box-shadow:none;}
+#mainHistory .hist-heading {margin-bottom:22px;gap:14px;flex-wrap:wrap}
+#mainHistory .hist-tabs {margin-bottom:12px;border-radius:12px;padding:4px;background:var(--bg-alt)}
+#mainHistory .hist-tabs button {font-weight:600;min-height:44px;}
+#mainHistory .hist-filter-band {display:flex;align-items:end;flex-wrap:wrap;gap:12px;padding:14px;background:var(--bg-alt);border-radius:12px}
+#mainHistory .hist-filter-band>.hist-controls {flex:1 1 70%;margin:0}
+#mainHistory .hist-period {flex:1 1 162px;min-width:0}
+#mainHistory .hist-period[open] {flex-basis:100%}
+.hist-period summary {cursor:pointer;min-height:44px;line-height:1.4;padding:11px 14px;border-radius:8px;background:var(--card-solid);border:1px solid var(--border-strong);font-weight:600}
+#mainHistory .hist-period .hist-dates {margin:12px 0 0}
+#mainHistory .hist-overview {gap:16px}
+#mainHistory .hist-overview>section {border-radius:14px;padding:clamp(16px,2vw,28px);background:var(--bg-alt);border-color:var(--scene-line)}
+#mainHistory .hist-overview h3 {font-size:clamp(1.17rem,1.8vw,1.65rem);letter-spacing:-.02em}
+#mainHistory .hist-month-cards strong {font-size:clamp(1.6rem,3.1vw,3.4rem)}
+#mainHistory .hist-plot-scroll {background:var(--bg);border-radius:10px;}
+#mainHistory .hist-plot-marks polyline {stroke-linecap:round;stroke-linejoin:round;}
+#mainHistory .hist-plot-marks [data-chart-value]:is(:hover,:focus-visible) circle {
+  stroke:var(--text);stroke-width:2.5px
+}
+@media(max-width:700px) {
+  #view .pred-page, #predictionPage .pred-page {padding-block:18px 32px}
+  .pred-page .pred-title {margin-bottom:12px;align-items:stretch}
+  .pred-page .pred-sky {min-height:218px;gap:12px;padding:16px}
+  .pred-page .pred-temp strong {font-size:clamp(2.6rem,12vw,4.2rem)}
+  .pred-page .pred-temp .pred-symbol {width:clamp(44px,14vw,70px)}
+  #mainHistory .hist-heading {margin-bottom:14px}
+  #mainHistory .hist-tabs {display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity}
+  #mainHistory .hist-tabs button {flex:0 0 auto;scroll-snap-align:start;white-space:nowrap;padding:9px}
+  #mainHistory .hist-filter-band {gap:9px;padding:10px}
+  #mainHistory .hist-filter-band>.hist-controls {flex:1 1 100%;gap:9px}
+  #mainHistory .hist-overview>section {padding:12px}
+  #mainHistory .hist-overview-chart .hist-plot-scroll {margin-inline:-5px}
+}
+
+/* Put the map and its current state on the same screen. */
+#view .reg-page {padding-top:20px}
+#view .reg-page .container {max-width:1360px}
+#view .reg-page .section-head {margin-block:8px}
+#view .reg-page .back-link {margin:0;min-height:36px}
+#view .reg-page .regional-tabs {margin-block:6px;gap:8px}
+#view .reg-page .regional-notice,#view .reg-page .reg-status .global-meta {margin-block:4px;}
+#view .reg-page .regional-alert-list {margin-top:10px;gap:10px}
+#view .reg-summary {background:transparent;border-width:1px 0;border-radius:0;padding:8px 0;gap:3px 14px}
+#view .reg-summary strong {font-size:1.7rem}
+#view .reg-national {padding:12px 16px;border-radius:10px;background:var(--bg-alt)}
+#view .reg-national h2 {margin:4px 0}
+#view .reg-national details:not([open]) {display:inline-block;margin-right:16px}
+#view .reg-weather {margin:4px 0}
+#view .reg-filter {padding:0;border:0;background:transparent}
+#view .reg-page .rm-head {padding:10px 14px}
+#view .reg-page .rm-head h2 {margin:0}
+#view .rm-panel {border-radius:14px;box-shadow:none}
+#view .rm-side {background:var(--bg-alt)}
+#view .reg-grid .reg-item {padding:20px;border-radius:12px}
+#view .reg-page [data-results]>h2 {font-size:clamp(1.35rem,2vw,2rem);margin:32px 0 18px}
+#view .reg-page .regional-tabs button[aria-pressed=true] {
+  background:var(--holo-soft);border-color:var(--holo);color:var(--holo);
+}
+@media(min-width:901px) {
+  #view .reg-page .container {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:18px}
+  #view .reg-page .container > * {grid-column:1/-1}
+  #view .reg-page .section-head {grid-column:1;grid-row:2;}
+  #view .reg-page .regional-tabs {grid-column:2;grid-row:2;justify-content:end}
+  #view .reg-page .regional-notice {grid-column:2;grid-row:3;text-align:right}
+  #view .reg-page .reg-status {grid-column:1;grid-row:3}
+  #view .reg-page .reg-national:not(:has(.reg-item,details[open])) {display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px;}
+  .reg-national:not(:has(.reg-item,details[open])) small {flex-basis:100%}
+  #view .reg-national:not(:has(.reg-item,details[open])) h2 {margin-right:auto}
+  #view .reg-page .reg-national summary {padding-block:4px}
+}
+#view :is(.bulletin-map-panel,.global-map-wrap,.national-panel,.china-map-main,.bulletin-records,.gmap-summary,.city-inspection-details) {border-radius:12px}
+#view .bulletin-records-heading h2,#view .china-map-main h2 {letter-spacing:-.02em;}
+#view :is(.us-metric,.gkpi,.stat-row .stat-box) {background:var(--bg-alt);border-color:var(--scene-line);box-shadow:none}
+#view .global-page .map-projection {align-items:center;gap:8px}
+#view .global-page .global-kpis {gap:10px}
+@media(max-width:720px) {
+  #view .reg-page {padding-top:8px}
+  #view .reg-page .container {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 4px}
+  #view .reg-page .container>* {grid-column:1/-1}
+  #view .reg-page .back-link {grid-area:1/1;margin:0}
+  #view .reg-page .regional-notice {grid-area:1/2;font-size:.79rem;max-width:48vw}
+  #view .reg-page .section-head {grid-row:2;margin-block:0}
+  #view .reg-page .regional-tabs {grid-row:3;margin-block:3px}
+  #view .reg-page .regional-alert-list {gap:8px;margin-top:3px}
+  #view .reg-page .regional-tabs button {min-height:44px;flex:1 1 auto}
+  #view .reg-page .reg-status .global-meta {font-size:.8rem;line-height:1.38}
+  #view .reg-page .reg-summary {font-size:.9rem;padding:5px 0}
+  #view .reg-page .reg-summary strong {font-size:1.3rem}
+  #view .reg-page .reg-coverage summary {padding-block:6px}
+  #view .reg-page .reg-national {padding:10px 12px}
+  #view .reg-page .reg-national summary {padding:5px 0}
+  #view .reg-page .reg-national :is(small,summary) {font-size:.8rem}
+  #view .reg-page .reg-filter {gap:6px;grid-template-columns:1fr 1fr}
+  #view .reg-page .reg-filter input {grid-column:auto}
+  #view .reg-page .reg-filter button[type=reset] {grid-column:1/-1;min-height:40px}
+  #view .reg-page .rm-head {padding:9px 10px}
+  #view .reg-page .rm-head .mt-slot {flex:1 1 136px;min-width:0}
+  #view .reg-page .rm-head h2 {font-size:1rem;flex:1 1 105px}
+  #view .reg-page .rm-head .mt-toggle {min-width:0;padding-inline:8px}
+  #view .reg-page .rm-head .mt-toggle img {display:none}
+  #view :is(.global-page,.live-bulletins,.home-dashboard .hero) {padding-top:12px}
+  #view :is(.global-head,.bulletin-heading-row,.bulletin-actions,.global-page .global-timing,.home-dashboard .hero-inner) {gap:8px;margin-block:0 8px}
+  #view .global-page .global-kpis {display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  #view .global-kpis .gkpi {padding:8px;min-width:0;flex:1 1 29%;overflow-wrap:anywhere}
+  #view .global-kpis .gkpi:nth-child(-n+2) {flex-basis:42%}
+  #view .global-page .global-map-options {margin:6px 0}
+  #view .global-page .map-projection {margin-block:8px;gap:6px}
+  #view .global-page .global-meta {font-size:.78rem;line-height:1.4}
+  #view .global-page .global-status-strip {margin-block:4px}
+  #view .live-bulletins .us-metrics {gap:6px;margin-block:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #view .live-bulletins .us-metric {min-height:auto;padding:8px;overflow-wrap:anywhere}
+  #view .live-bulletins .us-metric dt {font-size:.77rem;line-height:1.24}
+  #view .live-bulletins .us-metric dd {margin:4px 0;font-size:1.18rem}
+  #view .bulletin-actions {display:flex;align-items:center;flex-wrap:wrap}
+  #view .bulletin-actions label {flex-basis:100%}
+  #view .bulletin-actions a {font-size:.82rem;min-height:38px}
+  #view .live-bulletins .bulletin-status {margin:6px 0;padding:8px 10px;font-size:.82rem}
+  #view .home-dashboard .city-controls {gap:8px;padding:12px;margin-top:8px}
+  #view .home-dashboard .hero {padding-bottom:8px}
+  #view .home-dashboard .city-status-line {gap:5px 10px;padding-block:0;margin:6px 0}
+  #view .home-dashboard .stat-row {margin-block:8px;gap:6px}
+  #view .home-dashboard .stat-row>* {padding:8px;min-height:44px}
+  #view .home-dashboard .china-map-main {padding:10px}
+  #view .home-dashboard .china-map-main .section-head {gap:8px;margin-bottom:8px}
+  #view .home-dashboard .hero-title {overflow-wrap:anywhere}
+}
+
+
+/* The navigation bar's blur is on an isolated surface, so fixed position
+   menus and the bottom dock still use the viewport as their containing block. */
+:root:not(.high-contrast) #navbar {background:transparent;border-color:var(--scene-line)}
+@media(max-width:720px) {
+  /* Keep selected style and attribution available in the picker. Do not let
+     the longest hidden legend determine the height of the closed control. */
+  #view :is(.rm-head,.global-page,.home-dashboard,.live-bulletins) .mt-toggle {
+    min-height:44px;grid-template-columns:32px minmax(0,1fr) 10px;padding:5px 8px;gap:7px;
+  }
+  #view :is(.rm-head,.global-page,.home-dashboard,.live-bulletins) .mt-toggle .mt-preview {height:30px}
+  #view :is(.rm-head,.global-page,.home-dashboard,.live-bulletins) .mt-toggle .mt-caption[aria-hidden=true] {visibility:hidden}
+  #view .reg-page .rm-head {display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+  #view .reg-page .rm-head .mt-slot {width:100%;margin:0}
+  #view .reg-page .rm-head .mt-toggle {grid-template-columns:minmax(0,1fr) 10px}
+  #view .reg-page .rm-head .mt-toggle .mt-preview {display:none}
+  #view .reg-page .rm-head .mt-toggle .mt-title {font-size:.8rem}
+  #view .reg-page .rm-head .mt-toggle .mt-legend {font-size:.7rem}
+  #view .reg-page .reg-filter {grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+  #view .reg-page .reg-filter input {grid-column:1/2}
+  #view .reg-page .reg-filter select:first-of-type {grid-column:2/4}
+  #view .reg-page .reg-filter button[type=reset] {grid-column:3;min-height:44px;max-width:24vw;overflow-wrap:anywhere}
+  #view .reg-page .regional-alert-list > small {order:1;line-height:1.3}
+  #view .reg-page .regional-alert-list > :is([data-results],[data-reg-forecast]) {order:2}
+  #view .reg-page .reg-national {display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;}
+  #view .reg-page .reg-national > :is(small,h2,details[open],.regional-alert-card) {flex-basis:100%;min-width:0}
+  #view .reg-page .reg-national details:not([open]) {margin:0}
+  #view .reg-page .reg-national summary {font-size:.78rem}
+  #view .reg-page .reg-summary>div {gap:8px}
+  #view .reg-page .reg-weather {margin-block:0;line-height:1.2;font-size:.95rem}
+  #view .reg-page .reg-summary {gap:0}
+  #view .reg-page .reg-coverage summary {line-height:1.22}
+  #view .global-page>.container {display:flex;flex-direction:column}
+  #view .global-page>.container>* {min-width:0}
+  #view .global-page .global-kpis {order:1}
+  #view .global-page .map-projection .mt-slot {flex:1 1 100%;width:100%;max-width:100%;min-width:0;order:0}
+  #view .global-page .map-projection {display:flex;flex-wrap:wrap;align-items:center}
+  #view .global-page .map-projection>.urgent-filter-chip {font-size:.82rem}
+  #view .global-page .global-head-main h1 {font-size:clamp(1.37rem,5.5vw,1.8rem)}
+  #view .live-bulletins .us-metric {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+  #view .live-bulletins .us-metric dd {margin:0}
+  #view .live-bulletins .us-metric dt {align-self:center;gap:4px}
+  #view .home-dashboard .city-status-line .local-official {font-size:.83rem;line-height:1.35;gap:8px;margin:0}
+  #view .home-dashboard .city-status-line .local-official a {min-height:0;margin:0;padding:4px 0}
+  #view .home-dashboard .hero-title {font-size:clamp(1.4rem,6.6vw,2.1rem)}
+  #view .home-dashboard .hero .stat-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  #view .home-dashboard .hero .stat-row .stat-box {display:flex;flex-direction:column;gap:4px;padding:6px 2px;align-items:center;text-align:center;overflow-wrap:anywhere;}
+  #view .hero .stat-row .stat-label {font-size:.73rem;line-height:1.25}
+  #view .hero .stat-row .stat-num {font-size:1.1rem}
+  #view .home-dashboard .china-map-main .section-head {display:flex;align-items:center;flex-wrap:wrap}
+  #view .home-dashboard .china-map-main .section-head .mt-slot {flex:1 1 100%;width:100%;min-width:0}
+  #view .home-dashboard .china-map-main .map-scan-btn {font-size:.8rem;padding:8px}
+  #view .home-dashboard .map-meta {font-size:.82rem}
+}
+
+/* Directory, preparedness and tools. Controls in the games retain their
+   existing stage dimensions and movement listeners. */
+#view .rescue-page .container {max-width:1250px}
+#view .rescue-page-head {margin-block:20px 28px;}
+#view .rescue-page-head p {max-width:64ch;line-height:1.55}
+#view .rescue-search-bar {gap:12px;border-radius:12px}
+.rescue-range {border-block-end:1px solid var(--scene-line);padding-block:2px;}
+.rescue-range summary {padding:15px 0;cursor:pointer;color:var(--text);font-size:1.03rem;font-weight:600}
+.rescue-range summary::marker {color:var(--holo)}
+.rescue-range[open] summary {color:var(--holo)}
+.rescue-range .rescue-place-grid {margin:0 0 20px}
+#view .rescue-page .rescue-place {padding:12px 14px;min-height:70px;border-radius:10px}
+#view :is(.guide-content,.tool-sections,.settings-wrap) h2 {line-height:1.18;letter-spacing:-.018em}
+#view :is(.guide-side,.aid-card,.settings-wrap .card,.tool-sections .card) {border-color:var(--scene-line);border-radius:12px;}
+#view .guide-content :is(p,li) {line-height:1.7;max-width:78ch}
+#view :is(.settings-wrap,.guide-layout,.tool-sections) {row-gap:24px}
+#view :is(.aid-tab,.guide-action-list a,.gp-btn) {min-height:44px}
+#view .game-panel-actions .gp-btn {border-radius:10px;letter-spacing:.005em;font-weight:700}
+.search-overlay {background:rgb(1 9 18 / .72)}
+.search-dialog {border:1px solid var(--scene-line);border-radius:16px;box-shadow:0 28px 96px #0006}
+.search-dialog .search-item {min-height:52px}
+@media(max-width:720px) {
+  #view .rescue-page {padding-top:14px}
+  #view .rescue-page .rescue-page-head {margin-block:12px}
+  #view .rescue-page .rescue-place-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  #view .rescue-page .rescue-place {display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;align-items:center}
+  #view .rescue-place .place-symbol {grid-row:1/3;margin:0}
+}
+
+
+/* The scene clock lives in holo-globe.js. Keep the Earth, projection and
+   picking canvas in one coordinate system even while the copy departs. */
+@keyframes scene-type {
+  0% {opacity:.12;translate:0 36px;clip-path:inset(0 -8% 90% -8%)}
+  73% {translate:0 -3px;opacity:1;clip-path:inset(-12%)}
+  100% {translate:0 0;clip-path:inset(-12%)}
+}
+@keyframes scene-atmosphere {
+  from {opacity:.34;filter:brightness(.72)}
+  72% {opacity:1;filter:brightness(1.09)}
+  to {opacity:1;filter:none}
+}
+@keyframes scene-pop {
+  0% {opacity:0;translate:0 15px;scale:.94}
+  68% {opacity:1;translate:0 -2px;scale:1.018}
+  100% {opacity:1;translate:0 0;scale:1}
+}
+@keyframes scene-drop {
+  0% {opacity:0;translate:0 -10px;scale:.96 .87}
+  70% {opacity:1;translate:0 2px;scale:1.01}
+  100% {opacity:1;translate:0 0;scale:1}
+}
+@keyframes scene-sheet {
+  0% {opacity:.35;translate:0 52px}
+  75% {opacity:1;translate:0 -4px}
+  100% {translate:0 0}
+}
+@keyframes scene-sky {to {translate:-3% 3%}}
+@keyframes scene-fall {to {translate:-10px 20%}}
+@keyframes scene-float {to {translate:0 -5px;rotate:4deg}}
+@keyframes scene-dock {0% {translate:0 1px} 55% {translate:0 -5px} 100% {translate:0 -2px}}
+@keyframes scene-fade {from {opacity:.42} to {opacity:1}}
+@keyframes scene-focus {from {opacity:.25;translate:0 8px} to {opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not(.reduce-motion,.crisis-mode) {
+    /* Substitutes the independent page fade and double card entrances. */
+    & body:not(.playing-game) #view > *,
+    & .home-monitors > *, & .pred-page .pred-overview {animation:none;}
+    & .main-hero:not(.orbit-still) .orbit-scene {animation:scene-atmosphere 1.2s var(--scene-ease) backwards}
+    & .main-hero:not(.orbit-still) .main-copy {
+      transform:translate3d(0,calc(-7svh * var(--departure,0)),0);
+      opacity:calc(1 - var(--departure,0) * .48)
+    }
+    & .main-hero .main-copy h1 {
+      transform:translate3d(0,calc(-32px * var(--title-exit,0)),0);
+      opacity:calc(1 - var(--title-exit,0) * .86);
+      animation:scene-type .87s var(--scene-ease) backwards;
+    }
+    & .main-hero .main-copy h1 span {animation:scene-type .86s var(--scene-ease) .14s backwards}
+    & .main-copy>.monitor-kicker {animation:scene-focus .48s ease-out backwards}
+    & .main-copy>p {animation:scene-focus .65s var(--scene-ease) .22s backwards}
+    & .main-copy>.main-actions {animation:none}
+    & .main-actions a {animation:scene-pop .56s var(--scene-ease) .28s backwards}
+    & .main-actions a:nth-child(2) {animation-delay:.34s}
+    & .main-actions a:nth-child(3) {animation-delay:.4s}
+    & .main-actions a:nth-child(4) {animation-delay:.46s}
+    & .main-actions a:focus-visible {animation:none}
+    & .main-hero .hero-scroll {transition:background-color .2s ease,box-shadow .2s ease}
+    & .main-hero .hero-scroll:hover {box-shadow:0 0 0 6px var(--holo-soft)}
+    & .site-dropdown-panel:not([hidden]),& .site-drawer[open] {animation:scene-drop .32s var(--scene-ease)}
+    & .site-bottom-nav [aria-current=page] svg {animation:scene-dock .35s var(--scene-ease)}
+    & .search-dialog, & .hist-place-list[open] {animation:scene-pop .35s var(--scene-ease)}
+    & .search-item {animation:scene-focus .22s var(--scene-ease)}
+    & :is(.btn,.site-nav-link,.gp-btn,.pred-open,.mt-toggle,.reg-filter button,.hero-jumps button) {
+      transition:background-color .22s,color .22s,border-color .22s,translate .28s var(--scene-spring),box-shadow .28s var(--scene-ease);
+    }
+    & :is(.home-monitor-card,.regional-feed-card,.brief-feature,.rescue-place,.rescue-org) {
+      transition:transform .4s var(--scene-spring),box-shadow .35s,border-color .28s;
+    }
+    & :is(.home-monitor-card,.regional-feed-card)::before {transition:transform .65s var(--scene-ease),opacity .45s}
+    & .main-landing .hero-jumps::before, & .rd-tab-indicator {transition-timing-function:var(--scene-spring);transition-duration:.35s}
+    & :is(.pred-sky,#homeForecast) .pred-land {animation:scene-sky 11s ease-in-out infinite alternate; width:105%;left:-1%}
+    & :is(.pred-sky,#homeForecast)[data-weather]::after {animation:scene-fall 1.7s linear infinite}
+    & :is(.pred-sky,#homeForecast):is([data-weather=snow],[data-weather=ice])::after {animation-duration:5s}
+    & :is(.pred-temp,.pred-mini-now) .pred-symbol {animation:scene-pop .58s var(--scene-spring),scene-float 3.7s ease-in-out .6s infinite alternate}
+    & .pred-page .pred-line {animation-duration:.55s}
+    & :is(.reg-item,.bulletin-row,.map-alert-sheet)[open] > :not(summary) {animation:scene-focus .26s var(--scene-ease)}
+    /* Keep interactive rows stationary as soon as a disclosure opens. */
+    & :is(.hist-period,.hist-plot-values,.rescue-range)[open] > :not(summary) {animation:scene-fade .22s var(--scene-ease)}
+    & .rm-selected:not(:empty),& .city-inspection-details, & .gmap-summary {animation:scene-focus .32s var(--scene-spring)}
+  }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :root:not(.reduce-motion,.crisis-mode) {
+    & :is(.main-actions .btn,.pred-open,.gp-btn,.saved-places-actions button):hover {translate:0 -3px}
+    & :is(.home-monitor-card,.regional-feed-card,.brief-feature,.rescue-place,.rescue-org):hover {
+      transform:translateY(-5px);border-color:var(--holo-line);box-shadow:0 18px 44px rgb(1 10 20 / .14);
+    }
+    & :is(.home-monitor-card,.regional-feed-card):hover::before {transform:scale(1.08) translateY(-2%);opacity:.38}
+  }
+}
+@media(max-width:720px) and (prefers-reduced-motion:no-preference) {
+  :root:not(.reduce-motion,.crisis-mode) :is(.site-drawer[open],.hist-place-list[open],.search-dialog,.map-alert-sheet[open]>:not(summary)) {
+    animation:scene-sheet .42s var(--scene-ease)
+  }
+}
+:root:is(.reduce-motion,.crisis-mode) :is(#view,#predictionPage,#navbar,#picker) :is(*,*::before,*::after) {
+  animation:none!important;transition:none!important;scroll-behavior:auto!important
+}
+@media(prefers-reduced-motion:reduce) {
+  :root :is(#view,#predictionPage,#navbar,#picker) * {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+
+/* A single readout anticipates the next section without covering the globe.
+   Reserve the space before the forecast has resolved to avoid shifting copy. */
+.main-hero .hero-outlook {display:none;}
+@media(min-width:981px) and (min-height:770px) {
+  .main-hero .main-copy {padding-bottom:68px;position:relative}
+  .main-hero .hero-outlook:not([hidden]) {
+    display:flex;position:absolute;bottom:6px;left:0;align-items:center;gap:10px;
+    max-width:100%;height:46px;font:550 .92rem/1.32 system-ui,sans-serif;cursor:pointer;
+    padding:4px 12px 4px 0;color:var(--text);background:none;border:0;letter-spacing:-.01em;
+  }
+  .hero-outlook span {white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}
+  .hero-outlook small {flex-shrink:0;font-size:.8rem;color:var(--text-mid)}
+  .hero-outlook b,.hero-outlook:hover small {color:var(--holo)}
+  .hero-outlook svg {width:30px;height:30px;flex:none;padding:3px;background:#153345;border-radius:50%;}
+}
+@media(prefers-reduced-motion:no-preference) {
+  :root:not(.reduce-motion,.crisis-mode) .main-hero .hero-outlook {animation:scene-focus .45s .65s backwards}
+}
+:root:not([data-theme=light],.high-contrast) .main-hero .main-copy h1 span {
+  color:#71f4e0;background:linear-gradient(100deg,#92f5dd,#4ce1d7 55%,#6bd9fd);
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+:root:not([data-theme=light],.high-contrast) .main-hero {
+  background:linear-gradient(0deg,var(--bg),transparent 18%),
+    radial-gradient(ellipse 54% 75% at 74% 45%,#174672 0%,#0b2241 54%,transparent 97%),
+    radial-gradient(ellipse at 8% 28%,#0a2335,var(--bg) 65%);
+}
+@media(forced-colors:active) {
+  :root .main-hero .main-copy h1 span {-webkit-text-fill-color:currentColor!important;}
+}
+@media(max-width:720px) {
+  #view .global-page .map-outlook {order:1;margin:12px 0;}
+  #view .global-page .global-kpis {order:2}
+  #view .global-page .map-projection .mt-slot {flex:1 1 calc(100% - 116px)}
+  #view .global-page .map-projection .mt-slot .mt-toggle {grid-template-columns:minmax(0,1fr) 12px}
+  #view .global-page .map-projection .mt-toggle .mt-preview {display:none}
+  #view .global-page .map-projection .mt-caption .mt-legend {font-size:.67rem}
+  #view .global-page .global-timing .global-meta {line-height:1.28;margin:0}
+  #view .global-page .global-timing {margin:6px 0}
+  #view .home-dashboard .china-map-main .stat-row {margin:10px 0}
+  #view .home-dashboard .china-map-main .stat-box {display:grid;align-items:center;gap:4px;border-radius:8px;min-width:0;overflow-wrap:anywhere}
+  #view .home-dashboard .china-map-main .stat-num {font-size:1.12rem;line-height:1}
+  #view .home-dashboard .china-map-main .stat-label {font-size:.78rem}
+  #view .home-dashboard .china-map-main .section-head .mt-slot {flex:1 1 100%}
+  #view .home-dashboard .city-controls .hero-city {font-size:1.13rem}
+  #view .home-dashboard .city-controls .hero-city small {display:inline;margin-left:8px}
+  #view .home-dashboard .city-controls .hero-location {row-gap:6px}
+  #view .home-dashboard .city-status-line .local-official {gap:0}
+  #view .home-dashboard .city-status-line .local-official a {font-size:.78rem}
+  #view .home-dashboard .city-status-line .notice-jump {margin:0;font-size:.82rem}
+  #view .home-dashboard .hero .stat-row,#view .home-dashboard .china-map-main .stat-row {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #view .home-dashboard .china-map-main .stat-box {display:flex;gap:6px}
+  #view .home-dashboard .china-map-main .stat-num {color:var(--text)}
+  #view .home-dashboard .map-meta {margin:4px 0}
+  #view .map-alert-sheet[open]:not(.gfull *) {
+    position:fixed;bottom:calc(var(--site-dock-height) + env(safe-area-inset-bottom) + 6px);
+    inset-inline:8px;width:auto;z-index:78;margin:0;max-height:48dvh;
+    border:1px solid var(--border-strong);border-radius:16px;background:var(--card-solid);
+    box-shadow:0 -18px 66px #0004;overflow:auto;overscroll-behavior:contain;
+  }
+  #view .map-alert-sheet[open]>summary {position:sticky;top:0;z-index:1;background:var(--card-solid);padding:18px 14px 12px;touch-action:pan-x}
+  #view .map-alert-sheet[open]>summary::before {
+    content:"";width:36px;height:4px;background:var(--border-strong);border-radius:4px;position:absolute;top:6px;left:calc(50% - 18px)
+  }
+}
+
+
+/* The index and help menus inherit the visual language. The locked game
+   surface never participates in the scroll or hover choreography. */
+#view .page-head h1,#view .settings-wrap > h1 {font-size:clamp(1.95rem,3.6vw,3.6rem);letter-spacing:-.04em;line-height:1.12}
+#view .product-grid {gap:clamp(16px,2vw,32px)}
+#view .product-card {overflow:hidden;border-radius:14px;background:var(--bg-alt);border:1px solid var(--scene-line)}
+#view .product-card h3 {font-size:clamp(1.45rem,2.4vw,2.35rem);letter-spacing:-.035em}
+#view .product-card p {max-width:60ch;line-height:1.55}
+#view .game-tool-btn {border-color:var(--border-strong);border-radius:9px}
+#view .game-help-panel {background:var(--card-solid);box-shadow:0 20px 65px #0006}
+#view .real-time-region :is(.real-time-chart,.panel-card) {border-color:var(--scene-line);border-radius:12px}
+#view .real-time-chart h3 {font-size:clamp(1.13rem,1.7vw,1.54rem);letter-spacing:-.02em}
+#view .real-time-chart-table {font-variant-numeric:tabular-nums}
+#view .search-item-sub {color:var(--text-mid)}
+@media(prefers-reduced-motion:no-preference) {
+  :root:not(.reduce-motion,.crisis-mode) .product-card .game-preview {transition:transform .6s var(--scene-ease)}
+  :root:not(.reduce-motion,.crisis-mode) .product-card:is(:hover,:focus-visible) .game-preview {transform:scale(1.035)}
+  :root:not(.reduce-motion,.crisis-mode) .game-help-panel:not([hidden]) {animation:scene-focus .24s var(--scene-ease)}
+  :root:not(.reduce-motion,.crisis-mode) .search-item:nth-child(2) {animation-delay:35ms}
+  :root:not(.reduce-motion,.crisis-mode) .search-item:nth-child(3) {animation-delay:70ms}
+}

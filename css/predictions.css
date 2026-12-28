@@ -1,0 +1,201 @@
+/* Predictions inherits the site's palette, navigation and focus indications. */
+.forecast-mode #view {display:none!important}
+#predictionPage {min-height:80vh;outline:none}
+#navbar .site-bottom-nav {grid-template-columns:repeat(5,minmax(0,1fr))}
+#navbar .site-nav-link[href="#/predictions"] svg {width:19px;height:19px;flex:none}
+@media(min-width:981px) and (max-width:1240px){
+  #navbar .site-nav-link {padding-inline:6px;gap:5px;font-size:.82rem}
+  #navbar .site-top-controls .emergency-action > span {display:none}
+  #navbar .site-topbar .site-desktop-nav {gap:1px}
+}
+@media(max-width:440px){
+  #navbar .site-bottom-nav .site-nav-link {font-size:clamp(.56rem,2.68vw,.7rem)}
+  #navbar .site-bottom-nav .site-nav-link span {text-overflow:clip}
+}
+@media(max-width:360px){
+  #navbar .site-wordmark > span {display:none}
+  #navbar .site-wordmark {min-width:44px;justify-content:center}
+}
+.pred-jump {display:flex;align-items:center;flex-wrap:wrap;gap:3px}
+.pred-jump button {font:inherit;font-size:.85rem;font-weight:600;min-height:43px;cursor:pointer;color:var(--text-mid);background:none;padding:6px 10px;border:0;border-radius:var(--radius-sm)}
+.pred-jump button:hover {color:var(--text);background:var(--holo-soft)}
+.pred-page :is(#predictionMap,#forecastSkill,.wx-panel) {scroll-margin-top:8px}
+[data-country-outlook] {padding:8px;color:var(--holo);font-size:.86rem;font-weight:650}
+.pred-page {max-width:1190px;padding-block:clamp(22px,3.2vw,46px) 60px;overflow-wrap:anywhere}
+.pred-title,.pred-section,.pred-point,.pred-map-controls {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pred-title h1 {font-size:clamp(2rem,4.8vw,3rem);font-weight:740;line-height:1.08;margin:0 0 6px;letter-spacing:-.04em}
+.pred-title span,.pred-page .pred-sources {color:var(--text-mid);font-size:.86rem}
+.pred-title a,.pred-title a:visited,.pred-sources a {color:var(--holo);font-weight:600;font-size:.9rem}
+.pred-page .fc {font-variant-numeric:tabular-nums;scroll-margin-top:calc(var(--site-header-height,60px) + 10px)}
+#predictionForecast {background:none;border:0;padding:0;overflow:visible}
+#predictionForecast .fc-head {margin:0 0 10px;gap:8px}
+#predictionForecast .fc-head h2 {font-size:1.25rem;font-weight:660}
+#predictionForecast .fc-row {margin:0;gap:8px}
+#predictionForecast .fc-row :is(input,select) {background:var(--card-solid);border-color:var(--border);padding-inline:14px}
+#predictionForecast .fc-row form {flex-wrap:nowrap}
+#predictionForecast .fc-row form button {color:var(--bg);background:var(--fc-green)}
+#predictionForecast .fc-row + small {display:block;margin-top:5px;font-size:.73rem;text-align:right}
+#predictionForecast .fc-row + small a {color:inherit}
+#predictionForecast .fc-output {margin-top:12px;min-width:0}
+.pred-page .fc-tabs {padding:3px;border-radius:10px;gap:2px;background:var(--card-solid)}
+.pred-page .fc-tabs button {min-height:41px;white-space:nowrap;border-radius:7px;border:0;box-shadow:none}
+.pred-page .fc-tabs button[aria-pressed=true] {color:var(--bg);background:var(--fc-green);box-shadow:none}
+.pred-page .fc-tabs button:hover:not([aria-pressed=true]) {background:var(--holo-soft)}
+.pred-page .pred-glyph,.pred-compact .pred-glyph {width:1.16em;height:1.16em;flex:none;display:inline-block;vertical-align:-.18em;margin-right:.38em;color:var(--fc-green,var(--holo))}
+.pred-overview {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+.pred-sky,.pred-summary,.pred-hours,#predictionForecast .wx-panel:not([hidden]) {
+  min-width:0;background:var(--card-solid);border:1px solid var(--border);border-radius:var(--radius);
+  padding:clamp(16px,2.15cqi,26px);margin:0;overflow:hidden
+}
+.pred-sky {position:relative;isolation:isolate;background:radial-gradient(ellipse at 78% 0%,#296982,transparent 70%),linear-gradient(120deg,#092737,#10435a);color:#f4fbff;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:244px}
+.pred-sky[data-sky=night] {background:radial-gradient(ellipse at 85% 18%,#24486b,transparent 65%),linear-gradient(115deg,#0b1c32,#0e274b)}
+.pred-land {position:absolute;inset:auto 0 0;width:100%;height:89%;z-index:-1;pointer-events:none}
+.pred-point {align-items:flex-start}
+.pred-point>div {flex:1 1 180px;min-width:0}
+.pred-point span,.pred-sky .pred-credit,.pred-temp span {color:#c9e2ee;font-size:.81rem;line-height:1.4}
+.pred-page .pred-point .pred-glyph {color:#77efdc}
+.pred-page .pred-point h2 {font-size:clamp(1.35rem,2.55cqi,1.82rem);font-weight:670;letter-spacing:-.025em;line-height:1.15;margin:5px 0 0;color:#fff;text-wrap:balance}
+.pred-sky a,.pred-sky a:visited {color:#abf9ed;font-size:inherit}
+.pred-sky .pred-point a {font-size:.84rem;padding-block:6px;white-space:nowrap;font-weight:650}
+.pred-temp {display:flex;align-items:center;gap:clamp(8px,1.5cqi,19px);flex-wrap:wrap}
+.pred-temp .pred-symbol {width:clamp(64px,7.3cqi,90px);height:auto;filter:drop-shadow(0 6px 16px #08193425)}
+.pred-temp strong {font-size:clamp(3.4rem,6.8cqi,5.1rem);font-weight:610;letter-spacing:-.06em;line-height:1;color:white}
+.pred-temp sup {font-size:.4em;vertical-align:top;top:.23em;letter-spacing:-.02em;margin-left:.08em;position:relative;line-height:1}
+.pred-temp div {display:grid;gap:1px;min-width:0;flex:1 1 110px}
+.pred-temp b {line-height:1.18;font-weight:620;font-size:clamp(1.06rem,2.3cqi,1.43rem)}
+.pred-page .pred-credit {font-size:.76rem}
+.pred-section h3,.pred-page .pred-section h2 {display:flex;align-items:center;gap:.2em;margin:0;font-size:1.08rem;letter-spacing:-.01em;font-weight:640}
+.pred-section>b {color:var(--fc-green);font-weight:640}
+.pred-summary {display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.pred-summary>small {font-variant-numeric:tabular-nums}
+.pred-metrics {display:grid;grid-template-columns:1fr 1fr;gap:13px 18px}
+.pred-metrics>div {display:grid;min-width:0;gap:4px}
+.pred-metrics span {color:var(--text-mid);font-size:.84rem;line-height:1.24;display:flex;align-items:center}
+.pred-metrics b {font-size:clamp(1.14rem,2cqi,1.6rem);line-height:1.2;font-weight:650;letter-spacing:-.025em}
+.pred-metrics>div:nth-child(2n) .pred-glyph {color:var(--fc-blue)}
+.pred-hours {margin-top:14px;padding-block:12px 15px}
+.pred-hours .pred-section {min-height:43px}
+.pred-hours .pred-section button {padding:0;min-width:43px;min-height:40px;line-height:1;margin-left:6px;font-size:1.5rem;border-color:var(--border)}
+.pred-hours .pred-section button:disabled {opacity:.45;cursor:default}
+.pred-scroll {overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
+.pred-series {min-width:calc(var(--n) * 86px);position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding:6px 0}
+.pred-page .pred-sample {position:relative;min-height:164px;display:flex;align-items:center;justify-content:flex-start;flex-direction:column;gap:5px;padding:6px 0;background:none;border:1px solid transparent;color:var(--text);scroll-snap-align:start;line-height:1.25;border-radius:8px;font-size:.91rem}
+.pred-page .pred-sample:is(:hover,[aria-pressed=true]) {background:var(--holo-soft);border-color:var(--holo-line)}
+.pred-page .pred-sample:focus-visible {outline-offset:-3px}
+[data-theme=light] .pred-sample .pred-symbol {background:#245177;border-radius:8px;padding:3px}
+.pred-sample>span {color:var(--text-mid);font-size:.82rem}
+.pred-sample>.pred-symbol {width:30px;height:30px}
+.pred-sample>small {margin-top:auto}
+.pred-page .pred-sample .pred-glyph {color:var(--fc-blue);width:1em}
+.pred-series>.pred-line {height:55px;width:100%;position:absolute;bottom:35px;left:0;color:var(--fc-green);pointer-events:none}
+.pred-hours output {display:block;min-height:1.4em;font-size:.8rem;color:var(--text-mid);margin-top:7px}
+.pred-page .pred-details {margin-top:8px;border:0}
+.pred-page .pred-details[open] {padding-inline:12px;background:var(--card-solid);border-radius:var(--radius)}
+#predictionForecast .wx-panel {margin-top:10px}
+#predictionForecast .wx-panel h4 {font-size:1.15rem}
+#predictionForecast .wx-panel>p {margin:5px 0}
+#predictionForecast .wx-cards button {border-radius:var(--radius-sm)}
+.pred-page .fc-rank:empty {display:none}
+.pred-page .pred-map-controls {margin:14px 0;gap:8px}
+.pred-map-controls select {flex:1 1 160px}
+.pred-map-controls [data-map-point] {flex:1.6 1 240px}
+.pred-scale {display:flex;align-items:center;gap:8px;font-size:.84rem}
+.pred-scale i {display:block;height:8px;width:clamp(66px,12cqi,145px);border-radius:8px;background:linear-gradient(90deg,hsl(185,95%,72%),hsl(278,95%,72%))}
+.pred-map-value {margin:8px 0;color:var(--text);font-weight:580}
+.pred-canvas {border-radius:var(--radius-sm);position:relative;overflow:hidden;background:#0b2230}
+.pred-canvas .hazard-globe {position:relative;width:100%;height:clamp(330px,48vw,540px)}
+.pred-page .pred-canvas .fc-mini {margin:0;background:var(--bg-alt)}
+.pred-world {display:block;width:100%;max-height:490px;background:radial-gradient(ellipse at center,#143549,#091e2d)}
+.pred-world path {fill:#244755;stroke:#528799;stroke-width:.6;cursor:pointer}
+.pred-world path:hover {fill:#33717f}
+.pred-world circle {cursor:pointer}
+.pred-world circle:hover {stroke:#fff;stroke-width:3}
+.pred-map-credit {display:block;padding-top:10px}
+.pred-page #forecastSkill {padding-block:8px}
+.pred-page #forecastSkill>details:first-child {margin-top:0;border:0}
+.pred-page #forecastSkill>details>summary {font-size:1rem}
+.pred-compact {
+  margin-block:14px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between;
+  color:var(--text);font-variant-numeric:tabular-nums;font-size:.91rem;line-height:1.42;
+  background:var(--card-solid);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(12px,2vw,22px);max-width:100%;min-width:0;overflow-wrap:anywhere
+}
+.pred-compact small {display:block;color:var(--text-mid);font-size:.77rem}
+.pred-mini-title {flex:1 1 200px;display:grid;gap:3px;min-width:0}
+.pred-mini-title>b {font-size:1.12rem;letter-spacing:-.01em}
+.pred-mini-title small:first-child {display:flex;align-items:center;color:var(--holo);font-weight:600}
+.pred-mini-now {display:flex;align-items:center;gap:9px}
+.pred-mini-now strong {font-size:1.23rem;letter-spacing:-.02em}
+.pred-mini-now .pred-symbol {width:43px;flex:none;border-radius:12px;background:#173951;padding:5px}
+.pred-mini-range b {font-weight:650;font-size:1rem}
+.pred-mini-actions {display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.pred-mini-actions a,.orbit-forecast,.gmap-summary [data-event-outlook] {font-weight:650;color:var(--holo);display:inline-flex;align-items:center;min-height:42px;font-size:.86rem}
+.pred-mini-actions .pred-open {color:var(--text);padding:6px 14px;background:var(--holo-soft);border-radius:var(--radius-sm);border:1px solid var(--holo-line)}
+.pred-mini-actions a:hover {text-decoration:underline}
+.orbit-forecast:not([hidden]) {margin-inline-start:10px;color:#91f8e6;min-height:32px;font-size:.77rem;padding:2px 0}
+.orbit-forecast[hidden] {display:none}
+#cityInspection .pred-compact,.bulletin-records .pred-compact {padding:12px;gap:10px;margin:8px 0;background:var(--bg-alt)}
+#cityInspection .pred-mini-title {flex-basis:100%}
+.fc-modal .pred-compact {border:none;padding:0}
+@container (max-width:760px) {
+  .pred-overview {grid-template-columns:1fr;gap:10px}
+  .pred-sky {min-height:219px;gap:16px}
+  .pred-metrics {grid-template-columns:repeat(4,1fr)}
+  .pred-summary {gap:11px}
+  #predictionForecast .fc-tabs {display:flex;width:100%;flex-wrap:nowrap;gap:1px}
+  #predictionForecast .fc-tabs button {flex:1;font-size:.83rem;padding-inline:3px}
+  #predictionForecast .fc-head>div:first-child {display:none}
+}
+@container (max-width:520px){
+  .pred-section {gap:5px}
+  .pred-metrics {grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .pred-summary small {font-size:.73rem}
+  .pred-metrics span {font-size:.78rem}
+  .pred-page .fc-row {flex-direction:column}
+  #predictionForecast .fc-row :is(select,form) {width:100%;flex:auto}
+  #predictionForecast .fc-row :is(input,select) {font-size:16px}
+  #predictionForecast .fc-row + small {font-size:.67rem}
+  #predictionForecast .fc-tabs button {font-size:clamp(.69rem,3.48cqi,.85rem)}
+  .pred-page .pred-point h2 {font-size:1.28rem}
+  #predictionForecast .fc-tabs button {min-width:42px;min-height:44px}
+  .pred-point {gap:3px 8px}
+  .pred-point>div {flex-basis:130px}
+  .pred-point span,.pred-sky .pred-credit,.pred-temp span {font-size:.73rem}
+  .pred-temp .pred-symbol {width:54px}
+  .pred-temp strong {font-size:2.8rem}
+  .pred-temp div {flex-basis:94px}
+  .pred-sky {min-height:202px}
+  .pred-page .pred-temp b {font-size:1rem}
+  .pred-hours {margin-top:10px;padding-inline:12px}
+  .pred-section h3 {font-size:1rem}
+  .pred-series {min-width:calc(var(--n) * 72px)}
+  .pred-page .pred-sample {font-size:.8rem}
+  .pred-page .pred-sample span {font-size:.76rem}
+  .pred-page .fc-tabs button {padding-inline:6px}
+  #predictionMap .fc-tabs {display:grid;grid-template-columns:1.55fr .88fr 1fr 1fr;width:100%}
+  #predictionMap .fc-tabs button {font-size:.8rem;padding-inline:2px}
+}
+@media(max-width:600px) {
+  .pred-page {padding-top:18px}
+  .pred-page .pred-title {gap:5px}
+  .pred-title a {font-size:.8rem}
+  .pred-jump {width:100%;justify-content:space-between;flex-wrap:nowrap;gap:0}
+  .pred-jump button {padding:4px 2px;min-height:40px;font-size:clamp(.73rem,3.4vw,.84rem)}
+  #predictionForecast {margin-top:6px}
+  .pred-page .pred-title span {font-size:.78rem}
+  .pred-compact {gap:12px}
+  .pred-mini-title {flex-basis:100%}
+  .pred-mini-actions {width:100%;justify-content:space-between}
+  .pred-mini-actions a {font-size:.83rem}
+  .pred-mini-now .pred-symbol {width:37px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .pred-page,.pred-page .pred-overview,.pred-mini-now {animation:pred-in .32s cubic-bezier(.18,.88,.31,1.13)}
+  .pred-temp .pred-symbol,.pred-page .fc-tabs button[aria-pressed=true] {animation:pred-pop .38s cubic-bezier(.2,.86,.3,1.35)}
+  .pred-page .pred-line {animation:pred-trace .39s ease-out}
+  .pred-page button,.pred-compact a,.pred-page .pred-symbol {transition:transform .22s cubic-bezier(.22,.9,.4,1.44),background-color .18s,color .18s}
+  .pred-page button:active,.pred-compact a:active {transform:scale(.965)}
+  .pred-page .pred-sample:hover .pred-symbol {transform:translateY(-2px) scale(1.08)}
+  @keyframes pred-in {from{opacity:0;transform:translateY(9px)}}
+  @keyframes pred-pop {from{transform:scale(.88)}}
+  @keyframes pred-trace {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}

@@ -346,8 +346,12 @@
         (verified && severity ? ' data-urgency="' + severity + '"' : '') +
         (color ? ' data-warning-color="' + color + '"' : '') +
         (accent ? ' style="--warning-accent:' + esc(accent) + '"' : '') + '>' +
+        '<span class="av-heading">' + root.NDAlertVisuals.hazard(row.hazard) +
+          esc(row.source === 'usgs' ? row.location : row.title) + '</span>' +
         (label ? '<span class="saved-warning-badge">' + esc(label) + '</span>' : '') +
-        '<span>' + esc(row.source === 'usgs' ? row.location : row.title) + '</span>' +
+        '<small class="av-facts">' + (row.reportTime ? '<span>' + root.ND_ICONS.iClock +
+          esc(NDCore.formatLocalDate(row.reportTime,l)) + '</span>' : '') +
+          root.NDAlertVisuals.status(navigator.onLine === false ? 'unavailable' : verified ? 'current' : 'delayed',l,row.provider) + '</small>' +
         (isGlobal(place) ? '<small>' + esc(relativeLocation(place, row, l)) + '</small>' : '') +
         (row.validity === 'unknown' ? '<small>' + esc(reliability.text('unknown', l)) + '</small>' : '') +
         '</a></li>';
@@ -529,7 +533,7 @@
           (current.length ? filter + (manage ? '' : riskSummaryHtml(visible, l)) + '<div class="saved-places-grid">' + visible.map(place => renderCard(place, manage)).join('') + '</div>' :
             '<p>' + esc(t('empty', l)) + '</p>') +
           '<div class="saved-places-actions"><button type="button" class="btn btn-outline" data-add-place aria-haspopup="dialog">' +
-          esc(t('addPlace', l)) + '</button></div>' +
+          root.ND_ICONS.iPin + esc(t('addPlace', l)) + '</button></div>' +
           '<p role="status" class="saved-place-status">' + esc(locationStatus ? t(locationStatus, l) : '') + '</p>';
         if (node.ndPlacesHtml === html) return;
         const expanded = node.querySelector('.saved-more')?.open;
@@ -661,7 +665,8 @@
           uncertain: active.length !== alerts.length || active.some(a => reliability.warningValidity(a) === 'unknown') ||
             api.getSnapshotInfo().fromCache || reliability.freshness(checkedAt) !== 'available',
           rows: active.map(alert => ({
-            validity: reliability.warningValidity(alert),
+            validity: reliability.warningValidity(alert), hazard: alert.type, provider: 'WeatherCN',
+            reportTime: alert.issuedAt || reliability.warningPeriod(alert).start,
             id: alert.id, rank: ranks.china[alert.level] || 0, level: alert.level, notify: reliability.warningValidity(alert) === 'active',
             title: i18n.alertTitle(alert.title, alert.type, alert.level, lang()), href: '#/detail?id=' + encodeURIComponent(alert.id)
           })) };
@@ -673,6 +678,7 @@
       const snapshot = root.NDLiveBulletins.status(result);
       if (!snapshot) return null;
       return { checkedAt: snapshot.checkedAt, nextChange:snapshot.nextChange, uncertain: !snapshot.fresh, fallback: result.published || result.retained, rows: snapshot.rows.filter(row => row.states.includes(code)).map(row => ({
+        hazard: row.event, provider: 'NWS', reportTime: row.sent,
         id: row.incidentId || row.id, messageId: row.id, rank: ranks.us[row.severity] || 0, level: row.severity, notify: true, title: row.event,
         href: root.NDReports?.href({source:'nws',id:row.id,at:row.sent}) || '#/bulletins/all?state=' + code + '&alert=' + encodeURIComponent(row.id)
       })) };
@@ -692,6 +698,7 @@
       const near = (lat, lon) => Number.isFinite(lat) && Number.isFinite(lon) &&
         distanceKm(place.lat, place.lon, lat, lon) <= placeRadius;
       const quakes = freshQuakes && allow('quake') ? GdacsStatus.recentQuakes(seismic.data, now).filter(quake => near(quake.latitude, quake.longitude)).map(quake => ({
+        hazard: 'EQ', provider: seismic.data.source || seismic.data.sourceName, reportTime: quake.timestamp,
         lat: quake.latitude, lon: quake.longitude, id: 'quake:' + quake.id, rank: quake.magnitude >= 7 ? 4 : quake.magnitude >= 5.5 ? 3 : 1, notify: true, source: 'usgs', magnitude: quake.magnitude,
         title: 'M' + quake.magnitude + ' · ' + (quake.place || 'USGS'), location: quake.place || 'USGS',
         href: (/^usgs$/i.test(seismic.data.source) && root.NDReports?.href({source:'usgs',id:quake.id,at:quake.timestamp})) ||
@@ -703,6 +710,7 @@
         if (!near(lat, lon) || !allow(gdacsCategory(p.eventtype))) return [];
         const level = String(p.alertlevel).toLowerCase();
         return [{
+          hazard: p.eventtype, provider: 'GDACS', reportTime: GdacsStatus.reportTime(p),
           lat, lon, id: p.eventtype + ':' + p.eventid, rank: ranks.gdacs[level] || 0, level, notify: true, source: 'gdacs',
           title: p.name || p.description || 'GDACS',
           href: root.NDReports?.href({source:'gdacs',id:p.eventid,type:p.eventtype,episode:p.episodeid}) ||
@@ -818,8 +826,6 @@
         const panel = document.getElementById('homeForecast');
         if (!panel?.chooseSaved) return loadForecast(forecast.dataset.outlook);
         panel.chooseSaved(forecast.dataset.outlook);
-        panel.scrollIntoView({block:'center'});
-        panel.querySelector('select')?.focus({preventScroll:true});
         return;
       }
       const picker = event.target.closest('[data-add-place]');

@@ -17,6 +17,9 @@
     bar: ["柱形图", "Columns", "Columnas", "Colonnes", "Colonne", "縦棒グラフ"],
     line: ["折线图", "Line", "Línea", "Courbe", "Linea", "折れ線グラフ"],
     heat: ["热力图", "Heatmap", "Mapa de calor", "Carte thermique", "Mappa di calore", "ヒートマップ"],
+    scatter: ['分源散点图','Scatter','Dispersión','Nuage de points','Dispersione','散布図'],
+    oldest: ['最早','Earliest','Inicio','Début','Inizio','最初'],
+    latest: ['最新','Latest','Último','Fin','Fine','最新'],
     dot: ["点图", "Dots", "Puntos", "Points", "Punti", "ドットプロット"],
     heatKey: ["颜色越深代表记录越多", "Stronger color shows more records", "El color más intenso indica más registros", "Une couleur plus intense indique plus de relevés", "Un colore più intenso indica più record", "色が濃いほど記録件数が多い"],
     dotKey: ["点越大代表记录越多", "Larger dots show more records", "Los puntos más grandes indican más registros", "Les gros points indiquent plus de relevés", "I punti più grandi indicano più record", "点が大きいほど記録件数が多い"],
@@ -34,6 +37,7 @@
     orange: ["橙色", "Orange", "Naranja", "Orange", "Arancione", "オレンジ"],
     red: ["红色", "Red", "Rojo", "Rouge", "Rosso", "赤"],
     applyDates: ["应用日期", "Apply dates", "Aplicar fechas", "Appliquer les dates", "Applica date", "日付を適用"],
+    dateRange: ["日期范围", "Date range", "Fechas", "Période", "Intervallo date", "期間"],
     resetDates: ["重置日期", "Reset dates", "Restablecer fechas", "Réinitialiser les dates", "Azzera date", "日付をリセット"],
     area: ["面积图", "Area", "Área", "Aire", "Area", "面グラフ"],
     compare: ["比较地区", "Compare places", "Comparar lugares", "Comparer les lieux", "Confronta località", "地域を比較"],
@@ -338,7 +342,11 @@
     const sizer = root.ResizeObserver && new root.ResizeObserver(entries=>{
       for (const {target} of entries) {
         const hint = target.nextElementSibling;
-        if (hint?.classList.contains('archive-scroll-hint')) hint.hidden = target.scrollWidth<=target.clientWidth+1;
+        if (hint?.classList.contains('archive-scroll-hint')) {
+          hint.hidden = target.scrollWidth<=target.clientWidth+1;
+          if(target.dataset.followEnd==='true') target.scrollLeft=target.scrollWidth;
+          target.classList.toggle('hist-rail-on',target.scrollLeft>1);
+        }
       }
     });
     chartSizer = sizer;
@@ -373,6 +381,7 @@
     let compareType = 'line', compareMode = 'count';
     const sides = [{place:'',type:''},{place:'',type:''}];
     const maxPlaces = 4;
+    let datesOpen = false;
     const draft = {from:'',to:''};
     const dimensions = () => ['type','place','feed',...(source === 'quake' ? [] : ['severity']),
       ...(['global','quake'].includes(source) ? ['magnitude'] : [])];
@@ -549,11 +558,12 @@
         choice('place',text('place'), archivePlaces, location, labels) +
         (selection ? '<button data-hist="clear-plot">' + esc(selectionLabel) + ' ×</button>' : '') +
         '<button type="button" data-hist="reset">' + text('reset') + '</button></div>' +
-        '<div class="hist-controls hist-dates">' +
+        '<details class="hist-period"' + (datesOpen ? ' open' : '') + '><summary>' + text('dateRange') +
+          (from || to ? ' · ' + esc((from||'…')+' – '+(to||'…')) : '') + '</summary><div class="hist-controls hist-dates">' +
         ['from','to'].map(k=>'<label>' + text(k) + ' (UTC)<input type="date" data-filter="' + k +
           '" value="' + esc(draft[k]) + '"></label>').join('') +
         '<button type="button" data-hist="apply-dates">' + text('applyDates') + '</button>' +
-        '<button type="button" data-hist="reset-dates">' + text('resetDates') + '</button></div>';
+        '<button type="button" data-hist="reset-dates">' + text('resetDates') + '</button></div></details>';
     }
     function applyDates() {
       for (const input of host.querySelectorAll('input[type="date"][data-filter]')) draft[input.dataset.filter] = input.value;
@@ -581,11 +591,11 @@
       if (!allowedY.includes(plotY)) plotY = 'value';
       const kinds = plots.formats(plotX,plotY);
       if (!kinds.includes(plotType)) plotType = kinds[0];
-      return radioGroup('x',text('axisX'),['time',...available],plotX) +
+      return '<div class="hist-chart-settings">'+radioGroup('x',text('axisX'),['time',...available],plotX) +
         radioGroup('y',text('axisY'),allowedY,plotY,k=>k==='value' ? text(mode) : text(k)) +
         radioGroup('chart',text('chart'),kinds,plotType) +
         '<div class="hist-controls hist-builder-actions">' +
-        select('mode',text('measure'),options(['count','percent'],mode,text)) + '</div>' +
+        select('mode',text('measure'),options(['count','percent'],mode,text)) + '</div></div>' +
         (valid ? plots.draw({rows:filtered,x:plotX,y:plotY,kind:plotType,label:plotLabel,
           measure:text(mode),display,word:text}) + (filtered.length ? '<p>' + text('drill') + (mode==='percent' ? ' ' + text('basis') : '') + '</p>' : '') : '');
     }
@@ -713,15 +723,64 @@
           plots.comparison(series,{kind:compareType,mode:compareMode,word:text,lang:lang()}) : '');
     }
     function navigation() {
-      return '<nav class="hist-tabs" aria-label="' + text('analyticsNav') + '">' + [
-        ['overview','overview','overview'],['trends','trends','trends'],['plot','charts','chart'],['compare','compare','compare'],
-        ['places','place','place'],['records','records','records']
-      ].map(([key,label,icon])=>{
-        const section = key==='places' || key==='records';
-        return '<button type="button" data-hist="' + (section ? 'jump' : 'view') + '" value="' + key +
-          '"' + (section ? '' : ' aria-pressed="' + (view===key) + '"') + '>' +
-          '<span aria-hidden="true" class="hist-nav-icon hist-icon-' + icon + '"></span>' + (label==='trends' ? insights.t(label) : text(label)) + '</button>';
-      }).join('') + '</nav>';
+      function action(key,label,icon,jump=false) {
+        return '<button type="button" data-hist="' + (jump ? 'jump' : 'view') + '" value="' + key +
+          '"' + (jump ? '' : ' aria-pressed="' + (view===key) + '"') + '>' +
+          '<span aria-hidden="true" class="hist-nav-icon hist-icon-' + icon + '"></span>' +
+          (label==='trends' ? insights.t(label) : text(label)) + (jump ? ' <span aria-hidden="true">↓</span>' : '') + '</button>';
+      }
+      return '<nav class="hist-tabs" aria-label="' + text('analyticsNav') + '">' +
+        '<div class="hist-views">'+action('overview','overview','overview')+action('trends','trends','trends')+
+        action('plot','charts','chart')+action('compare','compare','compare')+'</div>'+
+        '<div class="hist-jumps">'+action('places','place','place',true)+action('records','records','records',true)+'</div></nav>';
+    }
+    // A separate sticky scale keeps the exported SVG self-contained and the
+    // accessible chart free of duplicate tick labels. Scroll only this region.
+    function scrollablePlot(scroll,previous) {
+      const plot=scroll.querySelector('.hist-plot');
+      const time=plot?.dataset.timeline==='true';
+      const left=Number(plot?.dataset.axisWidth);
+      if (left) {
+        const rail=document.createElement('div');
+        rail.className='hist-axis-rail';
+        rail.setAttribute('aria-hidden','true');
+        const axis=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        axis.setAttribute('width',left);
+        axis.setAttribute('height',plot.viewBox.baseVal.height);
+        const title=plot.querySelector('text[x="12"][y="18"]');
+        if (title) {
+          const label=title.cloneNode(true);
+          label.setAttribute('x',8);
+          if (title.getComputedTextLength()>left-14) {
+            label.setAttribute('textLength',left-14);
+            label.setAttribute('lengthAdjust','spacingAndGlyphs');
+          }
+          axis.append(label);
+        }
+        plot.querySelectorAll('text[x="'+(left-8)+'"][text-anchor="end"]').forEach(t=>axis.append(t.cloneNode(true)));
+        rail.append(axis);
+        scroll.style.setProperty('--scale-width',left+'px');
+        scroll.prepend(rail);
+      }
+      const actions=time ? '<button type="button">← '+text('oldest')+'</button><button type="button">'+text('latest')+' →</button>' : '';
+      scroll.insertAdjacentHTML('afterend','<div class="hist-caption archive-scroll-hint" hidden><span>'+insights.t('swipe')+'</span>'+actions+'</div>');
+      const hint=scroll.nextElementSibling;
+      hint.hidden=scroll.scrollWidth<=scroll.clientWidth+1;
+      function update() {
+        scroll.classList.toggle('hist-rail-on',scroll.scrollLeft>1);
+        scroll.dataset.followEnd=String(time && scroll.scrollWidth-scroll.clientWidth-scroll.scrollLeft<2);
+      }
+      function position(x) {
+        scroll.scrollLeft=x;
+        update();
+      }
+      hint.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>position(i?scroll.scrollWidth:0));
+      scroll.addEventListener('scroll',update,{passive:true});
+      // Respect an intentional scroll when a records page or chart style changes.
+      const signature=JSON.stringify([view,source,from,to,batch,location,category,plotX,plotY,selection]);
+      scroll.dataset.window=signature;
+      position(previous?.window===signature && !previous.atEnd ? previous.x : time ? scroll.scrollWidth : 0);
+      sizer?.observe(scroll);
     }
     function overview(filtered, valid) {
       const monthlyRows = !category && !location ? rows : rows.filter(r=>(!category || r.type===category) && (!location || r.places.includes(location)));
@@ -746,7 +805,7 @@
         esc(text('count') + ' / ' + text('time')) + '</h3><p>' + esc(scope) + '</p></div></header>' +
         plots.draw({rows:filtered,x:'time',y:'value',kind:'line',label:plotLabel,measure:text('count'),display:n=>format(n),word:text}) +
         '</section>' : '';
-      return '<div class="hist-overview"><section class="hist-monthly"><header><div><h3>' + text('monthly') +
+      return '<div class="hist-overview">' + chart + '<section class="hist-monthly"><header><div><h3>' + text('monthly') +
         '</h3><p>' + esc(scope) + '</p></div><span class="hist-delta hist-delta-' + direction + '" aria-label="' + text('monthly') + '">' +
         (canCompare ? esc(signs.format(months.change) + ' · ' + relative.format(months.change/months.previous.count)) : '—') +
         '</span></header><div class="hist-month-cards">' + monthCard('monthPrevious',months.previous) +
@@ -759,7 +818,7 @@
         matchedCount(filtered.length) + '</strong></header><p class="hist-caption">' + text('filteredHazards') + '</p>' + (kinds.length ? '<div class="hist-bars">' + kinds.map(([type,n])=>
           '<button type="button" data-hist="hazard" value="' + esc(type) + '" aria-pressed="' + (type===category) + '"><span>' + esc(type) + '</span><b>' + format(n) +
           '</b><i aria-hidden="true" style="width:' + (100*n/max) + '%;background:' + plots.color(type,'type') +
-          '"></i></button>').join('') + '</div>' : '<p>' + text('noData') + '</p>') + '</section>' + chart + '</div>';
+          '"></i></button>').join('') + '</div>' : '<p>' + text('noData') + '</p>') + '</section></div>';
     }
     function analysisPanel(filtered,valid) {
       return '<section class="hist-builder hist-view-' + view + '">' + (view==='overview' ? overview(filtered,valid) :
@@ -855,9 +914,12 @@
     }
     function render(focusKey, animate = true) {
       observer?.disconnect();
+      const existing = host.querySelector('.hist-plot-scroll');
+      const previous = existing && {x:existing.scrollLeft,window:existing.dataset.window,atEnd:existing.dataset.followEnd==='true'};
       const tableScroll = host.querySelector('.hist-compare-table')?.scrollLeft;
       const recordsOpen = host.querySelector('[data-records]')?.open;
       const coverageOpen = host.querySelector('.hist-coverage')?.open;
+      datesOpen = host.querySelector('.hist-period')?.open ?? Boolean(from || to);
       const savedOpen = host.querySelector('.archive-saved')?.open;
       const pendingName = host.querySelector('[data-view-name]')?.value || '';
       const start = from || dates[0], end = to || dates[1];
@@ -926,13 +988,20 @@
         (invalid ? '' : !number ? (view==='compare' ? '<p>' + text('noData') + '</p>' : '') :
           '<p>' + text('overlap') + (['global','quake','gdacs'].includes(source) ?
             ' <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/" target="_blank" rel="noopener noreferrer">Natural Earth ↗</a>' : '') + '</p><div class="hist-geo" tabindex="-1">' + geoMap(filtered) +
-          locationBars(listedPlaces,scope.length) + '</div>' +
+          locationBars(listedPlaces,scope.length) + '</div>' + (location ? '<div data-history-forecast></div>' : '') +
           '<details class="hist-records" data-records' + (recordsOpen ? ' open' : '') + '><summary>' +
           text('records') + ' · ' + format(number) + '</summary>'  + visibleRecords.map((r,i)=>
             '<details data-row="' + i + '"><summary><time>' + esc(r.day || '—') + '</time> <span data-record-title>' + esc(r.title || r.type) + '</span> · ' +
             esc(location ? labels(location) : r.places.map(labels).join(', ')) + '</summary><div class="hist-detail"></div></details>').join('') +
           '<div class="db-pager"><button data-hist="prev"' + (!page ? ' disabled' : '') + '>' + text('prev') + '</button>' +
           (page+1) + ' / ' + Math.ceil(number/20) + '<button data-hist="next"' + (offset+20 >= number ? ' disabled' : '') + '>' + text('more') + '</button></div></details>') + '</div>';
+      const outlook=host.querySelector('[data-history-forecast]');
+      if(outlook){
+        // Use the same provincial reference regardless of date and hazard filters.
+        const ref=source==='china'?__require('cities').PROVINCES.find(p=>
+          __require('i18n').placeName(p.name,lang())===location)?.cityAdcode:location;
+        root.NDPredictions.historyPoint(outlook,lang(),source,ref,labels(location));
+      }
       hideValue();
       host.append(tooltip);
       const savedPanel = host.querySelector('.archive-saved');
@@ -952,10 +1021,7 @@
       }
       sizer?.disconnect();
       const scroll = host.querySelector('.hist-plot-scroll');
-      if (scroll) {
-        scroll.insertAdjacentHTML('afterend','<p class="hist-caption archive-scroll-hint" hidden>'+insights.t('swipe')+'</p>');
-        sizer?.observe(scroll);
-      }
+      if (scroll) scrollablePlot(scroll,previous);
       const hasPlot = !!scroll;
       host.querySelector('[data-hist="image"]').hidden = !hasPlot;
       host.querySelector('[data-hist="png"]').hidden = !hasPlot;

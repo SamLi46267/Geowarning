@@ -176,6 +176,8 @@
       if (!event.target.closest('[data-map-surface], [data-map-toggle], [data-map-engage]')) return;
       const map = mapForEvent(event);
       if (!map) return;
+      // Selecting a state must never activate panning or enlarge the U.S. viewport.
+      if (map.hasAttribute('data-map-explicit') && !event.target.closest('[data-map-toggle]')) return;
       if (event.target.closest('[data-map-toggle]') && activeMap === map) releaseMapControls();
       else activateMapControls(map);
     }, true);

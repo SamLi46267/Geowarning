@@ -93,7 +93,31 @@
       event.pointerType === 'touch' || event.pointerType === 'pen');
   }
 
-  function draw(ctx, groups, compact = false) {
+  // A single clock per overlay, never a timer per marker. Expand around the
+  // geographic anchor so hover and touch targets stay exact throughout.
+  function entrance() {
+    let start;
+    return function progress() {
+      if (!root.NDMapTypes?.motionAllowed()) return 1;
+      const now = performance.now();
+      if (start == null) start = now;
+      return Math.min(1, (now - start) / 680);
+    };
+  }
+  function halo(ctx, progress, radius, tint) {
+    if (progress >= 1) return;
+    ctx.save();
+    ctx.globalAlpha = .74 * (1 - progress) ** 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * (1 + 1.6 * (1 - (1 - progress) ** 3)), 0, Math.PI * 2);
+    ctx.lineWidth = 2.8 - 2 * progress;
+    ctx.strokeStyle = tint;
+    ctx.stroke();
+    ctx.restore();
+    const scale = 1 - .54 * (1 - progress) ** 3 * Math.cos(progress * 12);
+    ctx.scale(scale, scale);
+  }
+  function draw(ctx, groups, compact = false, progress = 1) {
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -108,6 +132,7 @@
       const outline = color || '#e4f0fc';
       ctx.save();
       ctx.translate(x, y);
+      halo(ctx, progress, r, tint);
       ctx.beginPath();
       ctx.arc(0, 0, r, 0, Math.PI * 2);
       ctx.fillStyle = '#061725';
@@ -259,7 +284,7 @@
     dialog.showModal();
   }
 
-  const api = { group, draw, prepare, hit, closest, symbol, title, describe, hover, picker };
+  const api = { group, draw, entrance, halo, prepare, hit, closest, symbol, title, describe, hover, picker };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.NDHazardMarkers = api;
 })(typeof window === 'object' ? window : globalThis);

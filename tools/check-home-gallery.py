@@ -47,10 +47,32 @@ CHECK = """() => {
 }"""
 
 
+def check_title(page, label):
+    page.evaluate("document.fonts.ready")
+    result = page.evaluate("""() => {
+        const title = document.querySelector('.main-copy h1');
+        const accent = title.querySelector('span');
+        const first = getComputedStyle(title), second = getComputedStyle(accent);
+        const lang = document.documentElement.lang.split('-')[0];
+        return {lang, face:first.fontFamily, weight:first.fontWeight, accentWeight:second.fontWeight,
+            ratio:parseFloat(second.fontSize)/parseFloat(first.fontSize), different:first.color!==second.color,
+            extra:title.offsetHeight-parseFloat(first.lineHeight)-parseFloat(second.lineHeight),
+            overflow:title.scrollWidth-title.clientWidth,
+            icons:[...document.querySelectorAll('.main-actions svg')].filter(el=>el.getClientRects().length).length};
+    }""")
+    assert result['icons'] == 4 and result['overflow'] <= 1, (label,result)
+    assert result['weight'] == '700' and result['accentWeight'] == '800', (label,result)
+    assert 1.17 < result['ratio'] < 1.19 and result['different'], (label,result)
+    if result['lang'] not in ('ja','zh'):
+        assert 'Orbitron' in result['face'], (label,result)
+    assert result['extra'] <= 2, (label,result)
+
+
 def inspect(page, label, expected=None):
     # Wait for layout and the following ResizeObserver delivery, including
     # on software-rendered WebKit where a fixed sleep can precede paint.
     page.evaluate('() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => done()))))')
+    check_title(page, label)
     result = page.evaluate(CHECK)
     assert not result['errors'], (label, result)
     if expected:

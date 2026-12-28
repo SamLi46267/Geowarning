@@ -21,12 +21,13 @@
     let openingHeight = 0, targetReveal = 0, smoothReveal = 0, revealTime = 0, targetScroll = 0, scrollTime = 0;
     const smoothstep = v => { const x = Math.max(0, Math.min(1, v)); return x * x * (3 - 2 * x); };
     function applyReveal(r) {
-      const dep = smoothstep(r);
+      const dep = smoothstep(r / .64);
+      hero.style.setProperty('--title-exit', smoothstep(r/.31).toFixed(4));
       hero.style.setProperty('--departure', dep.toFixed(4));
       // Carry the trailing contours through the seam while the heading rises.
       // These properties also update after the phone globe leaves the screen.
-      hero.style.setProperty('--wave-travel', smoothstep(r/.52).toFixed(4));
-      hero.style.setProperty('--wave-opacity', (1-smoothstep((r-.03)/.57)).toFixed(4));
+      hero.style.setProperty('--wave-travel', smoothstep(r/.58).toFixed(4));
+      hero.style.setProperty('--wave-opacity', (1-smoothstep((r-.12)/.55)).toFixed(4));
       intro?.style.setProperty('--arrival', (1 - smoothstep(r / .40)).toFixed(4));
       cards?.style.setProperty('--lift', (1 - smoothstep(r / .6)).toFixed(4));
     }
@@ -255,7 +256,7 @@
         schedule();
       }
     }
-    function project(lon, scale, dy, rafTime, waveSpan) {
+    function project(lon, scale, dx, dy, rafTime, waveSpan) {
       if (!ink) return;
       const r = radius * scale, sin = Math.sin(tilt), cos = Math.cos(tilt);
       const visibleRows = [];
@@ -263,13 +264,13 @@
         const delta = (row.lon - lon) * radians;
         const z = row.cosLat * Math.cos(delta);
         if (row.sinLat * sin + z * cos < 0) continue;
-        row.x = centerX + r * row.cosLat * Math.sin(delta);
+        row.x = centerX + dx + r * row.cosLat * Math.sin(delta);
         row.y = centerY + dy - r * (row.sinLat * cos - z * sin);
         visibleRows.push(row);
       }
       ink.clearRect(0, 0, points.width / ratio, points.height / ratio);
       groups = symbols.group(visibleRows, narrow.matches ? 37 : 35);
-      overlay.draw(ink,groups,r,centerY+dy,scroll,elapsed,rafTime,waveSpan);
+      overlay.draw(ink,groups,r,centerY+dy,scroll,elapsed,rafTime,waveSpan,centerX+dx);
       symbols.draw(ink, groups, true);
     }
     function draw(time) {
@@ -328,9 +329,12 @@
         const scale = zoom * (1 - .64 * dive);
         const margin = Math.max(0,height-centerY-radius*zoom-16);
         const dy = Math.min(dive * height * .5, radius*(zoom-scale) + dive*margin);
-        const waveSpan = reduced ? 1 : 1 - .78 * smoothstep(smoothReveal / .6);
-        disc.style.transform = 'translate3d(0,' + dy + 'px,0) scale(' + scale + ')';
-        project(lon, scale, dy, time, waveSpan);
+        const waveSpan = reduced ? 1 : 1 - .78 * smoothstep((smoothReveal-.07) / .58);
+        // Slide into the space freed by the shrinking radius. The rightmost
+        // edge never exceeds its original position or covers the layer picker.
+        const dx = narrow.matches ? 0 : (zoom-scale) * radius * .56;
+        disc.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + scale + ')';
+        project(lon, scale, dx, dy, time, waveSpan);
         dirty = false;
       }
       if (moving || cursorActive || zoom !== targetZoom || scroll !== targetScroll || smoothReveal !== targetReveal) {

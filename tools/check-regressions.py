@@ -404,7 +404,7 @@ def test_search_no_results_keyboard_accessibility(browser):
 
 def test_historical_analytics_speedup_and_full_csv(browser):
     context = browser.new_context(service_workers="block", accept_downloads=True, viewport={"width": 1280, "height": 800})
-    errors, catalog_requests, geo_extra_requests = [], [], []
+    errors, catalog_requests, geo_extra_requests, secondary_requests = [], [], [], []
     quake_ts = int(datetime(2024, 1, 5, 6, 30, tzinfo=timezone.utc).timestamp() * 1000)
 
     def intercept(route):
@@ -413,6 +413,9 @@ def test_historical_analytics_speedup_and_full_csv(browser):
             return route.abort()
         if "/public-data/history-catalog/" in parsed.path:
             catalog_requests.append(parsed.path)
+        if parsed.path in ("/public-data/japan-alerts.json", "/public-data/europe-alerts.json",
+                            "/public-data/source-health.json", "/public-data/forecasts.json"):
+            secondary_requests.append(parsed.path)
         if parsed.path in ("/assets/database-regions.geojson", "/assets/database-waters.geojson"):
             geo_extra_requests.append(parsed.path)
         if parsed.path == "/public-data/history-catalog/quake.json":
@@ -446,9 +449,12 @@ def test_historical_analytics_speedup_and_full_csv(browser):
     decline_analytics_if_open(page)
     expect(page.locator(".main-landing [data-saved-panel]")).to_be_visible()
     expect(page.locator('[data-action="load-main-history"]')).to_have_count(0)
+    page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))")
+    assert not catalog_requests, f"Cold home requested offscreen archives: {catalog_requests}"
+    page.locator("#mainHistory").scroll_into_view_if_needed()
     expect(page.locator("#mainHistory .hist-panel")).to_be_visible()
     expect(page.locator(".hist-panel strong[aria-live]").first).to_have_text("Matching records · 1")
-    assert catalog_requests, "Cold load did not preload history catalogs"
+    assert catalog_requests, "Approaching Analytics did not request the archive catalogs"
     assert not geo_extra_requests, f"Cold load unexpectedly requested extra geojson: {geo_extra_requests}"
 
     def assert_overview_chart_layout():
@@ -458,8 +464,8 @@ def test_historical_analytics_speedup_and_full_csv(browser):
         chart_box = page.locator(".hist-overview .hist-overview-chart").bounding_box()
         records_box = page.locator(".hist-result-header").bounding_box()
         assert monthly_box and chart_box and records_box, "Missing overview layout boxes"
-        assert monthly_box["y"] + monthly_box["height"] <= chart_box["y"] + 1, (monthly_box, chart_box)
-        assert chart_box["y"] + chart_box["height"] <= records_box["y"] + 1, (chart_box, records_box)
+        assert chart_box["y"] + chart_box["height"] <= monthly_box["y"] + 1, (chart_box, monthly_box)
+        assert monthly_box["y"] + monthly_box["height"] <= records_box["y"] + 1, (monthly_box, records_box)
         assert page.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth"), "Horizontal overflow detected"
 
     assert_overview_chart_layout()
@@ -473,9 +479,21 @@ def test_historical_analytics_speedup_and_full_csv(browser):
     assert "time_utc,source,hazard,places,severity,magnitude,latitude,longitude,title" in csv_text
     assert "5.4" in csv_text and "35.123" in csv_text and "139.456" in csv_text
     assert "Synthetic Full Detail Quake" in csv_text
+    page.close()
+    page = context.new_page()
+    page.on("pageerror", lambda err: errors.append(str(err)))
+    catalog_requests.clear()
+    secondary_requests.clear()
+    page.goto(BASE + "/#/home?category=analytics")
+    expect(page.locator("#mainHistory")).to_be_in_viewport()
+    expect(page.locator(".hist-panel strong[aria-live]").first).to_have_text("Matching records · 1")
+    assert catalog_requests, "Analytics deep link failed to load the archive directly"
+    assert not secondary_requests, f"Analytics deep link fetched unrelated feeds: {secondary_requests}"
+    page.evaluate("() => scrollTo({top: 0, behavior: 'instant'})")
+    expect(page.locator("#homeForecast .pred-open")).to_be_visible()
     assert not errors, errors
     context.close()
-    print("PASS Historical Analytics immediate preload, overview chart placement, and full-detail CSV export preserved")
+    print("PASS Analytics deferred home load, immediate deep link, overview placement and full-detail CSV export")
 
 
 def test_mini_games_upgrade(p, browser, browser_args):
@@ -761,6 +779,11 @@ def test_mini_games_upgrade(p, browser, browser_args):
     verify_countdown_cycle(pg_clk, "Steps 0 / Par")
 
     # 4. Verify Deadeye/Awesome callout, buzzer-beater win, and post-buzzer miss timeout in AquaSentry
+    # The two normal-motion rescue levels above check the full 2.2-unit radius.
+    # Aim from a single frame for the separate 0.75-unit precision test. Use the
+    # actual reduced-motion setting so random swimmer drift while airborne cannot
+    # exceed that smaller radius. This leaves physics and scoring untouched.
+    pg_clk.emulate_media(reduced_motion="reduce")
     pg_clk.goto(BASE + "/#/products?game=aqua")
     expect(pg_clk.locator("#gameHUD")).to_be_visible(timeout=15000)
     expect(pg_clk.locator("canvas.game-surface[data-render-mode='2d']")).to_be_visible()
@@ -790,6 +813,7 @@ def test_mini_games_upgrade(p, browser, browser_args):
     pg_clk.set_viewport_size({"width": 1280, "height": 800})
 
     # (a) Buzzer beater: launch right before 0s, clock hits 0s while airborne, rescues target & clears level
+    pg_clk.emulate_media(reduced_motion="no-preference")
     pg_clk.locator("#gameRestartBtn").click()
     expect(callout).to_be_hidden()
     advance_frames(pg_clk, 11800, step=200)

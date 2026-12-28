@@ -37,7 +37,7 @@ def timestamp(value):
     return int(dt.timestamp() * 1000)
 
 
-def labels(folder):
+def labels(folder, hazards=HAZARDS):
     manifest = read(folder / 'index.json')
     windows = [(timestamp(a), timestamp(b)) for a, b in manifest['windows']]
     records = {}
@@ -57,12 +57,12 @@ def labels(folder):
                 at = timestamp(sent)
                 if not key or not event or kind not in ('Alert', 'Update', 'Cancel'):
                     raise ValueError('Incomplete CAP message')
-                if kind != 'Alert' or event not in HAZARDS:
+                if kind != 'Alert' or event not in hazards:
                     continue
                 if not isinstance(states, list) or not states or not all(re.fullmatch(r'[A-Z]{2}', s) for s in states):
                     gaps.add(at)
                     continue
-                record = at, HAZARDS[event], tuple(sorted(set(states)))
+                record = at, hazards[event], tuple(sorted(set(states)))
                 if records.setdefault(key, record) != record:
                     raise ValueError('Conflicting CAP messages')
     complete = []

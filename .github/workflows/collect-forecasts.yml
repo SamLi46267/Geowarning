@@ -37,6 +37,13 @@ jobs:
         run: |
           node backend/forecast.mjs
           git add public-data/forecasts.json public-data/forecast-replay.json 'forecasts/????-??-??/*.json.gz'
+      - name: Update independent hazard guidance
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          python3 -m pip install --disable-pip-version-check --only-binary=:all: eccodes==2.44.0
+          python3 backend/disaster_outlook.py
+          git add public-data/disaster-outlook.json
       # Keep trial estimates off Pages and out of the source tree.
       # Eviction restarts shadow validation. Never place secrets here.
       - uses: actions/cache/restore@v4

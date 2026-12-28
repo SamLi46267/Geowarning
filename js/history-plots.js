@@ -117,7 +117,7 @@
 
   function formats(x,y) {
     if (y !== 'value') return ['heat','dot'];
-    return x === 'time' ? ['line','area','bar','dot'] : ['bar','dot'];
+    return x === 'time' ? ['line','area','bar','dot','scatter'] : ['bar','dot'];
   }
 
   function markAttributes(name) {
@@ -134,11 +134,15 @@
 
   function draw({rows,x,y,kind,label,measure,display,word}) {
     if (!rows.length) return '<p>' + esc(word('noData')) + '</p>';
-    const {xs,ys,cells,sources,precision,limited} = aggregate(rows,x,y,label);
+    // The scatter view uses the original feed key as a separate series.
+    // This preserves the filter predicate used by the values table and deep links.
+    const scatter=kind==='scatter' && x==='time' && y==='value';
+    const seriesY=scatter?'feed':y;
+    const {xs,ys,cells,sources,precision,limited} = aggregate(rows,x,seriesY,label);
     if (!xs.length || !ys.length) return '<p>' + esc(word('noData')) + '</p>';
     const numeric = y === 'value', time = x === 'time';
     const max = Math.max(1,...xs.flatMap(a=>ys.map(b=>cells.get(a)?.get(b) || 0)));
-    const step = time ? Math.max(18,528/xs.length) : Math.max(75,528/xs.length);
+    const step = time ? Math.max(scatter ? Math.max(20,ys.length*12) : 15,528/xs.length) : Math.max(75,528/xs.length);
     const left = numeric ? 88 : 148, top = 36;
     const height = numeric ? 218 : Math.max(110,ys.length*34);
     const bottom = top + height, width = left + xs.length * step + (time ? 43 : 78);
@@ -165,6 +169,9 @@
         '<text x="' + (left-8) + '" y="' + (py+4) + '" text-anchor="end"><title>' + esc(tick) + '</title>' + (numeric ? esc(tick) : abbreviated(tick,16)) + '</text>');
     }
     const paths = [];
+    // Time and quantity stay on the axes. The legend identifies each source.
+    const legend=scatter ? '<div class="hist-source-key">'+ys.map((k,j)=>
+      '<span><i style="background:'+palette[j%palette.length]+'"></i>'+esc(label('feed',k))+'</span>').join('')+'</div>' : '';
     const linked = kind === 'line' || kind === 'area';
     let segment = [];
     for (const [i,a] of xs.entries()) {
@@ -183,10 +190,10 @@
         const n = cells.get(a)?.get(b);
         if (!n) continue;
         const py = numeric ? bottom-n/max*height : top+(j+.5)*height/ys.length;
-        const accent = time && numeric ? palette[0] : color(numeric ? a : b,numeric ? x : y);
+        const accent = scatter ? palette[j%palette.length] : time && numeric ? palette[0] : color(numeric ? a : b,numeric ? x : y);
         const value = display(n,rows.length);
-        const name = [tick,numeric ? '' : label(y,b),value].filter(Boolean).join(' · ');
-        const action = ' data-plot-pick="' + esc(JSON.stringify({x,a,y,b,precision})) + '"';
+        const name = [tick,seriesY === 'value' ? '' : label(seriesY,b),value].filter(Boolean).join(' · ');
+        const action = ' data-plot-pick="' + esc(JSON.stringify({x,a,y:seriesY,b,precision})) + '"';
         const title = '<title>' + esc(name) + '</title>';
         const style = ' fill="' + accent + '"';
         let shape;
@@ -200,32 +207,34 @@
             '" height="' + h + '" opacity="' + (.22+.78*Math.sqrt(n/max)) + '" rx="2.4"' + style + '>' + title + '</rect>';
         } else {
           const radius = numeric ? 5 : 3+Math.sqrt(n/max)*Math.min(11,step*.38);
-          shape = '<circle cx="' + px + '" cy="' + py + '" r="' + radius + '"' + style + '>' + title + '</circle>';
+          // Keep equal values touchable without changing their vertical position.
+          const dotX=px+(scatter?(j-(ys.length-1)/2)*12:0);
+          shape = '<circle cx="' + dotX + '" cy="' + py + '" r="' + radius + '"' + style + '>' + title + '</circle>';
         }
         if (linked) segment.push([px,py]);
         // In wide-ranging charts, a real low count can appear to sit at zero.
-        const smallCount = time && numeric && bottom-py < 12 && value.length*7 <= step ?
+        const smallCount = time && numeric && !scatter && bottom-py < 12 && value.length*7 <= step ?
           '<text class="hist-plot-small-count" x="' + px + '" y="' + (py-8) + '" text-anchor="middle" aria-hidden="true">' +
           esc(value) + '</text>' : '';
         const breakdown = [...(sources.get(a) || [])];
         const detail = breakdown.length ? name + ' · ' +
           breakdown.map(([feed,count])=>label('feed',feed) + ' ' + count).join(' · ') : name;
         marks.push('<g' + markAttributes(detail) + ' role="button">' + shape + smallCount + '</g>');
-        data.push('<tr><th scope="row">' + esc(tick) + '</th>' + (numeric ? '' : '<td>' + esc(label(y,b)) + '</td>') +
+        data.push('<tr><th scope="row">' + esc(tick) + '</th>' + (seriesY === 'value' ? '' : '<td>' + esc(label(seriesY,b)) + '</td>') +
           '<td><button type="button"' + action + ' aria-label="' + esc(name) + '">' + esc(value) + '</button></td></tr>');
       }
     }
     if (segment.length>1) paths.push(segment);
-    return (time ? '<p>' + esc(word('gap')) + '</p>' : '') +
+    return (time ? '<p>' + esc(word('gap')) + '</p>' : '') + legend +
       '<div class="hist-plot-scroll" tabindex="0" role="region" aria-label="' + esc(word('plot')) + '">' +
-      '<svg class="hist-plot" role="group" aria-label="' + esc(yText + ' / ' + xText) + '" viewBox="0 0 ' + width + ' ' +
+      '<svg class="hist-plot" data-axis-width="'+left+'" data-timeline="'+time+'" role="group" aria-label="' + esc(yText + ' / ' + xText) + '" viewBox="0 0 ' + width + ' ' +
       (axisBottom+12) + '" style="width:' + width + 'px">' + axes.join('') + '<g class="hist-plot-marks">' +
       paths.map(points=>trendShape(points,palette[0],kind === 'area' ? bottom : null,false)).join('') +
       marks.join('') + '</g></svg></div>' +
       (!numeric ? '<p>' + esc(kind === 'heat' ? word('heatKey') : word('dotKey')) + ' · ' + esc(measure) + '</p>' : '') +
       (limited ? '<p>' + esc(word('plotLimit')) + '</p>' : '') +
       '<details class="hist-plot-values"><summary>' + esc(word('plotValues')) + '</summary><div class="hist-values-scroll"><table><thead><tr><th scope="col">' +
-      esc(xText) + '</th>' + (numeric ? '' : '<th scope="col">' + esc(yText) + '</th>') + '<th scope="col">' + esc(measure) +
+      esc(xText) + '</th>' + (seriesY === 'value' ? '' : '<th scope="col">' + esc(label('axis',seriesY)) + '</th>') + '<th scope="col">' + esc(measure) +
       '</th></tr></thead><tbody>' + data.join('') + '</tbody></table></div></details>';
   }
 
@@ -307,7 +316,7 @@
     models.forEach((_,i)=>finish(i));
     axes.push('<text x="' + (width-12) + '" y="' + (bottom+52) + '" text-anchor="end">' + esc(word('time')) + ' · UTC</text>');
     return '<p>' + esc(word('gap')) + '</p><div class="hist-plot-scroll" tabindex="0" role="region" aria-label="' + esc(word('compare')) +
-      '"><svg class="hist-plot hist-comparison" role="group" aria-label="' + esc(models.map(m=>m.name).join(' / ')) +
+      '"><svg class="hist-plot hist-comparison" data-axis-width="'+left+'" data-timeline="true" role="group" aria-label="' + esc(models.map(m=>m.name).join(' / ')) +
       '" viewBox="0 0 ' + width + ' ' + (bottom+64) + '" style="width:' + width + 'px">' + axes.join('') +
       '<g class="hist-plot-marks">' + paths.join('') + marks.join('') + '</g></svg></div>' +
       '<details class="hist-plot-values"><summary>' + esc(word('plotValues')) + '</summary><div class="hist-values-scroll">' +

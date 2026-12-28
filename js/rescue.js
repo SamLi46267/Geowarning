@@ -3,6 +3,96 @@
   var records, page, query = {}, language, filter = 'all';
   function t(zh,en) { return window.NDLocale.phrase(zh,en,language); }
   function esc(v) { return String(v || '').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  var lines, lineError = false, linesLoading;
+  var rescueWords={
+    title:['紧急电话','Emergency numbers','Teléfonos de emergencia','Numéros d’urgence','Numeri di emergenza','緊急連絡先'],
+    where:['拨打地点','Calling from','Llamas desde','Lieu de l’appel','Chiami da','電話をかける場所'],
+    choose:['选择所在国家或地区','Select your country or region','Elige tu país o región','Choisir votre pays ou région','Scegli il tuo paese o regione','現在の国や地域を選択'],
+    prompt:['请根据拨打电话的地点选择号码。仅限紧急情况。','Choose where you are calling from. For emergencies only.','Elige desde dónde llamas. Solo para emergencias.','Choisissez le lieu de votre appel. Urgences uniquement.','Scegli da dove chiami. Solo per emergenze.','発信地を選んでください。緊急の場合のみご利用ください。'],
+    emergency:['紧急求助','Emergency services','Emergencias','Urgences','Emergenze','緊急通報'],
+    covered:['当地支持 911 时','Where 911 is available','Donde haya servicio 911','Là où le 911 est disponible','Dove è attivo il 911','911 対応地域のみ'],
+    fireMedical:['火警与急救','Fire & ambulance','Bomberos y ambulancia','Pompiers et ambulance','Incendi e ambulanza','消防・救急'],
+    medical:['急救','Ambulance','Ambulancia','Ambulance','Ambulanza','救急'],
+    fire:['火警','Fire','Bomberos','Pompiers','Vigili del fuoco','消防'],
+    police:['报警','Police','Policía','Police','Polizia','警察'],
+    mainland:['中国大陆','Mainland China','China continental','Chine continentale','Cina continentale','中国本土'],
+    checked:['已核对','Source checked','Fuente verificada','Source vérifiée','Fonte verificata','出典確認日'],
+    missing:['未收录此地区的核实号码。请查询当地官方渠道。','No verified number here. Check with local authorities.','Sin número verificado. Consulta a las autoridades locales.','Aucun numéro vérifié. Consultez les autorités locales.','Nessun numero verificato. Consulta le autorità locali.','確認済みの番号はありません。現地当局にご確認ください。'],
+    other:['其他国家或地区','Other country or region','Otro país o región','Autre pays ou région','Altro paese o regione','その他の国や地域'],
+    offline:['号码表暂时无法加载。请查询当地官方渠道。','Numbers unavailable. Check with local authorities.','Números no disponibles. Consulta a las autoridades locales.','Numéros indisponibles. Consultez les autorités locales.','Numeri non disponibili. Consulta le autorità locali.','番号を読み込めません。現地当局にご確認ください。'],
+    retry:['重试','Retry','Reintentar','Réessayer','Riprova','再試行']
+  };
+  function word(k) {
+    return rescueWords[k][['zh','en','es','fr','it','ja'].indexOf(language)] || rescueWords[k][1];
+  }
+  function lineName(code) {
+    return code==='CN' ? word('mainland') : window.NDLocale.country(code, code, language);
+  }
+  function displayLines(code) {
+    var target = page.querySelector('[data-emergency-links]');
+    if(!target || !lines)return;
+    var item=lines.index.get(code);
+    if(!item) { target.textContent=code ? word('missing') : '';return; }
+    var calls=Object.entries(item.numbers).map(function(pair){
+      var number=pair[1],label=word(pair[0]);
+      var name=lineName(code)+' · '+label+' · '+number;
+      return '<a aria-label="'+esc(name)+'" href="tel:'+number+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h4l2 5-3 2c1 3 4 6 7 7l2-3 5 2v4Q2 22 3 4Z"/></svg>'+
+        '<span>'+esc(label)+'</span><strong>'+number+'</strong></a>';
+    }).join('');
+    target.innerHTML='<div class="emergency-calls">'+calls+'</div><small>'+
+      '<a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.authority)+' ↗</a> · '+
+      word('checked')+' <time>'+esc(lines.verifiedAt)+'</time></small>';
+  }
+  function showNumbers() {
+    var el=page.querySelector('[data-emergency-picker]');
+    if(!el)return;
+    if(!lines){
+      if(lineError){
+        el.innerHTML='<span role="status">'+word('offline')+'</span> <button type="button">'+word('retry')+'</button>';
+        el.querySelector('button').onclick=loadLines;
+      } else el.textContent=t('正在加载…','Loading…');
+      return;
+    }
+    // A monitored place can be far from the caller. Do not use language,
+    // a saved place or an alert's location to infer a caller's location.
+    var codes=Array.from(lines.index.keys());
+    if(/^[A-Z]{2}$/.test(query.iso) && !lines.index.has(query.iso))codes.push(query.iso);
+    var names=codes.map(function(code){return [code,lineName(code)];});
+    names.sort(function(a,b){return (b[0]===query.iso)-(a[0]===query.iso) || a[1].localeCompare(b[1],language);});
+    el.innerHTML='<label>'+word('where')+'<select data-emergency-country><option value="">'+word('choose')+'</option>'+
+      names.map(function(p){return '<option value="'+esc(p[0])+'">'+esc(p[1])+'</option>';}).join('')+
+      '<option value="other">'+word('other')+'</option></select></label><div data-emergency-links aria-live="polite"></div>';
+    var picker=el.querySelector('select');
+    picker.onchange=function(){displayLines(picker.value);};
+  }
+  function loadLines() {
+    if(lines || linesLoading)return;
+    lineError=false;
+    showNumbers();
+    linesLoading=fetch('public-data/emergency-directory.json',{cache:'no-cache'})
+      .then(function(r){if(!r.ok)throw Error();return r.json();})
+      .then(function(data){
+        var index=new Map();
+        if(!/^\d{4}-\d\d-\d\d$/.test(data.verifiedAt))throw Error();
+        data.entries.forEach(function(e){
+          var calls=Object.entries(e.numbers);
+          if(!e.authority || !/^https:\/\//.test(e.url) || !calls.length || calls.some(function(pair){
+            return !['emergency','medical','fire','police','fireMedical','covered'].includes(pair[0]) ||
+              typeof pair[1]!=='string' || !/^\d{3,5}$/.test(pair[1]);
+          }))throw Error();
+          e.codes.forEach(function(code){
+            if(!/^[A-Z]{2}$/.test(code) || index.has(code))throw Error();
+            index.set(code,e);
+          });
+        });
+        if(!index.size)throw Error();
+        lines={index:index,verifiedAt:data.verifiedAt};
+      }).catch(function(){lineError=true;}).finally(function(){linesLoading=null;showNumbers();});
+  }
+  function emergencyPanel(){
+    return '<section class="rescue-emergency" aria-labelledby="emergency-heading"><div><h2 id="emergency-heading">'+word('title')+'</h2><p>'+
+      word('prompt')+'</p></div><div data-emergency-picker></div></section>';
+  }
   function href(values) { return '#/rescue' + (Object.keys(values).length ? '?' + Object.keys(values).filter(function(k){return values[k] && k!=='state' && k!=='city';}).map(function(k){return k+'='+encodeURIComponent(values[k]);}).join('&') : ''); }
   function kind(r) {
     if(r.entryType==='national-directory')return 'directory';
@@ -49,7 +139,19 @@
     var groups = {};
     if (!query.iso) filtered.forEach(function(r){if(r.iso){if(!groups[r.iso])groups[r.iso]=[];groups[r.iso].push(r);}});
     var countries=Object.keys(groups).sort(function(a,b){return countryName(a).localeCompare(countryName(b),language);});
-    page.querySelector('[data-rescue-locations]').innerHTML = countries.length ? '<h2>'+t('选择国家或地区','Choose a country or territory')+'</h2><div class="rescue-place-grid">'+countries.map(function(iso){return '<a class="rescue-place" href="'+esc(href({iso:iso}))+'"><span class="place-symbol" aria-hidden="true">'+flag(iso)+'</span><strong>'+esc(countryName(iso))+'</strong><span>'+window.NDLocale.count(groups[iso].length,'resources',language)+' →</span></a>';}).join('')+'</div>' : '';
+    function tiles(items) {
+      return '<div class="rescue-place-grid">'+items.map(function(iso){return '<a class="rescue-place" href="'+esc(href({iso:iso}))+'"><span class="place-symbol" aria-hidden="true">'+flag(iso)+'</span><strong>'+esc(countryName(iso))+'</strong><span>'+window.NDLocale.count(groups[iso].length,'resources',language)+' →</span></a>';}).join('')+'</div>';
+    }
+    // Preserve locale ordering, even for scripts with no Latin alphabetical index.
+    var directory='';
+    if (q.trim() || countries.length<=24) directory=tiles(countries);
+    else for (var i=0;i<countries.length;i+=20) {
+      var range=countries.slice(i,i+20);
+      directory+='<details class="rescue-range"><summary>'+esc(countryName(range[0]))+' – '+
+        esc(countryName(range[range.length-1]))+'</summary>'+tiles(range)+'</details>';
+    }
+    page.querySelector('[data-rescue-locations]').innerHTML = countries.length ?
+      '<h2>'+t('选择国家或地区','Choose a country or territory')+'</h2>'+directory : '';
     var orgs=query.iso || q.trim() ? filtered : [];
     page.querySelector('[data-rescue-count]').textContent=window.NDLocale.count(filtered.length,'resources',language);
     page.querySelector('[data-rescue-results]').innerHTML=orgs.length?'<h2>'+t('机构','Organizations')+'</h2><div class="rescue-org-grid">'+orgs.map(organization).join('')+'</div>':countries.length?'':'<div class="rescue-empty">'+t('暂无匹配机构。请调整搜索或查看国家级目录。','No matching organizations. Adjust the search or consult the national directory.')+'</div>';
@@ -69,19 +171,32 @@
   }
   function draw() {
     if(!location.hash.startsWith('#/rescue'))return;
+    if(!query.region && query.q)query.region=query.q;
     if(!query.iso && query.country) {var r=records.find(function(r){return r.region.toLowerCase()===query.country.toLowerCase()||r.iso.toLowerCase()===query.country.toLowerCase()||window.NDDirectorySearch.names(r.iso).some(function(name){return name.toLowerCase()===query.country.toLowerCase();});});if(r)query.iso=r.iso;}
     var notice = '';
     if(query.iso && query.country && query.region && !selected().some(function(r){return hit(r,query.region);})) {
       notice = '<p role="status">' + t('暂无该地点的条目，以下显示所选国家的已收录资源。','No exact location match; showing listed resources for the selected country.') + '</p>'; query.region = '';
     }
     var r=query.org ? records.find(function(r){return orgId(r)===query.org;}) : null;
-    page.innerHTML='<section class="rescue-page"><div class="container">'+crumb()+(r?detail(r):notice + '<header class="rescue-page-head"><div><div class="eyebrow">'+t('救援资源目录','ASSISTANCE DIRECTORY')+'</div><h1>'+t('按国家寻找救援机构','Find rescue organizations by country')+'</h1><p>'+t('选择国家即可查看全部已收录机构。所在地不等于服务范围。','Choose a country to see its listed organizations. A team’s base is not its service boundary.')+'</p></div></header><div class="rescue-search-bar"><label>'+t('搜索地点或团队','Search locations or teams')+'<input type="search" data-rescue-search placeholder="'+esc(t('厦门、香港、AHA…','Xiamen, Hong Kong, AHA…'))+'" value="'+esc(query.region||'')+'"></label><label>'+t('资源类型','Resource type')+'<select data-rescue-filter>'+['all','rescue','medical','training','food','directory'].map(function(k){return '<option value="'+k+'">'+esc(label(k))+'</option>';}).join('')+'</select></label></div><p data-rescue-count role="status"></p><section data-rescue-locations></section><section data-rescue-results></section><details class="rescue-notes"><summary>'+t('目录覆盖与使用说明','Directory coverage & use')+'</summary><p>'+t('按国家浏览已收录机构，目录尚不完整。所在地与服务范围分开显示；过往出勤记录不代表当前可用。请在官网确认联系方式；紧急情况请联系当地应急服务。','Choose a country to browse all its listed organizations. Listings are incomplete. Base locations and service areas are shown separately; deployment examples do not guarantee availability. Verify contacts on official sites; call local emergency services for emergencies.')+'</p><a href="https://www.ifrc.org/national-societies-directory" target="_blank" rel="noopener noreferrer">IFRC · '+t('全球机构目录','Worldwide society directory')+' ↗</a></details>')+'</div></section>';
+    page.querySelector('[data-assistance-directory]').innerHTML=crumb()+(r?detail(r):notice + '<header class="rescue-page-head"><div><div class="eyebrow">'+t('救援资源目录','ASSISTANCE DIRECTORY')+'</div><h1>'+t('按国家寻找救援机构','Find rescue organizations by country')+'</h1><p>'+t('选择国家即可查看全部已收录机构。所在地不等于服务范围。','Choose a country to see its listed organizations. A team’s base is not its service boundary.')+'</p></div></header><div class="rescue-search-bar"><label>'+t('搜索地点或团队','Search locations or teams')+'<input type="search" data-rescue-search placeholder="'+esc(t('厦门、香港、AHA…','Xiamen, Hong Kong, AHA…'))+'" value="'+esc(query.region||'')+'"></label><label>'+t('资源类型','Resource type')+'<select data-rescue-filter>'+['all','rescue','medical','training','food','directory'].map(function(k){return '<option value="'+k+'">'+esc(label(k))+'</option>';}).join('')+'</select></label></div><p data-rescue-count role="status"></p><section data-rescue-locations></section><section data-rescue-results></section><details class="rescue-notes"><summary>'+t('目录覆盖与使用说明','Directory coverage & use')+'</summary><p>'+t('按国家浏览已收录机构，目录尚不完整。所在地与服务范围分开显示；过往出勤记录不代表当前可用。请在官网确认联系方式；紧急情况请联系当地应急服务。','Choose a country to browse all its listed organizations. Listings are incomplete. Base locations and service areas are shown separately; deployment examples do not guarantee availability. Verify contacts on official sites; call local emergency services for emergencies.')+'</p><a href="https://www.ifrc.org/national-societies-directory" target="_blank" rel="noopener noreferrer">IFRC · '+t('全球机构目录','Worldwide society directory')+' ↗</a></details>');
     if(!r)results();
   }
   function render(el,values) {
     page=el;query=Object.assign({},values);delete query.state;delete query.city;filter='all';language=window.__modules.i18n.getLang();window.NDCore.setTitle(t('救援联系','Rescue contacts'));
-    page.innerHTML='<section class="rescue-page"><div class="container" role="status">'+t('正在加载…','Loading…')+'</div></section>';
-    if(records)draw();else fetch('public-data/rescue-contacts.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error(r.status);return r.json();}).then(function(data){records=data.records;draw();}).catch(function(){if(location.hash.startsWith('#/rescue'))page.innerHTML='<p>'+t('目录暂不可用，请稍后再试。','Directory unavailable. Please try again.')+'</p>';});
+    page.innerHTML='<section class="rescue-page"><div class="container">'+emergencyPanel()+
+      '<div data-assistance-directory><p role="status">'+t('正在加载…','Loading…')+'</p></div></div></section>';
+    var host=page.querySelector('[data-assistance-directory]');
+    showNumbers();
+    loadLines();
+    if(records)draw();else fetch('public-data/rescue-contacts.json',{cache:'no-cache'})
+      .then(function(r){if(!r.ok)throw Error(r.status);return r.json();})
+      .then(function(data){
+        if(!Array.isArray(data.records))throw Error();
+        records=data.records;
+        if(host.isConnected)draw();
+      }).catch(function(){
+        if(host.isConnected)host.innerHTML='<p role="status">'+t('目录暂不可用，请稍后再试。','Directory unavailable. Please try again.')+'</p>';
+      });
   }
   document.addEventListener('input',function(e){if(e.target.matches('[data-rescue-search]'))results();});
   document.addEventListener('change',function(e){if(e.target.matches('[data-rescue-filter]')){filter=e.target.value;results();}});
