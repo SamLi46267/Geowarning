@@ -961,6 +961,7 @@
         return '<span>'+esc(sourceNames[id])+' · '+(range ? range.join(' – ') : '—')+'</span>';
       }).join('');
       host.innerHTML = '<div class="hist-panel"><header class="hist-heading"><h2>' + text('title') + '</h2>'+
+        (root.NDPredictions?.explorerLink?.(lang()) || '')+
         '<details class="archive-saved"'+(savedOpen ? ' open' : '')+'><summary>'+insights.t('saved')+'</summary>'+
         '<div class="archive-library"></div></details></header>' + navigation() +
         '<div class="hist-filter-band">' + controls() + '</div>' +

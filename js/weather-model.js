@@ -73,32 +73,50 @@
     });
     return Array.from({length:count},(_,i)=>transform(rows.map(v=>v.slice(i,i+24)),point.lat,start+i*hour));
   }
-  function term(tree,x) {
+  function term(tree,x,decision) {
     check(Array.isArray(tree) && tree.length>=1 && tree.length<=13);
     for(let i=0;i<tree.length;) {
       const node=tree[i];
-      if(Number.isFinite(node)) return node;
+      if(Number.isFinite(node)) {
+        if(decision) decision.leaf=i;
+        return node;
+      }
       check(vector(node,4));
       const [variable,cut,left,right]=node;
       check(Number.isInteger(variable) && variable>=0 && variable<x.length &&
         [left,right].every(j=>Number.isInteger(j) && j>i && j<tree.length));
-      i=x[variable]<=cut?left:right;
+      const next=x[variable]<=cut?left:right;
+      if(decision) decision.path.push({node:i,feature:variable,name:features[variable],
+        value:x[variable],threshold:cut,left,right,next});
+      i=next;
     }
     throw Error('Bad decision tree');
   }
-  function component(part,x) {
+  function component(part,x,parts) {
     check(Number.isFinite(part?.bias) && Number.isFinite(part.offset) && Number.isFinite(part.slope) && part.slope>0);
+    const detail=parts && {type:part.weights?'linear':'trees',bias:part.bias,terms:[],trees:[]};
     let raw=part.bias;
     if(part.weights) {
       check(!part.trees && vector(part.weights,features.length));
-      part.weights.forEach((w,i)=>{raw+=w*x[i];});
+      part.weights.forEach((weight,index)=>{
+        const contribution=weight*x[index];
+        raw+=contribution;
+        if(detail) detail.terms.push({index,name:features[index],value:x[index],weight,contribution});
+      });
     } else {
       check(Array.isArray(part.trees) && part.trees.length===75);
-      for(const tree of part.trees) raw+=term(tree,x);
+      for(const tree of part.trees) {
+        const decision=detail && {index:detail.trees.length,path:[]};
+        const contribution=term(tree,x,decision);
+        raw+=contribution;
+        if(detail) detail.trees.push({...decision,contribution});
+      }
     }
     const z=raw*part.slope+part.offset;
     check(Number.isFinite(z));
-    return 1/(1+Math.exp(-z));
+    const probability=1/(1+Math.exp(-z));
+    if(detail) parts.push({...detail,raw,slope:part.slope,offset:part.offset,z,probability});
+    return probability;
   }
   function qualified(m) {
     const score=r=>Number.isInteger(r?.n) && Number.isInteger(r.events) && r.events<=r.n &&
@@ -115,7 +133,10 @@
       Object.keys(bundle.models).every(k=>keys.includes(k)));
     return bundle;
   }
-  function predict(bundle,x) {
+  // A caller may supply {key} to capture that target's actual decisions.
+  // Other targets and ordinary forecast requests allocate no trace arrays.
+  function predict(bundle,x,inspect) {
+    if(inspect) Object.assign(inspect,{parts:[],original:null,fusion:null});
     validate(bundle);
     check(inputs(x));
     const answers={};
@@ -126,8 +147,10 @@
       check(spec.primary===i && vector(spec.support,2) && spec.support[0]<=spec.support[1] &&
         Array.isArray(spec.parts) && [1,2].includes(spec.parts.length));
       if(!supportedLatitude(x[12]) || x[i]<spec.support[0]-1e-7 || x[i]>spec.support[1]+1e-7) continue;
-      const parts=spec.parts.map(p=>component(p,x));
+      const log=inspect?.key===key?inspect.parts:null;
+      const parts=spec.parts.map(p=>component(p,x,log));
       answers[key]=sum(parts)/parts.length;
+      if(log) inspect.original=answers[key];
     }
     return answers;
   }

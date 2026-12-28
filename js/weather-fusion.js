@@ -116,26 +116,35 @@
       }));
     return bundle;
   }
-  function calculate(r,i,p,values) {
+  function calculate(r,i,p,values,inspect) {
+    if(inspect) inspect.fusion=null;
     if(!valid(p,0,1) || !rowOK(values) || !validWeights(r,i) || !same(r.group,groups[i])) return null;
     const original=Math.min(1-1e-6,Math.max(1e-6,p));
-    let z=r.weights[0]+r.weights[1]*Math.log(original/(1-original));
+    const baseLogit=Math.log(original/(1-original)),baseContribution=r.weights[1]*baseLogit;
+    const terms=inspect && [];
+    let z=r.weights[0]+baseContribution;
     for(const [j,k] of groups[i].entries()) {
       const v=values[k][i];
       if(!Number.isFinite(v)) return null;
       const x=i===0?Math.log1p(v)-Math.log1p(25):i===1?(v-60)/10:i===2?(v-35)/5:(-v-10)/5;
-      z+=r.weights[j+2]*x;
+      const contribution=r.weights[j+2]*x;
+      z+=contribution;
+      if(terms) terms.push({provider:k,value:v,transformed:x,weight:r.weights[j+2],contribution});
     }
-    return Number.isFinite(z) ? .2*p+.8/(1+Math.exp(-z)) : null;
+    if(!Number.isFinite(z)) return null;
+    const denominator=1+Math.exp(-z),combined=.2*p+.8/denominator;
+    if(inspect) inspect.fusion={bias:r.weights[0],baseLogit,baseWeight:r.weights[1],
+      baseContribution,terms,z,probability:1/denominator,combined};
+    return combined;
   }
-  function predict(bundle,base,input,extra) {
-    const original=core.predict(base,input.x), probabilities={...original}, used={};
+  function predict(bundle,base,input,extra,inspect) {
+    const original=core.predict(base,input.x,inspect), probabilities={...original}, used={};
     if(!bundle || extra?.start!==input.start || !rowOK(extra?.values)) return {original,probabilities,used};
     try { validate(bundle,base); } catch { return {original,probabilities,used}; }
     keys.forEach((k,i)=>{
       const r=bundle.results[k];
       if(!qualified(r,i)) return;
-      const v=calculate(r,i,original[k],extra.values);
+      const v=calculate(r,i,original[k],extra.values,inspect?.key===k?inspect:null);
       if(v!=null) {probabilities[k]=v;used[k]=true;}
     });
     return {original,probabilities,used};

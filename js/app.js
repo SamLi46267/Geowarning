@@ -1235,6 +1235,25 @@
     }
   }
 
+  function featureLabel() {
+    return ({zh:'特色功能',ja:'注目機能',es:'Destacados',fr:'À découvrir',it:'In evidenza'})[lang()]||'Highlights';
+  }
+  function homeFeatures(l) {
+    const translate=s=>s.split('|')[Math.max(0,['en','zh','es','fr','it','ja'].indexOf(l))];
+    const globe='<circle cx="86" cy="64" r="49"/><ellipse cx="86" cy="64" rx="23" ry="49"/><path d="M37 64h98M44 39q42 16 84 0M44 89q42-16 84 0"/><ellipse cx="86" cy="64" rx="79" ry="22" transform="rotate(-24 86 64)"/><circle class="pulse" cx="111" cy="45" r="6"/>';
+    const branch='<path d="M18 64C50 64 38 27 78 27S114 64 150 64M18 64C50 64 38 101 78 101S114 64 150 64M78 27v74"/><circle cx="18" cy="64" r="8"/><circle cx="78" cy="27" r="10"/><circle cx="78" cy="101" r="10"/><circle class="pulse" cx="150" cy="64" r="10"/>';
+    const lab='<path d="M8 64H32L45 42 59 89 76 15 96 114 112 64H162"/><circle class="pulse" cx="122" cy="64" r="6"/><path stroke-dasharray="3 6" d="M8 31H160M8 95H160"/>';
+    const pin='<circle cx="85" cy="60" r="50" stroke-dasharray="3 6"/><path d="M85 112Q49 75 49 51a36 36 0 1 1 72 0q0 24-36 61Z"/><path class="pulse" d="M78 32h14v13h13v14H92v13H78V59H65V45H78Z"/>';
+    const links=[
+      ['global',globe,'Global alerts|全球预警|Alertas globales|Alertes mondiales|Allerte globali|世界の警報','Spin the globe and open a report at its source.|旋转地球，查看灾害报告及来源。|Gira el globo y consulta los informes originales.|Faites tourner le globe et ouvrez les rapports à la source.|Ruota il globo e leggi i rapporti originali.|地球を回して各地の発表元を確認。'],
+      ['predictions?explore=guide',branch,'Model Explorer|模型探索|Explorador de modelos|Explorateur de modèles|Esplora i modelli|モデルを探る','Follow 17 inputs to a wind forecast, step by step.|跟随 17 项输入，逐步了解阵风概率。|Sigue 17 datos hasta la previsión del viento.|Suivez le calcul du vent à partir de 17 données.|Segui 17 dati fino alla previsione del vento.|17の入力から突風の確率を計算する過程を追います。'],
+      ['predictions?explore=lab',lab,'Reliability Lab|可靠性实验室|Laboratorio de fiabilidad|Labo de fiabilité|Laboratorio di affidabilità|信頼性ラボ','Simulate a feed outage and see what changes.|模拟数据中断，观察预警状态的变化。|Simula un fallo de datos y observa los cambios.|Simulez une panne de données et observez les effets.|Simula una fonte offline e osserva i cambiamenti.|情報源の停止で表示がどう変わるかを体験。'],
+      ['rescue',pin,'Rescue contacts|救援电话|Contactos de emergencia|Numéros de secours|Numeri di emergenza|緊急連絡先','Find emergency numbers by country or region.|按国家或地区查询紧急电话。|Busca teléfonos de emergencia por país o región.|Trouvez les numéros d’urgence par pays ou région.|Cerca i numeri di emergenza per Paese o regione.|国や地域ごとの緊急連絡先を検索。']
+    ];
+    return '<section id="homeFeatures" tabindex="-1" aria-labelledby="featureTitle"><header><h2 id="featureTitle">'+featureLabel()+'</h2><a href="#/home?category=analytics">'+SVG.iChart+esc(analyticsTitle())+' →</a></header><div>'+links.map(([path,art,name,desc])=>
+      '<a href="#/'+path+'"><svg aria-hidden="true" viewBox="0 0 170 130">'+art+'</svg><span><b>'+translate(name)+' →</b>'+translate(desc)+'</span></a>').join('')+'</div></section>';
+  }
+
   function renderMainPage() {
     var l = lang();
     var title = web('mainTitle');
@@ -1248,6 +1267,7 @@
       it: 'Scorri per esplorare',
       ja: 'スクロールして見る'
     })[l] || 'Scroll to explore';
+    var showCharts = parseQuery(location.hash.split('?')[1]).category === 'analytics';
     var html = '<div class="main-landing">' +
       '<section class="main-hero">' +
         '<div class="orbit-scene"><canvas id="bgGlobe" class="bg-globe" aria-hidden="true"></canvas>' +
@@ -1273,7 +1293,7 @@
         '<nav class="hero-jumps" aria-label="' + esc(web('mainTab')) + '">' +
           '<button type="button" data-jump=".home-monitors">' + SVG.iGlobe + esc(web('monitorNav')) + '</button>' +
           '<button type="button" data-jump="#homeForecast">' + window.NDAlertVisuals.icon('forecast') + esc(window.NDHeroOverlay.forecast(l)) + '</button>' +
-          '<button type="button" data-jump="#mainHistory">' + SVG.iChart + esc(analyticsTitle()) + '</button>' +
+          '<button type="button" data-jump="' + (showCharts ? '#mainHistory' : '#homeFeatures') + '">' + (showCharts ? SVG.iChart + esc(analyticsTitle()) : SVG.iGlobe + featureLabel()) + '</button>' +
         '</nav></div>' +
         '<div class="outlook-stage"><section id="homeForecast"></section>' + savedPlaces.panel() + '</div>' +
         '<h2 class="activity-title">' + esc(window.NDReports.t('activity', l)) + '</h2>' +
@@ -1287,7 +1307,7 @@
           }).join('') +
           '<a href="#/settings?section=sources">' + esc(web('sourcesNav')) + ' →</a></div>' +
         '<div class="home-section-divider" aria-hidden="true"></div>' +
-        '<section id="mainHistory" class="db-body" aria-label="' + esc(analyticsTitle()) + '"></section>' +
+        (showCharts ? '<section id="mainHistory" class="db-body" aria-label="' + esc(analyticsTitle()) + '"></section>' : homeFeatures(l)) +
         '<section id="homeSourceHealth"></section>' +
       '</div>' +
     '</div>';
@@ -1306,7 +1326,7 @@
       historyPanel.focus({ preventScroll:true });
       historyPanel.scrollIntoView({ block:'start', behavior:'instant' });
     }
-    setupMainHistory();
+    if (direct) setupMainHistory();
     function startHero() {
       if (direct && !scene.dataset.deferred) return;
       if (!homeState.city) initRegion();
@@ -3502,7 +3522,7 @@
       '/map': ['china'],
       '/regional': ['regional'],
       '/real-time-data': ['world','observations'],
-      '/predictions': ['globe','outlook'],
+      '/predictions': parseQuery(raw.split('?')[1]).explore ? ['outlook','explorer'] : ['globe','outlook'],
       '/disasters': ['maps'],
       '/products': ['products'],
       '/event': ['event']

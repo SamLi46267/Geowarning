@@ -3,6 +3,8 @@
   'use strict';
   const languages=['en','zh','es','fr','it','ja'];
   const words={
+    explorer:'Model Explorer|模型探索|Explorar modelos|Explorer les modèles|Esplora modelli|モデルを探索',
+    trace:'How was this calculated?|如何计算？|¿Cómo se calculó?|Comment est-ce calculé ?|Come si calcola?|計算の仕組み',
     archive:'History|历史|Historial|Historique|Storico|履歴',
     charts:'Map|地图|Mapa|Carte|Mappa|地図',
     danger:'Risks|风险|Riesgos|Risques|Rischi|リスク',
@@ -75,6 +77,7 @@
   }
   function glyph(k) {
     const paths={
+      network:'M6 6h1c5 0 5 6 10 6h1M6 18h1c5 0 5-6 10-6M6 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM6 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM22 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
       rain:'M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13Z M9 15q0 3 3 3',
       gust:'M2 8h11a3 3 0 1 0-3-3 M2 12h17a2.5 2.5 0 1 0-2.5-2.5 M4 16h9a3 3 0 1 1-3 3',
       peak:'M6 9a4 4 0 0 0 0 8h12a4 4 0 0 0 0-8A6 6 0 0 0 6 9 M8 20l-1 2m7-2-1 2',
@@ -137,6 +140,25 @@
     if(publicKey(id))q.set('place',id);
     if(hours!==24)q.set('hours',hours);
     return '#/predictions'+(q.size?'?'+q:'');
+  }
+  // Only the public place key goes in a URL. On-demand city coordinates remain in memory.
+  let captured=null;
+  function explorerURL(mode,id,key,date) {
+    const q=new URLSearchParams({explore:mode});
+    if(publicKey(id))q.set('place',id);
+    if(key)q.set('key',key);
+    if(date)q.set('date',date);
+    return '#/predictions?'+q;
+  }
+  function explorerLink(l,home=false) {
+    return '<a class="mx-entry'+(home?' mx-home':'')+'" href="'+explorerURL('guide')+'">'+glyph('network')+esc(t(l,'explorer'))+' <span aria-hidden="true">↗</span></a>';
+  }
+  function traceLink(l,point,key,date) {
+    return '<a class="mx-trace" href="'+esc(explorerURL(date?'replay':'live',point.id,key,date))+'">'+
+      (date?esc(date.slice(5))+' ↗':glyph('network')+esc(t(l,'trace'))+' →')+'</a>';
+  }
+  function capture(point,bundle,mix,input,extra) {
+    captured={point,bundle,mix,input,extra};
   }
   function link(a,p,h,focus=false) {
     a.href=url(p?.id,h);
@@ -205,7 +227,7 @@
         (r?'<small>Open-Meteo · '+utc(p.at,l)+' UTC</small>':p?'<small>'+atPoint(p)+' · '+(p.at?t(l,'fail'):t(l,'model'))+'</small>':'')+'</div>'+
         (r?'<div class="pred-mini-now">'+info+'</div><div class="pred-mini-range"><b>'+r.high+'° / '+r.low+'°</b><small>'+period(hours,l)+' · '+r.rain+' mm</small></div>':'')+
         '<div class="pred-mini-actions"><a class="pred-open">'+esc(r?t(l,'open'):p?t(l,'load'):t(l,'search'))+' →</a>'+
-        (p?'<a class="pred-other">'+t(l,'city')+'</a>':'')+'</div>';
+        (p?'<a class="pred-other">'+t(l,'city')+'</a>':'')+(host.id==='homeForecast'?explorerLink(l,true):'')+'</div>';
       if(host.predText===markup&&host.querySelector('.pred-open'))return;
       host.predText=markup;
       host.innerHTML=markup;
@@ -332,6 +354,13 @@
     selected=null;
     const key=publicKey(params.place)||(pending?pending.p?.id||'':lastPublic);
     const hours=validHours(params.hours||(params.place?24:pending?.h||lastHours));
+    if(params.explore && root.NDModelExplorer) {
+      dispose=root.NDModelExplorer.mount(host,l,params,{
+        captured:params.explore==='live' && captured && publicKey(captured.point.id)===publicKey(params.place)?captured:null,
+        back:url(key,hours),returnTo:id=>url(id,hours),pointName,publicKey,esc
+      });
+      return;
+    }
     const tr=k=>t(l,k);
     root.NDCore.setTitle(tr('nav'));
     host.innerHTML='<section class="pred-page container">'+
@@ -369,7 +398,7 @@
         if(controller.signal.aborted)return;
         lastHours=h;
         lastPublic=publicKey(p?.id);
-        if(root.location.hash.startsWith('#/predictions')) {
+        if(root.location.hash.startsWith('#/predictions')&&!new URLSearchParams(root.location.hash.split('?')[1]).has('explore')) {
           const hash=url(lastPublic,h);
           if(hash!==root.location.hash)history.replaceState(history.state,'',hash);
         }
@@ -391,6 +420,7 @@
         target.scrollIntoView({block:'start',behavior:motion()?'smooth':'instant'});
       };
       for(const [name,target,icon] of [['risk','.wx-panel','chart'],['map','#predictionMap','place'],['hazards','#predictionHazards','chart'],['history','#forecastSkill','clock']]){
+        if(name==='history')jump.insertAdjacentHTML('beforeend',explorerLink(l));
         const button=document.createElement('button');
         button.type='button';
         button.innerHTML=glyph(icon)+(name==='hazards'?root.NDDisasterOutlook.text(l,'title'):name==='risk'?tr('danger')+' · 24 h':name==='history'?tr('archive'):tr('charts'));
@@ -567,5 +597,5 @@
     };
     return {update(p,h){current=p;hours=h;paint();},destroy(){alive=false;observer?.disconnect();stop();}};
   }
-  root.NDPredictions={t,areaKey,home,compact,historyPoint,link,render,cleanup,codeType};
+  root.NDPredictions={t,areaKey,home,compact,historyPoint,link,render,cleanup,codeType,explorerLink,traceLink,capture};
 })(window);

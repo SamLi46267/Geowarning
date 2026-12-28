@@ -1,0 +1,78 @@
+/* Model Explorer node inspector. The dialog and its tab bar belong to Predictions. */
+.mx .mxi {
+  container-type:inline-size;
+  min-width:0;
+  text-align:left;
+  color:var(--mx-text);
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+  line-height:1.5;
+}
+.mx .mxi-top {
+  border:1px solid color-mix(in srgb,var(--mx-teal) 38%,var(--mx-line));
+  border-radius:15px;
+  background:linear-gradient(125deg,color-mix(in srgb,var(--mx-teal) 10%,var(--mx-card)),var(--mx-card));
+  padding:16px 18px;
+  margin-bottom:18px;
+}
+.mx .mxi-top span {display:block;font-size:.8rem;color:var(--mx-teal);font-weight:630;letter-spacing:.01em}
+.mx .mxi-top div {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 14px;margin:7px 0}
+.mx .mxi-top b {min-width:0;flex:1 1 186px;font-size:1.02rem;font-weight:650;line-height:1.4}
+.mx .mxi-top strong {font-size:clamp(1.25rem,5cqw,1.8rem);line-height:1.2;letter-spacing:-.04em;color:var(--mx-teal)}
+.mx .mxi-top small,.mx .mxi p {display:block;color:var(--mx-muted);font-size:.88rem;line-height:1.5}
+.mx .mxi h4 {color:var(--mx-text);font-size:1.02rem;font-weight:690;line-height:1.4;margin:18px 0 8px}
+.mx .mxi p {margin:6px 0 12px}
+.mx .mxi table {
+  border:0;border-collapse:collapse;
+  width:100%;table-layout:fixed;margin:0 0 12px;
+  font-size:.875rem;color:inherit;background:none;
+}
+.mx .mxi :is(th,td) {text-align:right;line-height:1.4;padding:10px 3px;vertical-align:middle;border:0;border-bottom:1px solid var(--mx-line);color:inherit;background:none}
+.mx .mxi th:first-child {text-align:left;width:41%;padding-left:0}
+.mx .mxi thead th {padding-top:0;color:var(--mx-muted);font-size:.8rem;font-weight:570}
+.mx .mxi tbody th {font-weight:570}
+.mx .mxi tbody td {color:var(--mx-muted);font-weight:460}
+.mx .mxi td:last-child {padding-right:0;color:var(--mx-teal);font-weight:620}
+.mx .mxi tbody tr:hover {background:color-mix(in srgb,var(--mx-teal) 5%,transparent)}
+.mx .mxi dl {font-size:.925rem;margin-bottom:12px}
+.mx .mxi dl div {gap:12px}
+.mx .mxi dd {max-width:62%;margin:0}
+.mx .mxi code {
+  display:block;margin:8px 0;padding:11px 13px;white-space:pre-wrap;text-align:left;
+  font:500 .88rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--mx-bg);color:var(--mx-teal);border:1px solid var(--mx-line);border-radius:10px;
+}
+.mx .mxi details {min-width:0;margin:8px 0;border:1px solid var(--mx-line);border-radius:11px;background:var(--mx-card);padding:0}
+.mx .mxi summary {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:45px;padding:10px 13px;cursor:pointer;list-style:none;
+  color:var(--mx-text);font-size:.91rem;line-height:1.4;font-weight:620;background:none;border:none;
+}
+.mx .mxi summary::-webkit-details-marker {display:none}
+.mx .mxi summary::after {
+  display:block;content:"";border:solid currentColor;border-width:0 1.8px 1.8px 0;
+  width:8px;height:8px;flex:none;transform:rotate(45deg);margin:-4px 3px 0 0;color:var(--mx-muted);
+}
+.mx .mxi :is(summary:hover,details[open]>summary) {color:var(--mx-teal)}
+.mx .mxi details[open]>summary::after {transform:rotate(225deg);margin-top:4px}
+.mx .mxi-content {padding:3px 13px 8px;min-width:0}
+.mx .mxi-content details {margin:0;background:none;border:0;border-radius:0;border-top:1px solid var(--mx-line)}
+.mx .mxi-content summary {padding-inline:0;font-size:.86rem}
+.mx .mxi-content .mxi-content {padding-inline:0}
+.mx .mxi-footer {padding-top:13px;font-size:.8rem;color:var(--mx-muted);border-top:1px solid var(--mx-line);margin-top:16px}
+@container (max-width:392px) {
+  .mx .mxi-top {padding:13px}
+  .mx .mxi-top div {display:grid}
+  .mx .mxi table,.mx .mxi code,.mx .mxi thead th {font-size:.765rem}
+  .mx .mxi th:first-child {width:37%}
+  .mx .mxi :is(th,td) {padding:9px 2px}
+  .mx .mxi dl {font-size:.83rem}
+  .mx .mxi-content {padding-inline:8px}
+  .mx .mxi summary {font-size:.82rem}
+}
+@keyframes mxi-arrive {from {opacity:.4;transform:translateY(5px) scale(.988)} to {opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.reduce-motion,.crisis-mode) .mx .mxi-top,
+  html:not(.reduce-motion,.crisis-mode) .mx .mxi details[open]>.mxi-content {animation:mxi-arrive .33s cubic-bezier(.18,1.45,.36,1)}
+  html:not(.reduce-motion,.crisis-mode) .mx .mxi summary::after {transition:transform .28s cubic-bezier(.2,1.5,.35,1)}
+}

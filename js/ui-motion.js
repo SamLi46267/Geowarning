@@ -41,6 +41,53 @@
     });
   }
 
+  // Follow the same easing as the Home jump bar. One non-interactive
+  // highlight per group, including groups mounted after route changes.
+  const groups='.map-projection,.district-chips,.place-hazard-chips,.alert-filters,.hist-period,.real-time-chart-picker,.mx-pills,.mxh-tabs,.mx-toggle,.mxl-steps,.fc-tabs,.db-tabs,.hist-tabs,.hist-views,.global-mode,.regional-tabs,.aid-tabs,.real-time-chart-views,.nav-links,.site-bottom-nav,.pred-mini-range,.hz-choices,.wx-pick,[role=tablist],[role=radiogroup]';
+  const option='button,a[href],[role=tab],[role=radio],[role=option]';
+  let owner, item, touchEnd;
+  function dismiss() {
+    if(owner) owner.removeAttribute('data-glide-on');
+    owner=item=null;
+    clearTimeout(touchEnd);
+  }
+  function measure() {
+    if(!item || !owner) return;
+    if(!item.isConnected || !owner.contains(item) || !item.offsetWidth) return dismiss();
+    const box=item.getBoundingClientRect(), frame=owner.getBoundingClientRect();
+    const sx=frame.width/owner.offsetWidth||1,sy=frame.height/owner.offsetHeight||1;
+    const coords=[(box.left-frame.left)/sx+owner.scrollLeft-owner.clientLeft,
+      (box.top-frame.top)/sy+owner.scrollTop-owner.clientTop,box.width/sx,box.height/sy];
+    ['x','y','w','h'].forEach((key,i)=>owner.style.setProperty('--glide-'+key,coords[i]+'px'));
+  }
+  function show(e) {
+    const target=e.target.closest?.(option);
+    if(!target||target.disabled||target.closest('.hero-jumps')||target.matches('[aria-disabled=true]')) return dismiss();
+    const group=target.parentElement;
+    if(!group || !group.matches(groups) && !(target.matches('[aria-pressed],[aria-selected],[role=radio],[role=tab],[role=option],[data-layer],[data-type],[data-hours],[data-scope],[data-view],[data-mode],[data-wx],[data-lang],[data-range]') &&
+       group.querySelectorAll(':scope > :is('+option+')').length>1)) return;
+    if(group.namespaceURI!=='http://www.w3.org/1999/xhtml'||getComputedStyle(group).display==='contents') return;
+    if(owner!==group) {
+      dismiss();
+      owner=group;
+      group.dataset.glide=getComputedStyle(group).position==='static'?'relative':'fixed';
+    }
+    item=target;
+    measure();
+    if(owner)owner.dataset.glideOn='';
+    if(e.pointerType==='touch')touchEnd=setTimeout(dismiss,620);
+  }
+  function leave(e) {
+    if(owner && owner.contains(e.target) && !owner.contains(e.relatedTarget) && e.pointerType!=='touch')dismiss();
+  }
+  document.addEventListener('pointerover',show,true);
+  document.addEventListener('pointerout',leave,true);
+  document.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))show(e);},true);
+  document.addEventListener('focusout',leave,true);
+  root.addEventListener('blur',dismiss);
+  root.addEventListener('hashchange',dismiss);
+  root.addEventListener('resize',measure,{passive:true});
+
   var prevKpis = new WeakMap();
   function animateCounters() {
     if (reducedMotion()) return;

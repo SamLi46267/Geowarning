@@ -1,6 +1,9 @@
 /* Cache safety knowledge and application assets, never live warning snapshots. */
 const CACHE = 'ndw-shell-atlas-1';
 const CORE_ASSETS = [
+  './css/model-explorer.css', './css/model-lab.css', './css/model-hazards.css',
+  './css/model-guide.css', './css/model-inspector.css', './js/model-guide.js', './js/model-inspector.js',
+  './js/model-trace.js', './js/model-lab.js', './js/model-hazards.js', './js/model-copy.js', './js/model-network.js', './js/model-explorer.js',
   './css/regions-outlook.css', './css/workbench.css', './js/disaster-outlook.js',
   './css/cinematic.css', './js/cinematic.js',
   './js/alert-visuals.js', './css/alert-visuals.css',

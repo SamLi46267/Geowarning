@@ -1,0 +1,146 @@
+/* Specialty sources have separate clocks and locations from the weather ensemble. */
+.mx .mxh {
+  color:var(--mx-text); container-type:inline-size; min-width:0; max-width:100%;
+  --mh-pop:cubic-bezier(.21,1.48,.43,1);
+}
+.mx .mxh .mxh-icon {
+  display:inline-block; flex:none; width:1.25rem; height:1.25rem; stroke:currentColor;
+  stroke-width:1.85; fill:none; stroke-linejoin:round; stroke-linecap:round;
+}
+.mx .mxh-tabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.42rem;padding:.3rem;background:var(--mx-bg);border-radius:14px;border:1px solid var(--mx-line)}
+.mx .mxh-tabs button,.mx .mxh-node {
+  white-space:normal;cursor:pointer;box-sizing:border-box;min-width:0;min-height:44px;
+  color:var(--mx-text);font:inherit;text-align:left;letter-spacing:normal;
+  transition:transform .34s var(--mh-pop),background-color .25s,border-color .25s,box-shadow .25s;
+}
+.mx .mxh-tabs button {
+  display:flex;justify-content:center;align-items:center;gap:.52rem;background:transparent;color:var(--mx-muted);
+  font-size:.9rem;font-weight:650;padding:.62rem .5rem;border:1px solid transparent;border-radius:10px;text-align:center;
+}
+.mx .mxh-tabs button[aria-pressed=true] {
+  color:var(--mx-teal);border-color:var(--mx-teal);background:color-mix(in srgb,var(--mx-teal) 10%,var(--mx-panel));
+}
+.mx .mxh-tabs button[aria-pressed=true] svg {animation:mxhBloom .55s var(--mh-pop)}
+.mx .mxh :is(select,button,a):focus-visible {outline:3px solid var(--mx-teal);outline-offset:3px}
+.mx .mxh .mxh-pick {display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1.1rem 0}
+.mx .mxh .mxh-pick label {display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem;min-width:0;color:var(--mx-muted);font-size:.81rem;font-weight:560}
+.mx .mxh .mxh-pick select {
+  min-width:0;width:100%;max-width:100%;cursor:pointer;min-height:44px;font-size:1rem;
+  color:var(--mx-text);background-color:var(--mx-panel);border:1px solid var(--mx-line);
+  border-radius:10px;text-overflow:ellipsis;padding:.6rem 1.7rem .6rem .72rem;font-variant-numeric:tabular-nums;
+}
+.mx .mxh .mxh-gap {color:var(--mx-amber);margin:1.1rem 0;line-height:1.4;font-size:.95rem}
+.mx .mxh .mxh-graph {
+  background:var(--mx-bg);background-image:radial-gradient(color-mix(in srgb,var(--mx-muted) 17%,transparent) .75px,transparent 1px),radial-gradient(ellipse at 70% 50%,color-mix(in srgb,var(--mx-blue) 6%,transparent),transparent 70%);background-size:18px 18px,100% 100%;
+  display:grid;grid-template-columns:minmax(0,1fr) 9% minmax(0,1.15fr) 9% minmax(0,1fr);grid-template-rows:1fr 1fr;row-gap:1rem;
+  padding:clamp(.88rem,2.4cqi,1.9rem);border:1px solid var(--mx-line);border-radius:16px;isolation:isolate;
+}
+.mx .mxh .mxh-node {
+  display:flex;position:relative;flex-direction:column;align-items:flex-start;justify-content:center;gap:.42rem;
+  --mh-color:var(--mx-teal);background:var(--mx-panel);border:1px solid var(--mx-line);padding:clamp(.85rem,1.5cqi,1.15rem);
+  border-radius:14px;overflow-wrap:anywhere;line-height:1.26;box-shadow:0 7px 22px #010e2321;
+  animation:mxhRise .5s var(--mh-pop) backwards;
+}
+.mx .mxh .mxh-node[aria-pressed=true] {
+  background:color-mix(in srgb,var(--mh-color) 7%,var(--mx-panel));
+  border-color:var(--mh-color);box-shadow:0 0 26px color-mix(in srgb,var(--mh-color) 11%,transparent);
+}
+.mx .mxh .mxh-node>span {display:flex;align-items:center;text-align:left;gap:.48rem;color:var(--mh-color);font-size:.83rem;font-weight:650;line-height:1.3}
+.mx .mxh .mxh-node strong {font-size:clamp(1.05rem,1.7cqi,1.3rem);line-height:1.18;font-weight:720;letter-spacing:-.025em;color:var(--mx-text)}
+.mx .mxh .mxh-node small {font-size:.77rem;color:var(--mx-muted);line-height:1.44}
+.mx .mxh .mxh-node0 {grid-area:1/1}
+.mx .mxh .mxh-node1 {grid-area:2/1;--mh-color:var(--mx-blue);animation-delay:60ms}
+.mx .mxh .mxh-node2 {grid-area:1/3/3/4;align-self:center;min-height:60%;animation-delay:160ms}
+.mx .mxh .mxh-node3 {grid-area:1/5/3/6;min-height:60%;align-self:center;animation-delay:270ms}
+.mx .mxh .mxh-node2 strong,.mx .mxh .mxh-node3 strong {font-size:clamp(1.2rem,2.4cqi,1.72rem);font-variant-numeric:tabular-nums}
+.mx .mxh .mxh-node3 strong {color:var(--mx-teal)}
+.mx .mxh .mxh-node::before,.mx .mxh .mxh-node:not(.mxh-node3)::after {
+  position:absolute;box-sizing:border-box;width:10px;height:10px;top:50%;transform:translateY(-50%);
+  left:-5px;background:var(--mx-bg);content:"";border-radius:50%;border:2px solid var(--mh-color);
+}
+.mx .mxh .mxh-node0::before,.mx .mxh .mxh-node1::before {display:none}
+.mx .mxh .mxh-node:not(.mxh-node3)::after {left:auto;right:-5px}
+.mx .mxh .mxh-wire {z-index:-1;min-width:0;min-height:0;position:relative;color:var(--mx-teal);pointer-events:none}
+.mx .mxh .mxh-wire svg {position:absolute;width:100%;height:100%;inset:0;overflow:visible;fill:none;stroke:currentColor}
+.mx .mxh .mxh-join {grid-area:1/2/3/3}
+.mx .mxh .mxh-pass {grid-area:1/4/3/5}
+.mx .mxh .mxh-narrow {display:none}
+.mx .mxh .mxh-path1 {color:var(--mx-blue);stroke:currentColor}
+.mx .mxh .mxh-wire path {stroke-width:1.55;vector-effect:non-scaling-stroke;opacity:.72}
+.mx .mxh .mxh-wire path+path {stroke-width:4;stroke-linecap:round;stroke-dasharray:4 96;opacity:1;filter:drop-shadow(0 0 3px currentColor);animation:mxhFlow 2.8s ease-in-out infinite}
+.mx .mxh .mxh-pass path+path {animation-delay:1.4s;animation-fill-mode:backwards}
+.mx .mxh .mxh-graph[data-current=false] .mxh-wire path {stroke:var(--mx-muted);stroke-dasharray:3 4}
+.mx .mxh .mxh-graph[data-current=false] .mxh-wire path+path {display:none}
+.mx .mxh .mxh-graph[data-current=false] .mxh-node3 strong {color:var(--mx-muted)}
+.mx .mxh .mxh-note {margin:1rem 0;padding:.65rem 0 .65rem 1rem;border-left:2px solid var(--mx-teal);line-height:1.53;color:var(--mx-muted);font-size:.93rem}
+.mx .mxh .mxh-note b {color:var(--mx-text);margin-right:.45rem}
+.mx .mxh .mxh-footer {display:flex;align-items:center;gap:.35rem 1rem;flex-wrap:wrap;border-top:1px solid var(--mx-line);padding-top:.8rem}
+.mx .mxh .mxh-footer,.mx .mxh .mxh-guidance {line-height:1.45;color:var(--mx-muted);font-size:.81rem}
+.mx .mxh .mxh-footer a {color:var(--mx-teal);text-decoration:underline;text-underline-offset:3px}
+.mx .mxh .mxh-guidance {margin:.35rem 0 0}
+@keyframes mxhRise {from {opacity:0;transform:translateY(9px) scale(.94)}}
+@keyframes mxhBloom {from {transform:scale(.64) rotate(-20deg)}}
+@keyframes mxhFlow {0% {stroke-dashoffset:4;opacity:0}8%,42% {opacity:1}50%,100% {stroke-dashoffset:-96;opacity:0}}
+@media(hover:hover) {
+  .mx .mxh .mxh-node:hover,.mx .mxh-tabs button:hover {transform:translateY(-2px);border-color:var(--mh-color,var(--mx-teal));color:var(--mh-color,var(--mx-teal))}
+}
+.mx .mxh .mxh-node:active,.mx .mxh-tabs button:active {transform:scale(.965)}
+@container (max-width:680px) {
+  .mx .mxh-tabs {grid-template-columns:1fr 1fr;gap:.25rem}
+  .mx .mxh-tabs button {padding:.42rem .18rem;gap:.35rem;font-size:.83rem;line-height:1.17}
+  .mx .mxh .mxh-graph {grid-template-columns:1fr 1fr;grid-template-rows:auto 42px auto 28px auto;gap:0 .75rem;padding:.8rem}
+  .mx .mxh .mxh-node {padding:.78rem;border-radius:11px;gap:.35rem}
+  .mx .mxh .mxh-node1 {grid-area:1/2}
+  .mx .mxh .mxh-node2 {grid-area:3/1/4/3}
+  .mx .mxh .mxh-node3 {grid-area:5/1/6/3}
+  .mx .mxh .mxh-node2,.mx .mxh .mxh-node3 {align-items:center;min-height:0;text-align:center}
+  .mx .mxh .mxh-node::before,.mx .mxh .mxh-node:not(.mxh-node3)::after {left:50%;right:auto;top:-5px;transform:translateX(-50%)}
+  .mx .mxh .mxh-node:not(.mxh-node3)::after {top:auto;bottom:-5px}
+  .mx .mxh .mxh-join {grid-area:2/1/3/3}
+  .mx .mxh .mxh-pass {grid-area:4/1/5/3}
+  .mx .mxh .mxh-wide {display:none}
+  .mx .mxh .mxh-narrow {display:block}
+  .mx .mxh .mxh-node>span {font-size:.78rem}
+}
+@container (max-width:485px) {
+  .mx .mxh .mxh-pick {grid-template-columns:minmax(0,1fr);gap:.5rem;margin:.8rem 0}
+  .mx .mxh .mxh-node0>span,.mx .mxh .mxh-node1>span {flex-direction:column;align-items:flex-start;gap:.3rem}
+  .mx .mxh .mxh-node strong {font-size:1rem}
+  .mx .mxh .mxh-node2 strong,.mx .mxh .mxh-node3 strong {font-size:1.24rem}
+  .mx .mxh .mxh-graph {padding:.62rem}
+  .mx .mxh .mxh-node {padding:.65rem .53rem}
+}
+/* A readable calculation trail even when no particular diagram node has focus. */
+.mx .mxh .mxh-math {
+  padding:clamp(.85rem,1.65cqi,1.28rem);margin:1rem 0;
+  background:var(--mx-panel);border:1px solid var(--mx-line);border-radius:14px;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+}
+.mx .mxh .mxh-heading {display:flex;align-items:baseline;justify-content:space-between;gap:.3rem 1rem;flex-wrap:wrap}
+.mx .mxh .mxh-heading strong {font-size:1rem;color:var(--mx-text);letter-spacing:-.02em}
+.mx .mxh .mxh-math small {display:block;font-size:.83rem;color:var(--mx-muted);line-height:1.45}
+.mx .mxh .mxh-math ol {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(2.1rem,4.2cqi,4rem);
+  list-style:none;padding:1rem 0 0;margin:.78rem 0 0;border-top:1px solid var(--mx-line)
+}
+.mx .mxh .mxh-math li {min-width:0;position:relative;margin:0;padding:0;animation:mxhRise .38s var(--mh-pop) backwards}
+.mx .mxh .mxh-math li:nth-child(2) {animation-delay:70ms}
+.mx .mxh .mxh-math li:last-child {animation-delay:140ms}
+.mx .mxh .mxh-math li+li::before {
+  content:"";position:absolute;top:1.95rem;left:clamp(-2.4rem,-2.5cqi,-1.3rem);
+  width:.52rem;height:.52rem;border:solid var(--mx-muted);border-width:0 1.5px 1.5px 0;
+  transform:rotate(-45deg)
+}
+.mx .mxh .mxh-math li span {display:block;font-weight:670;color:var(--mx-blue);font-size:.86rem}
+.mx .mxh .mxh-math li b {display:block;color:var(--mx-text);font-size:clamp(.98rem,1.48cqi,1.2rem);letter-spacing:-.012em;line-height:1.35;margin:.27rem 0}
+.mx .mxh .mxh-math li:last-child :is(span,b) {color:var(--mx-teal)}
+@container (max-width:760px) {
+  .mx .mxh .mxh-math ol {grid-template-columns:1fr;gap:1.35rem;padding-top:.78rem}
+  .mx .mxh .mxh-math li+li::before {transform:rotate(45deg);left:.18rem;top:-1.12rem}
+  .mx .mxh .mxh-math li b {margin:.15rem 0}
+}
+@media (prefers-reduced-motion:reduce) {
+  .mx .mxh .mxh-math li {animation:none}
+  .mx .mxh .mxh-node,.mx .mxh .mxh-tabs button,.mx .mxh .mxh-tabs svg {animation:none;transition:none;transform:none}
+  .mx .mxh .mxh-wire path+path {display:none}
+}

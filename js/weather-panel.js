@@ -129,7 +129,7 @@
           const draw=()=>{
             table.innerHTML='<table><thead><tr><th>UTC</th><th>'+tr('original')+'</th>'+(compare?'<th>'+tr('blend')+'</th>':'')+
               '<th>GFS ('+unit+')</th><th>ERA5 ('+unit+')</th></tr></thead><tbody>'+
-              rows.filter(r=>when(r.time).startsWith(month)).reverse().map(r=>'<tr><th scope="row">'+when(r.time).slice(5,10)+'</th><td>'+
+              rows.filter(r=>when(r.time).startsWith(month)).reverse().map(r=>'<tr><th scope="row">'+(root.NDPredictions?.traceLink?.(l,point,k,when(r.time).slice(0,10))||when(r.time).slice(5,10))+'</th><td>'+
                 percent(r.probability)+'</td>'+(compare?'<td class="wx-paired-value">'+pairedValue(r)+'</td>':'')+
                 '<td>'+r.gfs.toFixed(1)+'</td><td>'+r.era.toFixed(1)+
                 (r.event?' <span role="img" aria-label="'+tr('met')+'">✓</span>':'')+'</td></tr>').join('')+'</tbody></table>';
@@ -323,6 +323,12 @@
         audit(node.querySelector('.wx-scores'),bundle,k,probabilities[k],p,values,state);
         guidance(node.querySelector('.wx-guidance'),k,p,state);
         replay(k);
+        const link=root.NDPredictions?.traceLink?.(l,p,k);
+        if(link && input) {
+          const scores=node.querySelector('.wx-scores');
+          scores.insertAdjacentHTML('afterbegin',link);
+          scores.querySelector('.mx-trace').onclick=()=>root.NDPredictions.capture(p,bundle,mix,input,extra);
+        }
       };
       const load=node.querySelector('[data-wx-fetch]');
       if(load) load.onclick=ask;

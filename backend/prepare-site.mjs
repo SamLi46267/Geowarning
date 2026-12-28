@@ -119,6 +119,7 @@ const routeGroups = {
   event: ['report-view'],
   products: ['views/products'],
   outlook: ['disaster-outlook'],
+  explorer: ['model-trace', 'model-lab', 'model-hazards', 'model-copy', 'model-network', 'model-guide', 'model-inspector', 'model-explorer'],
   analytics: ['archive-insights', 'history-plots', 'history-geography', 'database-history']
 };
 
