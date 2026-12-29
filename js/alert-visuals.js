@@ -17,6 +17,10 @@
   }
 
   const paths = {
+    shield: 'M12 2 3.5 5.5V12c0 5 3.5 8 8.5 10 5-2 8.5-5 8.5-10V5.5L12 2ZM12 7v6m0 4h.01',
+    model: 'M5 4v16m0-12 14 8M5 16l14-8M19 4v16M3 4h4m10 0h4M3 20h4m10 0h4',
+    observation: 'M2 12h4l2-5 4 10 4-12 2 7h4',
+    simulation: 'M9 3h6m-5 0v7L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M8 15h8',
     current: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
     delayed: 'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2',
     partial: 'M12 3a9 9 0 1 0 0 18ZM16 4l2 1.5M20 9l1 2M21 14l-1 2M18 19l-2 1',
@@ -38,6 +42,28 @@
   function icon(name) {
     const path = Object.hasOwn(paths,name) ? paths[name] : paths.notice;
     return '<svg class="av-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
+  }
+
+  // Product identity is independent of freshness and severity. These labels
+  // describe the material being displayed, including when its status is unknown.
+  const kindsCopy = {
+    official: ['Official notice','官方通告','Aviso oficial','Avis officiel','Avviso ufficiale','公式発表'],
+    observation: ['Observation','观测记录','Observación','Observation','Osservazione','観測情報'],
+    event: ['Event report','事件报告','Informe de evento','Rapport d’événement','Rapporto evento','事象報告'],
+    model: ['Model estimate','模型估算','Estimación del modelo','Estimation du modèle','Stima del modello','モデル推定'],
+    agencyForecast: ['Agency forecast','机构预报','Pronóstico oficial','Prévision officielle','Previsione ufficiale','機関の予報'],
+    replay: ['Historical replay','历史回放','Repetición histórica','Relecture historique','Replay storico','履歴再生'],
+    example: ['Saved example','保存的示例','Ejemplo guardado','Exemple enregistré','Esempio salvato','保存済みの例'],
+    simulation: ['Simulation','模拟','Simulación','Simulation','Simulazione','シミュレーション'],
+    fictional: ['Fictional scenario','虚构场景','Escenario ficticio','Scénario fictif','Scenario fittizio','架空のシナリオ']
+  };
+  const kindIcons = {official:'shield',observation:'observation',event:'notice',model:'model',agencyForecast:'forecast',
+    replay:'archived',example:'archived',simulation:'simulation',fictional:'simulation'};
+  function kindBadge(kind, lang) {
+    if (!Object.hasOwn(kindsCopy,kind)) return '';
+    const words = kindsCopy[kind];
+    return '<span class="av-kind" data-kind="' + kind + '">' + icon(kindIcons[kind]) +
+      (words[languages.indexOf(lang)] || words[0]) + '</span>';
   }
 
   const kinds = [
@@ -80,7 +106,7 @@
       (source ? String(source).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') + ' · ' : '') + text(key,lang) + '</span>';
   }
 
-  const api = {text, icon, hazard, symbolFor, stateKey, status};
+  const api = {text, icon, hazard, symbolFor, stateKey, status, kindBadge};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.NDAlertVisuals = api;
 })(typeof window === 'object' ? window : globalThis);

@@ -1168,10 +1168,7 @@ body.main-page .orbit-scene .bg-globe, [data-theme="light"] body.main-page .orbi
   background: var(--holo);
   pointer-events: none;
   z-index: 2;
-  opacity: 0;
   transform-origin: left center;
-  transition: transform .22s var(--ease-out), opacity .18s var(--ease-out);
-  will-change: transform, opacity;
 }
 .hist-filter-band {
   background: var(--bg-alt);
@@ -1467,8 +1464,9 @@ body.main-page .orbit-scene .bg-globe, [data-theme="light"] body.main-page .orbi
   transform: translateX(var(--dock-left,4px)); width: var(--dock-width,0);
   background: color-mix(in srgb, var(--holo) 17%, var(--bg-alt)); border-radius: 10px;
 }
-.hero-jumps:is(:hover,:focus-within)::before { opacity: 1; }
-.hero-jumps button:is(:hover,:focus-visible) { color: var(--holo); }
+.hero-jumps[data-highlighted]::before { opacity: 1; }
+.hero-jumps button:is(:active,:focus-visible) { color: var(--holo); }
+@media (hover:hover) { .hero-jumps button:hover { color: var(--holo); } }
 .orbit-detail .orbit-coords {
   color: var(--accent); font: 600 .74rem/1.35 ui-monospace,monospace; margin: 4px 0 6px; letter-spacing: .035em;
 }

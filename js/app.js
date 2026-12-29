@@ -1062,7 +1062,7 @@
       if (period.start) fields.push([revisions.text('starts', l) + location, reliability.beijingTime(period.start, l)]);
       if (period.end) fields.push([revisions.text('expires', l) + location, reliability.beijingTime(period.end, l)]);
     });
-    return '<article class="alert-card local-warning-card ' + (historical ? 'local-warning-history' : 'lv-' + esc(alert.level)) + '"' + (urgent ? ' data-urgency="' + alert.level + '"' : '') + '><div class="alert-card-top">' +
+    return '<article class="alert-card local-warning-card ' + (historical ? 'local-warning-history' : 'lv-' + esc(alert.level)) + '"' + (urgent ? ' data-urgency="' + alert.level + '"' : '') + '>' + visuals.kindBadge('official',l) + '<div class="alert-card-top">' +
       '<span class="av-heading">' + visuals.hazard(alert.type) + esc(i18n.disasterName(alert.type, l)) + '</span>' +
       (alert.levelName ? '<span class="level-badge">' + esc(alert.levelName) + '</span>' : '') + '</div>' +
       '<h3><a href="' + detail + '">' + SVG.iPin + esc(scope ? fields[0][1] : i18n.placeName(alert.cityName, l) || localText('missing')) + '</a></h3>' +
@@ -1250,8 +1250,8 @@
       ['predictions?explore=lab',lab,'Reliability Lab|可靠性实验室|Laboratorio de fiabilidad|Labo de fiabilité|Laboratorio di affidabilità|信頼性ラボ','Simulate a feed outage and see what changes.|模拟数据中断，观察预警状态的变化。|Simula un fallo de datos y observa los cambios.|Simulez une panne de données et observez les effets.|Simula una fonte offline e osserva i cambiamenti.|情報源の停止で表示がどう変わるかを体験。'],
       ['rescue',pin,'Rescue contacts|救援电话|Contactos de emergencia|Numéros de secours|Numeri di emergenza|緊急連絡先','Find emergency numbers by country or region.|按国家或地区查询紧急电话。|Busca teléfonos de emergencia por país o región.|Trouvez les numéros d’urgence par pays ou région.|Cerca i numeri di emergenza per Paese o regione.|国や地域ごとの緊急連絡先を検索。']
     ];
-    return '<section id="homeFeatures" tabindex="-1" aria-labelledby="featureTitle"><header><h2 id="featureTitle">'+featureLabel()+'</h2><a href="#/home?category=analytics">'+SVG.iChart+esc(analyticsTitle())+' →</a></header><div>'+links.map(([path,art,name,desc])=>
-      '<a href="#/'+path+'"><svg aria-hidden="true" viewBox="0 0 170 130">'+art+'</svg><span><b>'+translate(name)+' →</b>'+translate(desc)+'</span></a>').join('')+'</div></section>';
+    return '<section id="homeFeatures" tabindex="-1" aria-labelledby="featureTitle"><header><h2 id="featureTitle">'+featureLabel()+'</h2><a href="#/home?category=analytics">'+SVG.iChart+esc(analyticsTitle())+' →</a></header><div class="highlight-grid">'+links.map(([path,art,name,desc],i)=>
+      '<a class="highlight-card" data-highlight="'+['live','model','lab','rescue'][i]+'" href="#/'+path+'"><span class="highlight-number" aria-hidden="true">0'+(i+1)+'</span><svg class="highlight-art" aria-hidden="true" viewBox="0 0 170 130">'+art+'</svg><span class="highlight-copy"><b>'+esc(translate(name))+'</b>'+esc(translate(desc))+'</span><span class="highlight-arrow" aria-hidden="true">↗</span></a>').join('')+'</div></section>';
   }
 
   function renderMainPage() {
@@ -1296,7 +1296,7 @@
           '<button type="button" data-jump="' + (showCharts ? '#mainHistory' : '#homeFeatures') + '">' + (showCharts ? SVG.iChart + esc(analyticsTitle()) : SVG.iGlobe + featureLabel()) + '</button>' +
         '</nav></div>' +
         '<div class="outlook-stage"><section id="homeForecast"></section>' + savedPlaces.panel() + '</div>' +
-        '<h2 class="activity-title">' + esc(window.NDReports.t('activity', l)) + '</h2>' +
+        '<h2 class="activity-title" id="homeActivityTitle">' + esc(window.NDReports.t('activity', l)) + '</h2>' +
         window.NDBriefing.skeleton(l) +
         '<h2 class="home-region-title" id="homeRegions">' + esc(window.NDReports.t('regions', l)) + '</h2>' +
         '<section class="home-monitors" aria-labelledby="homeRegions"></section>' +
@@ -1364,18 +1364,17 @@
       focusDetails('#homeForecast');
     };
     var jumps = viewEl.querySelector('.hero-jumps');
-    function highlightSection(e) {
-      var item = e.target.closest('[data-jump]');
-      if (!item) return;
-      jumps.style.setProperty('--dock-left',item.offsetLeft+'px');
-      jumps.style.setProperty('--dock-width',item.offsetWidth+'px');
-    }
-    jumps.addEventListener('pointerover', highlightSection);
-    jumps.addEventListener('focusin', highlightSection);
     jumps.addEventListener('click', function (e) {
       var item = e.target.closest('[data-jump]');
       if (item?.dataset.jump === '#mainHistory') setupMainHistory(true);
       if (item) focusDetails(item.dataset.jump);
+    });
+    // These five satellite backgrounds are decorative. Keep data requests
+    // independent so the globe and live reports never wait for the artwork.
+    viewEl.querySelectorAll('.home-monitors, .regional-monitor-row').forEach(function (section) {
+      nearHomeSection(section, function () {
+        section.setAttribute('data-regional-art', '');
+      }, 480);
     });
     nearHomeSection(viewEl.querySelector('#homeRegions'), function () {
       window.NDRegionalFeeds?.hydrateHome?.(l);

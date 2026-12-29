@@ -91,12 +91,15 @@
     if (row.source !== 'gdacs' || !['green','orange','red'].includes(row.level)) return '';
     return ' · ' + web('gdacs' + row.level[0].toUpperCase() + row.level.slice(1));
   }
+  function reportKind(row, lang) {
+    return root.NDAlertVisuals.kindBadge(row.source === 'usgs' ? 'observation' : row.source === 'gdacs' ? 'event' : 'official',lang);
+  }
   function itemHtml(row, l, distance) {
     const value = typeLabel(row);
     const second = row.area || row.title || '';
     return '<a class="brief-item" href="' + esc(R.href(row)) + '">' + root.NDAlertVisuals.hazard(row.type === 'EQ' ? 'EQ' : row.raw?.event || row.type) +
       '<span class="brief-item-copy"><strong>' + esc(value + agencyLevel(row)) + '</strong> ' + esc(second === value ? '' : second) +
-      '<small>' + reportStatus(row,l) + ' · ' + stamp(row.at,l,true) +
+      '<small>' + reportKind(row,l) + ' ' + reportStatus(row,l) + ' · ' + stamp(row.at,l,true) +
       (Number.isFinite(distance) ? ' · ' + (distance < 1 ? '&lt;1' : Math.round(distance)) + ' km' : '') + '</small></span>' + arrow() + '</a>';
   }
   function leadHtml(row, lang) {
@@ -106,6 +109,7 @@
     return '<a class="brief-feature" href="' + esc(R.href(row)) + '"' +
       (row.fresh && priority ? ' data-level="' + row.level + '"' : '') + '>' + locator(row) +
       '<span class="brief-tag">' + esc(R.t(tag,lang) + priorityText) + '</span>' +
+      reportKind(row,lang) +
       '<span class="brief-headline">' + root.NDHazardMarkers.symbol(row.type) + esc(typeLabel(row)) + '</span>' +
       '<strong class="brief-place">' + esc(row.title) + '</strong>' +
       '<span class="brief-byline">' + reportStatus(row,lang) + ' · ' + stamp(row.at,lang,true) + '</span>' +
@@ -113,7 +117,7 @@
       '<span class="brief-fix">' + esc(coordinates(row)) + '</span></a>';
   }
   function skeleton(l) {
-    return '<section class="briefing" aria-labelledby="homeOverview" id="homeActivity">' +
+    return '<section class="briefing" aria-labelledby="homeActivityTitle" id="homeActivity">' +
       '<div class="brief-select" role="group" aria-label="' + esc(R.t('recent',l)) + '">' +
       [['all',R.t('all',l)],['usgs','USGS'],['gdacs','GDACS']].map(([id,name]) =>
         '<button type="button" aria-pressed="' + (id === 'all') + '" data-brief-source="' + id + '">' + esc(name) + '</button>').join('') +

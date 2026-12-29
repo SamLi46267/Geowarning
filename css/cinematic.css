@@ -132,7 +132,7 @@
 .main-landing [data-monitor=bulletins] {--satellite:url("../assets/layers/us-satellite.webp")}
 .main-landing [data-regional-card=europe] {--satellite:url("../assets/europe-map.jpg")}
 .main-landing [data-regional-card=japan] {--satellite:url("../assets/japan-map.jpg")}
-.main-landing :is(.home-monitor-card,.regional-feed-card)::before {
+.main-landing [data-regional-art] :is(.home-monitor-card,.regional-feed-card)::before {
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--satellite) center 42%/cover;
   mask-image:linear-gradient(30deg,transparent 5%,#000 100%);opacity:.27;
 }
@@ -454,7 +454,7 @@
       transition:transform .4s var(--scene-spring),box-shadow .35s,border-color .28s;
     }
     & :is(.home-monitor-card,.regional-feed-card)::before {transition:transform .65s var(--scene-ease),opacity .45s}
-    & .main-landing .hero-jumps::before, & .rd-tab-indicator {transition-timing-function:var(--scene-spring);transition-duration:.35s}
+    & .main-landing .hero-jumps::before {transition-timing-function:var(--scene-spring);transition-duration:.35s}
     & :is(.pred-sky,#homeForecast) .pred-land {animation:scene-sky 11s ease-in-out infinite alternate; width:105%;left:-1%}
     & :is(.pred-sky,#homeForecast)[data-weather]::after {animation:scene-fall 1.7s linear infinite}
     & :is(.pred-sky,#homeForecast):is([data-weather=snow],[data-weather=ice])::after {animation-duration:5s}

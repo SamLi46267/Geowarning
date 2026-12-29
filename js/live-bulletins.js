@@ -497,6 +497,7 @@
     const rescueHtml = intel ? intel.localRescuePlaceholder(stateName, lang, '#/guide') : '';
     return '<details class="bulletin-row" data-accent="' + accent + '"' +
       (urgent ? ' data-urgency="' + urgent + '"' : '') + ' data-id="' + esc(row.id) + '"><summary><span>' +
+      visuals.kindBadge('official',lang) +
       '<span class="bulletin-event">' + visuals.hazard(row.event) + '<strong>' + esc(row.event) + '</strong>' +
       (severity ? '<span class="bulletin-severity">' + esc(t.severity[severity]) + '</span>' : '') +
       (row.changes?.length || row.cancelled ? '<span class="bulletin-change">' + revisions.text(row.cancelled ? 'cancelled' : row.changes[0], lang) + '</span>' : '') +

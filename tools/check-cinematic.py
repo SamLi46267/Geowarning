@@ -52,7 +52,7 @@ def check(browser, width, height, language, theme):
     assert page.evaluate("""() => {
         const y = s => document.querySelector(s).getBoundingClientRect().top;
         return y('#homeForecast') < y('#homeActivity') && y('#homeActivity') < y('#homeRegions')
-            && y('#homeRegions') < y('#mainHistory');
+            && y('#homeRegions') < y('#homeFeatures') && y('#homeFeatures') < y('#homeSourceHealth');
     }""")
     if width >= 981:
         expect(page.locator('.hero-outlook')).to_be_visible()
@@ -103,6 +103,8 @@ def check(browser, width, height, language, theme):
                 expect(page.locator('.hero .stat-num')).to_have_count(4)
                 page.set_viewport_size({'width': width, 'height': height})
                 expect(stats).to_have_count(4)
+    visit('home?category=analytics', '#mainHistory .hist-views')
+    assert page.evaluate("document.querySelector('#homeRegions').offsetTop < document.querySelector('#mainHistory').offsetTop")
     visit('rescue', '[data-rescue-search]')
     first = page.locator('.rescue-range').first
     first.locator('summary').click()

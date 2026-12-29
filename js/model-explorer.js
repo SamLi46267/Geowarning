@@ -42,7 +42,7 @@
       '<span>'+root.NDPredictions.t(l,'nav')+'</span></a><h1>'+t('explore')+'</h1></div><div class="mx-pills" data-tabs>'+
       button('path',t('route'),direct?'clock':'history',mode==='path')+
       button('whatif',t('what'),'what',isSim()||mode==='lab')+button('hazards',t('other'),'hazards',mode==='hazards')+
-      '</div></header><div class="mx-body"></div><dialog class="mx-dialog"></dialog>';
+      '</div></header><div class="mx-scope"><div data-mx-kind></div><span>'+t('outlookScope')+'</span></div><div class="mx-body"></div><dialog class="mx-dialog"></dialog>';
     host.replaceChildren(page);
     const $=s=>page.querySelector(s), body=$('.mx-body'), dialog=$('dialog');
     const row=(k,v)=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>';
@@ -78,6 +78,9 @@
       stop();
       const rev=phase;
       press($('[data-tabs]'),mode==='lab'?'whatif':mode);
+      // The scope identifies the product. The existing trace toolbar gives
+      // the particular source (saved example, replay, live or simulation).
+      $('[data-mx-kind]').innerHTML=root.NDAlertVisuals.kindBadge(mode==='lab'?'fictional':isSim()?'simulation':'model',l);
       body.innerHTML=(isSim()||mode==='lab'?'<div class="mx-sub"><div class="mx-pills" data-variants>'+
         button('whatif',t('tune'),'gust',isSim())+button('lab',t('lab'),'history',mode==='lab')+
         '</div>'+(isSim()?'<small>'+t('untouched')+'</small>':'')+'</div>':'')+'<div class="mx-view"></div>';

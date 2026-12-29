@@ -1649,6 +1649,16 @@
     if (gesture?.map.isConnected) { paintAfterGesture = true; return; }
     disposeMap();
     frame = null;
+    // Preserve keyboard position through a second paint when data arrives.
+    const focusedMode = el.contains(document.activeElement) &&
+      document.activeElement.matches('.global-mode > button,.map-projection > button,.map-outlook-times > button')
+      ? document.activeElement : null;
+    function restoreModeFocus() {
+      if (!focusedMode) return;
+      const {g, v} = focusedMode.dataset;
+      const match = '[data-g="' + CSS.escape(g) + '"]' + (v ? '[data-v="' + CSS.escape(v) + '"]' : '');
+      el.querySelector(match)?.focus({preventScroll:true});
+    }
     var focusedControls = el.contains(document.activeElement) && document.activeElement.matches('[data-map-toggle]');
     var focusedHelp = el.contains(document.activeElement) && document.activeElement.closest('details[data-help]');
     var focusedPlace = el.contains(document.activeElement) && document.activeElement.matches('[data-g="saved-place"]') &&
@@ -1668,6 +1678,7 @@
     if (compactOptions) state.mobileOptionsOpen = compactOptions.open;
     if (state.loading) {
       el.innerHTML = '<section class="global-page"><div class="container"><div class="global-head"><div><h1>' + esc(web('globalTitle')) + '</h1>' + globalOverview() + '</div>' + (state.live && cache.paths ? layerSwitch() : '') + '</div><div class="state-box"><div class="spinner"></div>' + esc(web(state.mode)) + '…</div></div></section>';
+      restoreModeFocus();
       return;
     }
     if (state.error && (!state.live || (state.mode === 'history' && !state.history))) {
@@ -1799,6 +1810,7 @@
       window.NDAlertRevisions.showGdacs(el.querySelector('[data-gdacs-revisions]'), state.selected.status, lang());
     }
     window.NDAlertTools.restoreMapControls(el.querySelector('#globalMapControls'));
+    restoreModeFocus();
     if (focusedControls) el.querySelector('[data-map-toggle]')?.focus({ preventScroll: true });
     if (focusedPlace) el.querySelector('[data-g="saved-place"][data-v="' + CSS.escape(focusedPlace) + '"]')?.focus({ preventScroll: true });
     if (refreshFocused) el.querySelector('[data-g="refresh"]')?.focus({ preventScroll: true });

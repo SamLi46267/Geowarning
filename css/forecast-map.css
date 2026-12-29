@@ -102,7 +102,7 @@
   100% {scale:1}
 }
 @media(prefers-reduced-motion:no-preference){
-  :root:not(.reduce-motion,.crisis-mode) .global-page :is(.global-mode button.active,.map-period-tag:not([hidden])) {
+  :root:not(.reduce-motion,.crisis-mode) .global-page .map-period-tag:not([hidden]) {
     animation:map-period-pop .47s cubic-bezier(.24,.77,.32,1)
   }
   :root:not(.reduce-motion,.crisis-mode) .global-page .map-outlook-times button {

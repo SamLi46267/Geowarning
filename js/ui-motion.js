@@ -7,86 +7,103 @@
       Boolean(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
-  function syncIndicator(container, selector) {
-    if (!container || !container.isConnected) return;
-    var active = container.querySelector(selector);
-    var bar = container.querySelector(':scope > .rd-tab-indicator');
-    if (!active) {
-      if (bar) bar.style.opacity = '0';
+  const groups = '.hist-tabs,.global-mode,.regional-tabs,.rm-modes,.pred-page .fc-tabs,.map-projection,.mx-pills[data-tabs]';
+  const selected = new WeakMap();
+  // Global map changes recreate the toolbar. Remember only the selected
+  // value, then measure both positions in the NEW layout.
+  const mapValues = new Map();
+  const sizes = root.ResizeObserver && new ResizeObserver(scheduleSync);
+  let watched = new Set();
+
+  function position(button) {
+    // Offsets stay in the scrolling group's coordinate system. Inset the
+    // line to clear pill corners and keep it out of the text and focus ring.
+    const width = Math.min(64, Math.round(button.offsetWidth * .48));
+    const x = button.offsetLeft + (button.offsetWidth - width) / 2;
+    const y = button.offsetTop + button.offsetHeight - 6;
+    return 'translate3d(' + x + 'px,' + y + 'px,0) scaleX(' + width / 100 + ')';
+  }
+
+  function syncIndicator(group) {
+    const projection = group.matches('.map-projection');
+    const key = projection ? 'projection' : group.matches('.global-mode') ? 'mode' : '';
+    const active = group.querySelector(projection ? ':scope > button[data-g=projection][aria-pressed=true]' :
+      ':scope > button[aria-pressed=true], :scope > button.active');
+    let bar = group.querySelector(':scope > .rd-tab-indicator');
+    if (!active || !active.offsetWidth || !active.offsetHeight) {
+      if (bar) bar.hidden = true;
       return;
     }
     if (!bar) {
-      bar = document.createElement('span');
+      // A span here inherits the visibility/width of projection help text.
+      bar = document.createElement('i');
       bar.className = 'rd-tab-indicator';
       bar.setAttribute('aria-hidden', 'true');
-      container.prepend(bar);
+      group.append(bar);
     }
-    var x = active.offsetLeft;
-    var y = active.offsetTop;
-    var w = active.offsetWidth;
-    var h = active.offsetHeight;
-    if (w <= 0 || h <= 0) return;
-    bar.style.transition = reducedMotion() ? 'none' : '';
-    bar.style.transform = 'translate3d(' + x + 'px, ' + (y + h - 2) + 'px, 0) scaleX(' + (w / 100).toFixed(4) + ')';
-    bar.style.opacity = '1';
+    let previous = selected.get(group);
+    if (key) {
+      const value = mapValues.get(key);
+      if (!previous && value) previous = group.querySelector(':scope > button[data-v="' + CSS.escape(value) + '"]');
+      mapValues.set(key, active.dataset.v);
+    }
+    const to = position(active);
+    const still = reducedMotion() || !bar.getAnimations;
+    if (previous === active && bar.dataset.position === to && !bar.hidden) {
+      if (still) bar.getAnimations?.().forEach(animation => animation.cancel());
+      return;
+    }
+    const sameRow = previous?.offsetWidth && previous.offsetTop === active.offsetTop;
+    const from = sameRow && previous !== active && !bar.hidden && !still ?
+      (bar.getAnimations().length ? getComputedStyle(bar).transform : position(previous)) : null;
+    bar.getAnimations?.().forEach(animation => animation.cancel());
+    bar.hidden = false;
+    bar.style.transform = to;
+    bar.dataset.position = to;
+    selected.set(group, active);
+    if (from && from !== to && bar.animate) {
+      bar.animate([{ transform: from }, { transform: to }], {
+        duration: 300, easing: 'cubic-bezier(.22,.83,.31,1.08)'
+      });
+    }
   }
 
   function syncAllIndicators() {
-    document.querySelectorAll('.hist-tabs').forEach(function (nav) {
-      if (nav.querySelector('.hist-views')) return;
-      syncIndicator(nav, 'button[aria-pressed="true"]');
+    const next = new Set();
+    document.querySelectorAll(groups).forEach(group => {
+      if (group.querySelector('.hist-views')) return;
+      syncIndicator(group);
+      next.add(group);
+      group.querySelectorAll(':scope > button').forEach(button => next.add(button));
     });
-    document.querySelectorAll('.global-mode').forEach(function (mode) {
-      syncIndicator(mode, 'button.active');
-    });
+    const jumps = document.querySelector('.hero-jumps');
+    if (jumps) {
+      jumps.querySelectorAll('button').forEach(button => next.add(button));
+      syncJump(jumps);
+    }
+    for (const el of watched) if (!next.has(el)) sizes?.unobserve(el);
+    for (const el of next) if (!watched.has(el)) sizes?.observe(el);
+    watched = next;
   }
 
-  // Follow the same easing as the Home jump bar. One non-interactive
-  // highlight per group, including groups mounted after route changes.
-  const groups='.map-projection,.district-chips,.place-hazard-chips,.alert-filters,.hist-period,.real-time-chart-picker,.mx-pills,.mxh-tabs,.mx-toggle,.mxl-steps,.fc-tabs,.db-tabs,.hist-tabs,.hist-views,.global-mode,.regional-tabs,.aid-tabs,.real-time-chart-views,.nav-links,.site-bottom-nav,.pred-mini-range,.hz-choices,.wx-pick,[role=tablist],[role=radiogroup]';
-  const option='button,a[href],[role=tab],[role=radio],[role=option]';
-  let owner, item, touchEnd;
-  function dismiss() {
-    if(owner) owner.removeAttribute('data-glide-on');
-    owner=item=null;
-    clearTimeout(touchEnd);
+  // The home jump strip has no selected mode. Follow the real pointer or
+  // keyboard focus and clear the highlight over gaps, on blur and on touch.
+  function syncJump(jumps) {
+    const hovered = root.matchMedia('(hover:hover)').matches && jumps.querySelector('button:hover');
+    const item = jumps.querySelector('button:focus-visible') || hovered;
+    jumps.toggleAttribute('data-highlighted', !!item);
+    if (!item) return;
+    jumps.style.setProperty('--dock-left', item.offsetLeft + 'px');
+    jumps.style.setProperty('--dock-width', item.offsetWidth + 'px');
   }
-  function measure() {
-    if(!item || !owner) return;
-    if(!item.isConnected || !owner.contains(item) || !item.offsetWidth) return dismiss();
-    const box=item.getBoundingClientRect(), frame=owner.getBoundingClientRect();
-    const sx=frame.width/owner.offsetWidth||1,sy=frame.height/owner.offsetHeight||1;
-    const coords=[(box.left-frame.left)/sx+owner.scrollLeft-owner.clientLeft,
-      (box.top-frame.top)/sy+owner.scrollTop-owner.clientTop,box.width/sx,box.height/sy];
-    ['x','y','w','h'].forEach((key,i)=>owner.style.setProperty('--glide-'+key,coords[i]+'px'));
+  for (const type of ['pointerover','pointerout','focusin','focusout']) {
+    document.addEventListener(type, event => {
+      const jumps = event.target.closest?.('.hero-jumps');
+      if (jumps) requestAnimationFrame(() => syncJump(jumps));
+    });
   }
-  function show(e) {
-    const target=e.target.closest?.(option);
-    if(!target||target.disabled||target.closest('.hero-jumps')||target.matches('[aria-disabled=true]')) return dismiss();
-    const group=target.parentElement;
-    if(!group || !group.matches(groups) && !(target.matches('[aria-pressed],[aria-selected],[role=radio],[role=tab],[role=option],[data-layer],[data-type],[data-hours],[data-scope],[data-view],[data-mode],[data-wx],[data-lang],[data-range]') &&
-       group.querySelectorAll(':scope > :is('+option+')').length>1)) return;
-    if(group.namespaceURI!=='http://www.w3.org/1999/xhtml'||getComputedStyle(group).display==='contents') return;
-    if(owner!==group) {
-      dismiss();
-      owner=group;
-      group.dataset.glide=getComputedStyle(group).position==='static'?'relative':'fixed';
-    }
-    item=target;
-    measure();
-    if(owner)owner.dataset.glideOn='';
-    if(e.pointerType==='touch')touchEnd=setTimeout(dismiss,620);
-  }
-  function leave(e) {
-    if(owner && owner.contains(e.target) && !owner.contains(e.relatedTarget) && e.pointerType!=='touch')dismiss();
-  }
-  document.addEventListener('pointerover',show,true);
-  document.addEventListener('pointerout',leave,true);
-  document.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))show(e);},true);
-  document.addEventListener('focusout',leave,true);
-  root.addEventListener('blur',dismiss);
-  root.addEventListener('hashchange',dismiss);
-  root.addEventListener('resize',measure,{passive:true});
+  root.addEventListener('hashchange', () => mapValues.clear());
+  root.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', scheduleSync);
 
   var prevKpis = new WeakMap();
   function animateCounters() {
@@ -115,7 +132,12 @@
 
   function observe() {
     if (typeof MutationObserver !== 'function' || !document.body) return;
-    var observer = new MutationObserver(scheduleSync);
+    var observer = new MutationObserver(records => {
+      // The animated globe updates its labels every frame, independently
+      // of the layout of the toolbars and counters.
+      if (records.some(record => !record.target.closest?.('.orbit-scene,.rd-tab-indicator'))) scheduleSync();
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'class'] });
   }
 

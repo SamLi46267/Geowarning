@@ -115,7 +115,7 @@
 #predictionHazards footer {border-top:1px solid var(--border);padding-top:12px}
 .hz-choices {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--bg-alt);padding:5px;border:1px solid var(--border);border-radius:12px;margin:18px 0}
 #predictionHazards .hz-choices button {display:flex;justify-content:center;align-items:center;gap:9px;min-height:48px;padding:7px;font-weight:620;font-size:.97rem;overflow-wrap:anywhere}
-#predictionHazards .hz-choices button:hover,#predictionHazards .hz-series button:hover {background:var(--holo-soft)}
+@media (hover:hover) { #predictionHazards .hz-series button:enabled:hover {background:var(--holo-soft)} }
 #predictionHazards :is(.hz-choices,.hz-series) button[aria-pressed=true] {background:color-mix(in srgb,var(--hz) 14%,transparent);outline:1px solid var(--hz);outline-offset:-1px;color:var(--hz)}
 .hz-choices svg {fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:23px;height:23px;flex:none}
 .hz-data {display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}

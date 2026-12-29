@@ -188,16 +188,17 @@
     if(!host)return;
     const hours=validHours(h||lastHours);
     const token=host.predToken=Symbol();
+    const modelLabel=root.NDAlertVisuals.kindBadge('model',l);
     const anonymous=!key&&!area;
     host.classList.add('pred-compact');
     if(anonymous){
-      host.innerHTML='<div class="pred-mini-title"><small>'+glyph('place')+t(l,'live')+'</small><b>'+t(l,'prompt')+'</b></div>'+
+      host.innerHTML='<div class="pred-mini-title">'+modelLabel+'<small>'+glyph('place')+t(l,'live')+'</small><b>'+t(l,'prompt')+'</b></div>'+
         '<div class="pred-mini-actions"><a class="pred-open">'+t(l,'nav')+' →</a></div>';
       link(host.querySelector('.pred-open'),null,hours,true);
       host.recheck=null;
       return;
     }
-    host.innerHTML='<span>'+t(l,'waiting')+'</span>';
+    host.innerHTML='<div class="pred-mini-title">'+modelLabel+'<span role="status">'+t(l,'waiting')+'</span></div>';
     const render=async()=>{
       const pts=await inventory();
       if(host.predToken!==token||!host.isConnected)return;
@@ -223,7 +224,7 @@
       }
       const info=r?symbol(kind,darkAt(p,r.from+core().hour))+
         '<div><strong>'+Math.round(r.rows[0][0])+'°C</strong> '+t(l,kind)+'<small>'+t(l,'now')+' · '+compactTime(r.from+core().hour)+' UTC</small></div>':'';
-      const markup=(r&&host.id==='homeForecast'?landscape():'')+'<div class="pred-mini-title"><small>'+glyph('place')+t(l,'live')+(p?' · '+t(l,'reference'):'')+'</small><b>'+esc(shown+name)+'</b>'+
+      const markup=(r&&host.id==='homeForecast'?landscape():'')+'<div class="pred-mini-title">'+modelLabel+'<small>'+glyph('place')+t(l,'live')+(p?' · '+t(l,'reference'):'')+'</small><b>'+esc(shown+name)+'</b>'+
         (r?'<small>Open-Meteo · '+utc(p.at,l)+' UTC</small>':p?'<small>'+atPoint(p)+' · '+(p.at?t(l,'fail'):t(l,'model'))+'</small>':'')+'</div>'+
         (r?'<div class="pred-mini-now">'+info+'</div><div class="pred-mini-range"><b>'+r.high+'° / '+r.low+'°</b><small>'+period(hours,l)+' · '+r.rain+' mm</small></div>':'')+
         '<div class="pred-mini-actions"><a class="pred-open">'+esc(r?t(l,'open'):p?t(l,'load'):t(l,'search'))+' →</a>'+
@@ -364,7 +365,7 @@
     const tr=k=>t(l,k);
     root.NDCore.setTitle(tr('nav'));
     host.innerHTML='<section class="pred-page container">'+
-      '<header class="pred-title"><div><h1>'+tr('nav')+'</h1><span>'+tr('info')+'</span></div>'+
+      '<header class="pred-title"><div><h1>'+tr('nav')+'</h1><span class="pred-trust">'+root.NDAlertVisuals.icon('model')+tr('info')+'</span></div>'+
       (back?'<a href="'+esc(back)+'">← '+tr('back')+'</a>':'')+'</header>'+
       '<section id="predictionForecast"><p role="status">'+tr('waiting')+'</p></section>'+
       '<section id="predictionHazards"></section>'+

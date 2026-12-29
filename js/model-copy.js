@@ -45,6 +45,7 @@
     truth:'ERA5 grid estimate for the same 24 hours. Used for evaluation only.|ERA5 同期网格估算，仅用于检验。|Estimación ERA5 para las mismas 24 h. Solo para evaluación.|Estimation ERA5 sur les mêmes 24 h, pour évaluation uniquement.|Stima ERA5 sulle stesse 24 ore, solo per la verifica.|同じ24時間の ERA5 格子推定値。検証のみに使用。',
     legend:'Select a node for details|点按节点查看详情|Elige un nodo|Sélectionnez un nœud|Seleziona un nodo|ノードを選択',
     scope:'Weather estimates only · Official warnings are separate|仅为天气估算 · 请另查官方预警|Solo estimaciones · Avisos oficiales aparte|Estimations météo · Alertes officielles distinctes|Stime meteo · Avvisi ufficiali separati|気象の推定値です。公式警報は別途ご確認ください。',
+    outlookScope:'Estimates and scenarios · Official warnings are separate|估算与模拟 · 请另查官方预警|Estimaciones y escenarios · Avisos oficiales aparte|Estimations et scénarios · Alertes officielles distinctes|Stime e scenari · Avvisi ufficiali separati|推定・シナリオです。公式警報は別途ご確認ください。',
     simple:'Simple|简明|Resumen|Aperçu|Sintesi|概要',
     tech:'Technical|技术|Técnica|Technique|Tecnica|技術',
     math:'Math|数学|Fórmula|Calcul|Formula|数式',

@@ -19,10 +19,21 @@ CHECK = """() => {
     const errors=[], box=e=>e.getBoundingClientRect();
     const mode=slot.dataset.layout||'compact';
     if (document.documentElement.scrollWidth>innerWidth) errors.push('page overflow');
+    const hero=box(document.querySelector('.main-hero')), dock=document.querySelector('.site-bottom-nav');
+    const viewport=dock?.offsetHeight ? box(dock).top : innerHeight;
+    if (hero.bottom < viewport-1 || box(document.querySelector('.orbit-wave')).width < innerWidth-1)
+        errors.push('short opening or wave');
+    // User zoom scales the disc. Check the underlying layout size here and
+    // use the rendered bounds below for collision tests at every zoom level.
+    const earth=document.querySelector('.orbit-earth');
+    if (earth.offsetWidth>Math.min(innerWidth,1360)*(innerWidth<=760 ? .57 : .46)+1) errors.push('oversized globe');
+    const zoom=box(document.querySelector('.orbit-zoom'));
     if (mode==='compact') {
+        if (Math.max(zoom.left-r.right,r.top-zoom.bottom)<7.5) errors.push('picker touches zoom');
         if (slot.querySelector('.mt-quick').getClientRects().length) errors.push('exposed shortcuts');
         return {mode, errors};
     }
+    if (r.width<166 || r.width>196) errors.push('rail width');
     const scene = box(document.querySelector('.orbit-scene'));
     if (mode!=='rail' || Math.abs(scene.right-r.right-20)>1) errors.push('not right aligned');
     if (Math.abs((scene.top+Math.min(innerHeight,scene.bottom))-(r.top+r.bottom))>2) errors.push('not centered');
@@ -93,7 +104,7 @@ def check_globe_edge(page):
         earth = page.locator('.orbit-earth').bounding_box()
         x = round(earth['x'] + earth['width'] / 2)
         y = round(earth['y'] + earth['height'])
-        assert earth['y'] < page.locator('#navbar').bounding_box()['height']
+        assert earth['y'] < page.locator('#navbar').bounding_box()['height'] < y-22
         image = Image.open(io.BytesIO(page.screenshot())).convert('RGB')
         band = image.crop((x-45, y-22, x+45, y-10))
         colors = band.getcolors(band.width * band.height)
@@ -106,6 +117,11 @@ def exercise(page):
     slot = page.locator('.orbit-layers')
     shorts = slot.locator('.mt-quick')
     expect(shorts).to_have_count(11)
+    expect(page.locator('.main-hero .brief-feature,.main-hero [data-activity-jump]')).to_have_count(0)
+    assert page.locator('.main-actions a').evaluate_all("els=>els.map(a=>a.getAttribute('href'))") == [
+        '#/china', '#/global', '#/bulletins', '#/home?category=analytics']
+    expect(page.locator('#homeActivity [data-brief-source]')).to_have_count(3)
+    expect(page.locator('#homeFeatures .highlight-card')).to_have_count(4)
     for tile in shorts.all():
         kind = tile.get_attribute('data-layer')
         tile.tap() if WEBKIT else tile.click()
@@ -153,7 +169,8 @@ def exercise(page):
         for fraction in (0,.3,.68,.3,0):
             page.evaluate("""p=>scrollTo({top:Math.round(document.querySelector('.main-hero').offsetHeight*p),behavior:'instant'})""",fraction)
             page.wait_for_timeout(780)
-            if width==1440 and fraction==.3 and len(frames)==1:
+            # The smaller globe passes behind the header later in the scroll.
+            if width==1440 and fraction==.68:
                 check_globe_edge(page)
             frames.append(page.evaluate("""() => {
               const bounds=s=>document.querySelector(s).getBoundingClientRect();

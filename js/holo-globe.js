@@ -150,6 +150,7 @@
       }, null, {scope:'home',satelliteImage:earth.satelliteImage,loadBorders});
       for (const el of [zoomControls,button,reports,attribution,layers.querySelector('.mt-error')]) layerObserver.observe(el);
       document.fonts?.ready.then(fitLayers);
+      document.fonts?.addEventListener('loadingdone',fitLayers);
       root.visualViewport?.addEventListener('resize',fitLayers);
     }
     function layout() {
@@ -166,7 +167,11 @@
       const edgeTop = narrow.matches ? 10 : 16;
       const edgeBottom = narrow.matches ? 24 : 10;
       const maxRadius = Math.max(64, Math.min(centerX - edgeX, w - centerX - edgeX, centerY - edgeTop, h - centerY - edgeBottom));
-      const desiredRadius = Math.min(h * .465, narrow.matches ? w * .38 : Math.min(w, 1360) * .258);
+      // Size the sphere independently of the full-height sky. Keep the same
+      // radius for drawing, marker hit testing and the layer gallery fit check.
+      const desiredRadius = narrow.matches
+        ? Math.min(h * .405, w * .28)
+        : Math.min(h * .405, Math.min(w, 1360) * .224);
       const size = Math.round(2 * Math.min(desiredRadius, maxRadius));
       radius = size / 2;
       points.width = Math.round(w * ratio);
@@ -422,6 +427,7 @@
     function release() {
       if (!earth) return;
       layerObserver.disconnect();
+      document.fonts?.removeEventListener('loadingdone',fitLayers);
       root.visualViewport?.removeEventListener('resize',fitLayers);
       layers.querySelector('dialog[open]')?.close();
       layers.remove();
@@ -445,6 +451,13 @@
       if (waiting || earth || disposed || failed || document.hidden || !visible || !radius ||
           root.navigator.connection?.saveData || document.documentElement.classList.contains('high-contrast')) return;
       waiting = true;
+      // Fetch the surface alongside the renderer, only for a visible 3D
+      // globe. Keep the data-saver and high-contrast paths network-free.
+      const surface = document.createElement('link');
+      surface.rel = 'preload';
+      surface.as = 'image';
+      surface.href = 'assets/world-satellite.webp';
+      document.head.append(surface);
       root.NDCore.loadScript('js/three.min.js?v=20261114n', {
         check: () => Boolean(root.THREE), timeout: 15000
       }).then(() => {
@@ -468,7 +481,7 @@
           preference();
         };
         earth.ready();
-      }).catch(() => { if (!disposed) fallbackOnly(); }).finally(() => { waiting = false; });
+      }).catch(() => { if (!disposed) fallbackOnly(); }).finally(() => { surface.remove(); waiting = false; });
     }
     function visibility() {
       if (visible && !document.hidden) {

@@ -703,16 +703,6 @@ html.crisis-mode #mainHistory[data-crisis-deferred="true"] > :not(.crisis-histor
 .jma-card .regional-feed-card-meta {display:flex; flex-wrap:wrap; gap:.35rem 1.25rem}
 .jma-card > a {width:fit-content; display:inline-flex; align-items:center; min-height:44px}
 
-/* Shared selector motion for tab strips and segmented choices. */
-[data-glide="relative"]{position:relative}
-[data-glide]::after{content:"";position:absolute;pointer-events:none;left:0;top:0;z-index:2;
- width:var(--glide-w);height:var(--glide-h);transform:translate3d(var(--glide-x),var(--glide-y),0);
- border-radius:10px;background:color-mix(in srgb,var(--holo) 16%,transparent);opacity:0}
-[data-glide][data-glide-on]::after{opacity:1}
-[data-glide]>:is(button,a,[role=tab],[role=radio]):is(:hover,:focus-visible):not([aria-pressed=true],[aria-selected=true],.active){color:var(--holo)}
-@media(prefers-reduced-motion:no-preference){
- :root:not(.reduce-motion,.crisis-mode) [data-glide]::after{transition:transform .35s var(--scene-spring,ease-out),width .35s var(--scene-spring,ease-out),height .35s ease-out,opacity .16s}
-}
 #homeFeatures{scroll-margin-top:100px;margin-block:clamp(22px,4vw,62px);color:var(--text)}
 #homeFeatures header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
 #homeFeatures h2{font-size:clamp(1.7rem,3vw,2.7rem);letter-spacing:-.04em;margin:0}

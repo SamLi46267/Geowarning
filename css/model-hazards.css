@@ -82,9 +82,9 @@
 @keyframes mxhBloom {from {transform:scale(.64) rotate(-20deg)}}
 @keyframes mxhFlow {0% {stroke-dashoffset:4;opacity:0}8%,42% {opacity:1}50%,100% {stroke-dashoffset:-96;opacity:0}}
 @media(hover:hover) {
-  .mx .mxh .mxh-node:hover,.mx .mxh-tabs button:hover {transform:translateY(-2px);border-color:var(--mh-color,var(--mx-teal));color:var(--mh-color,var(--mx-teal))}
+  .mx .mxh .mxh-node:hover {transform:translateY(-2px);border-color:var(--mh-color,var(--mx-teal));color:var(--mh-color,var(--mx-teal))}
 }
-.mx .mxh .mxh-node:active,.mx .mxh-tabs button:active {transform:scale(.965)}
+.mx .mxh .mxh-node:active {transform:scale(.965)}
 @container (max-width:680px) {
   .mx .mxh-tabs {grid-template-columns:1fr 1fr;gap:.25rem}
   .mx .mxh-tabs button {padding:.42rem .18rem;gap:.35rem;font-size:.83rem;line-height:1.17}

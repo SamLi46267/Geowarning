@@ -34,6 +34,19 @@ test('source states use distinct icons with localized visible text and default t
   for (const value of [null, false, '', 'unknown', 'invalid']) assert.equal(visuals.stateKey(value),'unavailable');
 });
 
+test('product badges keep agency notices and model estimates distinct in each language', () => {
+  for (const lang of ['en','zh','es','fr','it','ja']) {
+    const kinds = ['official','observation','event','model','agencyForecast','replay','example','simulation','fictional'];
+    const badges = kinds.map(kind => visuals.kindBadge(kind,lang));
+    const labels = badges.map(html => html.replace(/<[^>]*>/g,''));
+    assert.ok(labels.every(Boolean));
+    assert.equal(new Set(labels).size,kinds.length);
+    assert.ok(badges[0].includes(visuals.icon('shield')));
+    assert.ok(badges[3].includes(visuals.icon('model')));
+  }
+  assert.equal(visuals.kindBadge('unknown','en'),'');
+});
+
 test('verified urgent NWS instructions are available without opening the detail disclosure', () => {
   const row = {id:'fixture', event:'Flood Warning', severity:'extreme', area:'Test county',
     instruction:'Test instruction & details', sent:100};

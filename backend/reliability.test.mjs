@@ -322,6 +322,12 @@ test('bundleSite builds valid hashed CSS/JS bundles and updates index.html and s
     assert.deepEqual(scriptSrcs, [bundled.themeBundle, bundled.jsBundle]);
     assert.ok(html.includes('<script src="' + bundled.jsBundle + '" defer></script>'));
     assert.ok(!html.includes('<script src="' + bundled.themeBundle + '" defer>'));
+    const head = html.slice(0, html.indexOf('</head>'));
+    const preloads = [...head.matchAll(/<link rel="preload" as="(style|script)" href="([^"]+)"/g)];
+    assert.deepEqual(preloads.map(match => match.slice(1)), [
+      ['style', bundled.cssBundle], ['script', bundled.jsBundle]
+    ]);
+    assert.ok(preloads.every(match => match.index < head.indexOf('<script src="' + bundled.themeBundle + '"')));
 
     const jsBundleSource = fs.readFileSync(path.join(tmpDir, bundled.jsBundle), 'utf8');
     new vm.Script(jsBundleSource, { filename: bundled.jsBundle });

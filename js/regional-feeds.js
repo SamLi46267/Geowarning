@@ -282,7 +282,9 @@
     const url = jma.links[a.kind] || portals.japan;
     const stamp = (label, value) => value ? '<span>' + esc(t(label, lang)) +
       ' <time datetime="' + esc(value) + '">' + esc(fmt(value, lang)) + '</time></span>' : '';
-    return '<article class="regional-alert-card jma-card">' +
+    const kind = active || ['cancelled','expired'].includes(a.category) ? 'official' : a.category === 'observation' ? 'observation' : a.category === 'forecast' ? 'agencyForecast' : 'event';
+    return '<article class="regional-alert-card jma-card" data-category="' + esc(a.category) + '">' +
+      visuals.kindBadge(kind,lang) +
       '<div class="regional-feed-card-top"><strong class="av-heading">' + visuals.hazard(a.kind === 'earthquake' ? 'EQ' : a.kind === 'tsunami' ? 'TS' : a.event) +
         esc(a.headline || a.event || a.area) + '</strong>' +
         (active ? '<span class="cap-chip" data-cap-tone="' + (a.level === 'advisory' ? 'warn' : 'urgent') + '">' + esc(t(a.level, lang)) + '</span>' :
@@ -365,15 +367,20 @@
       const primary = a.category === 'upcoming' ? 'effective' : a.expires ? 'expires' : a.issued ? 'issued' : 'effective';
       const stamp = k => '<span>'+tr(k)+' · '+esc(fmt(a[k],lang))+'</span>';
       const times = ['issued','effective','expires'].filter(k => a[k] && (k !== 'effective' || a[k] !== a.issued)).map(stamp).join('');
-      return '<article class="regional-alert-card reg-item" data-notice="'+esc(a.id)+'" data-level="'+esc(active && sourceState === 'current' ? level(a) : '')+'">'+
+      const validity = a.category === 'upcoming' ? tr('upcoming') : a.category === 'retained' ? tr('retained') :
+        esc(root.NDReports.t(sourceState === 'current' ? 'valid' : 'unknown',lang));
+      const issuer = a.issuer || (lang === 'ja' && a.office) || data.source;
+      return '<article class="regional-alert-card reg-item" data-notice="'+esc(a.id)+'" data-category="'+esc(a.category || 'active')+'" data-level="'+esc(active && sourceState === 'current' ? level(a) : '')+'">'+
+        '<div class="reg-card-label">'+visuals.kindBadge('official',lang)+'<span class="reg-level">'+esc(status)+'</span></div>'+
         '<div class="regional-feed-card-top"><strong class="av-heading">'+visuals.hazard(a.event)+
-        '<span>'+esc(event(a) || a.headline)+'</span></strong><span class="reg-level">'+esc(status)+'</span></div>'+
+        '<span>'+esc(event(a) || a.headline)+'</span></strong></div>'+
         '<div class="reg-where">'+root.ND_ICONS.iPin+esc(where)+'</div>'+
-        '<div class="reg-time">'+(a[primary] ? '<span>'+root.ND_ICONS.iClock+stamp(primary)+'</span>' : '')+
+        '<div class="reg-validity reg-time"><strong>'+validity+'</strong>'+(a[primary] ? '<span>'+root.ND_ICONS.iClock+stamp(primary)+'</span>' : '')+'</div>'+
+        '<div class="reg-time"><span class="reg-issuer">'+esc(root.NDReports.t('issuer',lang))+' · '+esc(issuer)+'</span>'+
           visuals.status(sourceState,lang,data.source)+'</div>'+
         (important && a.description ? '<p class="av-instructions">'+esc(a.description)+'</p>' : '')+
         '<div class="reg-links">'+reportLink(source,a.id,lang)+'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+
-          esc(a.issuer || (lang === 'ja' && a.office) || data.source)+'</a></div>'+
+          esc(issuer)+'</a></div>'+
         '<details class="av-details"><summary>'+visuals.text('details',lang)+'</summary><p>'+esc([where,a.office].filter(Boolean).join(' · '))+'</p>'+
         '<div class="reg-time">'+times+'</div>'+
         (!important && a.description ? '<p>'+esc(a.description)+'</p>' : '')+
@@ -505,23 +512,30 @@
             items.map(a=>jmaCard(a,false,lang,jmaState(a))).join('')+'</details>';
         }).join('')+'</div>' : '';
       list.innerHTML = '<div class="reg-summary"><div><strong data-total>'+countText(state,alerts.length)+'</strong><span>'+
-        tr('confirmed')+'</span></div>'+coverage+'</div><small>'+tr('units')+'</small>'+national+
+        tr('confirmed')+'</span></div>'+coverage+'<button type="button" class="reg-notices-jump" data-notices-jump>'+visuals.icon('shield')+tr('matches')+' ↓</button></div><small>'+tr('units')+'</small>'+national+
         (jp ? '<h2 class="reg-weather">'+tr('weather')+'<a href="'+jma.links.weather+
           '" target="_blank" rel="noopener noreferrer">JMA</a></h2>' : '')+
         '<form class="reg-filter"><input type="search" name="search" aria-label="'+tr('search')+'" placeholder="'+tr('search')+'">'+
         select(regionKey,places.map(c=>option(c.name,label(c))).join(''))+
         select('types',types.map(v=>option(v,Object.hasOwn(hazards,v) ? t(v,lang) : v)).join(''))+
         select('levels',rank.filter(v=>all.some(a=>level(a)===v)).map(v=>option(v,severity(v))).join(''))+
-        '<button type="reset">'+tr('reset')+'</button></form>'+
+        '<button type="reset">'+tr('reset')+'</button><button type="button" class="reg-outlook-jump" data-outlook-jump>'+visuals.icon('model')+esc(root.NDPredictions.t(lang,'live'))+' ↓</button></form>'+
         '<div class="reg-workspace"><div data-reg-map></div>'+
         '<section class="reg-rail" tabindex="0" aria-label="'+tr('matches')+'">'+
-        '<div data-reg-forecast></div><div data-results></div></section></div>';
+        '<div data-results></div></section><section class="reg-model-slot" aria-label="'+esc(root.NDPredictions.t(lang,'live'))+'" tabindex="-1"><div data-reg-forecast></div></section></div>';
       for (const el of list.querySelectorAll('[data-jma-group]')) el.open = expanded.includes(el.dataset.jmaGroup);
       list.querySelector('.reg-coverage').open = coverageOpen;
       filters = list.querySelector('form');
       if (prev) for (const [k,v] of Object.entries(prev)) filters.elements[k].value = v;
       filters.onsubmit = e => e.preventDefault();
       filters.oninput = () => { limit = 12; draw(); };
+      const jumpTo = selector => {
+        const panel = list.querySelector(selector);
+        panel.focus({preventScroll:true});
+        panel.scrollIntoView({block:'start',behavior:root.NDCinema?.still?.() ? 'instant' : 'smooth'});
+      };
+      filters.querySelector('[data-outlook-jump]').onclick = () => jumpTo('.reg-model-slot');
+      list.querySelector('[data-notices-jump]').onclick = () => jumpTo('.reg-rail');
       filters.onreset = e => {
         e.preventDefault();
         for (const field of filters.querySelectorAll('input,select')) field.value = '';

@@ -521,6 +521,7 @@
         updateClouds();
         if (material.map) earth.redraw?.();
       };
+      clouds.fetchPriority = 'low';
       clouds.src = 'assets/earth-clouds.webp';
     }
     return earth;

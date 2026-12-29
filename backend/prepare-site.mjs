@@ -175,7 +175,11 @@ export function bundleSite(root) {
 
   let cssIndex = 0;
   html = html.replace(cssRegex, () => (cssIndex++ === 0 ? '<link rel="stylesheet" href="' + cssBundle + '">' : ''));
-  html = html.replace(themeMatch[0], '<script src="' + themeBundle + '"></script>');
+  // Expose the fingerprinted entry and CSS to the preload scanner before
+  // the synchronous theme check. These exact URLs are also used below.
+  const hints = '<link rel="preload" as="style" href="' + cssBundle + '">' +
+    '\n  <link rel="preload" as="script" href="' + jsBundle + '" fetchpriority="high">';
+  html = html.replace(themeMatch[0], hints + '\n  <script src="' + themeBundle + '"></script>');
 
   const updatedBodyStart = html.indexOf('<body');
   let headPart = updatedBodyStart !== -1 ? html.slice(0, updatedBodyStart) : '';

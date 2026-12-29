@@ -323,11 +323,12 @@
     const [details,close] = words[lang] || words.en;
     const maxCards = 3;
     const tags = [];
-    let exiting;
     let active, timer, width, height, center, small, light, animate = false;
     tooltip.classList.add('orbit-detail');
     tooltip.setAttribute('role','group');
     const heading = document.createElement('strong');
+    const product = document.createElement('div');
+    product.className = 'orbit-kind';
     const label = document.createElement('span');
     const source = document.createElement('small');
     const position = document.createElement('small');
@@ -342,17 +343,10 @@
     const forecastLink=document.createElement('a');
     forecastLink.className='orbit-forecast';
     forecastLink.textContent=root.NDPredictions.t(lang,'title')+' →';
-    tooltip.append(heading,label,position,source,action,forecastLink,dismiss);
-    function cancelExit() {
-      if (!exiting) return;
-      exiting.onfinish = null;
-      exiting.cancel();
-      exiting = null;
-    }
+    tooltip.append(product,heading,label,position,source,action,forecastLink,dismiss);
     function hide() {
       clearTimeout(timer);
       if (!active) return;
-      cancelExit();
       active = null;
       tooltip.hidden = true;
       host.removeAttribute('data-hover');
@@ -363,11 +357,10 @@
       clearTimeout(timer);
       if (active && !active.pinned && !tooltip.contains(document.activeElement)) timer = setTimeout(hide,260);
     }
-    function show(group, pinned = false, trigger, keyboard = false) {
+    function show(group, pinned = false, trigger) {
       clearTimeout(timer);
       if (!pinned && active?.pinned) return;
       if (active?.group.rows[0] === group.rows[0] && (!pinned || active.pinned)) return;
-      cancelExit();
       // Reserve a slot for the whole interaction, even if rotation makes
       // another label eligible while the detail card is open.
       const reserved = small ? null : tags.find(tag => tag.hidden) || tags
@@ -378,18 +371,16 @@
       // keeps its own report and screen position as the surface turns.
       if (pinned) freeze(true);
       host.setAttribute('data-hover','');
-      if (reserved && !reserved.hidden && animate && !keyboard && reserved.animate) {
-        // Finish the exit before exposing the detail, including to keyboard users.
-        exiting = reserved.animate({opacity: 0}, {duration: 100, easing: 'ease-out', fill: 'forwards'});
-        exiting.onfinish = revealDetail;
-      } else revealDetail();
+      // Expose the report and its controls immediately. CSS animates an outline
+      // from the selected map point without scaling or fading the warning text.
+      revealDetail();
     }
     function revealDetail() {
-      cancelExit();
       const {group,trigger,reserved} = active;
       if (reserved) reserved.hidden = true;
       wake();
       const row = group.rows[0];
+      product.innerHTML = root.NDAlertVisuals.kindBadge(row.kind === 'quake' ? 'observation' : row.kind === 'gdacs' ? 'event' : row.kind === 'forecast' ? 'model' : 'official',lang);
       heading.textContent = row.typeLabel;
       label.textContent = row.label;
       position.textContent = Math.abs(row.lat).toFixed(2)+'° '+(row.lat<0?'S':'N')+'   /   '+
@@ -450,7 +441,7 @@
       tag.onpointermove = e => { if (e.pointerType === 'mouse') show(tag.group,false,tag); };
       tag.onpointerleave = leave;
       tag.onclick = e => {
-        show(tag.group,true,tag,!e.detail);
+        show(tag.group,true,tag);
         if (!e.detail) action.focus({preventScroll:true});
       };
       tag.onfocus = () => { if (tag.matches(':focus-visible')) freeze(true); };
@@ -486,10 +477,12 @@
         const slots = small ? [0,-8,8,-16,16,-24,24,-32,32,-40,40,-48,48,-56,56,-64,64,-72,72,-80,80] :
           [0,-20,20,-40,40,-60,60,-80,80];
         // On narrow screens the layer picker sits below the zoom buttons.
-        const minY = x === left ? 23 : small && host.classList.contains('earth-ready') ? 126 : 83;
+        // Keep the full 42px label clear of zoom, the compact layer
+        // picker and the bottom report/pause row at every rotation.
+        const minY = x === left ? 23 : small && host.classList.contains('earth-ready') ? 135 : 91;
         const shift = [tag.shift || 0, ...slots].find(d => {
           const y = ideal+d;
-          return y >= minY && y <= height-76 &&
+          return y >= minY && y <= height-94 &&
             (small || (offset < 0 ? y < cy-24 : y > cy+24)) &&
             near.every(g => Math.abs(g.y-y) > 38);
         });
@@ -582,7 +575,7 @@
         light=day;
         art.resize(w,h,cx,ratio,day,mobile);
       },
-      destroy() { clearTimeout(timer); cancelExit(); abort.abort(); }
+      destroy() { clearTimeout(timer); abort.abort(); }
     };
   }
   root.NDHeroOverlay={ create, forecast:lang=>(words[lang]||words.en)[2] };

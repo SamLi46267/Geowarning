@@ -239,6 +239,8 @@
     const active = item.state === 'valid' && item.fresh;
     const quake = item.source === 'usgs';
     const global = quake || item.source === 'gdacs';
+    const kind = quake || raw.category === 'observation' ? 'observation' : item.source === 'gdacs' ? 'event' :
+      raw.category === 'forecast' ? 'agencyForecast' : item.source === 'jma' && raw.category === 'unknown' ? 'event' : 'official';
     const title = (global ? B.typeLabel(item) + ' · ' : '') + (item.title || source);
     const impact = raw.severitydata?.severitytext;
     // GDACS returns “Magnitude 0” for some non-seismic events without impact data.
@@ -262,7 +264,7 @@
       '<button type="button" data-copy-report>' + esc(R.t('link',l)) + '</button></div>' +
       '<div class="report-copy" role="status"></div>' +
       '<header class="report-head"' + (urgent ? ' data-urgent="true"' : '') + '>' +
-        '<div class="report-source">' + esc(source) + '<span>' + esc(stateText(item,l)) + '</span></div>' +
+        '<div class="report-source">' + root.NDAlertVisuals.kindBadge(kind,l) + esc(source) + '<span>' + esc(stateText(item,l)) + '</span></div>' +
         '<h1 class="report-name">' + root.NDHazardMarkers.symbol(item.type) + '<span>' + esc(title) + '</span></h1>' +
         '<div class="report-stamps"><span>' + esc(quake ? R.t('occurred',l) : item.source === 'gdacs' ?
           R.t(raw.datemodified ? 'updated' : 'start',l) : intel.t('issued',l)) + ' · ' + B.stamp(item.at,l) + '</span>' +

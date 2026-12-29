@@ -40,7 +40,6 @@
 .pred-page .fc-tabs {padding:3px;border-radius:10px;gap:2px;background:var(--card-solid)}
 .pred-page .fc-tabs button {min-height:41px;white-space:nowrap;border-radius:7px;border:0;box-shadow:none}
 .pred-page .fc-tabs button[aria-pressed=true] {color:var(--bg);background:var(--fc-green);box-shadow:none}
-.pred-page .fc-tabs button:hover:not([aria-pressed=true]) {background:var(--holo-soft)}
 .pred-page .pred-glyph,.pred-compact .pred-glyph {width:1.16em;height:1.16em;flex:none;display:inline-block;vertical-align:-.18em;margin-right:.38em;color:var(--fc-green,var(--holo))}
 .pred-overview {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
 .pred-sky,.pred-summary,.pred-hours,#predictionForecast .wx-panel:not([hidden]) {
@@ -190,10 +189,10 @@
 }
 @media(prefers-reduced-motion:no-preference) {
   .pred-page,.pred-page .pred-overview,.pred-mini-now {animation:pred-in .32s cubic-bezier(.18,.88,.31,1.13)}
-  .pred-temp .pred-symbol,.pred-page .fc-tabs button[aria-pressed=true] {animation:pred-pop .38s cubic-bezier(.2,.86,.3,1.35)}
+  .pred-temp .pred-symbol {animation:pred-pop .38s cubic-bezier(.2,.86,.3,1.35)}
   .pred-page .pred-line {animation:pred-trace .39s ease-out}
   .pred-page button,.pred-compact a,.pred-page .pred-symbol {transition:transform .22s cubic-bezier(.22,.9,.4,1.44),background-color .18s,color .18s}
-  .pred-page button:active,.pred-compact a:active {transform:scale(.965)}
+  .pred-page button:active:not(.fc-tabs button),.pred-compact a:active {transform:scale(.965)}
   .pred-page .pred-sample:hover .pred-symbol {transform:translateY(-2px) scale(1.08)}
   @keyframes pred-in {from{opacity:0;transform:translateY(9px)}}
   @keyframes pred-pop {from{transform:scale(.88)}}

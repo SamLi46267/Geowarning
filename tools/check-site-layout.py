@@ -68,7 +68,12 @@ def check_navigation(page, width, height):
     expect(page.locator(".main-actions a svg")).to_have_count(4)
     for icon in page.locator(".main-actions a svg").all():
         expect(icon).to_be_visible()
+    expect(page.locator('#homeFeatures .highlight-card')).to_have_count(4)
+    page.locator('.main-actions a[href="#/home?category=analytics"]').click()
     expect(page.locator('#mainHistory')).to_have_attribute("aria-label", "Analytics")
+    expect(page.locator('#mainHistory .hist-views')).to_be_visible()
+    page.locator(".site-wordmark").click()
+    expect(page.locator('#homeFeatures')).to_be_attached()
     page.locator('.main-actions a[href="#/bulletins"]').click()
     expect(page).to_have_url(BASE + "/#/bulletins")
     expect(page.locator(".bulletins-page h1")).to_be_visible()

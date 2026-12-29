@@ -31,14 +31,14 @@
   function enter(view) {
     // Transform the heading, never the page that contains fixed map controls.
     const title = view.querySelector('h1');
-    if (!title || title.closest('.main-hero,.rescue-page')) return;
+    if (!title || title.closest('.main-hero,.rescue-page,.report-page')) return;
     animate(title,[{translate:'-16px 0',opacity:.52},{translate:'0 0',opacity:1}],450,spring);
   }
   const sections = [
-    '.outlook-stage','#homeActivity .brief-content','.activity-title','.home-region-title',
-    '.home-monitor-card','.regional-feed-card','.hist-heading','.hist-plot-marks',
+    '.outlook-stage','.activity-title','.home-region-title',
+    '.highlight-card','.hist-heading','.hist-plot-marks',
     '.pred-overview','.pred-hours','#predictionMap .pred-section','#forecastSkill',
-    '.real-time-region > header','.real-time-chart','.product-card','.report-page h2','.hist-month-cards'
+    '.real-time-region > header','.real-time-chart','.product-card','.hist-month-cards'
   ].join(',');
   const enrolled = new WeakSet();
   const reveal = 'IntersectionObserver' in root ? new IntersectionObserver(entries=>{
@@ -56,7 +56,13 @@
         }
         continue;
       }
-      const tile = el.matches('.regional-feed-card,.home-monitor-card');
+      if(el.matches('.highlight-card')) {
+        const i=Array.from(el.parentElement.children).indexOf(el);
+        // The actionable title stays stable while its decorative illustration arrives.
+        animate(el.querySelector('.highlight-art'),[{translate:'0 14px',opacity:.3},{translate:'0 0',opacity:1}],480,ease,Math.min(i,3)*85);
+        continue;
+      }
+      const tile = el.matches('.product-card');
       const stagger = tile && el.offsetWidth < el.parentElement.offsetWidth*.8 ?
         Array.from(el.parentElement.children).indexOf(el)*65 : 0;
       animate(el,[
@@ -122,7 +128,7 @@
   doc.querySelectorAll(sections).forEach(register);
   doc.addEventListener('click',event=>{
     if (still() || !event.target.isConnected) return;
-    const target=event.target.closest?.('.btn,.fc-tabs button,.hist-tabs button,.site-nav-link,.hero-jumps button,.urgent-filter-chip,.pred-jump button,.pred-open,.saved-places-actions button,.mt-toggle,.search-close');
+    const target=event.target.closest?.('.btn,.site-nav-link,.hero-jumps button,.pred-jump button,.pred-open,.saved-places-actions button,.mt-toggle,.search-close');
     if (!target || target.matches(':disabled') || target.closest('.emergency-action,.rescue-page')) return;
     animate(target,[{scale:'1'},{scale:'.95',offset:.19},{scale:'1.04',offset:.5},{scale:'.99',offset:.79},{scale:'1'}],300,'ease-out');
   },true);

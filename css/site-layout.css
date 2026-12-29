@@ -40,6 +40,8 @@ html { scroll-padding-block: calc(var(--site-header-height) + env(safe-area-inse
 }
 #navbar .emergency-action:hover, #view .aid-card .emergency-action:hover { background: #a3233c; color: #fff; border-color: #e28a98; }
 #view, #siteFooter { margin-inline: 0; }
+/* The mobile dock padding must not reserve a visible empty footer before rendering. */
+#siteFooter:empty { display: none; }
 #view { padding-top: 0; }
 #connectionNotice:not([hidden]) { margin-top: 0; }
 .site-dropdown { position: relative; }
