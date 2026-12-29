@@ -1,4 +1,4 @@
-{"version":"82105ec4091d","rows":[
+{"version":"bff2bab8c03f","rows":[
 [1777596548843,-18.3996,-42.1984,10,5,"southern Mid-Atlantic Ridge","earthquake","us7000shg3"],
 [1777597325820,-66.7675,19.1613333333333,25.62,3.08,"74 km N of Hatillo, Puerto Rico","earthquake","pr71515218"],
 [1777598824443,-163.0515,53.9739,35,2.9,"100 km SSE of False Pass, Alaska","earthquake","us6000svu0"],
@@ -555,7 +555,7 @@
 [1778216996940,-163.9428,53.8719,10,2.6,"114 km SSW of False Pass, Alaska","earthquake","us6000sw54"],
 [1778219629329,126.0296,1.5269,35,4.4,"100 km E of Bitung, Indonesia","earthquake","us6000sxzc"],
 [1778221110570,-67.8366666666667,18.198,78.1,3.29,"63 km WSW of Stella, Puerto Rico","earthquake","pr71516138"],
-[1778221426038,-153.177,60.181,145.1,3.5,"63 km E of Port Alsworth, Alaska","earthquake","aka2026jbboyp"],
+[1778221426046,-153.19,60.183,144.8,3.5,"62 km E of Port Alsworth, Alaska","earthquake","aka2026jbboyp"],
 [1778221854864,-169.1,52.3655,35,2.8,"65 km SSW of Nikolski, Alaska","earthquake","us6000swca"],
 [1778222534300,103.12,26.2919,10,4.2,"111 km NW of Qujing, China","earthquake","us6000sxze"],
 [1778224662741,91.6133,-43.4526,10,5.8,"southeast Indian Ridge","earthquake","us6000sw5q"],
@@ -567,6 +567,7 @@
 [1778234138025,-90.1982,13.507,78.074,4,"41 km WSW of Acajutla, El Salvador","earthquake","us7000ss9j"],
 [1778234477682,147.7246,-2.9556,10,4.4,"113 km SSE of Lorengau, Papua New Guinea","earthquake","us6000sxzl"],
 [1778234967150,147.8217,-3.1291,10,4.2,"135 km SSE of Lorengau, Papua New Guinea","earthquake","us6000sxe9"],
+[1778236507392,178.458,51.168,20,2.8,"Rat Islands, Aleutian Islands, Alaska","earthquake","aka2026jbjyrg"],
 [1778238180600,147.7678,-3.0269,10,4.2,"122 km SSE of Lorengau, Papua New Guinea","earthquake","us6000sxzn"],
 [1778239304105,147.6148,-2.9112,10,4.3,"104 km SSE of Lorengau, Papua New Guinea","earthquake","us6000sxzp"],
 [1778239421653,147.5428,-2.9128,10,4.1,"101 km SSE of Lorengau, Papua New Guinea","earthquake","us6000sxzq"],
@@ -616,6 +617,7 @@
 [1778262887906,176.9745,-36.6979,10,4.6,"104 km ENE of Pauanui, New Zealand","earthquake","us6000sxeq"],
 [1778264601626,159.8144,50.16,10,4,"268 km ESE of Severo-Kuril’sk, Russia","earthquake","us6000sy10"],
 [1778265084745,-160.0653,54.5828,35,3.2,"88 km SSE of Sand Point, Alaska","earthquake","us6000swze"],
+[1778265177634,179.693,51.475,69.5,2.7,"257 km WSW of Adak, Alaska","earthquake","aka2026jbzxcr"],
 [1778265431620,-164.8291,54.4729,110.498,4.3,"72 km ENE of Akutan, Alaska","earthquake","us6000sway"],
 [1778266642926,-119.0909,39.2693,8.5864,2.83,"19 km SE of Silver Springs, Nevada","earthquake","nn00918069"],
 [1778266651474,-119.0783,39.2763,8.9711,2.93,"19 km SE of Silver Springs, Nevada","earthquake","nn00918087"],

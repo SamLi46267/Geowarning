@@ -1,4 +1,4 @@
-{"version":"e91387693b13","rows":[
+{"version":"cf1b083548a1","rows":[
 [1793492843531,-177.172,51.47,18.3,2.7,"58 km SW of Adak, Alaska","earthquake","aka2026vpnonl"],
 [1793492844589,-177.1957,51.4913,10,2.5,"57 km SW of Adak, Alaska","earthquake","us7000tv0f"],
 [1793494153121,51.5621,28.113,10,4,"118 km SE of Bushehr, Iran","earthquake","us7000tulr"],
@@ -526,8 +526,10 @@
 [1794010940995,126.3389,1.4693,45.426,4.4,"134 km E of Bitung, Indonesia","earthquake","us7000ty2b"],
 [1794011863880,-109.886166666667,41.5646666666667,-1.97,3.13,"3 km NW of Little America, Wyoming","earthquake","uu80163296"],
 [1794014283587,-110.7248,43.2799,5,2.7,"4 km E of Hoback, Wyoming","earthquake","us7000twpl"],
+[1794014400515,-163.198,53.889,11.1,2.6,"108 km S of False Pass, Alaska","earthquake","aka2026warllt"],
+[1794015307322,-178.023,51.175,26.8,2.6,"123 km SW of Adak, Alaska","earthquake","aka2026waryqy"],
 [1794016541078,152.4175,-5.3115,59.732,4.3,"108 km S of Kokopo, Papua New Guinea","earthquake","us7000ty2c"],
-[1794017846288,-151.263,60.334,62.2,2.6,"0 km ESE of Kasilof, Alaska","earthquake","aka2026watjic"],
+[1794017846214,-151.267,60.333,66.8,2.6,"0 km SE of Kasilof, Alaska","earthquake","aka2026watjic"],
 [1794019624480,-66.9575,18.0603333333333,16.3,2.68,"1 km S of Sabana Grande, Puerto Rico","earthquake","pr71538663"],
 [1794019660170,-64.6126666666667,18.7055,47.57,2.74,"45 km NNE of Cruz Bay, U.S. Virgin Islands","earthquake","pr71538668"],
 [1794026072802,-146.837,61.248,17.9,2.7,"29 km WNW of Valdez, Alaska","earthquake","aka2026waxyfq"],
