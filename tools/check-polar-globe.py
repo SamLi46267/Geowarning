@@ -76,6 +76,35 @@ def run(browser, output=None):
 
     page.route('**/*', serve)
     page.goto(BASE)
+    page.evaluate("""async () => {
+        const earth = NDHazardGlobe.createEarth(THREE, true);
+        const image = earth.satelliteImage;
+        let redraws = 0;
+        earth.redraw = () => redraws++;
+        try {
+            // Model a preloaded WebP whose metadata is available before its pixels.
+            Object.defineProperties(image, {
+                complete: { value: false, configurable: true },
+                naturalWidth: { value: 2048, configurable: true }
+            });
+            try {
+                earth.updateBorders(null, null);
+                if (earth.globe.material.map || redraws) throw Error('Premature satellite texture');
+            } finally {
+                delete image.complete;
+                delete image.naturalWidth;
+            }
+            await image.decode();
+            earth.updateBorders(null, null);
+            if (!earth.globe.material.map || redraws !== 1) throw Error('Decoded satellite not painted');
+            const canvas = earth.globe.material.map.image;
+            const pixel = canvas.getContext('2d').getImageData(1024, 512, 1, 1).data;
+            if (pixel[3] !== 255) throw Error('Empty satellite surface');
+        } finally {
+            earth.dispose();
+        }
+    }""")
+    print('PASS satellite waits for complete image')
     page.evaluate("""async real => {
         const countries = real ? await (await fetch('assets/world-countries.geojson')).json() : null;
         window.globe = NDHazardGlobe.mount(document.querySelector('.hazard-globe'), {

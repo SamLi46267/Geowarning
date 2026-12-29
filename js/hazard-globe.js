@@ -324,7 +324,10 @@
     const boundaries = new Map();
     const outlines = new Map();
     function updateBorders(countries, selectedCountry, force = false, plates = null) {
-      if (!earth.basemap && !image.naturalWidth) return;
+      // A preloaded image can report its dimensions while it is still loading.
+      // Keep the fallback until the complete satellite surface can be drawn;
+      // otherwise the next load event can mistake an empty texture for a ready one.
+      if (!earth.basemap && (!image.complete || !image.naturalWidth)) return;
       if (countries !== earth.countries) {
         earth.countries = countries;
         boundaries.clear();
