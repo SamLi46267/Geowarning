@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import core from '../js/forecast-core.js';
 import nws from '../js/live-bulletins.js';
 const {hour,parse,fields,summarize,eligible,sampleCountry}=core;
@@ -87,4 +89,36 @@ test('river guidance rejects missing cells, time gaps and inverted quartiles',()
   d.daily.river_discharge_p25[4]=4;
   d.daily.time[3]=day;
   assert.throws(()=>core.flow(d,p,at));
+});
+
+test('the Predictions header exposes Model Explorer before forecast inventory loads in every language',()=>{
+  const loading=new Promise(()=>{});
+  const window={
+    NDForecastCore:core,
+    NDForecast:{snapshot:()=>loading,cached:()=>loading,translator:()=>k=>k,performancePanel(){}},
+    NDCore:{setTitle(){}},NDAlertVisuals:{icon:()=>''},addEventListener(){}
+  };
+  runInNewContext(readFileSync(new URL('../js/predictions.js',import.meta.url),'utf8'),{
+    window,URLSearchParams,AbortController,MutationObserver:class {disconnect(){}}
+  });
+  const {render,t,explorerLink,cleanup}=window.NDPredictions;
+  const host={querySelector:()=>({})};
+  for(const lang of ['en','zh','es','fr','it','ja']){
+    render(host,lang,{},'#/regional?region=japan');
+    const header=host.innerHTML.split('</header>')[0];
+    const link=header.match(/<a class="mx-entry pred-explorer-link"[^>]*>[\s\S]*?<\/a>/)?.[0];
+    assert.ok(link,lang);
+    assert.ok(link.includes('href="#/predictions?explore=guide"'));
+    assert.ok(link.includes('aria-labelledby="predExplorerTitle" aria-describedby="predExplorerDesc"'));
+    for(const [id,key] of [['predExplorerTitle','explorer'],['predExplorerDesc','explorerDesc']]){
+      const copy=t(lang,key);
+      assert.notEqual(copy,key);
+      assert.ok(link.includes('id="'+id+'">'+copy+'<'),lang);
+      if(lang!=='en')assert.notEqual(copy,t('en',key));
+    }
+    assert.ok(header.includes('class="pred-trust"'));
+    assert.ok(header.includes('href="#/regional?region=japan"'));
+    assert.ok(explorerLink(lang,true).includes('href="#/predictions?explore=guide"'));
+  }
+  cleanup();
 });

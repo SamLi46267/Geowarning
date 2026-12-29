@@ -88,9 +88,16 @@ def run(browser, mobile):
     choose('#predictionMap [data-scope=cn]')
     check_group(page, '#predictionMap .fc-tabs', '[data-scope=cn]', mobile)
     visit('predictions?explore=guide')
-    choose('.mx-pills[data-tabs] [data-option=whatif]')
-    check_group(page, '.mx-pills[data-tabs]', '[data-option=whatif]', mobile)
-    expect(page.locator('[data-mx-kind] [data-kind=simulation]')).to_be_visible()
+    explorer_tabs = page.locator('.mx-pills[data-tabs]')
+    for option in ('whatif', 'hazards', 'path'):
+        choose('.mx-pills[data-tabs] [data-option=' + option + ']')
+        expect(explorer_tabs.locator('[data-option=' + option + ']')).to_have_attribute('aria-pressed', 'true')
+        expect(explorer_tabs.locator('[aria-pressed=true]')).to_have_count(1)
+        page.evaluate('() => new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))')
+        expect(explorer_tabs.locator('.rd-tab-indicator')).to_have_count(0)
+        if option == 'whatif':
+            expect(page.locator('[data-mx-kind] [data-kind=simulation]')).to_be_visible()
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
     assert not errors, errors
     page.close()
     print('PASS selector alignment, selection, hover and focus', 'touch' if mobile else 'desktop', flush=True)

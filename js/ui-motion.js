@@ -7,7 +7,8 @@
       Boolean(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
-  const groups = '.hist-tabs,.global-mode,.regional-tabs,.rm-modes,.pred-page .fc-tabs,.map-projection,.mx-pills[data-tabs]';
+  // The Explorer tabs already have a distinct filled and outlined selection.
+  const groups = '.hist-tabs,.global-mode,.regional-tabs,.rm-modes,.pred-page .fc-tabs,.map-projection';
   const selected = new WeakMap();
   // Global map changes recreate the toolbar. Remember only the selected
   // value, then measure both positions in the NEW layout.

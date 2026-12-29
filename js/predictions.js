@@ -4,6 +4,7 @@
   const languages=['en','zh','es','fr','it','ja'];
   const words={
     explorer:'Model Explorer|模型探索|Explorar modelos|Explorer les modèles|Esplora modelli|モデルを探索',
+    explorerDesc:'See how forecasts are calculated.|了解预报是如何计算的。|Descubre cómo se calculan los pronósticos.|Découvrez comment les prévisions sont calculées.|Scopri come si calcolano le previsioni.|予報の計算過程を確認できます。',
     trace:'How was this calculated?|如何计算？|¿Cómo se calculó?|Comment est-ce calculé ?|Come si calcola?|計算の仕組み',
     archive:'History|历史|Historial|Historique|Storico|履歴',
     charts:'Map|地图|Mapa|Carte|Mappa|地図',
@@ -152,6 +153,12 @@
   }
   function explorerLink(l,home=false) {
     return '<a class="mx-entry'+(home?' mx-home':'')+'" href="'+explorerURL('guide')+'">'+glyph('network')+esc(t(l,'explorer'))+' <span aria-hidden="true">↗</span></a>';
+  }
+  function featuredExplorerLink(l) {
+    return '<a class="mx-entry pred-explorer-link" href="'+explorerURL('guide')+'" aria-labelledby="predExplorerTitle" aria-describedby="predExplorerDesc">'+
+      '<span class="pred-explorer-icon">'+glyph('network')+'</span><span class="pred-explorer-copy">'+
+      '<strong id="predExplorerTitle">'+esc(t(l,'explorer'))+'</strong><small id="predExplorerDesc">'+esc(t(l,'explorerDesc'))+'</small></span>'+
+      '<span class="pred-explorer-arrow" aria-hidden="true">→</span></a>';
   }
   function traceLink(l,point,key,date) {
     return '<a class="mx-trace" href="'+esc(explorerURL(date?'replay':'live',point.id,key,date))+'">'+
@@ -365,8 +372,9 @@
     const tr=k=>t(l,k);
     root.NDCore.setTitle(tr('nav'));
     host.innerHTML='<section class="pred-page container">'+
-      '<header class="pred-title"><div><h1>'+tr('nav')+'</h1><span class="pred-trust">'+root.NDAlertVisuals.icon('model')+tr('info')+'</span></div>'+
-      (back?'<a href="'+esc(back)+'">← '+tr('back')+'</a>':'')+'</header>'+
+      '<header class="pred-title"><div class="pred-heading"><h1>'+tr('nav')+'</h1><div class="pred-title-meta"><span class="pred-trust">'+root.NDAlertVisuals.icon('model')+tr('info')+'</span>'+
+      (back?'<a class="pred-back" href="'+esc(back)+'">← '+tr('back')+'</a>':'')+'</div></div>'+
+      featuredExplorerLink(l)+'</header>'+
       '<section id="predictionForecast"><p role="status">'+tr('waiting')+'</p></section>'+
       '<section id="predictionHazards"></section>'+
       '<section id="predictionMap" class="fc"></section><section id="forecastSkill"></section>'+
@@ -421,7 +429,6 @@
         target.scrollIntoView({block:'start',behavior:motion()?'smooth':'instant'});
       };
       for(const [name,target,icon] of [['risk','.wx-panel','chart'],['map','#predictionMap','place'],['hazards','#predictionHazards','chart'],['history','#forecastSkill','clock']]){
-        if(name==='history')jump.insertAdjacentHTML('beforeend',explorerLink(l));
         const button=document.createElement('button');
         button.type='button';
         button.innerHTML=glyph(icon)+(name==='hazards'?root.NDDisasterOutlook.text(l,'title'):name==='risk'?tr('danger')+' · 24 h':name==='history'?tr('archive'):tr('charts'));

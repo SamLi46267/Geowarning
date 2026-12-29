@@ -202,15 +202,51 @@
 }
 :is(#view,#predictionPage) .pred-page .fc { --fc-green: var(--section-model); }
 :is(#view,#predictionPage) .pred-page .fc-tabs button[aria-pressed=true],#predictionForecast .fc-row form button { background: var(--section-model); color: var(--section-model-ink); }
-.pred-title { border-bottom: 1px solid var(--border); padding-bottom: 18px; }
+/* The Explorer is an independent destination, available even while forecast data loads. */
+.pred-page .pred-title {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,340px);
+  gap: 12px 24px; align-items: start;
+  border-bottom: 1px solid var(--border); padding-bottom: 18px;
+}
+.pred-title-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+.pred-title-meta .pred-back { display: inline-flex; align-items: center; min-height: 44px; }
+.pred-page .pred-title .pred-jump { grid-column: 1; width: 100%; justify-content: flex-start; gap: 5px; }
+.pred-page .pred-title .pred-explorer-link {
+  grid-column: 2; grid-row: 1 / span 2; align-self: start;
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 12px;
+  min-height: 74px; padding: 12px 15px; border-radius: 12px;
+  border: 1px solid var(--section-model); background: color-mix(in srgb,var(--section-model) 7%,var(--card-solid));
+  color: var(--text); text-decoration: none; transform: none; transition: none; touch-action: manipulation;
+}
+.pred-page .pred-title .pred-explorer-icon {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 9px;
+  background: var(--section-model); color: var(--section-model-ink);
+}
+.pred-page .pred-explorer-icon .pred-glyph { width: 23px; height: 23px; margin: 0; color: inherit; }
+.pred-title .pred-explorer-copy { display: grid; gap: 3px; min-width: 0; line-height: 1.25; }
+.pred-title .pred-explorer-copy strong { color: var(--text); font-size: 1.08rem; font-weight: 730; }
+.pred-title .pred-explorer-copy small { color: var(--text-mid); font-size: .84rem; font-weight: 500; }
+.pred-page .pred-title .pred-explorer-arrow { color: var(--section-model); font-size: 1.3rem; line-height: 1; }
+.pred-page .pred-title .pred-explorer-link:focus-visible { outline: 2px solid var(--section-model); outline-offset: 3px; }
+@media (hover:hover) {
+  .pred-page .pred-title .pred-explorer-link:hover { background: color-mix(in srgb,var(--section-model) 15%,var(--card-solid)); }
+  .pred-title .pred-explorer-link:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not(.reduce-motion,.crisis-mode) .pred-page .pred-title .pred-explorer-link { transition: background-color .18s; }
+  :root:not(.reduce-motion,.crisis-mode) .pred-explorer-arrow { transition: transform .24s var(--scene-spring,ease-out); }
+  @media (hover:hover) {
+    :root:not(.reduce-motion,.crisis-mode) .pred-explorer-link:hover .pred-explorer-arrow { transform: translateX(3px); }
+  }
+}
 :is(#view,#predictionPage) .pred-title .pred-trust { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; width: fit-content; color: var(--section-model); border: 1px dashed currentColor; padding: 7px 10px; border-radius: 5px; font-weight: 640; line-height: 1.4; }
 .pred-trust .av-icon { width: 18px; height: 18px; }
 .pred-page .pred-summary { background: var(--bg-alt); border-top: 2px solid var(--section-model); }
 .pred-page .pred-jump button { border: 1px solid var(--border); min-height: 44px; }
 .pred-page .pred-jump button svg { color: var(--section-model); }
 @media (max-width:900px) {
-  .pred-page .pred-jump > .mx-entry { min-width: 0; justify-content: center; text-align: center; overflow-wrap: anywhere; }
-  .pred-page .pred-jump > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .pred-page .pred-title { grid-template-columns: minmax(0,1fr); gap: 11px; }
+  .pred-page .pred-title .pred-explorer-link { grid-column: 1; grid-row: auto; align-self: stretch; padding: 10px 12px; min-height: 64px; }
   .pred-page .pred-temp { column-gap: 14px; }
 }
 /* Compact forecasts sometimes appear inside official alert views. Their
@@ -244,9 +280,9 @@ div.pred-compact,section.pred-compact,#view #homeForecast.pred-compact,#view .re
 #view .rescue-page { --holo: var(--section-rescue); --holo-bright: var(--section-rescue); --holo-soft: color-mix(in srgb,var(--section-rescue) 12%,transparent); --holo-line: color-mix(in srgb,var(--section-rescue) 50%,var(--border)); }
 #view .rescue-page :is(.rescue-place:hover,.rescue-place:focus-visible) { border-color: var(--section-rescue); }
 
-/* One surface per choice. Hover uses its own button's shape. Only the
-   selected action gets the sliding rule, inside its lower padding. */
-:is(.regional-tabs,.rm-modes,.pred-page .fc-tabs,.map-projection,.mx-pills[data-tabs]) { position: relative; }
+/* Hover uses each button's shape. The selectors with a sliding rule
+   keep it within the selected button's lower padding. */
+:is(.regional-tabs,.rm-modes,.pred-page .fc-tabs,.map-projection) { position: relative; }
 :is(.regional-tabs,.rm-modes,.map-projection,.global-mode) { --choice-accent: var(--section-live); }
 :is(.pred-page,.mx,.pred-compact,.global-mode:has([data-v=forecast].active)) { --choice-accent: var(--section-model); }
 :is(.rescue-page,.aid-tabs) { --choice-accent: var(--section-rescue); }
