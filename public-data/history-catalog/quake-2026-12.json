@@ -1,4 +1,4 @@
-{"version":"9d17a2ab5787","rows":[
+{"version":"aebc2927147d","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8315,12 +8315,14 @@
 [1798628829340,-151.073,62.464,82.3,2.5,"16 km WSW of Petersville, Alaska","earthquake","aka2026zvidtr"],
 [1798628903680,-66.8611666666667,17.9113333333333,15.66,2.31,"7 km SSE of Maria Antonia, Puerto Rico","earthquake","pr71542538"],
 [1798628985661,-140.897,59.846,0,2.2,"73 km WNW of Yakutat, Alaska","earthquake","aka2026zvihap"],
-[1798629413951,-147.809,60.386,13.4,2.1,"37 km NNE of Chenega, Alaska","earthquake","aka2026zvinfg"],
+[1798629413928,-147.795,60.39,14.7,2.3,"38 km NNE of Chenega, Alaska","earthquake","aka2026zvinfg"],
 [1798629460900,-116.415,33.02167,8.69,1.05,"19 km ESE of Julian, CA","earthquake","ci41382175"],
 [1798630919220,-155.512161254883,19.1711673736572,29.9099998474121,2.24,"4 km SW of Pāhala, Hawaii","earthquake","hv75091732"],
-[1798631236144,-149.31,64.559,5,1.4,"10 km W of Nenana, Alaska","earthquake","aka2026zvjnnz"],
+[1798631236285,-149.266,64.549,9.6,1.7,"8 km W of Nenana, Alaska","earthquake","aka2026zvjnnz"],
 [1798633087045,-169.356,52.209,26.1,3.8,"87 km SSW of Nikolski, Alaska","earthquake","aka2026zvkoeu"],
 [1798633280580,-89.4636666666667,36.2008333333333,9.44,1.91,"7 km SSE of Ridgely, Tennessee","earthquake","nm60629791"],
+[1798634050760,-178.964,51.107,18.4,3,"182 km WSW of Adak, Alaska","earthquake","aka2026zvlcdh"],
+[1798634231275,-168.493,52.525,17.6,2.9,"52 km SSE of Nikolski, Alaska","earthquake","aka2026zvlevm"],
 [1798634310560,-117.45283,34.1685,4.86,1.41,"8 km SW of Devore, CA","earthquake","ci41382183"],
 [1798634451932,-155.874,57.421,33.8,1.9,"86 km WSW of Karluk, Alaska","earthquake","aka2026zvlial"],
 [1798634721430,-112.527,46.8633333333333,10.76,1.85,"15 km SE of Lincoln, Montana","earthquake","mb90222728"],
