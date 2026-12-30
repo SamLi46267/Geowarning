@@ -1,11 +1,11 @@
 {
   "source": "GDACS",
-  "updatedAt": "2026-12-30T11:49:48.823Z",
+  "updatedAt": "2026-12-30T12:10:26.658Z",
   "range": [
     "2025-01-01",
     "2026-12-30"
   ],
-  "count": 19183,
+  "count": 19190,
   "features": [
     {
       "type": "Feature",
@@ -286130,7 +286130,7 @@
           "severityunit": ""
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -288267,7 +288267,7 @@
           "severityunit": "ha"
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -290481,7 +290481,7 @@
         "country": "Central African Republic",
         "fromdate": "2026-12-19T00:00:00",
         "todate": "2026-12-27T00:00:00",
-        "datemodified": "2026-12-30T08:12:28",
+        "datemodified": "2026-12-30T12:10:25",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -290658,7 +290658,7 @@
         "country": "Central African Republic, Chad",
         "fromdate": "2026-12-19T00:00:00",
         "todate": "2026-12-28T00:00:00",
-        "datemodified": "2026-12-30T08:12:08",
+        "datemodified": "2026-12-30T12:09:56",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -290724,7 +290724,7 @@
         "country": "South Sudan",
         "fromdate": "2026-12-19T00:00:00",
         "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:12:05",
+        "datemodified": "2026-12-30T12:09:38",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -290907,7 +290907,7 @@
         "country": "Central African Republic",
         "fromdate": "2026-12-20T00:00:00",
         "todate": "2026-12-27T00:00:00",
-        "datemodified": "2026-12-30T08:11:47",
+        "datemodified": "2026-12-30T12:09:29",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -290968,7 +290968,7 @@
         "country": "Central African Republic",
         "fromdate": "2026-12-20T00:00:00",
         "todate": "2026-12-28T00:00:00",
-        "datemodified": "2026-12-30T08:11:40",
+        "datemodified": "2026-12-30T12:09:11",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -291090,7 +291090,7 @@
         "country": "South Sudan, Central African Republic",
         "fromdate": "2026-12-20T00:00:00",
         "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:09:59",
+        "datemodified": "2026-12-30T12:09:08",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -291156,7 +291156,7 @@
         "country": "Senegal",
         "fromdate": "2026-12-20T00:00:00",
         "todate": "2026-12-27T00:00:00",
-        "datemodified": "2026-12-30T08:09:53",
+        "datemodified": "2026-12-30T12:09:02",
         "iso3": "SEN",
         "source": "GWIS",
         "sourceid": "",
@@ -291179,17 +291179,23 @@
     },
     {
       "type": "Feature",
+      "bbox": [
+        19.1574,
+        4.8923,
+        19.1574,
+        4.8923
+      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          19.157409727866852,
-          4.892344074422849
+          19.1574,
+          4.8923
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": "1034775",
-        "episodeid": "1",
+        "eventid": 1034775,
+        "episodeid": 1,
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Central African Republic, Democratic Republic of the Congo",
@@ -291198,18 +291204,20 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034775"
+          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034775&episodeid=1",
+          "report": "https://www.gdacs.org/report.aspx?eventid=1034775&episodeid=1&eventtype=WF",
+          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034775"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": true,
+        "iscurrent": "true",
         "country": "Central African Republic, Democratic Republic of the Congo",
-        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
-        "todate": "Mon, 28 Dec 2026 00:00:00 GMT",
-        "datemodified": "Wed, 30 Dec 2026 08:09:49 GMT",
+        "fromdate": "2026-12-21T00:00:00",
+        "todate": "2026-12-28T00:00:00",
+        "datemodified": "2026-12-30T12:08:47",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -291227,9 +291235,7 @@
           "severitytext": "Green impact for forestfire in 5180 ha",
           "severityunit": "ha"
         },
-        "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -291272,7 +291278,7 @@
         "country": "Central African Republic",
         "fromdate": "2026-12-21T00:00:00",
         "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:09:42",
+        "datemodified": "2026-12-30T12:08:37",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -291333,7 +291339,7 @@
         "country": "Central African Republic",
         "fromdate": "2026-12-21T00:00:00",
         "todate": "2026-12-27T00:00:00",
-        "datemodified": "2026-12-30T08:09:37",
+        "datemodified": "2026-12-30T12:08:30",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -291483,17 +291489,23 @@
     },
     {
       "type": "Feature",
+      "bbox": [
+        23.6594,
+        8.1953,
+        23.6594,
+        8.1953
+      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.659442626819246,
-          8.19527589587678
+          23.6594,
+          8.1953
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": "1034765",
-        "episodeid": "1",
+        "eventid": 1034765,
+        "episodeid": 1,
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Central African Republic",
@@ -291502,18 +291514,20 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034765"
+          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034765&episodeid=1",
+          "report": "https://www.gdacs.org/report.aspx?eventid=1034765&episodeid=1&eventtype=WF",
+          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034765"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": true,
+        "iscurrent": "true",
         "country": "Central African Republic",
-        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
-        "todate": "Sun, 27 Dec 2026 00:00:00 GMT",
-        "datemodified": "Wed, 30 Dec 2026 08:09:22 GMT",
+        "fromdate": "2026-12-21T00:00:00",
+        "todate": "2026-12-27T00:00:00",
+        "datemodified": "2026-12-30T12:08:25",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -291531,9 +291545,7 @@
           "severitytext": "Green impact for forestfire in 5024 ha",
           "severityunit": "ha"
         },
-        "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -291576,7 +291588,7 @@
         "country": "Central African Republic",
         "fromdate": "2026-12-22T00:00:00",
         "todate": "2026-12-30T00:00:00",
-        "datemodified": "2026-12-30T08:09:16",
+        "datemodified": "2026-12-30T12:07:43",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -291637,7 +291649,7 @@
         "country": "Nigeria",
         "fromdate": "2026-12-22T00:00:00",
         "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:09:06",
+        "datemodified": "2026-12-30T12:08:19",
         "iso3": "NGA",
         "source": "GWIS",
         "sourceid": "",
@@ -291709,7 +291721,7 @@
           "severityunit": "ha"
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -291814,7 +291826,7 @@
         "country": "Australia",
         "fromdate": "2026-12-22T00:00:00",
         "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:08:40",
+        "datemodified": "2026-12-30T12:07:55",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -291875,7 +291887,7 @@
         "country": "Côte d'Ivoire, Burkina Faso",
         "fromdate": "2026-12-22T00:00:00",
         "todate": "2026-12-28T00:00:00",
-        "datemodified": "2026-12-30T08:08:26",
+        "datemodified": "2026-12-30T12:06:43",
         "iso3": "CIV",
         "source": "GWIS",
         "sourceid": "",
@@ -291898,17 +291910,23 @@
     },
     {
       "type": "Feature",
+      "bbox": [
+        131.0036,
+        -29.8295,
+        131.0036,
+        -29.8295
+      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          131.00355966522483,
-          -29.829484630739774
+          131.0036,
+          -29.8295
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": "1034771",
-        "episodeid": "1",
+        "eventid": 1034771,
+        "episodeid": 1,
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Australia",
@@ -291917,18 +291935,20 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034771"
+          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034771&episodeid=1",
+          "report": "https://www.gdacs.org/report.aspx?eventid=1034771&episodeid=1&eventtype=WF",
+          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034771"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": true,
+        "iscurrent": "true",
         "country": "Australia",
-        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
-        "todate": "Mon, 28 Dec 2026 00:00:00 GMT",
-        "datemodified": "Wed, 30 Dec 2026 08:08:18 GMT",
+        "fromdate": "2026-12-22T00:00:00",
+        "todate": "2026-12-28T00:00:00",
+        "datemodified": "2026-12-30T12:07:09",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -291946,9 +291966,7 @@
           "severitytext": "Green impact for forestfire in 10466 ha",
           "severityunit": "ha"
         },
-        "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -292052,7 +292070,7 @@
         "country": "Nigeria",
         "fromdate": "2026-12-22T00:00:00",
         "todate": "2026-12-30T00:00:00",
-        "datemodified": "2026-12-30T08:07:51",
+        "datemodified": "2026-12-30T12:06:59",
         "iso3": "NGA",
         "source": "GWIS",
         "sourceid": "",
@@ -292174,7 +292192,7 @@
         "country": "Central African Republic",
         "fromdate": "2026-12-23T00:00:00",
         "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:07:35",
+        "datemodified": "2026-12-30T12:06:09",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -292235,7 +292253,7 @@
         "country": "South Sudan, Central African Republic",
         "fromdate": "2026-12-23T00:00:00",
         "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:07:28",
+        "datemodified": "2026-12-30T12:06:21",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -292301,7 +292319,7 @@
         "country": "Ghana",
         "fromdate": "2026-12-23T00:00:00",
         "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:07:24",
+        "datemodified": "2026-12-30T12:06:33",
         "iso3": "GHA",
         "source": "GWIS",
         "sourceid": "",
@@ -292362,7 +292380,7 @@
         "country": "Central African Republic",
         "fromdate": "2026-12-23T00:00:00",
         "todate": "2026-12-30T00:00:00",
-        "datemodified": "2026-12-30T08:07:13",
+        "datemodified": "2026-12-30T12:06:00",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -292385,17 +292403,23 @@
     },
     {
       "type": "Feature",
+      "bbox": [
+        25.0592,
+        7.5636,
+        25.0592,
+        7.5636
+      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          25.059189533710217,
-          7.563631972332199
+          25.0592,
+          7.5636
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": "1034792",
-        "episodeid": "1",
+        "eventid": 1034792,
+        "episodeid": 1,
         "eventname": "",
         "glide": "",
         "name": "Forest fires in South Sudan, Central African Republic",
@@ -292404,18 +292428,20 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034792"
+          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034792&episodeid=1",
+          "report": "https://www.gdacs.org/report.aspx?eventid=1034792&episodeid=1&eventtype=WF",
+          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034792"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": true,
+        "iscurrent": "true",
         "country": "South Sudan, Central African Republic",
-        "fromdate": "Wed, 23 Dec 2026 00:00:00 GMT",
-        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
-        "datemodified": "Wed, 30 Dec 2026 08:07:09 GMT",
+        "fromdate": "2026-12-23T00:00:00",
+        "todate": "2026-12-29T00:00:00",
+        "datemodified": "2026-12-30T12:06:17",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -292438,9 +292464,7 @@
           "severitytext": "Green impact for forestfire in 5075 ha",
           "severityunit": "ha"
         },
-        "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -292483,7 +292507,7 @@
         "country": "Australia",
         "fromdate": "2026-12-23T00:00:00",
         "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:06:58",
+        "datemodified": "2026-12-30T12:06:28",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -292544,7 +292568,7 @@
         "country": "Central African Republic",
         "fromdate": "2026-12-24T00:00:00",
         "todate": "2026-12-30T00:00:00",
-        "datemodified": "2026-12-30T08:06:50",
+        "datemodified": "2026-12-30T12:05:43",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -292666,7 +292690,7 @@
         "country": "Australia",
         "fromdate": "2026-12-24T00:00:00",
         "todate": "2026-12-27T00:00:00",
-        "datemodified": "2026-12-30T08:06:44",
+        "datemodified": "2026-12-30T12:05:53",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -292727,7 +292751,7 @@
         "country": "Australia",
         "fromdate": "2026-12-24T00:00:00",
         "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:06:37",
+        "datemodified": "2026-12-30T12:05:36",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -292788,7 +292812,7 @@
         "country": "South Sudan, Central African Republic",
         "fromdate": "2026-12-24T00:00:00",
         "todate": "2026-12-30T00:00:00",
-        "datemodified": "2026-12-30T08:06:27",
+        "datemodified": "2026-12-30T12:05:22",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -292854,7 +292878,7 @@
         "country": "Côte d'Ivoire",
         "fromdate": "2026-12-25T00:00:00",
         "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:06:24",
+        "datemodified": "2026-12-30T12:04:33",
         "iso3": "CIV",
         "source": "GWIS",
         "sourceid": "",
@@ -292909,7 +292933,7 @@
         "country": "South Sudan",
         "fromdate": "2026-12-25T00:00:00",
         "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:06:17",
+        "datemodified": "2026-12-30T12:05:12",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -292962,7 +292986,7 @@
         "country": "Ethiopia",
         "fromdate": "Fri, 25 Dec 2026 00:00:00 GMT",
         "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
-        "datemodified": "Wed, 30 Dec 2026 08:06:13 GMT",
+        "datemodified": "Wed, 30 Dec 2026 12:04:55 GMT",
         "iso3": "ETH",
         "source": "GWIS",
         "sourceid": "",
@@ -292981,7 +293005,7 @@
           "severityunit": "ha"
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -293025,7 +293049,7 @@
         "country": "Ethiopia, South Sudan",
         "fromdate": "2026-12-25T00:00:00",
         "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:06:01",
+        "datemodified": "2026-12-30T12:04:58",
         "iso3": "ETH",
         "source": "GWIS",
         "sourceid": "",
@@ -293144,7 +293168,7 @@
         "country": "Australia",
         "fromdate": "Fri, 25 Dec 2026 00:00:00 GMT",
         "todate": "Sun, 27 Dec 2026 00:00:00 GMT",
-        "datemodified": "Wed, 30 Dec 2026 08:05:41 GMT",
+        "datemodified": "Wed, 30 Dec 2026 12:04:42 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -293163,7 +293187,7 @@
           "severityunit": "ha"
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -293207,7 +293231,7 @@
         "country": "Central African Republic",
         "fromdate": "2026-12-26T00:00:00",
         "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:05:31",
+        "datemodified": "2026-12-30T12:04:04",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -293260,7 +293284,7 @@
         "country": "Australia",
         "fromdate": "Sat, 26 Dec 2026 00:00:00 GMT",
         "todate": "Mon, 28 Dec 2026 00:00:00 GMT",
-        "datemodified": "Wed, 30 Dec 2026 08:05:19 GMT",
+        "datemodified": "Wed, 30 Dec 2026 12:04:14 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -293279,7 +293303,7 @@
           "severityunit": "ha"
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -293323,7 +293347,7 @@
         "country": "Australia",
         "fromdate": "2026-12-26T00:00:00",
         "todate": "2026-12-28T00:00:00",
-        "datemodified": "2026-12-30T08:04:52",
+        "datemodified": "2026-12-30T12:04:26",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -293376,7 +293400,7 @@
         "country": "South Sudan",
         "fromdate": "Sat, 26 Dec 2026 00:00:00 GMT",
         "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
-        "datemodified": "Wed, 30 Dec 2026 08:04:46 GMT",
+        "datemodified": "Wed, 30 Dec 2026 12:04:30 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -293395,7 +293419,7 @@
           "severityunit": "ha"
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -293439,7 +293463,7 @@
         "country": "Central African Republic",
         "fromdate": "2026-12-26T00:00:00",
         "todate": "2026-12-30T00:00:00",
-        "datemodified": "2026-12-30T08:04:21",
+        "datemodified": "2026-12-30T12:04:17",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -293492,7 +293516,7 @@
         "country": "South Sudan, Central African Republic",
         "fromdate": "Sat, 26 Dec 2026 00:00:00 GMT",
         "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
-        "datemodified": "Wed, 30 Dec 2026 08:04:09 GMT",
+        "datemodified": "Wed, 30 Dec 2026 12:03:56 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -293516,7 +293540,7 @@
           "severityunit": "ha"
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -293560,7 +293584,7 @@
         "country": "Central African Republic",
         "fromdate": "2026-12-26T00:00:00",
         "todate": "2026-12-30T00:00:00",
-        "datemodified": "2026-12-30T08:03:39",
+        "datemodified": "2026-12-30T12:04:01",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -293613,7 +293637,7 @@
         "country": "South Sudan",
         "fromdate": "Sun, 27 Dec 2026 00:00:00 GMT",
         "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
-        "datemodified": "Wed, 30 Dec 2026 08:03:34 GMT",
+        "datemodified": "Wed, 30 Dec 2026 12:03:45 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -293632,7 +293656,7 @@
           "severityunit": "ha"
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -293668,7 +293692,7 @@
         "country": "South Sudan",
         "fromdate": "Sun, 27 Dec 2026 00:00:00 GMT",
         "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
-        "datemodified": "Wed, 30 Dec 2026 08:03:23 GMT",
+        "datemodified": "Wed, 30 Dec 2026 12:03:49 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -293687,7 +293711,7 @@
           "severityunit": "ha"
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -293742,7 +293766,7 @@
           "severityunit": ""
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -295744,7 +295768,7 @@
           "severityunit": ""
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -295860,7 +295884,7 @@
           "severityunit": ""
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -296702,7 +296726,7 @@
         "country": "South Sudan",
         "fromdate": "2026-12-20T00:00:00",
         "todate": "2026-12-26T00:00:00",
-        "datemodified": "2026-12-30T08:11:27",
+        "datemodified": "2026-12-30T12:08:55",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -297633,7 +297657,7 @@
           "severityunit": "ha"
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -300090,7 +300114,7 @@
           "severityunit": ""
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -300206,7 +300230,7 @@
           "severityunit": ""
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -300322,7 +300346,7 @@
           "severityunit": ""
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -300377,7 +300401,7 @@
           "severityunit": ""
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -1117073,7 +1117097,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-30T11:49:48.823Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -1117101,7 +1117125,7 @@
           "report": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104216"
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
       }
     },
@@ -1117130,8 +1117154,423 @@
           "report": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104167"
         },
         "_currentFeed": true,
-        "_verifiedAt": "2026-12-30T11:49:48.823Z",
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
         "_active": true
+      }
+    },
+    {
+      "type": "Feature",
+      "bbox": [
+        21.2655,
+        8.619,
+        21.2655,
+        8.619
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.2655,
+          8.619
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "eventid": 1034794,
+        "episodeid": 3,
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Central African Republic",
+        "description": "Forest fires in Central African Republic",
+        "htmldescription": "Green Forest fires in Central African Republic from: 28 Dec 2026 to: 30 Dec 2026.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "url": {
+          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034794&episodeid=3",
+          "report": "https://www.gdacs.org/report.aspx?eventid=1034794&episodeid=3&eventtype=WF",
+          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034794"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": "true",
+        "country": "Central African Republic",
+        "fromdate": "2026-12-28T00:00:00",
+        "todate": "2026-12-30T00:00:00",
+        "datemodified": "2026-12-30T12:03:26",
+        "iso3": "CAF",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "CF",
+            "iso3": "CAF",
+            "countryname": "Central African Republic"
+          }
+        ],
+        "severitydata": {
+          "severity": 5402,
+          "severitytext": "Green impact for forestfire in 5402 ha",
+          "severityunit": "ha"
+        },
+        "_active": false
+      }
+    },
+    {
+      "type": "Feature",
+      "bbox": [
+        143.8179,
+        -18.8252,
+        143.8179,
+        -18.8252
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          143.8179,
+          -18.8252
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "eventid": 1034795,
+        "episodeid": 2,
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Australia",
+        "description": "Forest fires in Australia",
+        "htmldescription": "Green Forest fires in Australia from: 22 Dec 2026 to: 30 Dec 2026.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "url": {
+          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034795&episodeid=2",
+          "report": "https://www.gdacs.org/report.aspx?eventid=1034795&episodeid=2&eventtype=WF",
+          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034795"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": "true",
+        "country": "Australia",
+        "fromdate": "2026-12-22T00:00:00",
+        "todate": "2026-12-30T00:00:00",
+        "datemodified": "2026-12-30T12:07:19",
+        "iso3": "AUS",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "AU",
+            "iso3": "AUS",
+            "countryname": "Australia"
+          }
+        ],
+        "severitydata": {
+          "severity": 5797,
+          "severitytext": "Green impact for forestfire in 5797 ha",
+          "severityunit": "ha"
+        },
+        "_active": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.16994772628172,
+          -17.247632591940324
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "eventid": "1034796",
+        "episodeid": "1",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Australia",
+        "description": "Forest fires in Australia",
+        "htmldescription": "Green Forest fires in Australia from: 29 Dec 2026 to: 30 Dec 2026.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "url": {
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034796"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Australia",
+        "fromdate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "todate": "Wed, 30 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 12:02:59 GMT",
+        "iso3": "AUS",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "AU",
+            "iso3": "AUS",
+            "countryname": "Australia"
+          }
+        ],
+        "severitydata": {
+          "severity": 5650,
+          "severitytext": "Green impact for forestfire in 5650 ha",
+          "severityunit": "ha"
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
+        "_active": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.3685390754086,
+          -17.523894046841708
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "eventid": "1034797",
+        "episodeid": "1",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Australia",
+        "description": "Forest fires in Australia",
+        "htmldescription": "Green Forest fires in Australia from: 27 Dec 2026 to: 30 Dec 2026.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "url": {
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034797"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Australia",
+        "fromdate": "Sun, 27 Dec 2026 00:00:00 GMT",
+        "todate": "Wed, 30 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 12:03:39 GMT",
+        "iso3": "AUS",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "AU",
+            "iso3": "AUS",
+            "countryname": "Australia"
+          }
+        ],
+        "severitydata": {
+          "severity": 5585,
+          "severitytext": "Green impact for forestfire in 5585 ha",
+          "severityunit": "ha"
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T12:10:26.658Z",
+        "_active": true
+      }
+    },
+    {
+      "type": "Feature",
+      "bbox": [
+        143.6988,
+        -19.47,
+        143.6988,
+        -19.47
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          143.6988,
+          -19.47
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "eventid": 1034753,
+        "episodeid": 13,
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Australia",
+        "description": "Forest fires in Australia",
+        "htmldescription": "Green Forest fires in Australia from: 22 Dec 2026 to: 30 Dec 2026.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "url": {
+          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034753&episodeid=13",
+          "report": "https://www.gdacs.org/report.aspx?eventid=1034753&episodeid=13&eventtype=WF",
+          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034753"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": "true",
+        "country": "Australia",
+        "fromdate": "2026-12-22T00:00:00",
+        "todate": "2026-12-30T00:00:00",
+        "datemodified": "2026-12-30T12:08:03",
+        "iso3": "AUS",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "AU",
+            "iso3": "AUS",
+            "countryname": "Australia"
+          }
+        ],
+        "severitydata": {
+          "severity": 7884,
+          "severitytext": "Green impact for forestfire in 7884 ha",
+          "severityunit": "ha"
+        },
+        "_active": false
+      }
+    },
+    {
+      "type": "Feature",
+      "bbox": [
+        -52.6227,
+        -1.6366,
+        -52.6227,
+        -1.6366
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -52.6227,
+          -1.6366
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "eventid": 1034783,
+        "episodeid": 5,
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Brazil",
+        "description": "Forest fires in Brazil",
+        "htmldescription": "Green Forest fires in Brazil from: 21 Dec 2026 to: 30 Dec 2026.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "url": {
+          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034783&episodeid=5",
+          "report": "https://www.gdacs.org/report.aspx?eventid=1034783&episodeid=5&eventtype=WF",
+          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034783"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": "true",
+        "country": "Brazil",
+        "fromdate": "2026-12-21T00:00:00",
+        "todate": "2026-12-30T00:00:00",
+        "datemodified": "2026-12-30T12:08:41",
+        "iso3": "BRA",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "BR",
+            "iso3": "BRA",
+            "countryname": "Brazil"
+          }
+        ],
+        "severitydata": {
+          "severity": 6149,
+          "severitytext": "Green impact for forestfire in 6149 ha",
+          "severityunit": "ha"
+        },
+        "_active": false
+      }
+    },
+    {
+      "type": "Feature",
+      "bbox": [
+        142.3401,
+        -19.8679,
+        142.3401,
+        -19.8679
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.3401,
+          -19.8679
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "eventid": 1034784,
+        "episodeid": 3,
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Australia",
+        "description": "Forest fires in Australia",
+        "htmldescription": "Green Forest fires in Australia from: 25 Dec 2026 to: 30 Dec 2026.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "url": {
+          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034784&episodeid=3",
+          "report": "https://www.gdacs.org/report.aspx?eventid=1034784&episodeid=3&eventtype=WF",
+          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034784"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": "true",
+        "country": "Australia",
+        "fromdate": "2026-12-25T00:00:00",
+        "todate": "2026-12-30T00:00:00",
+        "datemodified": "2026-12-30T12:04:48",
+        "iso3": "AUS",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "AU",
+            "iso3": "AUS",
+            "countryname": "Australia"
+          }
+        ],
+        "severitydata": {
+          "severity": 8632,
+          "severitytext": "Green impact for forestfire in 8632 ha",
+          "severityunit": "ha"
+        },
+        "_active": false
       }
     }
   ]
