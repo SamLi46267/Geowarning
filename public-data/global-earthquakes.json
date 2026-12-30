@@ -3,11 +3,11 @@
  "sourceName": "USGS Earthquake Hazards Program",
  "sourceUrl": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/",
  "period": "day",
- "generatedAt": "2026-12-30T12:45:03.000Z",
- "fetchedAt": "2026-12-30T12:45:59.021Z",
+ "generatedAt": "2026-12-30T12:46:03.000Z",
+ "fetchedAt": "2026-12-30T12:46:42.677Z",
  "summary": {
-  "count": 190,
-  "total": 190,
+  "count": 189,
+  "total": 189,
   "withoutMagnitude": 0,
   "max_magnitude": 5.3,
   "period": "day",
@@ -3982,27 +3982,6 @@
    "status": "automatic",
    "event_type": "earthquake",
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75485421"
-  },
-  {
-   "id": "nc75485416",
-   "magnitude": 1.66,
-   "magnitude_type": "md",
-   "place": "7 km NW of Pinnacles, CA",
-   "time": "2026-12-29T12:45:04.150Z",
-   "timestamp": 1798548304150,
-   "updated": "2026-12-29T12:46:41.408Z",
-   "longitude": -121.18766784668,
-   "latitude": 36.5820007324219,
-   "depth_km": 7.82999992370605,
-   "alert": null,
-   "tsunami": false,
-   "felt": null,
-   "intensity_cdi": null,
-   "intensity_mmi": null,
-   "significance": 42,
-   "status": "automatic",
-   "event_type": "earthquake",
-   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75485416"
   }
  ],
  "note": "APIZERO_KEY 未配置，当前使用 USGS 实时源"
