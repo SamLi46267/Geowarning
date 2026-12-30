@@ -1,4 +1,4 @@
-{"version":"a184ef293d52","rows":[
+{"version":"9d17a2ab5787","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8303,16 +8303,18 @@
 [1798625336178,-166.962,53.007,24.2,3.2,"100 km SSW of Unalaska, Alaska","earthquake","aka2026zvgghe"],
 [1798626128174,19.6341,41.8311,10,4.2,"3 km ENE of Shëngjin, Albania","earthquake","us7000u9cf"],
 [1798626791300,-155.511840820312,19.193000793457,29.8099994659424,1.87,"3 km WSW of Pāhala, Hawaii","earthquake","hv75091702"],
+[1798627004511,-177.614,51.322,37.8,2.4,"91 km SW of Adak, Alaska","earthquake","aka2026zvhejw"],
 [1798627758660,-155.511993408203,19.1643333435059,30.0300006866455,1.96,"5 km SW of Pāhala, Hawaii","earthquake","hv75091707"],
 [1798627846240,-118.46983,34.14533,3.62,1.32,"2 km WSW of Sherman Oaks, CA","earthquake","ci41382151"],
 [1798628004600,-122.845169067383,38.8494987487793,1.87000000476837,0.79,"11 km WNW of Cobb, CA","earthquake","nc75485771"],
+[1798628138913,-176.674,51.675,70.5,2,"22 km S of Adak, Alaska","earthquake","aka2026zvhuud"],
 [1798628186820,-117.03883,33.99367,13.56,0.89,"1 km ENE of Calimesa, CA","earthquake","ci41382159"],
 [1798628464550,-117.09683,34.00283,12.11,0.99,"4 km WNW of Calimesa, CA","earthquake","ci41382167"],
 [1798628717660,-155.475326538086,18.9178333282471,35.6300010681152,1.87,"19 km SSE of Naalehu, Hawaii","earthquake","hv75091717"],
 [1798628748700,-155.188,19.334,3.45,1.61,"12 km SSE of Volcano, Hawaii","earthquake","hv75091722"],
 [1798628829340,-151.073,62.464,82.3,2.5,"16 km WSW of Petersville, Alaska","earthquake","aka2026zvidtr"],
 [1798628903680,-66.8611666666667,17.9113333333333,15.66,2.31,"7 km SSE of Maria Antonia, Puerto Rico","earthquake","pr71542538"],
-[1798628986060,-140.907,59.859,5,2,"74 km WNW of Yakutat, Alaska","earthquake","aka2026zvihap"],
+[1798628985661,-140.897,59.846,0,2.2,"73 km WNW of Yakutat, Alaska","earthquake","aka2026zvihap"],
 [1798629413951,-147.809,60.386,13.4,2.1,"37 km NNE of Chenega, Alaska","earthquake","aka2026zvinfg"],
 [1798629460900,-116.415,33.02167,8.69,1.05,"19 km ESE of Julian, CA","earthquake","ci41382175"],
 [1798630919220,-155.512161254883,19.1711673736572,29.9099998474121,2.24,"4 km SW of Pāhala, Hawaii","earthquake","hv75091732"],
@@ -8381,5 +8383,8 @@
 [1798659623227,-118.05,38.0467,4.4753,2.7,"38 km S of Mina, Nevada","earthquake","nn00928712"],
 [1798660610098,88.2862,-12.6749,10,5.1,"South Indian Ocean","earthquake","us7000u9ey"],
 [1798661184050,-89.4831666666667,36.3005,6.78,2.19,"4 km N of Ridgely, Tennessee","earthquake","nm60506838"],
-[1798662065641,-152.49,59.767,76.4,2.7,"37 km W of Anchor Point, Alaska","earthquake","aka2026zwardo"]
+[1798662065641,-152.49,59.767,76.4,2.7,"37 km W of Anchor Point, Alaska","earthquake","aka2026zwardo"],
+[1798662318091,-173.6792,-15.3972,105.919,5.4,"62 km NNE of Hihifo, Tonga","earthquake","us7000u9f6"],
+[1798662860420,-155.526168823242,19.1700000762939,29.0900001525879,2.31,"6 km SW of Pāhala, Hawaii","earthquake","hv75091842"],
+[1798663214040,-121.290168762207,36.6228332519531,0.660000026226044,1.45,"17 km NW of Pinnacles, CA","earthquake","nc75485916"]
 ]}
