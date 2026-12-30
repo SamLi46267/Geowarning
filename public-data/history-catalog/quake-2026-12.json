@@ -1,4 +1,4 @@
-{"version":"2426b47c474e","rows":[
+{"version":"a184ef293d52","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8309,7 +8309,7 @@
 [1798628186820,-117.03883,33.99367,13.56,0.89,"1 km ENE of Calimesa, CA","earthquake","ci41382159"],
 [1798628464550,-117.09683,34.00283,12.11,0.99,"4 km WNW of Calimesa, CA","earthquake","ci41382167"],
 [1798628717660,-155.475326538086,18.9178333282471,35.6300010681152,1.87,"19 km SSE of Naalehu, Hawaii","earthquake","hv75091717"],
-[1798628748760,-155.184829711914,19.3360004425049,3.3199999332428,1.88,"12 km SSE of Volcano, Hawaii","earthquake","hv75091722"],
+[1798628748700,-155.188,19.334,3.45,1.61,"12 km SSE of Volcano, Hawaii","earthquake","hv75091722"],
 [1798628829340,-151.073,62.464,82.3,2.5,"16 km WSW of Petersville, Alaska","earthquake","aka2026zvidtr"],
 [1798628903680,-66.8611666666667,17.9113333333333,15.66,2.31,"7 km SSE of Maria Antonia, Puerto Rico","earthquake","pr71542538"],
 [1798628986060,-140.907,59.859,5,2,"74 km WNW of Yakutat, Alaska","earthquake","aka2026zvihap"],
@@ -8378,5 +8378,8 @@
 [1798658584410,-66.4213333333333,18.2538333333333,36.99,2.82,"4 km NW of Orocovis, Puerto Rico","earthquake","pr71542578"],
 [1798658677229,-151.756,59.64,59.4,2,"11 km W of Homer, Alaska","earthquake","aka2026zvyucl"],
 [1798659307221,-152.052,59.825,70.1,1.9,"13 km WNW of Anchor Point, Alaska","earthquake","aka2026zvzdfo"],
-[1798659623227,-118.05,38.0467,4.4753,2.7,"38 km S of Mina, Nevada","earthquake","nn00928712"]
+[1798659623227,-118.05,38.0467,4.4753,2.7,"38 km S of Mina, Nevada","earthquake","nn00928712"],
+[1798660610098,88.2862,-12.6749,10,5.1,"South Indian Ocean","earthquake","us7000u9ey"],
+[1798661184050,-89.4831666666667,36.3005,6.78,2.19,"4 km N of Ridgely, Tennessee","earthquake","nm60506838"],
+[1798662065641,-152.49,59.767,76.4,2.7,"37 km W of Anchor Point, Alaska","earthquake","aka2026zwardo"]
 ]}
