@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { buildAtomXml, buildFeeds } from './build-feeds.mjs';
+import { cities } from './china-cities.mjs';
 import { parseMeteoAlarmAtom } from './collect-meteoalarm.mjs';
 import { normalizeJmaFeeds } from './collect-jma.mjs';
 import { simplifyGeometry } from './collect-nws.mjs';
@@ -132,10 +133,10 @@ test('static Atom 1.0 XML and unified GeoJSON feed builder escapes XML and emits
       earthquakes: [{ id: 'eq1', magnitude: 6.1, place: 'Pacific Ocean', timestamp: Date.parse('2026-12-20T00:00:00Z'), longitude: 140, latitude: 35, tsunami: true, alert: 'orange' }]
     }));
     fs.writeFileSync(path.join(pd, 'nws-active-alerts.json'), JSON.stringify({
-      checkedAt: '2026-12-20T00:00:00Z',
+      type:'FeatureCollection', updated: '2026-12-20T00:00:00Z', checkedAt: '2026-12-20T00:00:00Z',
       features: [{
         type: 'Feature',
-        properties: { id: 'nws1', status: 'Actual', messageType: 'Alert', event: 'Tornado Warning', severity: 'Extreme', areaDesc: 'County', sent: '2026-12-20T00:00:00Z', expires: '2026-12-20T01:00:00Z' },
+        properties: { id: 'nws1', status: 'Actual', messageType: 'Alert', event: 'Tornado Warning', severity: 'Extreme', areaDesc: 'County', sent: '2026-12-20T00:00:00Z', effective: '2026-12-20T00:00:00Z', expires: '2026-12-20T01:00:00Z' },
         geometry: { type: 'Polygon', coordinates: [[[-97, 32], [-96, 32], [-96, 33], [-97, 32]]] }
       }]
     }));
@@ -143,13 +144,30 @@ test('static Atom 1.0 XML and unified GeoJSON feed builder escapes XML and emits
       source: 'JMA', version: 1, checkedAt: new Date().toISOString(),
       alerts: [{id: 'eq:old', kind: 'earthquake', event: 'Earthquake Information', lat: 35, lon: 140}]
     }));
-    const counts = buildFeeds(tmp);
+    const at = Date.parse('2026-12-20T00:00:00Z');
+    const alert = { AlertID:'abc', Description:{Localized:'暴雨预警'}, Area:[{Name:'城区', StartTime:at - 60000, EndTime:at + 3600000}] };
+    fs.writeFileSync(path.join(pd,'warnings.json'), JSON.stringify({entries:{
+      ['/alerts/v1/' + cities[0].key + '.json']:{checkedAt:at,data:[alert,alert,{...alert, AlertID:'old',Area:[{EndTime:at}]}]}
+    }}));
+    const counts = buildFeeds(tmp, at);
+    assert.equal(counts.chinaCount, 1);
+    assert.match(fs.readFileSync(path.join(pd,'feeds/china-active.xml'),'utf8'), /detail\?id=wc_abc/);
     assert.equal(counts.globalCount, 1);
     assert.equal(counts.usCount, 1);
     assert.equal(counts.geoCount, 2);
     const geo = JSON.parse(fs.readFileSync(path.join(pd, 'feeds/all-active.geojson'), 'utf8'));
     assert.equal(geo.type, 'FeatureCollection');
     assert.equal(geo.features.length, 2);
+    const file = path.join(pd, 'nws-active-alerts.json');
+    const current = JSON.parse(fs.readFileSync(file));
+    const original = current.features[0];
+    current.features.push({ ...original, properties:{...original.properties, id:'expired',expires:new Date(at).toISOString()} },
+      {properties:{...original.properties,id:'revoke',messageType:'Cancel', references:[{identifier:'nws1'}]}});
+    fs.writeFileSync(file, JSON.stringify(current));
+    assert.equal(buildFeeds(tmp, at + 1000).usCount, 0);
+    const stale = buildFeeds(tmp, at + 86400001);
+    assert.equal(stale.geoCount, 0);
+    assert.equal(stale.chinaCount, 0);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

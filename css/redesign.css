@@ -1131,7 +1131,7 @@ body.main-page .orbit-scene .bg-globe, [data-theme="light"] body.main-page .orbi
 }
 
 /* ================================================================
- * Analytics (#/home?category=analytics): hairline charts, sliding indicator, caveats
+ * Analytics (#/analytics): hairline charts, sliding indicator, caveats
  * ================================================================ */
 .hist-panel {
   border: 1px solid var(--border);

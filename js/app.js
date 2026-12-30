@@ -205,6 +205,7 @@
       { group: 'monitorNav', path: '/global', label: web('globalTab'), icon: SVG.iGlobe },
       { group: 'monitorNav', path: '/bulletins', label: web('bulletinsNav'), icon: SVG.iBell },
       { group: 'monitorNav', path: '/real-time-data', label: web('realTimeData'), icon: SVG.iChart },
+      { group: 'referenceNav', path: '/analytics', label: analyticsTitle(), icon: SVG.iChart },
       { group: 'referenceNav', path: '/database', label: web('database'), icon: SVG.iChart },
       { group: 'referenceNav', path: '/rescue', label: web('rescueNav'), icon: SVG.iPin },
       { group: 'prepareNav', path: '/guide', label: i18n.t('tabGuide', l), icon: SVG.iGuide },
@@ -247,15 +248,14 @@
         '<div id="' + id + '" class="site-dropdown-panel" hidden>' + content + '</div></div>';
     }
     var alertsActive = ['/global','/map','/china','/detail','/bulletins','/bulletins/all','/disasters','/regional'].includes(activePath);
-    var analysisActive = activePath === '/home' && parseQuery(location.hash.split('?')[1]).category === 'analytics';
-    var core = link('/home', l === 'en' ? 'Home' : web('mainTab'), SVG.iHome, activePath === '/home' && !analysisActive);
+    var core = link('/home', l === 'en' ? 'Home' : web('mainTab'), SVG.iHome, activePath === '/home');
     var predictionLink = link('/predictions', window.NDPredictions.t(l,'nav'), window.NDAlertVisuals.icon('forecast'), activePath === '/predictions');
-    var analyticsLink = link('/home?category=analytics', analyticsTitle(), SVG.iChart, analysisActive);
+    var analyticsLink = link('/analytics', analyticsTitle(), SVG.iChart, activePath === '/analytics');
     function rescueLink(label) {
       return link('/rescue', label, SVG.iPin, activePath === '/rescue');
     }
     var secondary = items.filter(function (item) {
-      return !['/home','/global','/rescue','/china','/bulletins'].includes(item.path);
+      return !['/home','/global','/rescue','/china','/bulletins','/analytics'].includes(item.path);
     }).map(function (item) {
       return link(item.path, item.label, item.icon, item.path === activePath);
     }).join('');
@@ -1128,7 +1128,7 @@
   var globe;
   function renderMainGlobe(force) {
     var scene = viewEl.querySelector('.orbit-scene');
-    if (!scene || scene.dataset.waiting || scene.dataset.deferred) return;
+    if (!scene || scene.dataset.waiting) return;
     var assets = viewAssets(['world', 'globe', 'hero']);
     if (assets) {
       scene.dataset.waiting = 'true';
@@ -1194,12 +1194,12 @@
     homeObservers.add(observer);
     observer.observe(node);
   }
-  function setupMainHistory(explicit) {
+  function setupMainHistory() {
     var panel = document.getElementById('mainHistory');
     if (!panel || !panel.isConnected || panel.dataset.started || panel.dataset.waiting) return;
     if (window.NDCrisisMode?.enabled?.() && panel.dataset.crisisOverride !== '1') {
       panel.dataset.crisisDeferred = 'true';
-      panel.innerHTML = '<div class="crisis-history-placeholder"><span>' +
+      panel.innerHTML = '<h1>' + esc(analyticsTitle()) + '</h1><div class="crisis-history-placeholder"><span>' +
         esc(window.NDCrisisMode.t('crisisBanner', lang())) + '</span>' +
         '<button type="button" class="btn btn-outline" data-action="load-crisis-history">' +
         esc(window.NDCrisisMode.t('loadCharts', lang())) + '</button></div>';
@@ -1215,7 +1215,7 @@
       var assets = viewAssets(['analytics', 'world']);
       if (assets) {
         panel.dataset.waiting = 'true';
-        panel.innerHTML = '<p role="status">' + esc(T().loading) + '</p>';
+        panel.innerHTML = '<h1>' + esc(analyticsTitle()) + '</h1><p role="status">' + esc(T().loading) + '</p>';
         assets.then(function () {
           delete panel.dataset.waiting;
           mountNow();
@@ -1228,11 +1228,13 @@
       panel.dataset.started = 'true';
       window.NDDatabaseHistory.mount(panel);
     }
-    if (explicit || parseQuery(location.hash.split('?')[1]).category === 'analytics') {
-      mountNow();
-    } else {
-      nearHomeSection(panel, mountNow, Math.min(window.innerHeight, 720));
-    }
+    mountNow();
+  }
+
+  function renderAnalyticsPage() {
+    viewEl.innerHTML = '<div class="main-landing-inner analytics-page"><section id="mainHistory" class="db-body" aria-label="' + esc(analyticsTitle()) + '"></section></div>';
+    window.NDCore.setTitle(analyticsTitle());
+    setupMainHistory();
   }
 
   function featureLabel() {
@@ -1250,7 +1252,7 @@
       ['predictions?explore=lab',lab,'Reliability Lab|可靠性实验室|Laboratorio de fiabilidad|Labo de fiabilité|Laboratorio di affidabilità|信頼性ラボ','Simulate a feed outage and see what changes.|模拟数据中断，观察预警状态的变化。|Simula un fallo de datos y observa los cambios.|Simulez une panne de données et observez les effets.|Simula una fonte offline e osserva i cambiamenti.|情報源の停止で表示がどう変わるかを体験。'],
       ['rescue',pin,'Rescue contacts|救援电话|Contactos de emergencia|Numéros de secours|Numeri di emergenza|緊急連絡先','Find emergency numbers by country or region.|按国家或地区查询紧急电话。|Busca teléfonos de emergencia por país o región.|Trouvez les numéros d’urgence par pays ou région.|Cerca i numeri di emergenza per Paese o regione.|国や地域ごとの緊急連絡先を検索。']
     ];
-    return '<section id="homeFeatures" tabindex="-1" aria-labelledby="featureTitle"><header><h2 id="featureTitle">'+featureLabel()+'</h2><a href="#/home?category=analytics">'+SVG.iChart+esc(analyticsTitle())+' →</a></header><div class="highlight-grid">'+links.map(([path,art,name,desc],i)=>
+    return '<section id="homeFeatures" tabindex="-1" aria-labelledby="featureTitle"><header><h2 id="featureTitle">'+featureLabel()+'</h2><a href="#/analytics">'+SVG.iChart+esc(analyticsTitle())+' →</a></header><div class="highlight-grid">'+links.map(([path,art,name,desc],i)=>
       '<a class="highlight-card" data-highlight="'+['live','model','lab','rescue'][i]+'" href="#/'+path+'"><span class="highlight-number" aria-hidden="true">0'+(i+1)+'</span><svg class="highlight-art" aria-hidden="true" viewBox="0 0 170 130">'+art+'</svg><span class="highlight-copy"><b>'+esc(translate(name))+'</b>'+esc(translate(desc))+'</span><span class="highlight-arrow" aria-hidden="true">↗</span></a>').join('')+'</div></section>';
   }
 
@@ -1267,7 +1269,6 @@
       it: 'Scorri per esplorare',
       ja: 'スクロールして見る'
     })[l] || 'Scroll to explore';
-    var showCharts = parseQuery(location.hash.split('?')[1]).category === 'analytics';
     var html = '<div class="main-landing">' +
       '<section class="main-hero">' +
         '<div class="orbit-scene"><canvas id="bgGlobe" class="bg-globe" aria-hidden="true"></canvas>' +
@@ -1280,7 +1281,7 @@
             '<a class="btn btn-outline" href="#/china">' + window.NDAlertVisuals.icon('storm') + esc(web('heroChina')) + '</a>' +
             '<a class="btn btn-green" href="#/global">' + SVG.iGlobe + esc(web('heroGlobal')) + '</a>' +
             '<a class="btn btn-outline" href="#/bulletins">' + SVG.iBell + esc(web('heroUS')) + '</a>' +
-            '<a class="btn btn-outline" href="#/home?category=analytics">' + SVG.iChart + esc(analyticsTitle()) + '</a>' +
+            '<a class="btn btn-outline" href="#/analytics">' + SVG.iChart + esc(analyticsTitle()) + '</a>' +
           '</div>' +
           '<button class="hero-outlook" type="button" aria-controls="homeForecast" hidden></button>' +
         '</div></div>' +
@@ -1293,7 +1294,7 @@
         '<nav class="hero-jumps" aria-label="' + esc(web('mainTab')) + '">' +
           '<button type="button" data-jump=".home-monitors">' + SVG.iGlobe + esc(web('monitorNav')) + '</button>' +
           '<button type="button" data-jump="#homeForecast">' + window.NDAlertVisuals.icon('forecast') + esc(window.NDHeroOverlay.forecast(l)) + '</button>' +
-          '<button type="button" data-jump="' + (showCharts ? '#mainHistory' : '#homeFeatures') + '">' + (showCharts ? SVG.iChart + esc(analyticsTitle()) : SVG.iGlobe + featureLabel()) + '</button>' +
+          '<button type="button" data-jump="#homeFeatures">' + SVG.iGlobe + featureLabel() + '</button>' +
         '</nav></div>' +
         '<div class="outlook-stage"><section id="homeForecast"></section>' + savedPlaces.panel() + '</div>' +
         '<h2 class="activity-title" id="homeActivityTitle">' + esc(window.NDReports.t('activity', l)) + '</h2>' +
@@ -1307,52 +1308,19 @@
           }).join('') +
           '<a href="#/settings?section=sources">' + esc(web('sourcesNav')) + ' →</a></div>' +
         '<div class="home-section-divider" aria-hidden="true"></div>' +
-        (showCharts ? '<section id="mainHistory" class="db-body" aria-label="' + esc(analyticsTitle()) + '"></section>' : homeFeatures(l)) +
+        homeFeatures(l) +
         '<section id="homeSourceHealth"></section>' +
       '</div>' +
     '</div>';
     viewEl.innerHTML = html;
     window.NDCore.setTitle(web('mainTab'));
     document.body.classList.add('main-page');
-    var direct = parseQuery(location.hash.split('?')[1]).category === 'analytics';
-    var scene = viewEl.querySelector('.orbit-scene');
-    var historyPanel = viewEl.querySelector('#mainHistory');
-    if (direct) {
-      // Give this anchor enough room to reach the top before any reports,
-      // maps or charts arrive. Do not pull the reader back after loading.
-      scene.dataset.deferred = 'true';
-      historyPanel.style.minHeight = '100svh';
-      historyPanel.tabIndex = -1;
-      historyPanel.focus({ preventScroll:true });
-      historyPanel.scrollIntoView({ block:'start', behavior:'instant' });
-    }
-    if (direct) setupMainHistory();
-    function startHero() {
-      if (direct && !scene.dataset.deferred) return;
-      if (!homeState.city) initRegion();
-      delete scene.dataset.deferred;
-      renderMainGlobe();
-    }
-    var outlookStarted = false;
-    function startOutlook() {
-      if (outlookStarted) return;
-      outlookStarted = true;
-      savedPlaces.render();
-      checkInitialPlaces();
-      if (!window.NDCrisisMode?.enabled?.()) {
-        window.NDPredictions.home(document.getElementById('homeForecast'), l);
-      }
-    }
-    if (direct) {
-      // The regional cards above Analytics share the live data with the hero.
-      // Start them on the way back up, even if the globe is still off screen.
-      nearHomeSection(viewEl.querySelector('#homeRegions'), startHero, 100);
-      // A keyboard Home jump can skip both intervening sections.
-      nearHomeSection(scene, function () { startHero(); startOutlook(); }, 360);
-      nearHomeSection(viewEl.querySelector('.outlook-stage'), startOutlook, 100);
-    } else {
-      startHero();
-      startOutlook();
+    if (!homeState.city) initRegion();
+    renderMainGlobe();
+    savedPlaces.render();
+    checkInitialPlaces();
+    if (!window.NDCrisisMode?.enabled?.()) {
+      window.NDPredictions.home(document.getElementById('homeForecast'), l);
     }
     viewEl.querySelector('.hero-scroll').onclick = function () {
       var still = matchMedia('(prefers-reduced-motion: reduce)').matches ||
@@ -1366,7 +1334,6 @@
     var jumps = viewEl.querySelector('.hero-jumps');
     jumps.addEventListener('click', function (e) {
       var item = e.target.closest('[data-jump]');
-      if (item?.dataset.jump === '#mainHistory') setupMainHistory(true);
       if (item) focusDetails(item.dataset.jump);
     });
     // These five satellite backgrounds are decorative. Keep data requests
@@ -1378,7 +1345,7 @@
     });
     nearHomeSection(viewEl.querySelector('#homeRegions'), function () {
       window.NDRegionalFeeds?.hydrateHome?.(l);
-    }, direct ? 100 : 480);
+    }, 480);
     var health = document.getElementById('homeSourceHealth');
     nearHomeSection(health, function () {
       window.NDSourceHealth?.mountHome?.(health, l);
@@ -2633,22 +2600,24 @@
     drought: [0, 4]
   };
 
-  function renderDetail(id) {
+  function renderDetail(id, resolved) {
     pickerEl.innerHTML = '';
-    var historical = parseQuery(location.hash.split('?')[1]).history === '1';
+    var params = parseQuery(location.hash.split('?')[1]);
+    var historical = params.history === '1';
     var lastReport = historical ? api.getLastKnownCityWarnings(currentRegion()) : null;
     var lastAlert = lastReport && lastReport.alerts.find(function (entry) { return entry.id === id; });
-    var alert = lastAlert ? Object.assign({}, lastAlert, { checkedAt: lastReport.checkedAt }) : api.getAlertById(id);
+    var alert = resolved || (lastAlert ? Object.assign({}, lastAlert, { checkedAt: lastReport.checkedAt }) :
+      params.location || params.areas ? null : api.getAlertById(id));
     var l = lang();
     var t = T(l);
     if (!alert) {
       var requestedHash = location.hash;
       viewEl.innerHTML = '<section class="section"><div class="container state-box" role="status">' + esc(t.loading) + '</div></section>';
       var placeholder = viewEl.firstElementChild;
-      api.loadAlertById(id).then(function (found) {
+      api.loadAlertById(id, params.location, params.areas).then(function (found) {
         if (!placeholder.isConnected || location.hash !== requestedHash) return;
         if (found) {
-          renderDetail(id);
+          renderDetail(id, found);
           if (parseQuery(requestedHash.split('?')[1]).section === 'hazards') focusDetails('#warningHazards');
         } else showMissing(i18n.t('notFound', lang()));
       }).catch(function () {
@@ -3515,6 +3484,10 @@
     var serial = ++routeSerial;
     var raw = location.hash || '#/home';
     var path = raw.slice(1).split('?')[0] || '/home';
+    if (['/home', '/database'].includes(path) && parseQuery(raw.split('?')[1]).category === 'analytics') {
+      location.replace('#/analytics' + raw.slice(raw.indexOf('?')));
+      return;
+    }
     var names = {
       '/global': ['world','maps','globe'],
       '/china': ['china','observations'],
@@ -3611,13 +3584,10 @@
         document.title = saved.title;
         if (saved.focus?.isConnected) saved.focus.focus({ preventScroll:true });
         window.scrollTo({top:saved.y,behavior:'instant'});
+        document.dispatchEvent(new Event('ndw-view-resumed'));
         window.dispatchEvent(new Event('resize'));
         return;
       }
-    }
-    if (path === '/database' && query.category === 'analytics') {
-      location.replace('#/home?' + parts[1]);
-      return;
     }
     if (path === '/real-time-data' && (query.section === 'alerts' || query.city || query.choose)) {
       location.replace('#/china?' + parts[1]);
@@ -3652,7 +3622,7 @@
     switch (path) {
       case '/predictions': window.NDPredictions.render(viewEl, lang(), query); break;
       case '/home':
-        if (!homeState.city && query.category !== 'analytics') { initRegion(); }
+        if (!homeState.city) { initRegion(); }
         renderMainPage();
         break;
       case '/real-time-data':
@@ -3692,6 +3662,7 @@
       case '/database':
         if (query.category) { dbState.category = query.category; dbState.q = query.q || ''; dbState.page = 1; }
         renderDatabase(); break;
+      case '/analytics': renderAnalyticsPage(); break;
       case '/map': renderExpandedMap(); break;
       case '/event':
         window.NDReportView.mount(viewEl, query, lang());
@@ -3785,7 +3756,7 @@
         renderDatabase();
         break;
       case 'load-main-history': {
-        setupMainHistory(true);
+        setupMainHistory();
         break;
       }
       case 'db-retry': loadDatabase(); break;
@@ -3946,7 +3917,7 @@
       case 'notif-test': testNotification(); break;
       case 'load-crisis-history': {
         var histPanel = document.getElementById('mainHistory');
-        if (histPanel) { histPanel.dataset.crisisOverride = '1'; setupMainHistory(true); }
+        if (histPanel) { histPanel.dataset.crisisOverride = '1'; setupMainHistory(); }
         break;
       }
       case 'toggle-alert-sound':
@@ -4111,7 +4082,7 @@
     var crisisPath = (location.hash || '#/home').split('?')[0];
     if (crisisPath === '#/settings') {
       renderSettings();
-    } else if (crisisPath === '#/home' && !window.NDCrisisMode?.enabled?.()) {
+    } else if (crisisPath === '#/analytics' && !window.NDCrisisMode?.enabled?.()) {
       var hp = document.getElementById('mainHistory');
       if (hp) { delete hp.dataset.crisisDeferred; setupMainHistory(); }
     }

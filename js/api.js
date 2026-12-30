@@ -105,12 +105,12 @@ async function publishedChina() {
   const preview = location?.origin === 'https://samli46267.github.io' &&
     location.pathname.startsWith('/Geowarning-preview/');
   const read = async (url, timeout) => {
-    const response = await fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
+    const response = await fetch(url, { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer',
       signal: AbortSignal.timeout(timeout) });
     if (!response.ok) throw Error('Shared snapshot unavailable');
     return response.json();
   };
-  const local = read('public-data/warnings.json?updated=' + snapshotLoadedAt, 10000);
+  const local = read('public-data/warnings.json', 10000);
   if (!preview) return local;
   const [packaged, published] = await Promise.all([
     local.catch(() => null),
@@ -247,8 +247,18 @@ function cacheTime(key) {
 }
 
 /* 内存预警注册表：缓存 TTL 过期或跨缓存读取时，详情页仍可凭 id 取到本次会话已加载的预警 */
-var ALERT_REGISTRY = {};
+var ALERT_REGISTRY = Object.create(null);
+var registryChecked = 0;
 function rememberAlerts(alerts) {
+  const now = Date.now();
+  if (now - registryChecked > 60000) {
+    registryChecked = now;
+    for (const [id, alert] of Object.entries(ALERT_REGISTRY)) {
+      const expired = alert.endsAt && alert.endsAt <= now &&
+        !alert.areaPeriods?.some(period => !period.end || period.end > now);
+      if (expired || window.__modules.reliability.freshness(alert.checkedAt, now) !== 'available') delete ALERT_REGISTRY[id];
+    }
+  }
   (alerts || []).forEach(function (a) {
     if (a && a.id) { ALERT_REGISTRY[a.id] = a; }
   });
@@ -929,18 +939,16 @@ function getAlertById(id) {
 }
 
 // Shared warning URLs also work in a browser that has never opened the city.
-async function loadAlertById(id) {
+async function loadAlertById(id, locationKey, areas) {
   await loadSharedSnapshot();
   for (const province of cities.PROVINCES) {
     for (const city of cities.getCitiesOfProvince(province.name)) {
       const key = cities.getLocationKey(city.name);
+      if (locationKey && String(key) !== locationKey) continue;
       const entry = snapshotEntries['/alerts/v1/' + key + '.json'];
       if (!entry) continue;
-      const records = Array.isArray(entry.data) ? entry.data : entry.data.alerts;
-      for (const item of records) {
-        const alert = normalizeAlert(item, { city: city.name, lang: 'zh' });
-        if (alert && alert.id === id) {
-          alert.checkedAt = entry.checkedAt;
+      for (const alert of normalizedNotices(entry.data, city.name, entry.checkedAt)) {
+        if (alert.id === id && (!areas || JSON.stringify([...alert.reportedAreas].sort()) === areas)) {
           rememberAlerts([alert]);
           return alert;
         }
@@ -1052,6 +1060,7 @@ function getGuides() {
  * @returns {number} 清除的缓存条目数
  */
 function clearCaches() {
+  ALERT_REGISTRY = Object.create(null);
   let count = 0;
   try {
     const info = wx.getStorageInfoSync();
@@ -1091,7 +1100,7 @@ function getCacheInfo() {
 module.exports = {
   officialInstructions: officialInstructions,
   loadWarningChanges: loadWarningChanges,
-  activeCityWarnings, cityMapStatus, cityOverview,
+  activeCityWarnings, cityMapStatus, cityOverview, normalizedNotices,
   getLastKnownCityWarnings: lastKnownCityWarnings,
   getLastKnownCityStatus: lastKnownCityStatus,
   getCityFreshness: cityFreshness,

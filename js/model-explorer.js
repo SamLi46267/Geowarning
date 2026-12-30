@@ -18,7 +18,7 @@
   const providers={ECMWF:['aifs','aifsEns','ifs'],ICON:['icon'],GEM:['gem'],CMA:['cma']};
   const fetchDoc=(name,optional=false)=>{
     const fc=root.NDForecast;
-    const request=fc.cached('explorer-'+name,()=>fc.json('public-data/weather-'+name+'.json'),hour/4);
+    const request=fc.weatherDocument(name);
     return optional?request.catch(()=>null):request;
   };
   function mount(host,l,params,tools) {

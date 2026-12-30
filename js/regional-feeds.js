@@ -129,12 +129,11 @@
   async function loadSnapshot(key, force = false) {
     if (!Object.hasOwn(portals,key)) return null;
     const path = 'public-data/' + key + '-alerts.json';
-    if (!preview) return loadJson(path);
     if (!snapshots.has(key)) snapshots.set(key, {next:0, data:null});
     const entry = snapshots.get(key);
     if (entry.pending) return entry.pending;
     if (!force && Date.now() < entry.next) return entry.data;
-    entry.pending = Promise.all([entry.data || loadJson(path), loadJson(published + path)])
+    entry.pending = Promise.all([entry.data || (preview ? loadJson(path) : null), loadJson(preview ? published + path : path)])
       .then(([saved, remote]) => {
         const usable = validPublication(key,remote);
         const local = validPublication(key,saved) ? saved : null;
@@ -234,7 +233,7 @@
   function watchRegion(key, data, connected, update) {
     let timer, signature, refreshing;
     async function refresh(force = false) {
-      if (!preview || !connected() || refreshing) return;
+      if (!connected() || refreshing || document.body?.classList.contains('forecast-mode')) return;
       refreshing = true;
       try { data = await loadSnapshot(key,force); }
       finally { refreshing = false; }
@@ -244,12 +243,14 @@
       clearTimeout(timer);
       if (!connected()) {
         document.removeEventListener('visibilitychange', tick);
+        document.removeEventListener('ndw-view-resumed', tick);
         root.removeEventListener('offline', tick);
         root.removeEventListener('online', tick);
         return;
       }
       const now = Date.now();
       const entry = snapshots.get(key);
+      if (document.body?.classList.contains('forecast-mode')) return;
       if (entry && !document.hidden && root.navigator?.onLine !== false) {
         if (entry.data !== data) data = entry.data;
         if (event?.type === 'online' || now >= entry.next) refresh(event?.type === 'online');
@@ -271,6 +272,7 @@
       timer = setTimeout(tick, Math.max(1,Math.min(deadline,stale > now ? stale : Infinity,weatherDeadline > now ? weatherDeadline : Infinity) - now));
     }
     document.addEventListener('visibilitychange', tick);
+    document.addEventListener('ndw-view-resumed', tick);
     root.addEventListener('offline', tick);
     root.addEventListener('online', tick);
     tick();
@@ -575,7 +577,7 @@
       '<aside class="regional-notice"><span>' + esc(t('guidance', lang)) + '</span>' +
         '<a data-reg-portal target="_blank" rel="noopener noreferrer">' + esc(t('officialSite', lang)) + '</a></aside>' +
       '<div class="reg-status"><p class="global-meta" data-reg-meta role="status">…</p>' +
-      (preview ? '<button type="button" class="urgent-filter-chip" data-reg-refresh disabled>' + esc(t('refresh',lang)) + '</button>' : '') + '</div>' +
+      '<button type="button" class="urgent-filter-chip" data-reg-refresh disabled>' + esc(t('refresh',lang)) + '</button></div>' +
       '<div class="regional-alert-list" data-reg-list></div>' + directory(lang) +
     '</div></section>';
 

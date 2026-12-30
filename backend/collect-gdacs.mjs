@@ -85,7 +85,7 @@ async function fetchFresh() {
   throw lastErr;
 }
 
-function bboxOf(features) {
+export function bboxOf(features) {
   let minLon = 180, minLat = 90, maxLon = -180, maxLat = -90;
   features.forEach((f) => {
     const c = f && f.geometry && f.geometry.coordinates;
@@ -108,9 +108,13 @@ export function mergeEvents(existing, fresh, archive, now = Date.now()) {
   for (const f of fresh.features) {
     if (!retainGdacsReport(present, f, true)) throw Error('Invalid GDACS event identity');
   }
+  const unverified = [];
   for (const [key, f] of present) {
     retainGdacsReport(map, f, true);
-    if (map.get(key) !== f) throw Error('Older GDACS episode revision');
+    if (map.get(key) !== f) {
+      unverified.push(key);
+      present.delete(key);
+    }
   }
   const features = [...map.values()].map(f => ({ ...f, properties: {
     ...f.properties,
@@ -127,7 +131,7 @@ export function mergeEvents(existing, fresh, archive, now = Date.now()) {
   for (const f of features) {
     if (latest.get(f.properties.eventtype + ':' + f.properties.eventid) !== f) f.properties._active = false;
   }
-  return { live: features.filter(f => f.properties._active), history: features };
+  return { live: features.filter(f => f.properties._active), history: features, unverified };
 }
 
 export function verifyCurrentFeed(feed, now = Date.now()) {
@@ -194,11 +198,13 @@ async function main() {
   const fresh = { features: enrichCurrentReports(current, enrichment?.data.features || [],
     [...(archive.features || []), ...(existing.features || [])], NOW_ISO) };
   const merged = mergeEvents(existing, fresh, { features: historical }, NOW.getTime());
+  if (merged.unverified.length) console.warn('GDACS retained newer archived revisions for ' + merged.unverified.length + ' episodes. Coverage is partial.');
   const output = {
     type: 'FeatureCollection', generatedAt: NOW_ISO, source: 'GDACS',
     endpoint: enrichment?.url, currentFeed: 'https://www.gdacs.org/xml/rss.xml', checkedAt: NOW_ISO,
     feedPublishedAt: current.publishedAt, fromDate: FROM, toDate: TO,
-    count: merged.live.length, bbox: bboxOf(merged.live), features: merged.live
+    count: merged.live.length, bbox: bboxOf(merged.live), features: merged.live,
+    partial: merged.unverified.length > 0, unverified: merged.unverified
   };
   // Persist history first so removal from Live can never discard a record.
   writeJson(HISTORY_FILE, {

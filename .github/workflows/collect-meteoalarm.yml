@@ -37,14 +37,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /backend/regional-due.mjs
+            /public-data/europe-alerts.json
       - name: Check whether the regional feed is due
         id: due
         env:
           REGIONAL_TIMER: ${{ inputs.scheduled_refresh }}
         run: node backend/regional-due.mjs europe
+      - if: steps.due.outputs.due == 'true'
+        run: git sparse-checkout disable
+      - uses: actions/setup-node@v4
+        if: steps.due.outputs.due == 'true'
+        with:
+          node-version: '22'
       - if: steps.due.outputs.due == 'true'
         run: node backend/collect-meteoalarm.mjs
       - name: Save validated snapshot against latest main

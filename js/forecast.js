@@ -25,6 +25,10 @@
     cache.set(key,{value,until:Date.now()+ttl});
     return value;
   }
+  function weatherDocument(name) {
+    const url = 'public-data/weather-' + name + '.json';
+    return cached(url, () => json(url), hour / 4);
+  }
   async function file(name,field) {
     return cached(name,async()=>{
       const data=await json('public-data/'+name+'.json');
@@ -671,5 +675,5 @@
     const rollover=()=>setTimeout(()=>{refresh();rollover();},hour-Date.now()%hour+10);
     rollover();
   }
-  root.NDForecast={mount,points,open,performancePanel,snapshot,regionalMap,translator,json,cached};
+  root.NDForecast={mount,points,open,performancePanel,snapshot,regionalMap,translator,json,cached,weatherDocument};
 })(window);

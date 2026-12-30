@@ -38,6 +38,19 @@ test('provider clocks need an explicit zone, time of day and a valid calendar da
   }
 });
 
+test('NWS preserves exclusions, all polygons, precision and event identifiers', async () => {
+  const ring = [[0,0],[3.123456,0],[3,3],[0,3],[0,0]];
+  const hole = [[1,1],[1,2],[2,2],[2,1],[1,1]];
+  const geometry = {type:'MultiPolygon', coordinates: [[ring,hole],[ring],[ring],[ring],[ring]]};
+  const code = '/O.EXT.KMQT.WW.Y.0003.000000T0000Z-270101T0100Z/';
+  const item = {...notice('new', {parameters:{VTEC:[code, 'invalid'], other:'ignored'}}), geometry};
+  const { features } = await collectNws(reply(feed([item])), clock);
+  assert.deepEqual(features[0].geometry, geometry);
+  assert.deepEqual(features[0].properties.parameters, {VTEC:[code]});
+  hole.pop();
+  await assert.rejects(collectNws(reply(feed([item])), clock), /boundary/);
+});
+
 test('NWS rejects stale and partial deliveries even when there are no alerts', async () => {
   assert.equal((await collectNws(reply(feed()), clock)).features.length, 0);
   for (const updated of [null, '', iso(-30), iso(6), iso().slice(0, -1)]) {
@@ -131,7 +144,13 @@ test('GDACS selects the latest episode revision regardless of response order and
     assert.deepEqual(await gdacsMonth('2026-12-01', '2026-12-26', async () => ({ features })), [newer]);
     assert.equal(enrichCurrentReports({ features: [older] }, features, [], iso())[0].properties.name, 'Revised');
   }
-  assert.throws(() => mergeEvents(empty, { features: [older] }, { features: [newer] }, now), /Older/);
+  const unrelated = feature(-2, 'Another fire');
+  unrelated.properties.eventid = '8';
+  const mixed = mergeEvents(empty, { features: [older, unrelated] }, { features: [newer] }, now);
+  assert.deepEqual(mixed.unverified, ['WF:7:3']);
+  assert.deepEqual(mixed.live, [unrelated]);
+  assert.equal(mixed.history[0].properties.name, 'Revised');
+  assert.equal(mixed.history[0].properties._active, false);
   const oldRss = { ...feed(), source: 'GDACS', currentFeed: 'https://www.gdacs.org/xml/rss.xml',
     count: 0, feedPublishedAt: iso(-31) };
   assert.deepEqual(mergeAlertObservations('global', null, [oldRss], now).observations, []);

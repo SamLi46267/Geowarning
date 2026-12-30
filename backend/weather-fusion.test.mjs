@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync, readFileSync} from 'node:fs';
+import {mkdtempSync, readFileSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import core from '../js/weather-model.js';
@@ -91,8 +91,10 @@ test('prior is retained with missing values, failed gates, stale inputs and mism
   assert.equal(fusion.snapshot({...live,points:live.points.concat(live.points)},p,at),null);
 });
 
-test('incomplete and out-of-order batches cannot replace a successful snapshot',async()=>{
-  const path=join(mkdtempSync(join(tmpdir(),'mix-')),'points.json');
+test('incomplete and out-of-order batches cannot replace a successful snapshot',async context=>{
+  const folder=mkdtempSync(join(tmpdir(),'mix-'));
+  context.after(()=>rmSync(folder,{recursive:true,force:true}));
+  const path=join(folder,'points.json');
   const fetch=async()=>({status:200,json:async()=>fixture(29)});
   const data=await collect([p],{now:()=>now,request:fetch});
   save(data,path);

@@ -43,6 +43,14 @@ export function simplifyGeometry(geom) {
   return null;
 }
 
+function validPolygon(polygon) {
+  return Array.isArray(polygon) && polygon.length > 0 && polygon.every(ring =>
+    Array.isArray(ring) && ring.length >= 4 && ring.every(point => Array.isArray(point) &&
+      Number.isFinite(point[0]) && Math.abs(point[0]) <= 180 &&
+      Number.isFinite(point[1]) && Math.abs(point[1]) <= 90) &&
+      ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1]);
+}
+
 export async function collectNws(fetcher = fetch, now = Date.now) {
   const features = [];
   const seen = new Set();
@@ -88,7 +96,20 @@ export async function collectNws(fetcher = fetch, now = Date.now) {
       const source = feature?.properties;
       if (!source || typeof source !== 'object') throw Error('Invalid NWS alert properties');
       const properties = Object.fromEntries(fields.filter(key => Object.hasOwn(source, key)).map(key => [key, source[key]]));
-      const geometry = simplifyGeometry(feature.geometry);
+      const codes = source.parameters?.VTEC;
+      if (Array.isArray(codes)) {
+        const identifiers = codes.flatMap(code => typeof code === 'string' ? code.split(/\r?\n/) : [])
+          .map(code => code.trim()).filter(code => /^\/O\.[A-Z]{3}\.[A-Z]{4}\.[A-Z]{2}\.[A-Z]\.\d{4}\.\d{6}T\d{4}Z-\d{6}T\d{4}Z\/$/.test(code));
+        if (identifiers.length) properties.parameters = { VTEC: identifiers };
+      }
+      const geometry = feature.geometry;
+      if (geometry != null) {
+        const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] :
+          geometry.type === 'MultiPolygon' ? geometry.coordinates : null;
+        if (!Array.isArray(polygons) || !polygons.length || !polygons.every(validPolygon)) {
+          throw Error('Invalid NWS boundary');
+        }
+      }
       features.push(geometry ? { type: 'Feature', properties, geometry } : { type: 'Feature', properties });
     }
     next = page.pagination?.next;

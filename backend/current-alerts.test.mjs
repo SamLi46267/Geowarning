@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { applyBatch, newerSnapshot } from './apply-current-alerts.mjs';
+import { needsRecovery } from './global-due.mjs';
 import { collectNws } from './collect-nws.mjs';
 
 const now = Date.parse('2026-12-22T14:00:00Z');
@@ -82,6 +83,11 @@ test('overlapping collections keep each winning feed and history, isolating inte
   save(src,'nws-history/index',{windows:[['interrupted','ignore']]});
   const first = applyBatch(src,dest,{QUAKE:'success',GDACS:'failure',NWS:'success',HISTORY:'failure'},now);
   assert.deepEqual(first.saved,['quake','nws']);
+  const health = read('collection-health');
+  assert.equal(needsRecovery(health, now + 60000), false);
+  assert.equal(needsRecovery(health, now + 600000), true);
+  assert.equal(needsRecovery(undefined, now), true);
+  assert.equal(health.checks.gdacs, at(-5));
   assert.equal(read('gdacs-events').checkedAt,at(-5));
   assert.deepEqual(read('nws-history/index').windows,[]);
   assert.deepEqual(read('global-quakes-history').rows.map(r=>r[7]),['q','kept']);
@@ -93,6 +99,23 @@ test('overlapping collections keep each winning feed and history, isolating inte
   assert.equal(read('global-earthquakes').fetchedAt,at(-3));
   assert.equal(read('nws-active-alerts').checkedAt,at(-1));
   assert.deepEqual(read('alert-observations/us').observations,[{at:Date.parse(at(-1)),count:0}]);
+  assert.deepEqual(read('alert-observations/global').observations,[{at:Date.parse(at(-1)),count:0}]);
+  const older = {type:'Feature', geometry:{type:'Point', coordinates:[10,20]}, properties:{
+    eventtype:'FL', eventid:'3', episodeid:'1', iscurrent:true, _active:true, _currentFeed:true,
+    _verifiedAt:at(0), datemodified:at(-10)}};
+  const latest = {...older, properties:{...older.properties,datemodified:at(-3),_verifiedAt:at(-2)}};
+  const other = {...older, properties:{...older.properties,eventid:'4'}};
+  const archive = read('gdacs-disaster-history');
+  save(dest,'gdacs-disaster-history',{...archive,features:[...archive.features,latest],count:3});
+  save(src,'gdacs-disaster-history',{updatedAt:at(0),count:2,features:[older,other]});
+  save(src,'gdacs-events',{...gdacs(0),count:2,features:[older,other]});
+  assert.deepEqual(applyBatch(src,dest,{GDACS:'success'},now).saved,['gdacs']);
+  const published = read('gdacs-events');
+  assert.equal(published.partial,true);
+  assert.deepEqual(published.features,[other]);
+  assert.equal(published.count,1);
+  assert.deepEqual(published.bbox,[10,20,10,20]);
+  assert.equal(read('gdacs-disaster-history').features.find(item=>item.properties.eventid==='3').properties.datemodified,at(-3));
   assert.deepEqual(read('alert-observations/global').observations,[{at:Date.parse(at(-1)),count:0}]);
 });
 

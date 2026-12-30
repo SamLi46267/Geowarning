@@ -97,6 +97,11 @@ test('production and unrelated Pages sites keep same-origin snapshots and the pr
     c.local = publication();
     assert.equal(await c.api.loadSnapshot('europe'),c.local);
     assert.deepEqual(c.requests.map(req=>req.url),['public-data/europe-alerts.json']);
+    const initial = c.local;
+    c.local = publication();
+    assert.equal(await c.api.loadSnapshot('europe'), initial);
+    assert.equal(await c.api.loadSnapshot('europe',true), c.local);
+    assert.equal(c.requests.length, 2);
   }
   const c = previewClient();
   assert.equal(await c.api.loadSnapshot('../other'),null);

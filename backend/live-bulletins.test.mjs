@@ -17,6 +17,22 @@ function collection(features) {
   return { type: 'FeatureCollection', features, updated: iso(-1000) };
 }
 
+test('compatible loads share requests, survive one abort and respect manual refresh', async context => {
+  const fetcher = context.mock.method(globalThis, 'fetch', async () =>
+    Response.json({...collection([]), updated:new Date().toISOString()}));
+  const first = new AbortController();
+  const second = new AbortController();
+  const leaving = bulletins.loadCurrentBulletins(first.signal);
+  const staying = bulletins.loadCurrentBulletins(second.signal);
+  first.abort();
+  await assert.rejects(leaving, {name:'AbortError'});
+  await staying;
+  await bulletins.loadCurrentBulletins(second.signal);
+  assert.equal(fetcher.mock.callCount(), 1);
+  await bulletins.loadCurrentBulletins(second.signal, {force:true});
+  assert.equal(fetcher.mock.callCount(), 2);
+});
+
 test('states and territory maps render in separate groups', () => {
   const data = JSON.parse(readFileSync(new URL('../assets/us-states-map.json', import.meta.url), 'utf8'));
   const mapped = html => new Set(Array.from(html.matchAll(/data-state="([A-Z]{2})"/g), match => match[1]));

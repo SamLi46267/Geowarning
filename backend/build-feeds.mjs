@@ -1,5 +1,8 @@
 /* Generate static Atom 1.0 syndication feeds and a unified GeoJSON active-alerts feed. */
 import regional from '../js/regional-feeds.js';
+import status from '../js/gdacs-status.js';
+import bulletins from '../js/live-bulletins.js';
+import { cities, cityWarnings } from './china-cities.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -47,7 +50,7 @@ export function buildAtomXml({ id, title, subtitle, updated, entries }) {
     '</feed>\n';
 }
 
-export function buildFeeds(rootDir) {
+export function buildFeeds(rootDir, now = Date.now()) {
   const folder = path.join(rootDir, 'public-data');
   const outDir = path.join(folder, 'feeds');
   fs.mkdirSync(outDir, { recursive: true });
@@ -59,12 +62,22 @@ export function buildFeeds(rootDir) {
   const europeData = safeJson(path.join(folder, 'europe-alerts.json'));
   const japanData = safeJson(path.join(folder, 'japan-alerts.json'));
 
-  const nowIso = new Date().toISOString();
+  const nowIso = new Date(now).toISOString();
+  const fresh = value => {
+    const age = now - Date.parse(value);
+    return age >= -300000 && age < 1800000;
+  };
+  const coverage = {
+    USGS: status.quakeSnapshotFresh(quakesData, now) && Array.isArray(quakesData?.earthquakes) ? 'current' : 'unavailable',
+    GDACS: !fresh(gdacsData?.checkedAt) || !Array.isArray(gdacsData?.features) ? 'unavailable' :
+      gdacsData.partial || gdacsData.features.some(feature => !status.fresh(feature.properties || {}, now)) ? 'partial' : 'current',
+    NWS: 'unavailable'
+  };
   const globalEntries = [];
   const geoFeatures = [];
 
   // USGS Earthquakes (M5.5+ in Atom; M4.5+ in unified GeoJSON)
-  for (const q of quakesData?.earthquakes || []) {
+  for (const q of coverage.USGS === 'current' ? status.recentQuakes(quakesData, now) : []) {
     if (!q?.id || !Number.isFinite(q.magnitude)) continue;
     const isMajor = q.magnitude >= 5.5 || q.alert === 'red' || q.alert === 'orange' || q.tsunami === true;
     const title = 'M' + q.magnitude.toFixed(1) + ' · ' + (q.place || 'Earthquake');
@@ -91,9 +104,9 @@ export function buildFeeds(rootDir) {
   }
 
   // GDACS Active Red/Orange in Atom; active events in GeoJSON
-  for (const f of gdacsData?.features || []) {
+  for (const f of coverage.GDACS === 'unavailable' ? [] : gdacsData.features) {
     const p = f?.properties;
-    if (!p || p._active === false) continue;
+    if (!p || !status.active(p, now) || !status.fresh(p, now)) continue;
     const level = String(p.alertlevel || '').toLowerCase();
     const id = [p.eventtype, p.eventid, p.episodeid].join(':');
     const title = (p.name || p.description || p.eventtype || 'GDACS Event');
@@ -114,7 +127,7 @@ export function buildFeeds(rootDir) {
         geometry: { type: 'Point', coordinates: [coords[0], coords[1]] },
         properties: {
           id: 'gdacs:' + id, source: 'GDACS', severity: level || 'unknown',
-          title, issued: isoTime(p.fromdate), expires: p.todate ? isoTime(p.todate) : null, url: p.url?.report || ''
+          title, issued: isoTime(p.fromdate), expires: null, reportingEnd: p.todate ? isoTime(p.todate) : null, url: p.url?.report || ''
         }
       });
     }
@@ -122,9 +135,18 @@ export function buildFeeds(rootDir) {
 
   // U.S. NWS Severe & Extreme
   const usEntries = [];
-  for (const f of nwsData?.features || []) {
+  let active = new Set();
+  if (fresh(nwsData?.checkedAt) && fresh(nwsData?.updated)) {
+    try {
+      active = new Set(bulletins.readFeed(nwsData, now).allRows.map(row => row.id));
+      coverage.NWS = 'current';
+    } catch (error) {
+      console.warn('NWS export unavailable:', error.message);
+    }
+  }
+  for (const f of coverage.NWS === 'current' ? nwsData.features : []) {
     const p = f?.properties;
-    if (!p || p.status !== 'Actual' || p.messageType === 'Cancel') continue;
+    if (!p || p.status !== 'Actual' || p.messageType === 'Cancel' || !active.delete(p.id)) continue;
     const sev = String(p.severity || '').toLowerCase();
     if (sev === 'extreme' || sev === 'severe') {
       usEntries.push({
@@ -151,25 +173,33 @@ export function buildFeeds(rootDir) {
 
   // China active WeatherCN warnings
   const chinaEntries = [];
-  for (const [routeKey, entry] of Object.entries(chinaData?.entries || {})) {
-    const alerts = Array.isArray(entry?.data) ? entry.data : [];
+  let checkedCities = 0;
+  for (const city of cities) {
+    const entry = chinaData?.entries?.['/alerts/v1/' + city.key + '.json'];
+    const alerts = cityWarnings(city.name, entry, now);
+    if (!alerts) continue;
+    checkedCities++;
     for (const a of alerts) {
-      if (!a?.id) continue;
+      if (!a.providerId) continue;
+      const area = encodeURIComponent(JSON.stringify([...a.reportedAreas].sort()));
       chinaEntries.push({
-        id: 'urn:geowarning:cn:' + a.id,
+        id: 'urn:geowarning:cn:' + city.key + ':' + encodeURIComponent(a.id) + ':' + area,
         title: a.title || (a.city || '') + ' ' + (a.type || ''),
-        url: SITE + '#/detail?id=' + encodeURIComponent(a.id),
+        url: SITE + '#/detail?id=' + encodeURIComponent(a.id) + '&location=' + encodeURIComponent(city.key) + '&areas=' + area,
         updated: a.issuedAt || entry.checkedAt || chinaData.generatedAt,
         severity: a.level || '',
-        summary: a.area || a.content || routeKey
+        summary: a.content || a.area || city.name
       });
     }
   }
 
-  // Optional Phase 4 regional feeds in unified GeoJSON when checkedAt exists
-  for (const reg of [europeData, japanData]) {
+  coverage.WeatherCN = checkedCities === cities.length ? 'current' : checkedCities ? 'partial' : 'unavailable';
+  for (const [key, reg] of [['europe',europeData], ['japan',japanData]]) {
+    coverage[key] = 'unavailable';
     if (!reg?.checkedAt || !Array.isArray(reg.alerts)) continue;
-    for (const a of regional.regionalView(reg === japanData ? 'japan' : 'europe',reg).alerts) {
+    const view = regional.regionalView(key,reg,now);
+    coverage[key] = view.state;
+    for (const a of view.alerts) {
       if (!Number.isFinite(a.lon) || !Number.isFinite(a.lat)) continue;
       geoFeatures.push({
         type: 'Feature',
@@ -187,27 +217,28 @@ export function buildFeeds(rootDir) {
   const globalXml = buildAtomXml({
     id: SITE + 'public-data/feeds/global-major.xml',
     title: 'GeoWarning — Global Major Hazards',
-    subtitle: 'Active Red/Orange GDACS events and M5.5+ / PAGER / Tsunami-flagged USGS earthquakes.',
+    subtitle: 'Active Red/Orange GDACS events and M5.5+ / PAGER / Tsunami-flagged USGS earthquakes. GDACS ' + coverage.GDACS + ', USGS ' + coverage.USGS + '.',
     updated: quakesData?.fetchedAt || gdacsData?.checkedAt || nowIso,
     entries: globalEntries
   });
   const usXml = buildAtomXml({
     id: SITE + 'public-data/feeds/us-severe.xml',
     title: 'GeoWarning — U.S. Severe & Extreme Alerts (NWS)',
-    subtitle: 'Active Severe and Extreme National Weather Service CAP alerts.',
+    subtitle: 'Active Severe and Extreme National Weather Service CAP alerts. Coverage ' + coverage.NWS + '.',
     updated: nwsData?.checkedAt || nowIso,
     entries: usEntries
   });
   const chinaXml = buildAtomXml({
     id: SITE + 'public-data/feeds/china-active.xml',
     title: 'GeoWarning — China Active Warnings (WeatherCN)',
-    subtitle: 'Active official meteorological warnings across 77 monitored Chinese cities.',
+    subtitle: 'Active official meteorological warnings. Current coverage ' + checkedCities + '/' + cities.length + ' monitored Chinese cities.',
     updated: chinaData?.generatedAt || nowIso,
     entries: chinaEntries
   });
   const geoJson = {
     type: 'FeatureCollection',
     generatedAt: nowIso,
+    coverage,
     features: geoFeatures.slice(0, 1000)
   };
 

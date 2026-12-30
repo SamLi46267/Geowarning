@@ -103,7 +103,7 @@ test('copied chart links carry only chart state and round-trip localized places'
   const url = new URL(window.copied);
   assert.equal(url.search,'');
   assert.equal(url.pathname,'/preview/');
-  assert.equal(url.hash.split('?')[0],'#/home');
+  assert.equal(url.hash.split('?')[0],'#/analytics');
   assert.deepEqual(Object.fromEntries(new URLSearchParams(url.hash.split('?')[1])),{category:'analytics',...options});
   assert.equal(output.textContent,api.t('copied'));
 });

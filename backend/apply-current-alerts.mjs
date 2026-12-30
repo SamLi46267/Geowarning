@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mergeQuakeRows } from './alert-history.mjs';
-import { mergeEvents, verifyCurrentFeed } from './collect-gdacs.mjs';
+import { bboxOf, mergeEvents, verifyCurrentFeed } from './collect-gdacs.mjs';
 import { mergeAlertObservations, recordAlertObservations } from './alert-observations.mjs';
 import { writeAnalysisCatalogs } from './analysis-catalogs.mjs';
 import { checkNws, checkQuakes, providerTime } from './snapshot-integrity.mjs';
@@ -37,7 +37,7 @@ export function newerSnapshot(key, next, previous, now = Date.now()) {
     checkQuakes(next, checked, previous.source === 'USGS' ? previous : null);
   } else if (key === 'gdacs') {
     verifyCurrentFeed({ publishedAt: next.feedPublishedAt }, checked);
-    const points = mergeAlertObservations('global', null, [next], checked).observations;
+    const points = mergeAlertObservations('global', null, [{ ...next, partial: false }], checked).observations;
     requireValid(points.length === 1 && points[0].count === next.count && next.count === next.features.length);
     requireValid(next.features.every(f => {
       const coords = f.geometry?.coordinates;
@@ -78,14 +78,15 @@ function gdacsArchive(dest, src, snapshot) {
     const prev = reports.get(key);
     if (!prev || gdacs.reportTime(prev.properties) < gdacs.reportTime(p)) reports.set(key, feature);
   }
-  // A newer channel publication can still carry an older episode revision.
-  for (const feature of snapshot.features) {
-    const p = feature.properties;
-    const archived = reports.get([p.eventtype, p.eventid, p.episodeid].join(':'));
-    if (archived) requireValid(gdacs.reportTime(archived.properties) <= gdacs.reportTime(p));
-  }
   const combined = mergeEvents({features:[]}, snapshot,
     {features:[...reports.values()]}, stamp(snapshot.checkedAt));
+  if (combined.unverified.length) {
+    snapshot.partial = true;
+    snapshot.unverified = [...(snapshot.unverified || []), ...combined.unverified];
+    snapshot.features = combined.live;
+    snapshot.count = combined.live.length;
+    snapshot.bbox = bboxOf(combined.live);
+  }
   save(join(dest, name), {...existing, updatedAt:snapshot.checkedAt,
     features:combined.history, count:combined.history.length}, 2);
 }
@@ -128,9 +129,10 @@ export function applyBatch(root, target, outcomes, now = Date.now()) {
         writeAnalysisCatalogs(dest,key,{reports:false});
         files.push(key === 'quake' ? 'global-quakes-history.json' : 'gdacs-disaster-history.json',
           'history-catalog/'+key+'*.json');
-        copyFileSync(join(src,name),join(dest,name));
+        if (key === 'gdacs') save(join(dest,name),incoming);
+        else copyFileSync(join(src,name),join(dest,name));
       }
-      if (key !== 'quake') {
+      if (key !== 'quake' && !incoming.partial) {
         const region = key === 'gdacs' ? 'global' : 'us';
         recordAlertObservations(region,target,[incoming],now);
         files.push('alert-observations/'+region+'.json');
@@ -141,6 +143,18 @@ export function applyBatch(root, target, outcomes, now = Date.now()) {
       console.error('Rejected ' + key + ' batch: ' + error.message.split('\n')[0]);
       invalid.push(key);
     }
+  }
+  if (saved.length) {
+    const checks = Object.fromEntries(Object.entries(feeds).map(([key, [file, field]]) => {
+      try {
+        const snapshot = json(join(dest, file));
+        return [key, snapshot.partial ? null : snapshot[field]];
+      } catch {
+        return [key, null];
+      }
+    }));
+    save(join(dest, 'collection-health.json'), { attemptedAt: now, checks });
+    git(target, 'add', '--', 'public-data/collection-health.json');
   }
   return {saved, invalid};
 }

@@ -960,7 +960,7 @@
         const range = initialCoverage.get(id);
         return '<span>'+esc(sourceNames[id])+' · '+(range ? range.join(' – ') : '—')+'</span>';
       }).join('');
-      host.innerHTML = '<div class="hist-panel"><header class="hist-heading"><h2>' + text('title') + '</h2>'+
+      host.innerHTML = '<div class="hist-panel"><header class="hist-heading"><h1>' + text('title') + '</h1>'+
         (root.NDPredictions?.explorerLink?.(lang()) || '')+
         '<details class="archive-saved"'+(savedOpen ? ' open' : '')+'><summary>'+insights.t('saved')+'</summary>'+
         '<div class="archive-library"></div></details></header>' + navigation() +
@@ -1099,8 +1099,8 @@
       initialPlaces = new Map();
       initialCoverage = new Map();
       initialGeoShapes = '';
-      host.innerHTML = '<div class="hist-panel"><header class="hist-heading"><h2>' + text('title') +
-        '</h2></header><div class="hist-controls">' +
+      host.innerHTML = '<div class="hist-panel"><header class="hist-heading"><h1>' + text('title') +
+        '</h1></header><div class="hist-controls">' +
         select('source',text('source'),options(archives,key,text)) +
         '</div><p role="status">' + root.NDCore.T().loading + '</p></div>';
       try {

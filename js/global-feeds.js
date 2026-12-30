@@ -8,7 +8,7 @@
   const gdacsTypes = ['WF', 'FL', 'TC', 'DR', 'VO', 'TS'];
 
   async function get(url, format, timeout = 8000) {
-    const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(timeout) });
+    const response = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(timeout) });
     if (!response.ok) throw Error('Feed HTTP ' + response.status);
     return response[format]();
   }
@@ -57,6 +57,7 @@
     }
     const checkedAt = new Date(now).toISOString();
     const published = new Map((snapshot?.features || []).map(feature => [episodeKey(feature.properties), feature.properties]));
+    const unverified = new Set(snapshot?.unverified || []);
     const features = [];
     const items = channel.querySelectorAll(':scope > item');
     // A bare RSS channel without a publication date or items is not a
@@ -75,7 +76,9 @@
       if (!eventid || !Number.isFinite(latitude) || Math.abs(latitude) > 90 ||
           !Number.isFinite(longitude) || Math.abs(longitude) > 180) throw Error('Invalid GDACS event');
       const episodeid = fields.episodeid || '';
-      const detail = published.get(episodeKey({ eventtype, eventid, episodeid })) || {};
+      const key = episodeKey({ eventtype, eventid, episodeid });
+      if (unverified.has(key)) continue;
+      const detail = published.get(key) || {};
       const properties = {
         ...detail, eventtype, eventid, episodeid, name: detail.name || fields.title,
         description: detail.description || fields.description, country: fields.country || detail.country,
@@ -87,7 +90,8 @@
       // time, including corrections issued under the same episode number.
       features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [longitude, latitude] }, properties });
     }
-    return { source: 'GDACS', currentFeed: gdacsUrl, checkedAt, features };
+    return { source: 'GDACS', currentFeed: gdacsUrl, checkedAt, features,
+      ...(unverified.size ? {partial:true, unverified:[...unverified]} : {}) };
   }
 
   function validGdacs(data) {
@@ -213,7 +217,7 @@
     const checkedAt = Date.parse(data?.checkedAt);
     if (!Array.isArray(data?.features) || !Number.isFinite(checkedAt) || checkedAt > now + 300000) return null;
     const events = data.features.filter(row => root.GdacsStatus.active(row.properties, now));
-    const fresh = now - checkedAt < 1800000 && events.every(row => root.GdacsStatus.fresh(row.properties, now));
+    const fresh = !data.partial && now - checkedAt < 1800000 && events.every(row => root.GdacsStatus.fresh(row.properties, now));
     return { checkedAt, events, fresh };
   }
 

@@ -69,5 +69,5 @@ test('one shared file serves the map and coverage excludes older republished sca
   assert.equal(first.status, 'unknown');
   assert.equal(api.getSnapshotInfo().checked, 76);
   assert.equal(urls.length, 2);
-  assert.ok(urls.every(url => url.startsWith('public-data/warnings.json?')));
+  assert.ok(urls.every(url => url === 'public-data/warnings.json'));
 });

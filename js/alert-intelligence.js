@@ -148,15 +148,17 @@
     return parts.join('');
   }
 
+  const timeFormats = new Map();
   function formatAlertBrief(alert, lang = 'en') {
     if (!alert) return '';
     const fmtTime = value => {
       const ms = typeof value === 'number' ? value : Date.parse(value);
       if (!Number.isFinite(ms)) return value ? String(value) : '';
       try {
-        return new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : lang, {
-          dateStyle: 'medium', timeStyle: 'short', timeZoneName: 'short'
-        }).format(ms);
+        if (!timeFormats.has(lang)) timeFormats.set(lang, new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : lang, {
+          year:'numeric', month:'short', day:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short'
+        }));
+        return timeFormats.get(lang).format(ms);
       } catch (_) {
         return new Date(ms).toISOString();
       }
@@ -172,21 +174,12 @@
     return lines.join('\n');
   }
 
-  const briefStore = new Map();
-  let briefSeq = 0;
-  function registerBrief(alert, lang) {
-    const key = 'b' + (++briefSeq);
-    if (briefStore.size > 400) briefStore.delete(briefStore.keys().next().value);
-    briefStore.set(key, formatAlertBrief(alert, lang));
-    return key;
-  }
-
   function actionBarHtml(alert, lang = 'en') {
-    const key = registerBrief(alert, lang);
-    return '<div class="alert-intel-actions">' +
-      '<button type="button" class="btn btn-outline" data-intel-copy="' + key + '">' + esc(t('copyBrief', lang)) + '</button>' +
-      '<button type="button" class="btn btn-outline" data-intel-speak="' + key + '" aria-pressed="false">' + esc(t('readAloud', lang)) + '</button>' +
-    '</div>';
+    const text = esc(formatAlertBrief(alert, lang));
+    return '<div class="alert-intel-actions" data-brief="' + text + '">' +
+      '<button type="button" class="btn btn-outline" data-intel-copy>' + esc(t('copyBrief', lang)) + '</button>' +
+      '<button type="button" class="btn btn-outline" data-intel-speak aria-pressed="false">' + esc(t('readAloud', lang)) + '</button>' +
+      '</div>';
   }
 
   let rescueCache = null;
@@ -283,7 +276,7 @@
     document.addEventListener('click', event => {
       const copyBtn = event.target.closest('[data-intel-copy]');
       if (copyBtn) {
-        const text = briefStore.get(copyBtn.dataset.intelCopy) || '';
+        const text = copyBtn.closest('[data-brief]')?.dataset.brief || '';
         const l = currentLang();
         if (navigator.clipboard && text) {
           navigator.clipboard.writeText(text).then(() => toast(t('briefCopied', l))).catch(() => toast(text.slice(0, 120)));
@@ -294,7 +287,7 @@
       }
       const speakBtn = event.target.closest('[data-intel-speak]');
       if (speakBtn) {
-        const text = briefStore.get(speakBtn.dataset.intelSpeak) || '';
+        const text = speakBtn.closest('[data-brief]')?.dataset.brief || '';
         const l = currentLang();
         if (!root.NDAlertAudio?.ttsSupported?.()) {
           toast(t('audioUnavailable', l));

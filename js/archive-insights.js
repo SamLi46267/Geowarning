@@ -465,7 +465,7 @@
   async function copyLink(container,params) {
     const url = new URL(root.location.href);
     url.search = '';
-    url.hash = '/home?'+new URLSearchParams({category:'analytics',...params});
+    url.hash = '/analytics?'+new URLSearchParams({category:'analytics',...params});
     try {
       await navigator.clipboard.writeText(url.href);
       container.textContent = t('copied');

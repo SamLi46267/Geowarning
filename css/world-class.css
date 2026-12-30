@@ -426,7 +426,7 @@ html.crisis-mode .orbit-scene,
 html.crisis-mode .hazard-globe {
   filter: none;
 }
-html.crisis-mode #mainHistory[data-crisis-deferred="true"] > :not(.crisis-history-placeholder) {
+html.crisis-mode #mainHistory[data-crisis-deferred="true"] > :not(.crisis-history-placeholder, h1) {
   display: none;
 }
 .crisis-history-placeholder {

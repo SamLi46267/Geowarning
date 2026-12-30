@@ -28,6 +28,7 @@ function hourlySeries(previous, incoming, now) {
 }
 
 function gdacsCount(snapshot, at) {
+  if (snapshot.partial) return null;
   // Search-only exports do not contain a verified current RSS observation.
   if (snapshot.source !== 'GDACS' || snapshot.currentFeed !== 'https://www.gdacs.org/xml/rss.xml') return null;
   if (Object.hasOwn(snapshot, 'feedPublishedAt')) {

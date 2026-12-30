@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync,mkdtempSync} from 'node:fs';
+import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -124,8 +124,9 @@ test('partial, interrupted and reordered multi-point forecasts fail closed',asyn
   await assert.rejects(collect([p],{request:async()=>Response.json(a),now:()=>{now+=core.hour;return now-core.hour;}}));
 });
 
-test('newer public snapshot survives delayed completion',()=>{
+test('newer public snapshot survives delayed completion',context=>{
   const root=mkdtempSync(path.join(os.tmpdir(),'gw-model-'));
+  context.after(()=>rmSync(root,{recursive:true,force:true}));
   const dest=path.join(root,'snap.json');
   save(bundle,sample,dest);
   const previous=readFileSync(dest,'utf8');

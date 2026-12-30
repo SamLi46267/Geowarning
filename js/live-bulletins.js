@@ -321,7 +321,26 @@
   }
 
   let lastBulletins;
-  async function loadCurrentBulletins(signal, { publishedOnly = false } = {}) {
+  const requests = new Map();
+  async function loadCurrentBulletins(signal, { publishedOnly = false, force = false } = {}) {
+    signal.throwIfAborted();
+    let entry = requests.get(publishedOnly);
+    if (!entry || !entry.pending && (force || Date.now() >= entry.until)) {
+      entry = {pending:true, until:0};
+      entry.task = readCurrent(new AbortController().signal, publishedOnly).then(result => {
+        if (!result.retained && status(result, Date.now())?.fresh) entry.until = Date.now() + 15000;
+        return result;
+      }).finally(() => { entry.pending = false; });
+      requests.set(publishedOnly, entry);
+    }
+    return new Promise((resolve, reject) => {
+      const cancel = () => reject(signal.reason);
+      signal.addEventListener('abort', cancel, {once:true});
+      entry.task.then(resolve, reject).finally(() => signal.removeEventListener('abort', cancel));
+    });
+  }
+
+  async function readCurrent(signal, publishedOnly) {
     let received;
     try {
       received = await loadBulletins('', signal, fetch, Date.now, publishedOnly);
@@ -475,14 +494,31 @@
     return summaries;
   }
 
-  function rowHtml(row, t, clock, lang = 'en', verified = false, upcoming = false) {
+  function rowHtml(row, t, clock, lang = 'en', verified = false, upcoming = false, summaryOnly = false) {
     const severity = severityLevels.includes(row.severity) ? row.severity : '';
     const accent = severity || 'unknown';
     const sourceState = root.navigator?.onLine === false ? 'unavailable' : verified ? 'current' : 'delayed';
     const urgent = sourceState === 'current' && !upcoming && !row.cancelled ? { extreme: 'red', severe: 'orange' }[severity] : '';
     const intel = root.NDAlertIntel;
-    const capHtml = intel ? intel.capBadgesHtml(row, lang) : '';
     const countdown = intel && !row.cancelled && Number.isFinite(row.expires) ? intel.countdownHtml(row.expires, lang) : '';
+    return '<details class="bulletin-row" data-accent="' + accent + '"' +
+      (urgent ? ' data-urgency="' + urgent + '"' : '') + ' data-id="' + esc(row.id) + '"><summary><span>' +
+      visuals.kindBadge('official',lang) +
+      '<span class="bulletin-event">' + visuals.hazard(row.event) + '<strong>' + esc(row.event) + '</strong>' +
+      (severity ? '<span class="bulletin-severity">' + esc(t.severity[severity]) + '</span>' : '') +
+      (row.changes?.length || row.cancelled ? '<span class="bulletin-change">' + revisions.text(row.cancelled ? 'cancelled' : row.changes[0], lang) + '</span>' : '') +
+      '</span><span class="bulletin-area">' + (root.ND_ICONS?.iPin || '') + esc(row.area) + '</span>' +
+      (urgent && row.instruction ? '<span class="av-instructions" lang="en"><strong lang="' + lang + '">' +
+        revisions.text('instructions',lang) + '</strong> ' + esc(row.instruction) + '</span>' : '') +
+      '</span><span class="bulletin-meta">' +
+      '<span>' + (root.ND_ICONS?.iClock || '') + t.issued + ' · ' + clock(row.sent) + (countdown ? ' · ' + countdown : '') + '</span>' +
+      visuals.status(sourceState,lang,'NWS') + '</span></summary>' + (summaryOnly ? '' : detailHtml(row, t, clock, lang, urgent)) + '</details>';
+  }
+
+  function detailHtml(row, t, clock, lang, urgent) {
+    const severity = severityLevels.includes(row.severity) ? row.severity : '';
+    const intel = root.NDAlertIntel;
+    const capHtml = intel ? intel.capBadgesHtml(row, lang) : '';
     const stateName = row.states?.[0] ? areas[row.states[0]] : 'United States';
     const actionsHtml = intel ? intel.actionBarHtml({
       source: 'NWS',
@@ -495,18 +531,7 @@
       url: 'https://api.weather.gov/alerts/' + encodeURIComponent(row.id)
     }, lang) : '';
     const rescueHtml = intel ? intel.localRescuePlaceholder(stateName, lang, '#/guide') : '';
-    return '<details class="bulletin-row" data-accent="' + accent + '"' +
-      (urgent ? ' data-urgency="' + urgent + '"' : '') + ' data-id="' + esc(row.id) + '"><summary><span>' +
-      visuals.kindBadge('official',lang) +
-      '<span class="bulletin-event">' + visuals.hazard(row.event) + '<strong>' + esc(row.event) + '</strong>' +
-      (severity ? '<span class="bulletin-severity">' + esc(t.severity[severity]) + '</span>' : '') +
-      (row.changes?.length || row.cancelled ? '<span class="bulletin-change">' + revisions.text(row.cancelled ? 'cancelled' : row.changes[0], lang) + '</span>' : '') +
-      '</span><span class="bulletin-area">' + (root.ND_ICONS?.iPin || '') + esc(row.area) + '</span>' +
-      (urgent && row.instruction ? '<span class="av-instructions" lang="en"><strong lang="' + lang + '">' +
-        revisions.text('instructions',lang) + '</strong> ' + esc(row.instruction) + '</span>' : '') +
-      '</span><span class="bulletin-meta">' +
-      '<span>' + (root.ND_ICONS?.iClock || '') + t.issued + ' · ' + clock(row.sent) + (countdown ? ' · ' + countdown : '') + '</span>' +
-      visuals.status(sourceState,lang,'NWS') + '</span></summary><div class="bulletin-detail">' +
+    return '<div class="bulletin-detail">' +
       capHtml +
       '<dl class="alert-facts"><div><dt>' + revisions.text('area', lang) + '</dt><dd>' + esc(row.area) + '</dd></div>' +
       (Number.isFinite(row.effective) && !row.cancelled ? '<div><dt>' + revisions.text('starts', lang) + '</dt><dd>' + clock(row.effective) + '</dd></div>' : '') +
@@ -521,7 +546,7 @@
       (row.headline ? '<p><strong>' + esc(row.headline) + '</strong></p>' : '') +
       (row.issuer ? '<p>' + t.issuer + ' · ' + esc(row.issuer) + '</p>' : '') +
       (row.description ? '<p class="bulletin-text">' + esc(row.description) + '</p>' : '') +
-      rescueHtml + '</div></details>';
+      rescueHtml + '</div>';
   }
 
   let dispose;
@@ -595,7 +620,56 @@
     function clock(ms) {
       return '<time datetime="' + new Date(ms).toISOString() + '">' + esc(formatter.format(ms)) + '</time>';
     }
-    let pending, expiryTimer, feed, attemptedAt, lastHtml, selectedAlert = query.alert;
+    let pending, expiryTimer, feed, attemptedAt, selectedAlert = query.alert;
+    function expandRow(item) {
+      if (!item.open || !item.report || item.querySelector('.bulletin-detail')) return;
+      item.insertAdjacentHTML('beforeend', detailHtml(item.report, t, clock, lang, item.dataset.urgency));
+    }
+    const reveal = event => expandRow(event.target);
+    list.addEventListener('toggle', reveal, true);
+
+    function renderRows(rows, verified) {
+      if (!rows.length) {
+        const message = verified ? t.empty : t.mapUnknown;
+        if (list.firstElementChild?.className !== 'bulletin-list-empty' || list.textContent !== message) {
+          list.innerHTML = '<p class="bulletin-list-empty">' + esc(message) + '</p>';
+        }
+        return;
+      }
+      const existing = new Map(Array.from(list.children, item => [item.dataset.id, item]));
+      const template = document.createElement('template');
+      let cursor = list.firstElementChild;
+      for (const row of rows) {
+        const { geometry, ...fields } = row;
+        const revision = JSON.stringify([fields, verified, root.navigator?.onLine]);
+        let item = existing.get(row.id);
+        existing.delete(row.id);
+        if (item?.revision !== revision) {
+          const previous = item;
+          const controls = 'summary,button,a';
+          const focused = previous ? Array.from(previous.querySelectorAll(controls)).indexOf(document.activeElement) : -1;
+          template.innerHTML = rowHtml(row, t, clock, lang, verified, false, true);
+          item = template.content.firstElementChild;
+          item.revision = revision;
+          item.report = row;
+          if (previous?.open) {
+            item.open = true;
+            expandRow(item);
+          }
+          if (previous === cursor) cursor = previous.nextElementSibling;
+          previous?.remove();
+          list.insertBefore(item, cursor);
+          if (focused >= 0) item.querySelectorAll(controls)[focused]?.focus({preventScroll:true});
+        } else if (item === cursor) {
+          cursor = cursor.nextElementSibling;
+        } else {
+          const focused = item.contains(document.activeElement) && document.activeElement;
+          list.insertBefore(item, cursor);
+          if (focused) focused.focus({preventScroll:true});
+        }
+      }
+      for (const item of existing.values()) item.remove();
+    }
     let openSelected = Boolean(selectedAlert);
     const cancellations = section.querySelector('[data-nws-cancellations]');
     let currentRows = [];
@@ -734,6 +808,7 @@
     const upcoming = section.querySelector('[data-nws-upcoming]');
     function updateRows() {
       clearTimeout(expiryTimer);
+      if (section.closest('[inert]')) return;
       const now = Date.now();
       const snapshot = status(feed, now);
       const tooOld = !snapshot;
@@ -775,26 +850,15 @@
       }
       if (!select.value) listTitle.textContent = verified ? t.bulletinsTitle : t.lastTitle;
       section.dataset.freshness = tooOld ? 'unavailable' : verified ? 'current' : 'previous';
-      const html = visible.map(row => rowHtml(row, t, clock, lang, verified)).join('') ||
-        '<p class="bulletin-list-empty">' + (!verified ? t.mapUnknown : t.empty) + '</p>';
       listTotal.textContent = !verified && !scoped.length ? '—' : visible.length < scoped.length ? visible.length + ' / ' + scoped.length : String(scoped.length);
       updateMap(!verified && !valid.length ? null : valid);
       updatePolygons(tooOld ? null : scoped);
-      if (html !== lastHtml) {
-        const openIds = new Set(Array.from(list.querySelectorAll('details[open]'), item => item.dataset.id));
-        const focused = document.activeElement.closest('.bulletin-row');
-        const focusedTag = focused && document.activeElement.tagName;
-        list.innerHTML = html;
-        list.querySelectorAll('details').forEach(item => {
-          item.open = openIds.has(item.dataset.id);
-          if (focused && item.dataset.id === focused.dataset.id) item.querySelector(focusedTag)?.focus({ preventScroll: true });
-        });
-        lastHtml = html;
-      }
+      renderRows(visible, verified);
       const selected = openSelected && selectedAlert && list.querySelector('[data-id="' + CSS.escape(selectedAlert) + '"]');
       if (selected) {
         openSelected = false;
         selected.open = true;
+        expandRow(selected);
         if (map) list.scrollTop = selected.offsetTop - list.firstElementChild.offsetTop;
       }
       if (tooOld) {
@@ -812,7 +876,6 @@
       feed = null;
       updateMetrics(null);
       section.dataset.freshness = 'unavailable';
-      lastHtml = null;
       list.innerHTML = '<p class="bulletin-list-empty">' + t.mapUnknown + '</p>';
       upcoming.replaceChildren();
       upcoming.savedHtml = '';
@@ -827,7 +890,7 @@
       return result?.allRows.map(row => ({ id: row.id, revision: [row.sent, row.expires, row.severity, row.headline, row.description, row.instruction].join('|') }));
     }
     async function load(manual = false) {
-      if (pending || document.hidden || !section.isConnected) return;
+      if (pending || document.hidden || !section.isConnected || section.closest('[inert]')) return;
       const request = new AbortController();
       pending = request;
       button.disabled = true;
@@ -835,7 +898,7 @@
       if (manual) refreshStatus.textContent = tools.t('checking', lang);
       attemptedAt = Date.now();
       try {
-        const result = await loadCurrentBulletins(request.signal);
+        const result = await loadCurrentBulletins(request.signal, {force: manual});
         if (pending !== request) return;
         const previous = feed;
         feed = result;
@@ -915,7 +978,7 @@
       else updateMap(null);
     }
     function visibilityChanged() {
-      if (document.hidden) return;
+      if (document.hidden || section.closest('[inert]')) return;
       if (feed) updateRows();
       if (!feed || Date.now() - attemptedAt >= pollInterval) load();
     }
@@ -939,6 +1002,7 @@
     button.addEventListener('click', refresh);
     mapSheet?.addEventListener('click', selectMapAlert);
     document.addEventListener('visibilitychange', visibilityChanged);
+    document.addEventListener('ndw-view-resumed', visibilityChanged);
     const offline = () => { if (feed) updateRows(); };
     root.addEventListener('offline', offline);
     root.addEventListener('online', visibilityChanged);
@@ -949,6 +1013,7 @@
     }
     const poll = setInterval(() => load(), pollInterval);
     dispose = function () {
+      list.removeEventListener('toggle', reveal, true);
       updateSheet.dispose?.();
       clearInterval(poll);
       mapRequest?.abort();
@@ -963,6 +1028,7 @@
       polyBtn?.removeEventListener('click', togglePolygons);
       button.removeEventListener('click', refresh);
       document.removeEventListener('visibilitychange', visibilityChanged);
+      document.removeEventListener('ndw-view-resumed', visibilityChanged);
       root.removeEventListener('offline', offline);
       root.removeEventListener('online', visibilityChanged);
       savedNav?.removeEventListener('click', selectSaved);

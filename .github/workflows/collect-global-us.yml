@@ -8,15 +8,40 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Collect Japan JMA warnings', 'Collect Europe MeteoAlarm warnings']
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
+  recovery:
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.event == 'workflow_dispatch' || github.event.workflow_run.event == 'schedule')
+    runs-on: ubuntu-latest
+    outputs:
+      due: ${{ steps.check.outputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /backend/global-due.mjs
+            /public-data/collection-health.json
+      - id: check
+        run: node backend/global-due.mjs
   # Pages replaces pending jobs, even when cancel-in-progress is false.
   # Collect and persist first. Only an already-saved publication can be replaced.
   collect:
-    if: github.ref == 'refs/heads/main'
+    needs: recovery
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' || needs.recovery.outputs.due == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

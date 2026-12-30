@@ -50,7 +50,7 @@
   font-size:clamp(2.2rem,3.55vw,3.5rem); line-height:1.08; letter-spacing:-.042em;
   margin-block:6px 12px; font-weight:760; overflow-wrap:anywhere;
 }
-#view :is(.main-landing .home-intro h2,.activity-title,.home-region-title,#mainHistory .hist-heading h2) {
+#view :is(.main-landing .home-intro h2,.activity-title,.home-region-title,#mainHistory .hist-heading h1) {
   font-size:var(--scene-title); line-height:1.06; letter-spacing:-.045em; font-weight:740;
   color:var(--text); margin:0; overflow-wrap:anywhere;
 }

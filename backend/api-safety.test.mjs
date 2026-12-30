@@ -76,7 +76,7 @@ test('past city scans retain real counts and timestamps through stale, partial a
   assert.equal(api.getLastKnownCityStatus(region).count, 0, 'A successful empty scan replaces past warnings');
   assert.equal(api.getLastKnownCityStatus(region).checkedAt, newTime);
   assert.equal(api.getLastKnownCityStatus({ city: '北京市', adcode: '110100' }), null);
-  assert(urls.every(url => url.startsWith('public-data/warnings.json?')), 'Only shared snapshots may be fetched');
+  assert(urls.every(url => url === 'public-data/warnings.json'), 'Only the stable shared snapshot URL may be fetched');
 });
 
 test('a malformed city payload is unavailable and a shared notice resolves without prior city selection', async () => {

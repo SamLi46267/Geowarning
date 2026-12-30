@@ -30,6 +30,7 @@
   }
 
   function refresh(grid, context, force) {
+    if (grid?.closest?.('[inert]')) return;
     if (!grid?.isConnected) return;
     const { api, cities, lang, esc, web, t, safety, icons, i18n } = context;
     const feeds = root.NDGlobalFeeds;
@@ -72,7 +73,7 @@
       }
     }
     function paint() {
-      if (!grid.isConnected) return;
+      if (!grid.isConnected || grid.closest?.('[inert]')) return;
       const online = navigator.onLine !== false;
       const now = Date.now();
       // A visit to a detail page may have refreshed a feed since our last read.
@@ -145,6 +146,7 @@
         if (!grid.isConnected) {
           clearInterval(timer);
           document.removeEventListener('visibilitychange', onVisible);
+          document.removeEventListener('ndw-view-resumed', onVisible);
           delete grid._watcher;
           return;
         }
@@ -152,6 +154,7 @@
       };
       const timer = setInterval(onVisible, feeds.interval);
       document.addEventListener('visibilitychange', onVisible);
+      document.addEventListener('ndw-view-resumed', onVisible);
       grid._watcher = { timer, onVisible };
     }
     if (document.hidden || navigator.onLine === false) return;
@@ -169,6 +172,7 @@
     if (watch) {
       clearInterval(watch.timer);
       document.removeEventListener('visibilitychange', watch.onVisible);
+      document.removeEventListener('ndw-view-resumed', watch.onVisible);
       delete grid._watcher;
     }
   }

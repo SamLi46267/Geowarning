@@ -374,9 +374,9 @@
       };
       async function prepare() {
         busy();
-        const optional=name=>cached('weather-24-'+name,()=>json('public-data/weather-'+name+'.json'),core.hour/4).catch(()=>null);
+        const optional=name=>root.NDForecast.weatherDocument(name).catch(()=>null);
         const [bundle,data,combined,live,nativeDoc,guidanceDoc]=await Promise.all([
-          cached('weather-24-model',async()=>core.validate(await json('public-data/weather-model.json'))),
+          root.NDForecast.weatherDocument('model').then(data=>core.validate(data)),
           point.id?optional('outlook'):null,
           fusion?optional('fusion'):null,
           fusion && point.id?optional('fusion-live'):null,
