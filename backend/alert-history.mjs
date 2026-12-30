@@ -9,7 +9,10 @@ export function retainGdacsReport(reports, feature, replaceTie = false) {
   const key = [p.eventtype, p.eventid, p.episodeid].join(':');
   const previous = reports.get(key);
   const diff = previous && gdacs.reportTime(p) - gdacs.reportTime(previous.properties);
-  if (!previous || diff > 0 || (diff === 0 && replaceTie)) reports.set(key, feature);
+  if (!previous || gdacs.correctsLegacyRevision(previous.properties, p) ||
+      (!gdacs.correctsLegacyRevision(p, previous.properties) && (diff > 0 || (diff === 0 && replaceTie)))) {
+    reports.set(key, feature);
+  }
   return true;
 }
 

@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import GdacsStatus from '../js/gdacs-status.js';
 
 const script = fs.readFileSync(new URL('../js/global-feeds.js', import.meta.url), 'utf8');
 const at = minutes => new Date(Date.now() - minutes * 60000).toISOString();
@@ -9,14 +10,24 @@ const published = minutes => ({ fetchedAt: at(minutes), earthquakes: [] });
 const live = minutes => ({ type:'FeatureCollection', metadata:{generated:Date.parse(at(minutes))}, features:[] });
 function load(responses) {
   const requests = [];
-  const window = { NDCore:{recordDataCheck(){}}, NDAlertRevisions:{rememberGdacsLive(){}} };
+  const window = { GdacsStatus, NDCore:{recordDataCheck(){}}, NDAlertRevisions:{rememberGdacsLive(){}} };
   const fetch = async url => {
     requests.push(url);
     const response = responses.shift();
     if (!response) throw Error('Fixture network failure');
-    return {ok:true,json:async()=>response};
+    return {ok:true,json:async()=>response,text:async()=>JSON.stringify(response)};
   };
-  vm.runInNewContext(script,{window,fetch,AbortSignal});
+  class DOMParser {
+    parseFromString(raw) {
+      const {publishedAt,items} = JSON.parse(raw);
+      const channel = {querySelector:()=>({textContent:publishedAt}),querySelectorAll:()=>items.map(fields=>({
+        children:Object.entries(fields).map(([localName,textContent])=>({localName,textContent})),
+        getElementsByTagNameNS:()=>[]
+      }))};
+      return {querySelector:selector=>selector==='rss > channel' ? channel : null};
+    }
+  }
+  vm.runInNewContext(script,{window,fetch,AbortSignal,DOMParser});
   return {requests,...window.NDGlobalFeeds};
 }
 test('a fresh first-party earthquake snapshot avoids the external request and retains source attribution', async()=>{
@@ -27,6 +38,29 @@ test('a fresh first-party earthquake snapshot avoids the external request and re
   assert.equal(result.live,false);
   assert.equal(result.fetched,true);
   assert.deepEqual(feed.requests,['public-data/global-earthquakes.json']);
+});
+
+test('GDACS direct refresh recovers caught-up revisions and continues to exclude genuine conflicts', async () => {
+  const key = 'FL:7:3';
+  const snapshot = {source:'GDACS',currentFeed:'https://www.gdacs.org/xml/rss.xml',checkedAt:at(3),
+    feedPublishedAt:at(4),features:[],partial:true,unverified:[key],unverifiedRevisions:{[key]:Date.parse(at(6))}};
+  const item = {eventtype:'FL',eventid:'7',episodeid:'3',iscurrent:'true',point:'20 10',
+    pubDate:at(1),datemodified:at(7)};
+  const rss = {publishedAt:at(1),items:[item]};
+  const earlier = await load([snapshot,rss]).gdacs();
+  assert.equal(earlier.live,true);
+  assert.equal(earlier.data.partial,true);
+  assert.equal(earlier.data.features.length,0);
+  const caughtItem = {...item,datemodified:at(5)};
+  const caughtUp = await load([snapshot,{...rss,items:[caughtItem]}]).gdacs();
+  assert.equal(caughtUp.live,true);
+  assert.equal(caughtUp.data.partial,undefined);
+  assert.equal(caughtUp.data.features.length,1);
+  assert.equal(caughtUp.data.features[0].properties.datemodified,caughtItem.datemodified);
+  assert.equal(caughtUp.data.features[0].properties._rssPublishedAt,item.pubDate);
+  const oldFeed = await load([snapshot,{...rss,publishedAt:at(5)}]).gdacs();
+  assert.equal(oldFeed.live,false);
+  assert.equal(oldFeed.data,snapshot);
 });
 test('a delayed snapshot can receive a newer live fallback, with overlapping calls coalesced', async()=>{
   const feed = load([published(20),live(1)]);

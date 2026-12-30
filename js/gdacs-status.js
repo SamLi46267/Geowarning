@@ -14,6 +14,14 @@
   }
   function fresh(p, now) { var verified = time(p._verifiedAt); return isFinite(verified) && verified <= now + 300000 && now - verified < 1800000; }
   function reportTime(p) { return time(p.datemodified) || time(p.fromdate) || 0; }
+  // Older RSS snapshots mistakenly stored the item publication date as the revision.
+  function correctsLegacyRevision(previous, next) {
+    return previous._currentFeed === true && !previous._revisionSource &&
+      next._revisionSource === 'datemodified' && Number.isFinite(time(next.datemodified)) &&
+      Number.isFinite(time(next._rssPublishedAt)) &&
+      (time(previous.datemodified) === time(next._rssPublishedAt) ||
+        (next._revisionConfirmed === true && time(previous.datemodified) <= time(next._rssPublishedAt)));
+  }
   function isEarthquakeType(type) {
     return type == null || type === '' || type === 'earthquake' || type === '地震';
   }
@@ -61,7 +69,7 @@
       return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
     } catch (error) { return ''; }
   }
-  var api = { isEarthquakeType: isEarthquakeType, uniqueCatalogRows: uniqueCatalogRows, time: time, active: active, fresh: fresh, reportTime: reportTime, recentQuakes: recentQuakes, quakeWindow: quakeWindow, quakeSnapshotFresh: quakeSnapshotFresh, reportUrl: reportUrl };
+  var api = { isEarthquakeType: isEarthquakeType, uniqueCatalogRows: uniqueCatalogRows, time: time, active: active, fresh: fresh, reportTime: reportTime, correctsLegacyRevision: correctsLegacyRevision, recentQuakes: recentQuakes, quakeWindow: quakeWindow, quakeSnapshotFresh: quakeSnapshotFresh, reportUrl: reportUrl };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.GdacsStatus = api;
 })(typeof window === 'object' ? window : globalThis);

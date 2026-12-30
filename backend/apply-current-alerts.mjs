@@ -9,7 +9,6 @@ import { bboxOf, mergeEvents, verifyCurrentFeed } from './collect-gdacs.mjs';
 import { mergeAlertObservations, recordAlertObservations } from './alert-observations.mjs';
 import { writeAnalysisCatalogs } from './analysis-catalogs.mjs';
 import { checkNws, checkQuakes, providerTime } from './snapshot-integrity.mjs';
-import gdacs from '../js/gdacs-status.js';
 
 const feeds = {
   quake: ['global-earthquakes.json', 'fetchedAt', 'generatedAt'],
@@ -70,19 +69,14 @@ function gdacsArchive(dest, src, snapshot) {
   requireValid(!existing.updatedAt || stamp(existing.updatedAt) <= stamp(snapshot.checkedAt));
   // Concurrent history recovery can add episodes or revise an older one.
   // Never replace a newer revision with a stale copy from the collecting job.
-  const reports = new Map();
-  for (const feature of [...existing.features, ...incoming.features]) {
-    const p = feature.properties;
-    requireValid(p?.eventtype && p.eventid);
-    const key = [p.eventtype, p.eventid, p.episodeid].join(':');
-    const prev = reports.get(key);
-    if (!prev || gdacs.reportTime(prev.properties) < gdacs.reportTime(p)) reports.set(key, feature);
-  }
+  const reports = [...existing.features, ...incoming.features];
+  requireValid(reports.every(feature => feature.properties?.eventtype && feature.properties.eventid));
   const combined = mergeEvents({features:[]}, snapshot,
-    {features:[...reports.values()]}, stamp(snapshot.checkedAt));
+    {features:reports}, stamp(snapshot.checkedAt));
   if (combined.unverified.length) {
     snapshot.partial = true;
-    snapshot.unverified = [...(snapshot.unverified || []), ...combined.unverified];
+    snapshot.unverified = [...new Set([...(snapshot.unverified || []), ...combined.unverified])];
+    snapshot.unverifiedRevisions = {...snapshot.unverifiedRevisions, ...combined.unverifiedRevisions};
     snapshot.features = combined.live;
     snapshot.count = combined.live.length;
     snapshot.bbox = bboxOf(combined.live);

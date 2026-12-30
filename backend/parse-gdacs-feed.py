@@ -36,7 +36,9 @@ for item in root.findall('./channel/item'):
         'name':fields.get('title',''), 'description':fields.get('description',''),
         'country':fields.get('country',''), 'alertlevel':fields.get('alertlevel',''),
         'fromdate':fields.get('fromdate',''), 'todate':fields.get('todate',''),
-        'datemodified':fields.get('pubDate',''), 'iscurrent':True,
+        'datemodified':fields.get('datemodified') or fields.get('pubDate',''), 'iscurrent':True,
+        '_rssPublishedAt':fields.get('pubDate',''),
+        '_revisionSource':'datemodified' if fields.get('datemodified') else 'pubDate',
         'url':{'report':fields.get('link','')}, '_currentFeed':True
     }})
 result = {'type':'FeatureCollection', 'features':features}

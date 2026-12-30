@@ -148,12 +148,35 @@ test('GDACS selects the latest episode revision regardless of response order and
   unrelated.properties.eventid = '8';
   const mixed = mergeEvents(empty, { features: [older, unrelated] }, { features: [newer] }, now);
   assert.deepEqual(mixed.unverified, ['WF:7:3']);
+  assert.equal(mixed.unverifiedRevisions['WF:7:3'], Date.parse(iso(-1)));
   assert.deepEqual(mixed.live, [unrelated]);
   assert.equal(mixed.history[0].properties.name, 'Revised');
   assert.equal(mixed.history[0].properties._active, false);
   const oldRss = { ...feed(), source: 'GDACS', currentFeed: 'https://www.gdacs.org/xml/rss.xml',
     count: 0, feedPublishedAt: iso(-31) };
   assert.deepEqual(mergeAlertObservations('global', null, [oldRss], now).observations, []);
+});
+
+test('GDACS corrects legacy RSS publication timestamps without discarding real newer revisions', () => {
+  const report = (date, extra = {}) => ({ geometry: {type:'Point',coordinates:[1,2]}, properties: {
+    eventtype:'FL',eventid:'7',episodeid:'3',datemodified:iso(date),iscurrent:true,_currentFeed:true,
+    _verifiedAt:iso(),...extra
+  }});
+  const legacy = report(-1);
+  const actual = report(-5,{_revisionSource:'datemodified',_rssPublishedAt:iso(-1)});
+  const empty = {features:[]};
+  assert.equal(mergeEvents(empty,{features:[actual]},{features:[legacy]},now).live.length,1);
+  const genuine = report(-3,{_currentFeed:false});
+  const conflict = mergeEvents(empty,{features:[actual]},{features:[legacy,genuine]},now);
+  assert.deepEqual(conflict.unverified,['FL:7:3']);
+  assert.equal(conflict.history[0].properties.datemodified,iso(-3));
+  const changedPublication = report(-5,{_revisionSource:'datemodified',_rssPublishedAt:iso()});
+  assert.equal(mergeEvents(empty,{features:[changedPublication]},{features:[legacy]},now).live.length,0);
+  const corroborated = enrichCurrentReports({features:[changedPublication]},[report(-5,{_currentFeed:false})],[legacy],iso());
+  assert.equal(corroborated[0].properties._revisionConfirmed,true);
+  assert.equal(mergeEvents(empty,{features:corroborated},{features:[legacy]},now).live.length,1);
+  const documented = report(-1,{_revisionSource:'datemodified'});
+  assert.equal(mergeEvents(empty,{features:corroborated},{features:[documented]},now).live.length,0);
 });
 
 test('a missing GDACS event type, missing identity or ambiguous current flag cannot silently clear live events', () => {

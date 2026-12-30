@@ -102,17 +102,21 @@ export function bboxOf(features) {
 export function mergeEvents(existing, fresh, archive, now = Date.now()) {
   const map = new Map();
   const present = new Map();
-  for (const f of [...(archive.features || []), ...(existing.features || [])]) {
-    retainGdacsReport(map, f);
-  }
   for (const f of fresh.features) {
     if (!retainGdacsReport(present, f, true)) throw Error('Invalid GDACS event identity');
   }
+  for (const f of [...(archive.features || []), ...(existing.features || [])]) {
+    const current = f.properties && present.get(keyOf(f.properties));
+    if (current && status.correctsLegacyRevision(f.properties, current.properties)) continue;
+    retainGdacsReport(map, f);
+  }
   const unverified = [];
+  const unverifiedRevisions = {};
   for (const [key, f] of present) {
     retainGdacsReport(map, f, true);
     if (map.get(key) !== f) {
       unverified.push(key);
+      unverifiedRevisions[key] = status.reportTime(map.get(key).properties);
       present.delete(key);
     }
   }
@@ -131,7 +135,7 @@ export function mergeEvents(existing, fresh, archive, now = Date.now()) {
   for (const f of features) {
     if (latest.get(f.properties.eventtype + ':' + f.properties.eventid) !== f) f.properties._active = false;
   }
-  return { live: features.filter(f => f.properties._active), history: features, unverified };
+  return { live: features.filter(f => f.properties._active), history: features, unverified, unverifiedRevisions };
 }
 
 export function verifyCurrentFeed(feed, now = Date.now()) {
@@ -159,6 +163,8 @@ async function fetchCurrent() {
 export function enrichCurrentReports(current, search, savedReports, verifiedAt) {
   const exact = new Map();
   const newest = new Map();
+  const searchRevisions = new Map();
+  for (const report of search) retainGdacsReport(searchRevisions, report);
   for (const report of [...savedReports, ...search]) {
     const p = report?.properties;
     if (!p?.eventtype || !p.eventid) continue;
@@ -174,8 +180,11 @@ export function enrichCurrentReports(current, search, savedReports, verifiedAt) 
   return current.features.map(feature => {
     const p = feature.properties;
     const detail = p.episodeid ? exact.get(keyOf(p)) : newest.get(p.eventtype + ':' + p.eventid);
+    const providerRevision = searchRevisions.get(keyOf(p))?.properties;
     return { ...feature, properties: {
       ...detail, ...p, name: detail?.name || p.name, description: detail?.description || p.description,
+      _revisionConfirmed: p._revisionSource === 'datemodified' && !!providerRevision &&
+        status.time(p.datemodified) === status.time(providerRevision.datemodified),
       episodeid: p.episodeid || detail?.episodeid || '', _verifiedAt: verifiedAt
     }};
   });
@@ -204,7 +213,7 @@ async function main() {
     endpoint: enrichment?.url, currentFeed: 'https://www.gdacs.org/xml/rss.xml', checkedAt: NOW_ISO,
     feedPublishedAt: current.publishedAt, fromDate: FROM, toDate: TO,
     count: merged.live.length, bbox: bboxOf(merged.live), features: merged.live,
-    partial: merged.unverified.length > 0, unverified: merged.unverified
+    partial: merged.unverified.length > 0, unverified: merged.unverified, unverifiedRevisions: merged.unverifiedRevisions
   };
   // Persist history first so removal from Live can never discard a record.
   writeJson(HISTORY_FILE, {

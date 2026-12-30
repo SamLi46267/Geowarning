@@ -48,21 +48,19 @@
     if (!channel || doc.querySelector('parsererror')) throw Error('Invalid GDACS RSS feed');
 
     const now = Date.now();
-    const publication = channel.querySelector(':scope > pubDate');
-    if (publication) {
-      const publishedAt = Date.parse(publication.textContent);
-      if (!Number.isFinite(publishedAt) || publishedAt > now + 300000 || now - publishedAt >= 1800000) {
-        throw Error('Overdue or invalid GDACS RSS publication time');
-      }
+    const feedPublishedAt = channel.querySelector(':scope > pubDate')?.textContent;
+    const publishedAt = Date.parse(feedPublishedAt);
+    if (!Number.isFinite(publishedAt) || publishedAt > now + 300000 || now - publishedAt >= 1800000 ||
+        publishedAt < Date.parse(snapshot?.feedPublishedAt)) {
+      throw Error('Overdue or invalid GDACS RSS publication time');
     }
     const checkedAt = new Date(now).toISOString();
     const published = new Map((snapshot?.features || []).map(feature => [episodeKey(feature.properties), feature.properties]));
-    const unverified = new Set(snapshot?.unverified || []);
+    const previousUnverified = new Set(snapshot?.unverified || []);
+    const unverified = new Set();
+    const unverifiedRevisions = {};
     const features = [];
     const items = channel.querySelectorAll(':scope > item');
-    // A bare RSS channel without a publication date or items is not a
-    // verified all-clear. Retain the last good publication in this case.
-    if (!publication && !items.length) throw Error('Incomplete GDACS channel');
     for (const item of items) {
       const fields = Object.fromEntries(Array.from(item.children, node => [node.localName, node.textContent.trim()]));
       const eventtype = fields.eventtype;
@@ -77,21 +75,33 @@
           !Number.isFinite(longitude) || Math.abs(longitude) > 180) throw Error('Invalid GDACS event');
       const episodeid = fields.episodeid || '';
       const key = episodeKey({ eventtype, eventid, episodeid });
-      if (unverified.has(key)) continue;
       const detail = published.get(key) || {};
       const properties = {
         ...detail, eventtype, eventid, episodeid, name: detail.name || fields.title,
         description: detail.description || fields.description, country: fields.country || detail.country,
         alertlevel: fields.alertlevel, fromdate: fields.fromdate, todate: fields.todate,
-        datemodified: fields.pubDate, url: { report: fields.link || detail.url?.report },
+        datemodified: fields.datemodified || fields.pubDate, url: { report: fields.link || detail.url?.report },
+        _rssPublishedAt: fields.pubDate || '', _revisionSource: fields.datemodified ? 'datemodified' : 'pubDate', _revisionConfirmed: false,
         _active: true, _currentFeed: true, iscurrent: true, _verifiedAt: checkedAt
       };
+      const status = root.GdacsStatus;
+      const priorRevision = snapshot?.unverifiedRevisions?.[key];
+      const previousConflict = previousUnverified.has(key) &&
+        (!Number.isFinite(priorRevision) || properties._revisionSource !== 'datemodified' || status.reportTime(properties) < priorRevision);
+      const olderRevision = published.has(key) && !status.correctsLegacyRevision(detail, properties) &&
+        status.reportTime(properties) < status.reportTime(detail);
+      if (previousConflict || olderRevision) {
+        unverified.add(key);
+        const latest = Math.max(priorRevision || 0, status.reportTime(detail));
+        if (latest) unverifiedRevisions[key] = latest;
+        continue;
+      }
       // The common normalizer compares both episode number and modification
       // time, including corrections issued under the same episode number.
       features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [longitude, latitude] }, properties });
     }
-    return { source: 'GDACS', currentFeed: gdacsUrl, checkedAt, features,
-      ...(unverified.size ? {partial:true, unverified:[...unverified]} : {}) };
+    return { source: 'GDACS', currentFeed: gdacsUrl, checkedAt, feedPublishedAt, features,
+      ...(unverified.size ? {partial:true, unverified:[...unverified], unverifiedRevisions} : {}) };
   }
 
   function validGdacs(data) {
@@ -175,10 +185,11 @@
         let live;
         // A recent same-origin snapshot provides the current view without
         // requiring a second connection to an external feed.
-        if (!snapshot || now - Date.parse(snapshot[timestamp]) >= interval) {
+        if (!snapshot || snapshot.partial || now - Date.parse(snapshot[timestamp]) >= interval) {
           try {
             const raw = await get(url, format);
-            live = normalize(convert(raw, snapshot), index, timestamp, recordsKey);
+            const previous = !snapshot || (cached && Date.parse(cached[timestamp]) > Date.parse(snapshot[timestamp])) ? cached : snapshot;
+            live = normalize(convert(raw, previous), index, timestamp, recordsKey);
           } catch (_) { /* Keep usable published data. */ }
         }
         const received = [live, snapshot].filter(Boolean).sort((a, b) => Date.parse(b[timestamp]) - Date.parse(a[timestamp]))[0];

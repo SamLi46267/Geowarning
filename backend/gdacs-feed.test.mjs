@@ -11,4 +11,8 @@ test('current RSS preserves event identity, location, dates and XML escaped text
  assert.equal(parse(withChannelDate).publishedAt,'Wed, 11 Nov 2026 16:08:02 GMT');
  assert.throws(()=>parse('<html/>'));
  assert.throws(()=>parse(feed.replace('<geo:lat>30</geo:lat>','')));
+ const revised = parse(feed.replace('<item>', '<item><pubDate>Wed, 11 Nov 2026 16:08:02 GMT</pubDate><g:datemodified>Wed, 11 Nov 2026 14:03:26 GMT</g:datemodified>')).features[0].properties;
+ assert.equal(revised.datemodified, 'Wed, 11 Nov 2026 14:03:26 GMT');
+ assert.equal(revised._rssPublishedAt, 'Wed, 11 Nov 2026 16:08:02 GMT');
+ assert.equal(revised._revisionSource, 'datemodified');
 });

@@ -117,6 +117,15 @@ test('overlapping collections keep each winning feed and history, isolating inte
   assert.deepEqual(published.bbox,[10,20,10,20]);
   assert.equal(read('gdacs-disaster-history').features.find(item=>item.properties.eventid==='3').properties.datemodified,at(-3));
   assert.deepEqual(read('alert-observations/global').observations,[{at:Date.parse(at(-1)),count:0}]);
+  assert.equal(published.unverifiedRevisions['FL:3:1'],Date.parse(at(-3)));
+  // A fresh-main save must not resurrect the corrected legacy RSS clock.
+  const corrected = {...latest,properties:{...latest.properties,datemodified:at(-10),
+    _revisionSource:'datemodified',_rssPublishedAt:at(-3),_verifiedAt:at(1)}};
+  save(src,'gdacs-disaster-history',{updatedAt:at(1),count:1,features:[corrected]});
+  save(src,'gdacs-events',{...gdacs(1),count:1,features:[corrected]});
+  assert.deepEqual(applyBatch(src,dest,{GDACS:'success'},now+60000).saved,['gdacs']);
+  assert.equal(read('gdacs-events').count,1);
+  assert.equal(read('gdacs-disaster-history').features.find(item=>item.properties.eventid==='3').properties.datemodified,at(-10));
 });
 
 test('only Pages publication can be superseded and partial successes can still publish', () => {
