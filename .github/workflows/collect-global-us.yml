@@ -5,6 +5,13 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/collect-global-us.yml'
+      - '.github/workflows/collect-gdacs.yml'
+      - 'backend/collect-gdacs.mjs'
+      - 'backend/parse-gdacs-feed.py'
+      - 'backend/alert-history.mjs'
+      - 'backend/alert-observations.mjs'
+      - 'backend/apply-current-alerts.mjs'
+      - 'js/gdacs-status.js'
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:

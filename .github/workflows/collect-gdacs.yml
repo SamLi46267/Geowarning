@@ -1,14 +1,6 @@
 name: Collect GDACS events
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'backend/collect-gdacs.mjs'
-      - 'backend/alert-observations.mjs'
-      - 'backend/parse-gdacs-feed.py'
-      - 'js/gdacs-status.js'
-      - '.github/workflows/collect-gdacs.yml'
   workflow_dispatch:
   issues:
     types: [opened]
@@ -47,7 +39,7 @@ jobs:
           ]) {
             const snapshot = JSON.parse(readFileSync('public-data/' + file, 'utf8'));
             const age = Date.now() - Date.parse(snapshot[field]);
-            console.log(key + '=' + (!(age >= 0 && age < 5 * 60000)));
+            console.log(key + '=' + (snapshot.partial === true || !(age >= 0 && age < 5 * 60000)));
           }
           JS
       - name: Collect GDACS snapshot
@@ -56,7 +48,7 @@ jobs:
           node backend/collect-gdacs.mjs
           node backend/alert-observations.mjs global
       - name: Collect USGS earthquake snapshot
-        if: github.event_name == 'push' || steps.freshness.outputs.quakes == 'true'
+        if: steps.freshness.outputs.quakes == 'true'
         run: node backend/collect-global.mjs
       - name: Publish snapshot
         run: |

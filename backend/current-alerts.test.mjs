@@ -133,6 +133,10 @@ test('only Pages publication can be superseded and partial successes can still p
   const [collection,publication] = workflow.split('\n  publish:');
   assert.doesNotMatch(collection,/concurrency:|publish-pages/);
   assert.match(collection,/save-current-alerts\.sh/);
+  assert.match(collection,/paths:[\s\S]*backend\/parse-gdacs-feed\.py[\s\S]*js\/gdacs-status\.js/);
+  const legacy = readFileSync(new URL('../.github/workflows/collect-gdacs.yml',import.meta.url),'utf8');
+  assert.doesNotMatch(legacy,/^  push:/m);
+  assert.match(legacy,/snapshot\.partial === true/);
   assert.match(publication,/needs\.collect\.outputs\.saved/);
   assert.match(publication,/group: pages[\s\S]*ref: main[\s\S]*publish-pages/);
   const save = readFileSync(new URL('./save-current-alerts.sh',import.meta.url),'utf8');
