@@ -1,4 +1,4 @@
-{"version":"6613c6050a2b","rows":[
+{"version":"0510c124f4ea","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8295,5 +8295,8 @@
 [1798630919220,-155.512161254883,19.1711673736572,29.9099998474121,2.24,"4 km SW of Pāhala, Hawaii","earthquake","hv75091732"],
 [1798631236144,-149.31,64.559,5,1.4,"10 km W of Nenana, Alaska","earthquake","aka2026zvjnnz"],
 [1798634310560,-117.45283,34.1685,4.86,1.41,"8 km SW of Devore, CA","earthquake","ci41382183"],
-[1798634451932,-155.874,57.421,33.8,1.9,"86 km WSW of Karluk, Alaska","earthquake","aka2026zvlial"]
+[1798634451932,-155.874,57.421,33.8,1.9,"86 km WSW of Karluk, Alaska","earthquake","aka2026zvlial"],
+[1798635086426,-152.785,59.428,75.5,2.3,"49 km W of Nanwalek, Alaska","earthquake","aka2026zvlrde"],
+[1798635544710,-123.532333374023,39.783332824707,2.72000002861023,2.54,"11 km NNW of Laytonville, CA","earthquake","nc75485781"],
+[1798635546350,-117.5705,35.71283,1.36,0.76,"14 km NE of Ridgecrest, CA","earthquake","ci41382191"]
 ]}
