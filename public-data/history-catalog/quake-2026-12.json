@@ -1,4 +1,4 @@
-{"version":"ea097526b31f","rows":[
+{"version":"8686748e7eaa","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8288,7 +8288,10 @@
 [1798628717660,-155.475326538086,18.9178333282471,35.6300010681152,1.87,"19 km SSE of Naalehu, Hawaii","earthquake","hv75091717"],
 [1798628748760,-155.184829711914,19.3360004425049,3.3199999332428,1.88,"12 km SSE of Volcano, Hawaii","earthquake","hv75091722"],
 [1798628829212,-151.08,62.457,83.3,2.4,"16 km WSW of Petersville, Alaska","earthquake","aka2026zvidtr"],
+[1798628903680,-66.8611666666667,17.9113333333333,15.66,2.31,"7 km SSE of Maria Antonia, Puerto Rico","earthquake","pr71542538"],
 [1798628986060,-140.907,59.859,5,2,"74 km WNW of Yakutat, Alaska","earthquake","aka2026zvihap"],
 [1798629413951,-147.809,60.386,13.4,2.1,"37 km NNE of Chenega, Alaska","earthquake","aka2026zvinfg"],
-[1798629460900,-116.415,33.02167,8.69,1.05,"19 km ESE of Julian, CA","earthquake","ci41382175"]
+[1798629460900,-116.415,33.02167,8.69,1.05,"19 km ESE of Julian, CA","earthquake","ci41382175"],
+[1798630919220,-155.512161254883,19.1711673736572,29.9099998474121,2.24,"4 km SW of Pāhala, Hawaii","earthquake","hv75091732"],
+[1798631236144,-149.31,64.559,5,1.4,"10 km W of Nenana, Alaska","earthquake","aka2026zvjnnz"]
 ]}
