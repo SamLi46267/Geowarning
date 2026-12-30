@@ -18291,7 +18291,7 @@
 ["WF",1033953,"Green","Forest fires in Australia","2026-11-18T00:00:00.000Z",[142.816,-15.5265],[{"iso2":"AU","countryname":"Australia"}],"2026-11",[30],"2026-12-03T21:42:54.000Z",9],
 ["WF",1033952,"Green","Forest fires in Australia","2026-11-12T00:00:00.000Z",[123.1125,-17.5325],[{"iso2":"AU","countryname":"Australia"},{"countryname":"Australia"}],"2026-11",[30],"2026-11-27T21:29:35.000Z",9],
 ["WF",1033951,"Green","Forest fires in Australia","2026-11-15T00:00:00.000Z",[127.8606,-14.5567],[{"iso2":"AU","countryname":"Australia"},{"countryname":"Australia"}],"2026-11",[30],"2026-11-30T20:28:29.000Z",9],
-["FL",1104167,"Green","Flood in Ecuador","2026-09-15T01:00:00.000Z",[-79.6524,0.9668],[{"iso2":"EC","countryname":"Ecuador"},{"countryname":"Ecuador"}],"2026-09",[30],"2026-12-30T15:43:36.000Z",357],
+["FL",1104167,"Green","Flood in Ecuador","2026-09-15T01:00:00.000Z",[-79.6524,0.9668],[{"iso2":"EC","countryname":"Ecuador"},{"countryname":"Ecuador"}],"2026-09",[30],"2026-12-30T23:40:36.000Z",357],
 ["WF",1034590,"Green","Forest fires in Australia","2026-12-13T00:00:00.000Z",[142.6475,-19.4563],[{"iso2":"AU","countryname":"Australia"}],"2026-12",[30],"2026-12-28T20:11:31.000Z",9],
 ["WF",1034589,"Green","Forest fires in Australia","2026-12-13T00:00:00.000Z",[143.7028,-14.9064],[{"iso2":"AU","countryname":"Australia"}],"2026-12",[30],"2026-12-28T20:11:40.000Z",9],
 ["WF",1034584,"Green","Forest fires in South Sudan","2026-12-05T00:00:00.000Z",[30.1934,6.3385],[{"iso2":"SS","countryname":"South Sudan"},{"countryname":"South Sudan"}],"2026-12",[30],"2026-12-20T21:50:37.000Z",435],
