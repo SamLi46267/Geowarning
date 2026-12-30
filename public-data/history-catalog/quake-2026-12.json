@@ -1,4 +1,4 @@
-{"version":"b6b2f7980945","rows":[
+{"version":"6ede6b278522","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8133,6 +8133,7 @@
 [1798556403655,146.8711,43.428,82.313,4.3,"42 km SSE of Shikotan, Russia","earthquake","us7000u97r"],
 [1798556572000,-63.5113,19.4838,32,3.75,"148 km NNW of The Valley, Anguilla","earthquake","pr2026363000"],
 [1798556874726,-149.722,60.999,26.9,1.9,"10 km NNW of Hope, Alaska","earthquake","aka2026ztueys"],
+[1798556979049,-68.772,-21.857,123.222,4.2,"68 km NNE of Calama, Chile","earthquake","us7000u97s"],
 [1798557501011,-155.134,58.249,5,1,"85 km NNW of Karluk, Alaska","earthquake","aka2026ztunzv"],
 [1798558175830,-120.288497924805,35.7234992980957,8.9399995803833,2.09,"1 km ENE of Cholame, CA","earthquake","nc75485466"],
 [1798560216896,142.87,27.4162,10,4.5,"Bonin Islands, Japan region","earthquake","us7000u97x"],
@@ -8203,6 +8204,7 @@
 [1798594089990,-66.9146666666667,17.96,10.96,1.93,"1 km SSW of Guánica, Puerto Rico","earthquake","pr71542513"],
 [1798594159210,-116.25317,32.889,9.81,1.06,"27 km ENE of Pine Valley, CA","earthquake","ci41382087"],
 [1798594177600,-122.748336791992,38.7776679992676,1.83000004291534,1.22,"1 km E of The Geysers, CA","earthquake","nc75485626"],
+[1798594954900,-112.408166666667,41.5783333333333,6.2,1.57,"15 km SW of Thatcher, Utah","earthquake","uu80169011"],
 [1798595106816,-150.953,60.76,63.4,2,"19 km ENE of Nikiski, Alaska","earthquake","aka2026zuplip"],
 [1798595556903,-149.786,62.565,1.7,2,"20 km NE of Chase, Alaska","earthquake","aka2026zuprym"],
 [1798595737070,-118.632,34.61117,8.21,1.71,"14 km N of Castaic, CA","earthquake","ci41382095"],
@@ -8305,8 +8307,11 @@
 [1798636849701,-155.502,57.635,80,3.1,"63 km W of Karluk, Alaska","earthquake","aka2026zvmqrr"],
 [1798637191680,-155.878997802734,19.3331661224365,18.5300006866455,1.84,"13 km S of Honaunau-Napoopoo, Hawaii","earthquake","hv75091752"],
 [1798637332581,-151.391,61.834,74.1,2,"17 km S of Skwentna, Alaska","earthquake","aka2026zvmxqp"],
-[1798637687217,-98.05535889,35.11829376,5.239805698,2.28,"4 km NE of Verden, Oklahoma","earthquake","ok2026zogj"],
+[1798637687869,-98.02733333,35.12283333,10.27,1.56,"7 km NE of Verden, Oklahoma","earthquake","ok2026zogj"],
 [1798638050640,-117.45117,34.171,5.1,1.15,"7 km SW of Devore, CA","earthquake","ci41382207"],
 [1798640079540,-122.742668151855,38.7893333435059,0.239999994635582,1,"2 km NE of The Geysers, CA","earthquake","nc75485801"],
-[1798640309860,-152.104,60.397,90.9,1.8,"43 km WNW of Clam Gulch, Alaska","earthquake","aka2026zvoorz"]
+[1798640309860,-152.104,60.397,90.9,1.8,"43 km WNW of Clam Gulch, Alaska","earthquake","aka2026zvoorz"],
+[1798641866030,-122.867332458496,38.8310012817383,3.13000011444092,2.29,"11 km WNW of The Geysers, CA","earthquake","nc75485816"],
+[1798641936050,-117.54,35.73133,7.14,0.96,"13 km WSW of Searles Valley, CA","earthquake","ci41382223"],
+[1798642098720,-155.868835449219,19.4440002441406,8.51000022888184,1.88,"1 km SSW of Honaunau-Napoopoo, Hawaii","earthquake","hv75091767"]
 ]}
