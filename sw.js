@@ -1,5 +1,5 @@
 /* Cache safety knowledge and application assets, never live warning snapshots. */
-const CACHE = 'ndw-shell-analytics-7';
+const CACHE = 'ndw-shell-highlight-9';
 const CORE_ASSETS = [
   './css/section-design.css',
   './css/model-explorer.css', './css/model-lab.css', './css/model-hazards.css',

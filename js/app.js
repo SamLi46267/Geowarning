@@ -1242,10 +1242,13 @@
   }
   function homeFeatures(l) {
     const translate=s=>s.split('|')[Math.max(0,['en','zh','es','fr','it','ja'].indexOf(l))];
-    const globe='<circle cx="86" cy="64" r="49"/><ellipse cx="86" cy="64" rx="23" ry="49"/><path d="M37 64h98M44 39q42 16 84 0M44 89q42-16 84 0"/><ellipse cx="86" cy="64" rx="79" ry="22" transform="rotate(-24 86 64)"/><circle class="pulse" cx="111" cy="45" r="6"/>';
-    const branch='<path d="M18 64C50 64 38 27 78 27S114 64 150 64M18 64C50 64 38 101 78 101S114 64 150 64M78 27v74"/><circle cx="18" cy="64" r="8"/><circle cx="78" cy="27" r="10"/><circle cx="78" cy="101" r="10"/><circle class="pulse" cx="150" cy="64" r="10"/>';
-    const lab='<path d="M8 64H32L45 42 59 89 76 15 96 114 112 64H162"/><circle class="pulse" cx="122" cy="64" r="6"/><path stroke-dasharray="3 6" d="M8 31H160M8 95H160"/>';
-    const pin='<circle cx="85" cy="60" r="50" stroke-dasharray="3 6"/><path d="M85 112Q49 75 49 51a36 36 0 1 1 72 0q0 24-36 61Z"/><path class="pulse" d="M78 32h14v13h13v14H92v13H78V59H65V45H78Z"/>';
+    const globe='<circle cx="86" cy="64" r="49"/><ellipse class="highlight-meridian" cx="86" cy="64" rx="23" ry="49"/><path d="M37 64h98M44 39q42 16 84 0M44 89q42-16 84 0"/><g class="highlight-orbit"><ellipse cx="86" cy="64" rx="79" ry="22" transform="rotate(-24 86 64)"/><circle class="pulse" cx="111" cy="45" r="6"/></g>';
+    const upper='M18 64C50 64 38 27 78 27S114 64 150 64', lower='M18 64C50 64 38 101 78 101S114 64 150 64';
+    const trace=d=>'<path class="highlight-trace" pathLength="100" d="'+d+'"/>';
+    const branch='<path d="'+upper+lower+'M78 27v74"/>'+trace(upper)+trace(lower)+'<circle cx="18" cy="64" r="8"/><circle cx="78" cy="27" r="10"/><circle cx="78" cy="101" r="10"/><circle class="pulse" cx="150" cy="64" r="10"/>';
+    const waveform='M8 64H32L45 42 59 89 76 15 96 114 112 64H162';
+    const lab='<path d="'+waveform+'"/>'+trace(waveform)+'<circle class="pulse" cx="122" cy="64" r="6"/><path stroke-dasharray="3 6" d="M8 31H160M8 95H160"/>';
+    const pin='<circle class="highlight-halo" cx="85" cy="60" r="50" stroke-dasharray="3 6"/><path d="M85 112Q49 75 49 51a36 36 0 1 1 72 0q0 24-36 61Z"/><path class="pulse" d="M78 32h14v13h13v14H92v13H78V59H65V45H78Z"/>';
     const links=[
       ['global',globe,'Global alerts|全球预警|Alertas globales|Alertes mondiales|Allerte globali|世界の警報','Spin the globe and open a report at its source.|旋转地球，查看灾害报告及来源。|Gira el globo y consulta los informes originales.|Faites tourner le globe et ouvrez les rapports à la source.|Ruota il globo e leggi i rapporti originali.|地球を回して各地の発表元を確認。'],
       ['predictions?explore=guide',branch,'Model Explorer|模型探索|Explorador de modelos|Explorateur de modèles|Esplora i modelli|モデルを探る','Follow 17 inputs to a wind forecast, step by step.|跟随 17 项输入，逐步了解阵风概率。|Sigue 17 datos hasta la previsión del viento.|Suivez le calcul du vent à partir de 17 données.|Segui 17 dati fino alla previsione del vento.|17の入力から突風の確率を計算する過程を追います。'],

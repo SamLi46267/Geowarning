@@ -720,10 +720,6 @@ html.crisis-mode #mainHistory[data-crisis-deferred="true"] > :not(.crisis-histor
 #homeFeatures circle{fill:var(--bg-alt)}
 #homeFeatures>div .pulse{fill:var(--tone);filter:drop-shadow(0 0 5px var(--tone))}
 #homeFeatures>div a:is(:hover,:focus-visible){border-color:var(--tone)}
-@media(prefers-reduced-motion:no-preference){
- :root:not(.reduce-motion,.crisis-mode) #homeFeatures>div svg{transition:transform .5s var(--scene-spring,ease-out)}
- :root:not(.reduce-motion,.crisis-mode) #homeFeatures>div a:is(:hover,:focus-visible) svg{transform:scale(1.09) rotate(-5deg)}
-}
 @media(max-width:800px){#homeFeatures>div{grid-template-columns:1fr}#homeFeatures>div svg{max-width:115px}}
 
 /* Keep the platform picker, including its keyboard and mobile behavior. */

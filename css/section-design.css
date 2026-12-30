@@ -117,6 +117,26 @@
 #homeFeatures .highlight-arrow { position: absolute; inset: auto 14px 14px auto; color: var(--tone); width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid color-mix(in srgb,var(--tone) 55%,var(--border)); border-radius: 50%; font-size: 1.21rem; line-height: 1; }
 #homeFeatures .highlight-card .highlight-copy { padding-inline-end: 27px; }
 #homeFeatures .highlight-card:is(:hover,:focus-visible) { border-color: var(--tone); }
+#homeFeatures .highlight-art .highlight-trace { opacity: 0; stroke: color-mix(in srgb,var(--tone) 70%,var(--text)); stroke-width: 3.5px; stroke-linecap: round; stroke-dasharray: 14 100; }
+#homeFeatures .highlight-art :is(.highlight-meridian,.highlight-halo,.pulse) { transform-box: fill-box; transform-origin: center; }
+#homeFeatures .highlight-art .highlight-orbit { transform-origin: 86px 64px; }
+@media (prefers-reduced-motion:no-preference) {
+  :root:not(.reduce-motion,.crisis-mode) #homeFeatures .highlight-card:is(:hover,:focus-visible) {
+    & .highlight-orbit { animation: highlight-orbit-sweep 1.5s ease-in-out 2; }
+    & .highlight-meridian { animation: highlight-meridian-turn 1.5s ease-in-out 2; }
+    & .highlight-trace { animation: highlight-signal 1.25s linear 2; }
+    & .pulse { animation: highlight-icon-pulse 1.25s ease-in-out 2; }
+    & .highlight-halo { animation: highlight-ring-turn 2.7s linear; }
+  }
+}
+@media (hover:none) {
+  #homeFeatures .highlight-card:not(:focus-visible) .highlight-art * { animation: none !important; }
+}
+@keyframes highlight-orbit-sweep { 0%,100% { transform: rotate(0); } 50% { transform: rotate(39deg); } }
+@keyframes highlight-meridian-turn { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(.28); } }
+@keyframes highlight-signal { 0% { stroke-dashoffset: 14; opacity: 0; } 12%,88% { opacity: 1; } 100% { stroke-dashoffset: -100; opacity: 0; } }
+@keyframes highlight-icon-pulse { 0%,35%,100% { transform: scale(1); } 65% { transform: scale(1.24); } }
+@keyframes highlight-ring-turn { to { transform: rotate(360deg); } }
 @media (max-width:1050px) {
   #homeFeatures > .highlight-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
   #homeFeatures .highlight-card[data-highlight=live],#homeFeatures .highlight-card[data-highlight=model] { grid-column: auto; grid-row: auto; min-height: 255px; padding: 135px 18px 22px; }
