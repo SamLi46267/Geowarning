@@ -1,4 +1,4 @@
-{"version":"2497c3942770","rows":[
+{"version":"540d8b278349","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8320,6 +8320,7 @@
 [1798637332639,-151.397,61.831,73.8,2.2,"17 km S of Skwentna, Alaska","earthquake","aka2026zvmxqp"],
 [1798637687869,-98.02733333,35.12283333,10.27,1.56,"7 km NE of Verden, Oklahoma","earthquake","ok2026zogj"],
 [1798638050640,-117.45117,34.171,5.1,1.15,"7 km SW of Devore, CA","earthquake","ci41382207"],
+[1798638700870,177.31,51.839,7.3,3.5,"Rat Islands, Aleutian Islands, Alaska","earthquake","aka2026zvnrkb"],
 [1798639867320,126.1867,9.3879,78.414,4.6,"11 km N of Cortes, Philippines","earthquake","us7000u9d9"],
 [1798640079540,-122.742668151855,38.7893333435059,0.239999994635582,1,"2 km NE of The Geysers, CA","earthquake","nc75485801"],
 [1798640230809,71.94,37.3451,134.629,4.3,"37 km ESE of Khorugh, Tajikistan","earthquake","us7000u9da"],
@@ -8327,11 +8328,17 @@
 [1798641866030,-122.867332458496,38.8310012817383,3.13000011444092,2.29,"11 km WNW of The Geysers, CA","earthquake","nc75485816"],
 [1798641936050,-117.54,35.73133,7.14,0.96,"13 km WSW of Searles Valley, CA","earthquake","ci41382223"],
 [1798642098720,-155.868835449219,19.4440002441406,8.51000022888184,1.88,"1 km SSW of Honaunau-Napoopoo, Hawaii","earthquake","hv75091767"],
-[1798644066890,-157.567,58.028,0.4,2.7,"23 km SSW of Egegik, Alaska","earthquake","aka2026zvqqyr"],
+[1798642774057,-175.029,51.517,22.9,3,"94 km SW of Atka, Alaska","earthquake","aka2026zvpygd"],
+[1798644066825,-157.565,58.027,2.3,2.8,"23 km SSW of Egegik, Alaska","earthquake","aka2026zvqqyr"],
 [1798644208900,-66.9201666666667,17.9715,14.34,1.79,"1 km W of Guánica, Puerto Rico","earthquake","pr71542563"],
 [1798644418186,23.6644,34.9781,52.553,4.6,"28 km S of Palaióchora, Greece","earthquake","us7000u9df"],
 [1798644584562,-153.172,60.102,8.8,0.7,"62 km ENE of Pedro Bay, Alaska","earthquake","aka2026zvqylk"],
 [1798645136740,-116.75183,33.71167,15.14,1.08,"4 km SW of Idyllwild, CA","earthquake","ci41382239"],
+[1798645312991,177.297,51.365,5,3.7,"Rat Islands, Aleutian Islands, Alaska","earthquake","aka2026zvriym"],
 [1798645577385,-153.89,59.02,130.8,2.3,"68 km SE of Kokhanok, Alaska","earthquake","aka2026zvrmux"],
-[1798646564181,-140.195,60.005,3.1,2.1,"57 km NNW of Yakutat, Alaska","earthquake","aka2026zvsbbk"]
+[1798646221970,-165.146,53.381,3.5,3.9,"93 km SSE of Akutan, Alaska","earthquake","aka2026zvrwct"],
+[1798646564292,-140.158,60.008,5.1,2.2,"56 km NNW of Yakutat, Alaska","earthquake","aka2026zvsbbk"],
+[1798646789329,-165.177,53.4,20.4,2.9,"90 km SSE of Akutan, Alaska","earthquake","aka2026zvsefo"],
+[1798648279233,-165.132,53.374,5.9,3.7,"94 km SSE of Akutan, Alaska","earthquake","aka2026zvszyh"],
+[1798650100435,-152.222,61.325,4.6,0.8,"64 km WNW of Beluga, Alaska","earthquake","aka2026zvuadw"]
 ]}
