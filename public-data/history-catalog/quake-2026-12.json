@@ -1,4 +1,4 @@
-{"version":"51a5a585ea6e","rows":[
+{"version":"a6cda06a193f","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8162,6 +8162,7 @@
 [1798574290931,-146.582,61.665,43.6,1.4,"37 km SSE of Nelchina, Alaska","earthquake","aka2026zudwqf"],
 [1798574367710,-120.307167053223,35.71533203125,7.6399998664856,1.81,"1 km SW of Cholame, CA","earthquake","nc75485561"],
 [1798575310945,-151.17,61.665,66.7,2,"37 km WNW of Susitna, Alaska","earthquake","aka2026zueljg"],
+[1798575661530,-89.499,36.2108333333333,4.95,1.65,"5 km S of Ridgely, Tennessee","earthquake","nm60629781"],
 [1798575720833,-152.943,59.236,77.5,2.3,"59 km WSW of Nanwalek, Alaska","earthquake","aka2026zueqxx"],
 [1798575725060,-121.450836181641,36.0035018920898,4.96000003814697,1.3,"11 km E of Lopez Point, CA","earthquake","nc75485566"],
 [1798576797413,-151.087,61.997,79.7,1.7,"16 km E of Skwentna, Alaska","earthquake","aka2026zufgwl"],
@@ -8264,11 +8265,11 @@
 [1798613536450,-66.9206666666667,17.952,14.21,2.25,"2 km SSW of Guánica, Puerto Rico","earthquake","pr71542518"],
 [1798613684280,-153.034,60.019,14.2,0.7,"65 km ENE of Pedro Bay, Alaska","earthquake","aka2026zuztxu"],
 [1798613833975,-151.867,61.275,87.5,1.9,"44 km WNW of Beluga, Alaska","earthquake","aka2026zuzvjv"],
-[1798614177491,-149.785,61.302,27.1,1.8,"9 km WNW of Elmendorf Air Force Base, Alaska","earthquake","aka2026zvabab"],
+[1798614177854,-149.79,61.301,29.7,2.1,"9 km WNW of Elmendorf Air Force Base, Alaska","earthquake","aka2026zvabab"],
 [1798614500578,-152.833,60.457,0.8,0.8,"78 km NW of Ninilchik, Alaska","earthquake","aka2026zvafsb"],
 [1798615104150,-116.78733,33.54233,10.13,1.03,"11 km W of Anza, CA","earthquake","ci41382135"],
 [1798615367601,-150.81,61.447,62.5,2.1,"19 km SW of Susitna, Alaska","earthquake","aka2026zvasfl"],
-[1798615877256,-150.557,60.416,7.8,2.1,"14 km SE of Funny River, Alaska","earthquake","aka2026zvazmk"],
+[1798615877900,-150.512,60.378,19.9,2.1,"19 km SE of Funny River, Alaska","earthquake","aka2026zvazmk"],
 [1798616180476,-150.837,62.889,88,2.1,"43 km N of Petersville, Alaska","earthquake","aka2026zvbdyl"],
 [1798616447040,-121.452499389648,36.8434982299805,5.80000019073486,2.4,"5 km W of Hollister, CA","earthquake","nc75485726"],
 [1798616928843,-152.869,60.352,31.2,1,"74 km WNW of Ninilchik, Alaska","earthquake","aka2026zvboul"],
@@ -8276,7 +8277,7 @@
 [1798617189400,-122.801666259766,38.7893333435059,7.92000007629395,0.59,"4 km WNW of The Geysers, CA","earthquake","nc75485736"],
 [1798617254480,-122.793502807617,38.8126678466797,3.61999988555908,0.39,"5 km NW of The Geysers, CA","earthquake","nc75485741"],
 [1798617361051,-146.381,61.601,23.8,2.2,"48 km SSE of Nelchina, Alaska","earthquake","aka2026zvbvbf"],
-[1798617640596,-151.892,61.353,20.2,1,"49 km WNW of Beluga, Alaska","earthquake","aka2026zvbzce"],
+[1798617640882,-151.925,61.346,17.9,1.1,"50 km WNW of Beluga, Alaska","earthquake","aka2026zvbzce"],
 [1798618016076,-153.539,60.327,13.9,1.4,"45 km ENE of Port Alsworth, Alaska","earthquake","aka2026zvcemx"],
 [1798619927125,-147.631,64.68,12.8,1,"14 km SSW of Badger, Alaska","earthquake","aka2026zvdgcy"],
 [1798620112320,-122.814163208008,38.8476676940918,6.69000005722046,0.77,"8 km WNW of Cobb, CA","earthquake","nc75485746"],
@@ -8330,6 +8331,7 @@
 [1798640079540,-122.742668151855,38.7893333435059,0.239999994635582,1,"2 km NE of The Geysers, CA","earthquake","nc75485801"],
 [1798640230809,71.94,37.3451,134.629,4.3,"37 km ESE of Khorugh, Tajikistan","earthquake","us7000u9da"],
 [1798640309860,-152.104,60.397,90.9,1.8,"43 km WNW of Clam Gulch, Alaska","earthquake","aka2026zvoorz"],
+[1798640405700,-89.4631666666667,36.2001666666667,9.53,1.55,"7 km SSE of Ridgely, Tennessee","earthquake","nm60629801"],
 [1798641866030,-122.867332458496,38.8310012817383,3.13000011444092,2.29,"11 km WNW of The Geysers, CA","earthquake","nc75485816"],
 [1798641936050,-117.54,35.73133,7.14,0.96,"13 km WSW of Searles Valley, CA","earthquake","ci41382223"],
 [1798642098720,-155.868835449219,19.4440002441406,8.51000022888184,1.88,"1 km SSW of Honaunau-Napoopoo, Hawaii","earthquake","hv75091767"],
@@ -8348,5 +8350,6 @@
 [1798648279233,-165.132,53.374,5.9,3.7,"94 km SSE of Akutan, Alaska","earthquake","aka2026zvszyh"],
 [1798650100435,-152.222,61.325,4.6,0.8,"64 km WNW of Beluga, Alaska","earthquake","aka2026zvuadw"],
 [1798651292780,-117.18483,33.95033,15.14,1.22,"5 km ENE of Moreno Valley, CA","earthquake","ci41382255"],
-[1798651513499,-150.462,62.949,102.8,2,"52 km NNE of Petersville, Alaska","earthquake","aka2026zvuuoq"]
+[1798651513499,-150.462,62.949,102.8,2,"52 km NNE of Petersville, Alaska","earthquake","aka2026zvuuoq"],
+[1798652293988,-150.306,61.876,12.5,1.9,"20 km NW of Willow, Alaska","earthquake","aka2026zvvfvy"]
 ]}
