@@ -1,11 +1,11 @@
 {
   "source": "GDACS",
-  "updatedAt": "2026-12-30T09:17:21.374Z",
+  "updatedAt": "2026-12-30T11:37:38.215Z",
   "range": [
     "2025-01-01",
     "2026-12-30"
   ],
-  "count": 19180,
+  "count": 19183,
   "features": [
     {
       "type": "Feature",
@@ -5963,7 +5963,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -6513,7 +6513,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -52575,7 +52575,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -53540,7 +53540,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -54585,7 +54585,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -92229,7 +92229,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -121665,7 +121665,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -130623,7 +130623,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -130678,7 +130678,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -166661,7 +166661,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -166826,7 +166826,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -167106,7 +167106,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -167326,7 +167326,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -167491,7 +167491,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -180233,7 +180233,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -237718,7 +237718,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -237993,7 +237993,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -238328,7 +238328,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -238728,7 +238728,7 @@
         },
         "_currentFeed": true,
         "_verifiedAt": "2026-12-27T01:54:41.771Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -286014,7 +286014,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -286074,28 +286075,23 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        151.7108,
-        -32.9278,
-        151.7108,
-        -32.9278
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          151.7108,
-          -32.9278
+          151.7108333,
+          -32.9277778
         ]
       },
       "properties": {
         "eventtype": "FL",
-        "eventid": 1104343,
-        "episodeid": 1,
+        "eventid": "1104343",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Flood in Australia",
@@ -286104,20 +286100,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=FL&eventid=1104343&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1104343&episodeid=1&eventtype=FL",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=FL&eventid=1104343"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104343"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Australia",
-        "fromdate": "2026-12-25T01:00:00",
-        "todate": "2026-12-27T01:00:00",
-        "datemodified": "2026-12-30T08:28:38",
+        "fromdate": "Fri, 25 Dec 2026 01:00:00 GMT",
+        "todate": "Sun, 27 Dec 2026 01:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 08:28:38 GMT",
         "iso3": "AUS",
         "source": "GLOFAS",
         "sourceid": "",
@@ -286134,7 +286128,10 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -286194,7 +286191,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -286254,7 +286252,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -286314,7 +286313,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -286374,7 +286374,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -286417,7 +286418,7 @@
         "country": "Ecuador",
         "fromdate": "2026-09-15T01:00:00",
         "todate": "2026-12-27T01:00:00",
-        "datemodified": "2026-12-30T08:27:07",
+        "datemodified": "2026-12-30T09:47:01",
         "iso3": "ECU",
         "source": "GLOFAS",
         "sourceid": "",
@@ -286434,7 +286435,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -286494,7 +286496,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -286554,7 +286557,8 @@
           "severity": 7922,
           "severitytext": "Green impact for forestfire in 7922 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -286619,7 +286623,8 @@
           "severity": 24686,
           "severitytext": "Green impact for forestfire in 24686 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -286679,7 +286684,8 @@
           "severity": 5168,
           "severitytext": "Green impact for forestfire in 5168 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -286739,7 +286745,8 @@
           "severity": 6001,
           "severitytext": "Green impact for forestfire in 6001 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -286793,7 +286800,8 @@
           "severity": 5957,
           "severitytext": "Green impact for forestfire in 5957 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -286853,7 +286861,8 @@
           "severity": 5943,
           "severitytext": "Green impact for forestfire in 5943 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -286918,7 +286927,8 @@
           "severity": 24928,
           "severitytext": "Green impact for forestfire in 24928 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -286978,7 +286988,8 @@
           "severity": 5238,
           "severitytext": "Green impact for forestfire in 5238 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287038,7 +287049,8 @@
           "severity": 5261,
           "severitytext": "Green impact for forestfire in 5261 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287098,7 +287110,8 @@
           "severity": 6509,
           "severitytext": "Green impact for forestfire in 6509 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287158,7 +287171,8 @@
           "severity": 9701,
           "severitytext": "Green impact for forestfire in 9701 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287218,7 +287232,8 @@
           "severity": 6492,
           "severitytext": "Green impact for forestfire in 6492 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287283,7 +287298,8 @@
           "severity": 8831,
           "severitytext": "Green impact for forestfire in 8831 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287343,7 +287359,8 @@
           "severity": 6441,
           "severitytext": "Green impact for forestfire in 6441 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287403,7 +287420,8 @@
           "severity": 13350,
           "severitytext": "Green impact for forestfire in 13350 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287463,7 +287481,8 @@
           "severity": 7725,
           "severitytext": "Green impact for forestfire in 7725 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287523,7 +287542,8 @@
           "severity": 57942,
           "severitytext": "Green impact for forestfire in 57942 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287583,7 +287603,8 @@
           "severity": 32294,
           "severitytext": "Green impact for forestfire in 32294 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287643,7 +287664,8 @@
           "severity": 19440,
           "severitytext": "Green impact for forestfire in 19440 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287703,7 +287725,8 @@
           "severity": 18061,
           "severitytext": "Green impact for forestfire in 18061 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287763,7 +287786,8 @@
           "severity": 16425,
           "severitytext": "Green impact for forestfire in 16425 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287823,7 +287847,8 @@
           "severity": 5669,
           "severitytext": "Green impact for forestfire in 5669 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287883,7 +287908,8 @@
           "severity": 8189,
           "severitytext": "Green impact for forestfire in 8189 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -287937,7 +287963,8 @@
           "severity": 15564,
           "severitytext": "Green impact for forestfire in 15564 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -288002,7 +288029,8 @@
           "severity": 14300,
           "severitytext": "Green impact for forestfire in 14300 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -288062,7 +288090,8 @@
           "severity": 6014,
           "severitytext": "Green impact for forestfire in 6014 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -288122,7 +288151,8 @@
           "severity": 6047,
           "severitytext": "Green impact for forestfire in 6047 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -288182,28 +288212,23 @@
           "severity": 6204,
           "severitytext": "Green impact for forestfire in 6204 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        30.0346,
-        9.0876,
-        30.0346,
-        9.0876
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          30.0346,
-          9.0876
+          30.0346021687464,
+          9.087571666381528
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034793,
-        "episodeid": 1,
+        "eventid": "1034793",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in South Sudan",
@@ -288212,20 +288237,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034793&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034793&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034793"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034793"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "South Sudan",
-        "fromdate": "2026-12-16T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:17:42",
+        "fromdate": "Wed, 16 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 08:17:54 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -288242,7 +288265,10 @@
           "severity": 6233,
           "severitytext": "Green impact for forestfire in 6233 ha",
           "severityunit": "ha"
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -288302,7 +288328,8 @@
           "severity": 6235,
           "severitytext": "Green impact for forestfire in 6235 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -288362,7 +288389,8 @@
           "severity": 6526,
           "severitytext": "Green impact for forestfire in 6526 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -288422,7 +288450,8 @@
           "severity": 6687,
           "severitytext": "Green impact for forestfire in 6687 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -288482,7 +288511,8 @@
           "severity": 12319,
           "severitytext": "Green impact for forestfire in 12319 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -288542,7 +288572,8 @@
           "severity": 11989,
           "severitytext": "Green impact for forestfire in 11989 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -288602,7 +288633,8 @@
           "severity": 11250,
           "severitytext": "Green impact for forestfire in 11250 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -288662,7 +288694,8 @@
           "severity": 7530,
           "severitytext": "Green impact for forestfire in 7530 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -288722,7 +288755,8 @@
           "severity": 7981,
           "severitytext": "Green impact for forestfire in 7981 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -288782,7 +288816,8 @@
           "severity": 5671,
           "severitytext": "Green impact for forestfire in 5671 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -288842,7 +288877,8 @@
           "severity": 6234,
           "severitytext": "Green impact for forestfire in 6234 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -288902,7 +288938,8 @@
           "severity": 20343,
           "severitytext": "Green impact for forestfire in 20343 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -288967,7 +289004,8 @@
           "severity": 8026,
           "severitytext": "Green impact for forestfire in 8026 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289027,7 +289065,8 @@
           "severity": 7131,
           "severitytext": "Green impact for forestfire in 7131 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289087,7 +289126,8 @@
           "severity": 13671,
           "severitytext": "Green impact for forestfire in 13671 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289147,7 +289187,8 @@
           "severity": 6169,
           "severitytext": "Green impact for forestfire in 6169 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289207,7 +289248,8 @@
           "severity": 6734,
           "severitytext": "Green impact for forestfire in 6734 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289267,7 +289309,8 @@
           "severity": 5424,
           "severitytext": "Green impact for forestfire in 5424 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289327,7 +289370,8 @@
           "severity": 6178,
           "severitytext": "Green impact for forestfire in 6178 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289392,7 +289436,8 @@
           "severity": 9624,
           "severitytext": "Green impact for forestfire in 9624 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289452,7 +289497,8 @@
           "severity": 25684,
           "severitytext": "Green impact for forestfire in 25684 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289512,7 +289558,8 @@
           "severity": 17937,
           "severitytext": "Green impact for forestfire in 17937 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289572,7 +289619,8 @@
           "severity": 5798,
           "severitytext": "Green impact for forestfire in 5798 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289637,7 +289685,8 @@
           "severity": 6039,
           "severitytext": "Green impact for forestfire in 6039 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289702,7 +289751,8 @@
           "severity": 7117,
           "severitytext": "Green impact for forestfire in 7117 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289762,7 +289812,8 @@
           "severity": 15863,
           "severitytext": "Green impact for forestfire in 15863 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289827,7 +289878,8 @@
           "severity": 5699,
           "severitytext": "Green impact for forestfire in 5699 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289887,7 +289939,8 @@
           "severity": 7248,
           "severitytext": "Green impact for forestfire in 7248 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -289947,7 +290000,8 @@
           "severity": 6041,
           "severitytext": "Green impact for forestfire in 6041 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290012,7 +290066,8 @@
           "severity": 8715,
           "severitytext": "Green impact for forestfire in 8715 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290072,7 +290127,8 @@
           "severity": 9914,
           "severitytext": "Green impact for forestfire in 9914 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290132,7 +290188,8 @@
           "severity": 14017,
           "severitytext": "Green impact for forestfire in 14017 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290197,7 +290254,8 @@
           "severity": 7391,
           "severitytext": "Green impact for forestfire in 7391 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290257,7 +290315,8 @@
           "severity": 12539,
           "severitytext": "Green impact for forestfire in 12539 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290317,7 +290376,8 @@
           "severity": 6444,
           "severitytext": "Green impact for forestfire in 6444 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290377,7 +290437,8 @@
           "severity": 6666,
           "severitytext": "Green impact for forestfire in 6666 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290437,7 +290498,8 @@
           "severity": 6691,
           "severitytext": "Green impact for forestfire in 6691 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290497,7 +290559,8 @@
           "severity": 5206,
           "severitytext": "Green impact for forestfire in 5206 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290551,7 +290614,8 @@
           "severity": 6937,
           "severitytext": "Green impact for forestfire in 6937 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290616,7 +290680,8 @@
           "severity": 7114,
           "severitytext": "Green impact for forestfire in 7114 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290676,7 +290741,8 @@
           "severity": 5842,
           "severitytext": "Green impact for forestfire in 5842 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290736,7 +290802,8 @@
           "severity": 5938,
           "severitytext": "Green impact for forestfire in 5938 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290796,7 +290863,8 @@
           "severity": 5692,
           "severitytext": "Green impact for forestfire in 5692 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290856,7 +290924,8 @@
           "severity": 7092,
           "severitytext": "Green impact for forestfire in 7092 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290916,7 +290985,8 @@
           "severity": 8957,
           "severitytext": "Green impact for forestfire in 8957 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -290976,7 +291046,8 @@
           "severity": 8274,
           "severitytext": "Green impact for forestfire in 8274 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -291041,7 +291112,8 @@
           "severity": 14154,
           "severitytext": "Green impact for forestfire in 14154 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -291101,28 +291173,23 @@
           "severity": 5778,
           "severitytext": "Green impact for forestfire in 5778 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        19.1574,
-        4.8923,
-        19.1574,
-        4.8923
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          19.1574,
-          4.8923
+          19.157409727866852,
+          4.892344074422849
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034775,
-        "episodeid": 1,
+        "eventid": "1034775",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Central African Republic, Democratic Republic of the Congo",
@@ -291131,20 +291198,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034775&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034775&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034775"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034775"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Central African Republic, Democratic Republic of the Congo",
-        "fromdate": "2026-12-21T00:00:00",
-        "todate": "2026-12-28T00:00:00",
-        "datemodified": "2026-12-30T08:09:48",
+        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
+        "todate": "Mon, 28 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 08:09:49 GMT",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -291161,7 +291226,10 @@
           "severity": 5180,
           "severitytext": "Green impact for forestfire in 5180 ha",
           "severityunit": "ha"
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -291221,7 +291289,8 @@
           "severity": 5241,
           "severitytext": "Green impact for forestfire in 5241 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -291281,7 +291350,8 @@
           "severity": 6019,
           "severitytext": "Green impact for forestfire in 6019 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -291341,7 +291411,8 @@
           "severity": 6122,
           "severitytext": "Green impact for forestfire in 6122 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -291406,28 +291477,23 @@
           "severity": 6808,
           "severitytext": "Green impact for forestfire in 6808 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        23.6594,
-        8.1953,
-        23.6594,
-        8.1953
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.6594,
-          8.1953
+          23.659442626819246,
+          8.19527589587678
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034765,
-        "episodeid": 1,
+        "eventid": "1034765",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Central African Republic",
@@ -291436,20 +291502,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034765&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034765&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034765"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034765"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Central African Republic",
-        "fromdate": "2026-12-21T00:00:00",
-        "todate": "2026-12-27T00:00:00",
-        "datemodified": "2026-12-30T08:09:21",
+        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
+        "todate": "Sun, 27 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 08:09:22 GMT",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -291466,7 +291530,10 @@
           "severity": 5024,
           "severitytext": "Green impact for forestfire in 5024 ha",
           "severityunit": "ha"
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -291526,7 +291593,8 @@
           "severity": 34818,
           "severitytext": "Green impact for forestfire in 34818 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -291586,28 +291654,23 @@
           "severity": 5188,
           "severitytext": "Green impact for forestfire in 5188 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        143.82,
-        -18.8215,
-        143.82,
-        -18.8215
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          143.82,
-          -18.8215
+          143.820025576522,
+          -18.82151533514551
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034795,
-        "episodeid": 1,
+        "eventid": "1034795",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Australia",
@@ -291616,20 +291679,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034795&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034795&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034795"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034795"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Australia",
-        "fromdate": "2026-12-22T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:09:00",
+        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 08:09:02 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -291646,7 +291707,10 @@
           "severity": 5343,
           "severitytext": "Green impact for forestfire in 5343 ha",
           "severityunit": "ha"
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -291706,7 +291770,8 @@
           "severity": 7788,
           "severitytext": "Green impact for forestfire in 7788 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -291766,7 +291831,8 @@
           "severity": 7734,
           "severitytext": "Green impact for forestfire in 7734 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -291826,28 +291892,23 @@
           "severity": 5809,
           "severitytext": "Green impact for forestfire in 5809 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        131.0036,
-        -29.8295,
-        131.0036,
-        -29.8295
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          131.0036,
-          -29.8295
+          131.00355966522483,
+          -29.829484630739774
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034771,
-        "episodeid": 1,
+        "eventid": "1034771",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Australia",
@@ -291856,20 +291917,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034771&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034771&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034771"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034771"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Australia",
-        "fromdate": "2026-12-22T00:00:00",
-        "todate": "2026-12-28T00:00:00",
-        "datemodified": "2026-12-30T08:08:13",
+        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
+        "todate": "Mon, 28 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 08:08:18 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -291886,7 +291945,10 @@
           "severity": 10466,
           "severitytext": "Green impact for forestfire in 10466 ha",
           "severityunit": "ha"
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -291946,7 +292008,8 @@
           "severity": 5810,
           "severitytext": "Green impact for forestfire in 5810 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -292006,7 +292069,8 @@
           "severity": 7072,
           "severitytext": "Green impact for forestfire in 7072 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -292066,7 +292130,8 @@
           "severity": 6372,
           "severitytext": "Green impact for forestfire in 6372 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -292126,7 +292191,8 @@
           "severity": 7019,
           "severitytext": "Green impact for forestfire in 7019 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -292191,7 +292257,8 @@
           "severity": 12183,
           "severitytext": "Green impact for forestfire in 12183 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -292251,7 +292318,8 @@
           "severity": 6206,
           "severitytext": "Green impact for forestfire in 6206 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -292311,28 +292379,23 @@
           "severity": 5379,
           "severitytext": "Green impact for forestfire in 5379 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        25.0592,
-        7.5636,
-        25.0592,
-        7.5636
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          25.0592,
-          7.5636
+          25.059189533710217,
+          7.563631972332199
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034792,
-        "episodeid": 1,
+        "eventid": "1034792",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in South Sudan, Central African Republic",
@@ -292341,20 +292404,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034792&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034792&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034792"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034792"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "South Sudan, Central African Republic",
-        "fromdate": "2026-12-23T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:07:08",
+        "fromdate": "Wed, 23 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 08:07:09 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -292376,7 +292437,10 @@
           "severity": 5075,
           "severitytext": "Green impact for forestfire in 5075 ha",
           "severityunit": "ha"
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -292436,7 +292500,8 @@
           "severity": 8214,
           "severitytext": "Green impact for forestfire in 8214 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -292496,7 +292561,8 @@
           "severity": 18867,
           "severitytext": "Green impact for forestfire in 18867 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -292539,7 +292605,7 @@
         "country": "Brazil",
         "fromdate": "2026-10-01T01:00:00",
         "todate": "2026-12-27T01:00:00",
-        "datemodified": "2026-12-30T08:06:49",
+        "datemodified": "2026-12-30T09:25:53",
         "iso3": "BRA",
         "source": "GLOFAS",
         "sourceid": "",
@@ -292556,7 +292622,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -292616,7 +292683,8 @@
           "severity": 6941,
           "severitytext": "Green impact for forestfire in 6941 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -292676,7 +292744,8 @@
           "severity": 12544,
           "severitytext": "Green impact for forestfire in 12544 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -292741,7 +292810,8 @@
           "severity": 6382,
           "severitytext": "Green impact for forestfire in 6382 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -292795,7 +292865,8 @@
           "severity": 6129,
           "severitytext": "Green impact for forestfire in 6129 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -292855,28 +292926,23 @@
           "severity": 9520,
           "severitytext": "Green impact for forestfire in 9520 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        35.8787,
-        9.6535,
-        35.8787,
-        9.6535
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          35.8787,
-          9.6535
+          35.878721935056966,
+          9.653529073999522
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034790,
-        "episodeid": 1,
+        "eventid": "1034790",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Ethiopia",
@@ -292885,20 +292951,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034790&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034790&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034790"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034790"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Ethiopia",
-        "fromdate": "2026-12-25T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:06:07",
+        "fromdate": "Fri, 25 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 08:06:13 GMT",
         "iso3": "ETH",
         "source": "GWIS",
         "sourceid": "",
@@ -292915,7 +292979,10 @@
           "severity": 5293,
           "severitytext": "Green impact for forestfire in 5293 ha",
           "severityunit": "ha"
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -292980,7 +293047,8 @@
           "severity": 9228,
           "severitytext": "Green impact for forestfire in 9228 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -293040,28 +293108,23 @@
           "severity": 8329,
           "severitytext": "Green impact for forestfire in 8329 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        143.6513,
-        -18.9118,
-        143.6513,
-        -18.9118
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          143.6513,
-          -18.9118
+          143.6513464050659,
+          -18.911821640222275
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034763,
-        "episodeid": 1,
+        "eventid": "1034763",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Australia",
@@ -293070,20 +293133,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034763&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034763&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034763"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034763"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Australia",
-        "fromdate": "2026-12-25T00:00:00",
-        "todate": "2026-12-27T00:00:00",
-        "datemodified": "2026-12-30T08:05:38",
+        "fromdate": "Fri, 25 Dec 2026 00:00:00 GMT",
+        "todate": "Sun, 27 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 08:05:41 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -293100,7 +293161,10 @@
           "severity": 5172,
           "severitytext": "Green impact for forestfire in 5172 ha",
           "severityunit": "ha"
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -293160,28 +293224,23 @@
           "severity": 11096,
           "severitytext": "Green impact for forestfire in 11096 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        131.4399,
-        -30.1143,
-        131.4399,
-        -30.1143
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          131.4399,
-          -30.1143
+          131.4399022182317,
+          -30.114286390692936
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034770,
-        "episodeid": 1,
+        "eventid": "1034770",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Australia",
@@ -293190,20 +293249,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034770&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034770&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034770"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034770"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Australia",
-        "fromdate": "2026-12-26T00:00:00",
-        "todate": "2026-12-28T00:00:00",
-        "datemodified": "2026-12-30T08:05:08",
+        "fromdate": "Sat, 26 Dec 2026 00:00:00 GMT",
+        "todate": "Mon, 28 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 08:05:19 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -293220,7 +293277,10 @@
           "severity": 15243,
           "severitytext": "Green impact for forestfire in 15243 ha",
           "severityunit": "ha"
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -293280,28 +293340,23 @@
           "severity": 7456,
           "severitytext": "Green impact for forestfire in 7456 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        29.3589,
-        5.586,
-        29.3589,
-        5.586
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          29.3589,
-          5.586
+          29.358929168318095,
+          5.585960845239066
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034787,
-        "episodeid": 1,
+        "eventid": "1034787",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in South Sudan",
@@ -293310,20 +293365,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034787&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034787&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034787"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034787"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "South Sudan",
-        "fromdate": "2026-12-26T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:04:45",
+        "fromdate": "Sat, 26 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 08:04:46 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -293340,7 +293393,10 @@
           "severity": 5699,
           "severitytext": "Green impact for forestfire in 5699 ha",
           "severityunit": "ha"
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -293400,28 +293456,23 @@
           "severity": 5507,
           "severitytext": "Green impact for forestfire in 5507 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        26.9083,
-        5.8554,
-        26.9083,
-        5.8554
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          26.9083,
-          5.8554
+          26.908315325842132,
+          5.855416437388167
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034788,
-        "episodeid": 1,
+        "eventid": "1034788",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in South Sudan, Central African Republic",
@@ -293430,20 +293481,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034788&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034788&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034788"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034788"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "South Sudan, Central African Republic",
-        "fromdate": "2026-12-26T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:04:04",
+        "fromdate": "Sat, 26 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 08:04:09 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -293465,7 +293514,10 @@
           "severity": 6410,
           "severitytext": "Green impact for forestfire in 6410 ha",
           "severityunit": "ha"
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -293525,28 +293577,23 @@
           "severity": 11364,
           "severitytext": "Green impact for forestfire in 11364 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        26.7889,
-        6.5243,
-        26.7889,
-        6.5243
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          26.7889,
-          6.5243
+          26.788931746585032,
+          6.524262878842316
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034785,
-        "episodeid": 1,
+        "eventid": "1034785",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in South Sudan",
@@ -293555,20 +293602,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034785&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034785&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034785"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034785"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "South Sudan",
-        "fromdate": "2026-12-27T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:03:28",
+        "fromdate": "Sun, 27 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 08:03:34 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -293585,28 +293630,25 @@
           "severity": 6120,
           "severitytext": "Green impact for forestfire in 6120 ha",
           "severityunit": "ha"
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        27.6701,
-        5.6733,
-        27.6701,
-        5.6733
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.6701,
-          5.6733
+          27.670137523668036,
+          5.673296652028434
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034786,
-        "episodeid": 1,
+        "eventid": "1034786",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in South Sudan",
@@ -293615,20 +293657,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034786&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034786&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034786"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034786"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "South Sudan",
-        "fromdate": "2026-12-27T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-30T08:03:22",
+        "fromdate": "Sun, 27 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 08:03:23 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -293645,28 +293685,25 @@
           "severity": 5044,
           "severitytext": "Green impact for forestfire in 5044 ha",
           "severityunit": "ha"
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        55.4926,
-        -4.6838,
-        55.4926,
-        -4.6838
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          55.4926,
-          -4.6838
+          55.492638,
+          -4.6837955
         ]
       },
       "properties": {
         "eventtype": "FL",
-        "eventid": 1104341,
-        "episodeid": 1,
+        "eventid": "1104341",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Flood in Seychelles",
@@ -293675,20 +293712,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=FL&eventid=1104341&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1104341&episodeid=1&eventtype=FL",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=FL&eventid=1104341"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104341"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Seychelles",
-        "fromdate": "2026-12-28T01:00:00",
-        "todate": "2026-12-30T01:00:00",
-        "datemodified": "2026-12-30T07:39:56",
+        "fromdate": "Mon, 28 Dec 2026 01:00:00 GMT",
+        "todate": "Wed, 30 Dec 2026 01:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 07:39:56 GMT",
         "iso3": "SYC",
         "source": "GLOFAS",
         "sourceid": "",
@@ -293705,7 +293740,10 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -293765,7 +293803,8 @@
           "severity": 90055,
           "severitytext": "Minor impact for agricultural drought in 90055 km2",
           "severityunit": "km2"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -293825,7 +293864,8 @@
           "severity": 18036,
           "severitytext": "Minor impact for agricultural drought in 18036 km2",
           "severityunit": "km2"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -293885,7 +293925,8 @@
           "severity": 89575,
           "severitytext": "Minor impact for agricultural drought in 89575 km2",
           "severityunit": "km2"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -293945,7 +293986,8 @@
           "severity": 480419,
           "severitytext": "Minor impact for agricultural drought in 480419 km2",
           "severityunit": "km2"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -294055,7 +294097,8 @@
           "severity": 765904,
           "severitytext": "Medium impact for agricultural drought in 765904 km2",
           "severityunit": "km2"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -294125,7 +294168,8 @@
           "severity": 172733,
           "severitytext": "Minor impact for agricultural drought in 172733 km2",
           "severityunit": "km2"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -294220,7 +294264,8 @@
           "severity": 860054,
           "severitytext": "Medium impact for agricultural drought in 860054 km2",
           "severityunit": "km2"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -294320,7 +294365,8 @@
           "severity": 303811,
           "severitytext": "Medium impact for agricultural drought in 303811 km2",
           "severityunit": "km2"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -294410,7 +294456,8 @@
           "severity": 709344,
           "severitytext": "Minor impact for agricultural drought in 709344 km2",
           "severityunit": "km2"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -294505,7 +294552,8 @@
           "severity": 99651,
           "severitytext": "Minor impact for agricultural drought in 99651 km2",
           "severityunit": "km2"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -294615,7 +294663,8 @@
           "severity": 3207231,
           "severitytext": "Medium impact for agricultural drought in 3207231 km2",
           "severityunit": "km2"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -294715,7 +294764,8 @@
           "severity": 425056,
           "severitytext": "Minor impact for agricultural drought in 425056 km2",
           "severityunit": "km2"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -294775,7 +294825,8 @@
           "severity": 24432,
           "severitytext": "Minor impact for agricultural drought in 24432 km2",
           "severityunit": "km2"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -294835,7 +294886,8 @@
           "severity": 6076,
           "severitytext": "Green impact for forestfire in 6076 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -294895,7 +294947,8 @@
           "severity": 5039,
           "severitytext": "Green impact for forestfire in 5039 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -294960,7 +295013,8 @@
           "severity": 5066,
           "severitytext": "Green impact for forestfire in 5066 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -295020,7 +295074,8 @@
           "severity": 5069,
           "severitytext": "Green impact for forestfire in 5069 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -295080,7 +295135,8 @@
           "severity": 8134,
           "severitytext": "Green impact for forestfire in 8134 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -295140,7 +295196,8 @@
           "severity": 5491,
           "severitytext": "Green impact for forestfire in 5491 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -295200,7 +295257,8 @@
           "severity": 5601,
           "severitytext": "Green impact for forestfire in 5601 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -295260,7 +295318,8 @@
           "severity": 7699,
           "severitytext": "Green impact for forestfire in 7699 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -295320,7 +295379,8 @@
           "severity": 10780,
           "severitytext": "Green impact for forestfire in 10780 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -295380,7 +295440,8 @@
           "severity": 30951,
           "severitytext": "Green impact for forestfire in 30951 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -295440,7 +295501,8 @@
           "severity": 29975,
           "severitytext": "Green impact for forestfire in 29975 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -295505,7 +295567,8 @@
           "severity": 10472,
           "severitytext": "Green impact for forestfire in 10472 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -295565,7 +295628,8 @@
           "severity": 45929,
           "severitytext": "Green impact for forestfire in 45929 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -295625,28 +295689,23 @@
           "severity": 5104,
           "severitytext": "Green impact for forestfire in 5104 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        -64.7341,
-        -21.534,
-        -64.7341,
-        -21.534
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -64.7341,
-          -21.534
+          -64.7340625,
+          -21.5339671
         ]
       },
       "properties": {
         "eventtype": "FL",
-        "eventid": 1104324,
-        "episodeid": 7,
+        "eventid": "1104324",
+        "episodeid": "7",
         "eventname": "",
         "glide": "",
         "name": "Flood in Bolivia",
@@ -295655,20 +295714,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=FL&eventid=1104324&episodeid=7",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1104324&episodeid=7&eventtype=FL",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=FL&eventid=1104324"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104324"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Bolivia",
-        "fromdate": "2026-12-15T01:00:00",
-        "todate": "2026-12-28T01:00:00",
-        "datemodified": "2026-12-29T11:16:57",
+        "fromdate": "Tue, 15 Dec 2026 01:00:00 GMT",
+        "todate": "Mon, 28 Dec 2026 01:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 09:36:47 GMT",
         "iso3": "BOL",
         "source": "GLOFAS",
         "sourceid": "",
@@ -295685,7 +295742,10 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -295745,28 +295805,23 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        30.7277,
-        36.928,
-        30.7277,
-        36.928
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          30.7277,
-          36.928
+          30.7276865,
+          36.9279654
         ]
       },
       "properties": {
         "eventtype": "FL",
-        "eventid": 1104340,
-        "episodeid": 1,
+        "eventid": "1104340",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Flood in Türkiye",
@@ -295775,20 +295830,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=FL&eventid=1104340&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1104340&episodeid=1&eventtype=FL",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=FL&eventid=1104340"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104340"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Türkiye",
-        "fromdate": "2026-12-27T01:00:00",
-        "todate": "2026-12-29T01:00:00",
-        "datemodified": "2026-12-29T08:26:47",
+        "fromdate": "Sun, 27 Dec 2026 01:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 01:00:00 GMT",
+        "datemodified": "Tue, 29 Dec 2026 08:26:48 GMT",
         "iso3": "TUR",
         "source": "GLOFAS",
         "sourceid": "",
@@ -295805,7 +295858,10 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -295865,7 +295921,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -295925,7 +295982,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -295985,7 +296043,8 @@
           "severity": 30451,
           "severitytext": "Green impact for forestfire in 30451 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296045,7 +296104,8 @@
           "severity": 5806,
           "severitytext": "Green impact for forestfire in 5806 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296105,7 +296165,8 @@
           "severity": 13712,
           "severitytext": "Green impact for forestfire in 13712 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296165,7 +296226,8 @@
           "severity": 8224,
           "severitytext": "Green impact for forestfire in 8224 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296225,7 +296287,8 @@
           "severity": 5852,
           "severitytext": "Green impact for forestfire in 5852 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296285,7 +296348,8 @@
           "severity": 57776,
           "severitytext": "Green impact for forestfire in 57776 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296345,7 +296409,8 @@
           "severity": 17519,
           "severitytext": "Green impact for forestfire in 17519 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296405,7 +296470,8 @@
           "severity": 25039,
           "severitytext": "Green impact for forestfire in 25039 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296465,7 +296531,8 @@
           "severity": 5730,
           "severitytext": "Green impact for forestfire in 5730 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296525,7 +296592,8 @@
           "severity": 5632,
           "severitytext": "Green impact for forestfire in 5632 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296590,7 +296658,8 @@
           "severity": 13481,
           "severitytext": "Green impact for forestfire in 13481 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296629,11 +296698,11 @@
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": "false",
         "country": "South Sudan",
         "fromdate": "2026-12-20T00:00:00",
         "todate": "2026-12-26T00:00:00",
-        "datemodified": "2026-12-29T08:03:29",
+        "datemodified": "2026-12-30T08:11:27",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -296650,7 +296719,8 @@
           "severity": 5360,
           "severitytext": "Green impact for forestfire in 5360 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296710,7 +296780,8 @@
           "severity": 5139,
           "severitytext": "Green impact for forestfire in 5139 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296770,7 +296841,8 @@
           "severity": 5618,
           "severitytext": "Green impact for forestfire in 5618 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296830,7 +296902,8 @@
           "severity": 5667,
           "severitytext": "Green impact for forestfire in 5667 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296890,7 +296963,8 @@
           "severity": 5104,
           "severitytext": "Green impact for forestfire in 5104 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -296950,7 +297024,8 @@
           "severity": 7250,
           "severitytext": "Green impact for forestfire in 7250 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -297010,7 +297085,8 @@
           "severity": 7168,
           "severitytext": "Green impact for forestfire in 7168 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -297070,7 +297146,8 @@
           "severity": 26366,
           "severitytext": "Green impact for forestfire in 26366 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -297130,7 +297207,8 @@
           "severity": 5869,
           "severitytext": "Green impact for forestfire in 5869 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -297190,7 +297268,8 @@
           "severity": 5221,
           "severitytext": "Green impact for forestfire in 5221 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -297250,7 +297329,8 @@
           "severity": 6875,
           "severitytext": "Green impact for forestfire in 6875 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -297310,7 +297390,8 @@
           "severity": 7972,
           "severitytext": "Green impact for forestfire in 7972 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -297375,7 +297456,8 @@
           "severity": 11399,
           "severitytext": "Green impact for forestfire in 11399 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -297435,7 +297517,8 @@
           "severity": 14088,
           "severitytext": "Green impact for forestfire in 14088 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -297495,28 +297578,23 @@
           "severity": 10841,
           "severitytext": "Green impact for forestfire in 10841 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        142.3421,
-        -19.8637,
-        142.3421,
-        -19.8637
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          142.3421,
-          -19.8637
+          142.34211460596623,
+          -19.863695352183836
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034782,
-        "episodeid": 1,
+        "eventid": "1034782",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Australia",
@@ -297525,20 +297603,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034782&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034782&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034782"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034782"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Australia",
-        "fromdate": "2026-12-25T00:00:00",
-        "todate": "2026-12-28T00:00:00",
-        "datemodified": "2026-12-29T08:01:23",
+        "fromdate": "Fri, 25 Dec 2026 00:00:00 GMT",
+        "todate": "Mon, 28 Dec 2026 00:00:00 GMT",
+        "datemodified": "Tue, 29 Dec 2026 08:01:24 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -297555,7 +297631,10 @@
           "severity": 5358,
           "severitytext": "Green impact for forestfire in 5358 ha",
           "severityunit": "ha"
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -297609,7 +297688,8 @@
           "severity": 5799,
           "severitytext": "Green impact for forestfire in 5799 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -297674,7 +297754,8 @@
           "severity": 5546,
           "severitytext": "Green impact for forestfire in 5546 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -297734,7 +297815,8 @@
           "severity": 6668,
           "severitytext": "Green impact for forestfire in 6668 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -297794,7 +297876,8 @@
           "severity": 7953,
           "severitytext": "Green impact for forestfire in 7953 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -297854,7 +297937,8 @@
           "severity": 5333,
           "severitytext": "Green impact for forestfire in 5333 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -297914,7 +297998,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -297974,7 +298059,8 @@
           "severity": 5274,
           "severitytext": "Green impact for forestfire in 5274 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298028,7 +298114,8 @@
           "severity": 5341,
           "severitytext": "Green impact for forestfire in 5341 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298093,7 +298180,8 @@
           "severity": 5349,
           "severitytext": "Green impact for forestfire in 5349 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298153,7 +298241,8 @@
           "severity": 5382,
           "severitytext": "Green impact for forestfire in 5382 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298213,7 +298302,8 @@
           "severity": 5386,
           "severitytext": "Green impact for forestfire in 5386 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298273,7 +298363,8 @@
           "severity": 6010,
           "severitytext": "Green impact for forestfire in 6010 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298338,7 +298429,8 @@
           "severity": 6235,
           "severitytext": "Green impact for forestfire in 6235 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298398,7 +298490,8 @@
           "severity": 6276,
           "severitytext": "Green impact for forestfire in 6276 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298458,7 +298551,8 @@
           "severity": 6327,
           "severitytext": "Green impact for forestfire in 6327 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298518,7 +298612,8 @@
           "severity": 6414,
           "severitytext": "Green impact for forestfire in 6414 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298578,7 +298673,8 @@
           "severity": 6896,
           "severitytext": "Green impact for forestfire in 6896 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298638,7 +298734,8 @@
           "severity": 6943,
           "severitytext": "Green impact for forestfire in 6943 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298698,7 +298795,8 @@
           "severity": 7371,
           "severitytext": "Green impact for forestfire in 7371 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298758,7 +298856,8 @@
           "severity": 7816,
           "severitytext": "Green impact for forestfire in 7816 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298818,7 +298917,8 @@
           "severity": 8120,
           "severitytext": "Green impact for forestfire in 8120 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298878,7 +298978,8 @@
           "severity": 8599,
           "severitytext": "Green impact for forestfire in 8599 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -298943,7 +299044,8 @@
           "severity": 8905,
           "severitytext": "Green impact for forestfire in 8905 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299003,7 +299105,8 @@
           "severity": 9247,
           "severitytext": "Green impact for forestfire in 9247 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299063,7 +299166,8 @@
           "severity": 10595,
           "severitytext": "Green impact for forestfire in 10595 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299123,7 +299227,8 @@
           "severity": 10779,
           "severitytext": "Green impact for forestfire in 10779 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299188,7 +299293,8 @@
           "severity": 10825,
           "severitytext": "Green impact for forestfire in 10825 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299248,7 +299354,8 @@
           "severity": 11818,
           "severitytext": "Green impact for forestfire in 11818 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299308,7 +299415,8 @@
           "severity": 12772,
           "severitytext": "Green impact for forestfire in 12772 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299373,7 +299481,8 @@
           "severity": 12946,
           "severitytext": "Green impact for forestfire in 12946 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299433,7 +299542,8 @@
           "severity": 14481,
           "severitytext": "Green impact for forestfire in 14481 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299498,7 +299608,8 @@
           "severity": 14778,
           "severitytext": "Green impact for forestfire in 14778 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299558,7 +299669,8 @@
           "severity": 16639,
           "severitytext": "Green impact for forestfire in 16639 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299618,7 +299730,8 @@
           "severity": 17455,
           "severitytext": "Green impact for forestfire in 17455 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299678,7 +299791,8 @@
           "severity": 5005,
           "severitytext": "Green impact for forestfire in 5005 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299738,7 +299852,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299798,7 +299913,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299858,7 +299974,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -299918,28 +300035,23 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        -86.5386,
-        16.3147,
-        -86.5386,
-        16.3147
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -86.5386,
-          16.3147
+          -86.5386209,
+          16.3147472
         ]
       },
       "properties": {
         "eventtype": "FL",
-        "eventid": 1104336,
-        "episodeid": 1,
+        "eventid": "1104336",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Flood in Honduras",
@@ -299948,20 +300060,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=FL&eventid=1104336&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1104336&episodeid=1&eventtype=FL",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=FL&eventid=1104336"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104336"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Honduras",
-        "fromdate": "2026-12-25T01:00:00",
-        "todate": "2026-12-27T01:00:00",
-        "datemodified": "2026-12-28T13:37:18",
+        "fromdate": "Fri, 25 Dec 2026 01:00:00 GMT",
+        "todate": "Sun, 27 Dec 2026 01:00:00 GMT",
+        "datemodified": "Mon, 28 Dec 2026 13:37:18 GMT",
         "iso3": "HND",
         "source": "GLOFAS",
         "sourceid": "",
@@ -299978,7 +300088,10 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -300038,28 +300151,23 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        -57.7893,
-        -33.4921,
-        -57.7893,
-        -33.4921
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -57.7893,
-          -33.4921
+          -57.7893105,
+          -33.4921266
         ]
       },
       "properties": {
         "eventtype": "FL",
-        "eventid": 1104334,
-        "episodeid": 1,
+        "eventid": "1104334",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Flood in Uruguay",
@@ -300068,20 +300176,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=FL&eventid=1104334&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1104334&episodeid=1&eventtype=FL",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=FL&eventid=1104334"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104334"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Uruguay",
-        "fromdate": "2026-12-25T01:00:00",
-        "todate": "2026-12-27T01:00:00",
-        "datemodified": "2026-12-28T13:36:50",
+        "fromdate": "Fri, 25 Dec 2026 01:00:00 GMT",
+        "todate": "Sun, 27 Dec 2026 01:00:00 GMT",
+        "datemodified": "Mon, 28 Dec 2026 13:36:50 GMT",
         "iso3": "URY",
         "source": "GLOFAS",
         "sourceid": "",
@@ -300098,7 +300204,10 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -300158,28 +300267,23 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        -70.1961,
-        -22.0887,
-        -70.1961,
-        -22.0887
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -70.1961,
-          -22.0887
+          -70.1960657,
+          -22.0887189
         ]
       },
       "properties": {
         "eventtype": "FL",
-        "eventid": 1104333,
-        "episodeid": 1,
+        "eventid": "1104333",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Flood in Chile",
@@ -300188,20 +300292,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=FL&eventid=1104333&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1104333&episodeid=1&eventtype=FL",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=FL&eventid=1104333"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104333"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Chile",
-        "fromdate": "2026-12-25T01:00:00",
-        "todate": "2026-12-27T01:00:00",
-        "datemodified": "2026-12-28T13:06:47",
+        "fromdate": "Fri, 25 Dec 2026 01:00:00 GMT",
+        "todate": "Sun, 27 Dec 2026 01:00:00 GMT",
+        "datemodified": "Mon, 28 Dec 2026 13:06:47 GMT",
         "iso3": "CHL",
         "source": "GLOFAS",
         "sourceid": "",
@@ -300218,28 +300320,25 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        -46.6334,
-        -23.5507,
-        -46.6334,
-        -23.5507
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -46.6334,
-          -23.5507
+          -46.6333824,
+          -23.5506507
         ]
       },
       "properties": {
         "eventtype": "FL",
-        "eventid": 1104332,
-        "episodeid": 1,
+        "eventid": "1104332",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Flood in Brazil",
@@ -300248,20 +300347,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=FL&eventid=1104332&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1104332&episodeid=1&eventtype=FL",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=FL&eventid=1104332"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104332"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Brazil",
-        "fromdate": "2026-12-27T01:00:00",
-        "todate": "2026-12-29T01:00:00",
-        "datemodified": "2026-12-28T13:06:12",
+        "fromdate": "Sun, 27 Dec 2026 01:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 01:00:00 GMT",
+        "datemodified": "Mon, 28 Dec 2026 13:06:12 GMT",
         "iso3": "BRA",
         "source": "GLOFAS",
         "sourceid": "",
@@ -300278,7 +300375,10 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     },
     {
@@ -300338,7 +300438,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -300398,7 +300499,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -300458,7 +300560,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -300518,7 +300621,8 @@
           "severity": 9144,
           "severitytext": "Green impact for forestfire in 9144 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -300583,7 +300687,8 @@
           "severity": 10559,
           "severitytext": "Green impact for forestfire in 10559 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -300643,7 +300748,8 @@
           "severity": 17352,
           "severitytext": "Green impact for forestfire in 17352 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -300703,7 +300809,8 @@
           "severity": 29765,
           "severitytext": "Green impact for forestfire in 29765 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -300763,7 +300870,8 @@
           "severity": 29460,
           "severitytext": "Green impact for forestfire in 29460 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -300828,7 +300936,8 @@
           "severity": 23176,
           "severitytext": "Green impact for forestfire in 23176 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -300888,7 +300997,8 @@
           "severity": 16414,
           "severitytext": "Green impact for forestfire in 16414 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -300948,7 +301058,8 @@
           "severity": 51887,
           "severitytext": "Green impact for forestfire in 51887 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301008,7 +301119,8 @@
           "severity": 5603,
           "severitytext": "Green impact for forestfire in 5603 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301068,7 +301180,8 @@
           "severity": 5757,
           "severitytext": "Green impact for forestfire in 5757 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301128,7 +301241,8 @@
           "severity": 24827,
           "severitytext": "Green impact for forestfire in 24827 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301188,7 +301302,8 @@
           "severity": 20258,
           "severitytext": "Green impact for forestfire in 20258 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301248,7 +301363,8 @@
           "severity": 5116,
           "severitytext": "Green impact for forestfire in 5116 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301313,7 +301429,8 @@
           "severity": 7011,
           "severitytext": "Green impact for forestfire in 7011 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301373,7 +301490,8 @@
           "severity": 7361,
           "severitytext": "Green impact for forestfire in 7361 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301433,7 +301551,8 @@
           "severity": 5345,
           "severitytext": "Green impact for forestfire in 5345 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301493,7 +301612,8 @@
           "severity": 6666,
           "severitytext": "Green impact for forestfire in 6666 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301553,7 +301673,8 @@
           "severity": 6974,
           "severitytext": "Green impact for forestfire in 6974 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301613,7 +301734,8 @@
           "severity": 24095,
           "severitytext": "Green impact for forestfire in 24095 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301673,7 +301795,8 @@
           "severity": 7327,
           "severitytext": "Green impact for forestfire in 7327 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301733,7 +301856,8 @@
           "severity": 6514,
           "severitytext": "Green impact for forestfire in 6514 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301798,7 +301922,8 @@
           "severity": 10651,
           "severitytext": "Green impact for forestfire in 10651 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301858,7 +301983,8 @@
           "severity": 9422,
           "severitytext": "Green impact for forestfire in 9422 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301918,7 +302044,8 @@
           "severity": 8755,
           "severitytext": "Green impact for forestfire in 8755 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -301978,7 +302105,8 @@
           "severity": 5083,
           "severitytext": "Green impact for forestfire in 5083 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302038,7 +302166,8 @@
           "severity": 6022,
           "severitytext": "Green impact for forestfire in 6022 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302098,7 +302227,8 @@
           "severity": 5011,
           "severitytext": "Green impact for forestfire in 5011 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302158,7 +302288,8 @@
           "severity": 5232,
           "severitytext": "Green impact for forestfire in 5232 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302218,7 +302349,8 @@
           "severity": 5218,
           "severitytext": "Green impact for forestfire in 5218 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302278,7 +302410,8 @@
           "severity": 5670,
           "severitytext": "Green impact for forestfire in 5670 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302338,7 +302471,8 @@
           "severity": 9044,
           "severitytext": "Green impact for forestfire in 9044 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302398,7 +302532,8 @@
           "severity": 6991,
           "severitytext": "Green impact for forestfire in 6991 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302458,7 +302593,8 @@
           "severity": 9666,
           "severitytext": "Green impact for forestfire in 9666 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302518,7 +302654,8 @@
           "severity": 9811,
           "severitytext": "Green impact for forestfire in 9811 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302578,7 +302715,8 @@
           "severity": 9921,
           "severitytext": "Green impact for forestfire in 9921 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302638,7 +302776,8 @@
           "severity": 8322,
           "severitytext": "Green impact for forestfire in 8322 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302698,7 +302837,8 @@
           "severity": 10023,
           "severitytext": "Green impact for forestfire in 10023 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302758,7 +302898,8 @@
           "severity": 10024,
           "severitytext": "Green impact for forestfire in 10024 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302818,7 +302959,8 @@
           "severity": 6583,
           "severitytext": "Green impact for forestfire in 6583 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302883,7 +303025,8 @@
           "severity": 6646,
           "severitytext": "Green impact for forestfire in 6646 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -302943,7 +303086,8 @@
           "severity": 6781,
           "severitytext": "Green impact for forestfire in 6781 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303003,7 +303147,8 @@
           "severity": 11785,
           "severitytext": "Green impact for forestfire in 11785 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303063,7 +303208,8 @@
           "severity": 11799,
           "severitytext": "Green impact for forestfire in 11799 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303123,7 +303269,8 @@
           "severity": 8668,
           "severitytext": "Green impact for forestfire in 8668 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303183,7 +303330,8 @@
           "severity": 12796,
           "severitytext": "Green impact for forestfire in 12796 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303248,7 +303396,8 @@
           "severity": 12884,
           "severitytext": "Green impact for forestfire in 12884 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303302,7 +303451,8 @@
           "severity": 12890,
           "severitytext": "Green impact for forestfire in 12890 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303362,7 +303512,8 @@
           "severity": 6702,
           "severitytext": "Green impact for forestfire in 6702 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303422,7 +303573,8 @@
           "severity": 13344,
           "severitytext": "Green impact for forestfire in 13344 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303492,7 +303644,8 @@
           "severity": 7102,
           "severitytext": "Green impact for forestfire in 7102 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303552,7 +303705,8 @@
           "severity": 5454,
           "severitytext": "Green impact for forestfire in 5454 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303612,7 +303766,8 @@
           "severity": 5487,
           "severitytext": "Green impact for forestfire in 5487 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303672,7 +303827,8 @@
           "severity": 5617,
           "severitytext": "Green impact for forestfire in 5617 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303732,7 +303888,8 @@
           "severity": 5884,
           "severitytext": "Green impact for forestfire in 5884 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303786,7 +303943,8 @@
           "severity": 5337,
           "severitytext": "Green impact for forestfire in 5337 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303846,7 +304004,8 @@
           "severity": 5328,
           "severitytext": "Green impact for forestfire in 5328 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303911,7 +304070,8 @@
           "severity": 18086,
           "severitytext": "Green impact for forestfire in 18086 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -303976,7 +304136,8 @@
           "severity": 18206,
           "severitytext": "Green impact for forestfire in 18206 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304041,7 +304202,8 @@
           "severity": 5289,
           "severitytext": "Green impact for forestfire in 5289 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304101,7 +304263,8 @@
           "severity": 5952,
           "severitytext": "Green impact for forestfire in 5952 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304161,7 +304324,8 @@
           "severity": 7987,
           "severitytext": "Green impact for forestfire in 7987 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304226,7 +304390,8 @@
           "severity": 5249,
           "severitytext": "Green impact for forestfire in 5249 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304286,7 +304451,8 @@
           "severity": 36665,
           "severitytext": "Green impact for forestfire in 36665 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304351,7 +304517,8 @@
           "severity": 6117,
           "severitytext": "Green impact for forestfire in 6117 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304416,7 +304583,8 @@
           "severity": 48062,
           "severitytext": "Green impact for forestfire in 48062 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304476,7 +304644,8 @@
           "severity": 7014,
           "severitytext": "Green impact for forestfire in 7014 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304541,7 +304710,8 @@
           "severity": 7496,
           "severitytext": "Green impact for forestfire in 7496 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304601,7 +304771,8 @@
           "severity": 8669,
           "severitytext": "Green impact for forestfire in 8669 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304661,7 +304832,8 @@
           "severity": 5586,
           "severitytext": "Green impact for forestfire in 5586 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304726,7 +304898,8 @@
           "severity": 47731,
           "severitytext": "Green impact for forestfire in 47731 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304791,7 +304964,8 @@
           "severity": 10198,
           "severitytext": "Green impact for forestfire in 10198 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304851,7 +305025,8 @@
           "severity": 27738,
           "severitytext": "Green impact for forestfire in 27738 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304911,7 +305086,8 @@
           "severity": 29226,
           "severitytext": "Green impact for forestfire in 29226 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -304976,7 +305152,8 @@
           "severity": 23046,
           "severitytext": "Green impact for forestfire in 23046 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305036,7 +305213,8 @@
           "severity": 13167,
           "severitytext": "Green impact for forestfire in 13167 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305101,7 +305279,8 @@
           "severity": 8687,
           "severitytext": "Green impact for forestfire in 8687 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305161,7 +305340,8 @@
           "severity": 5046,
           "severitytext": "Green impact for forestfire in 5046 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305221,7 +305401,8 @@
           "severity": 14156,
           "severitytext": "Green impact for forestfire in 14156 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305281,7 +305462,8 @@
           "severity": 49430,
           "severitytext": "Green impact for forestfire in 49430 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305341,7 +305523,8 @@
           "severity": 19752,
           "severitytext": "Green impact for forestfire in 19752 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305401,7 +305584,8 @@
           "severity": 17872,
           "severitytext": "Green impact for forestfire in 17872 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305461,7 +305645,8 @@
           "severity": 24782,
           "severitytext": "Green impact for forestfire in 24782 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305526,7 +305711,8 @@
           "severity": 6940,
           "severitytext": "Green impact for forestfire in 6940 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305586,7 +305772,8 @@
           "severity": 5772,
           "severitytext": "Green impact for forestfire in 5772 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305646,7 +305833,8 @@
           "severity": 6447,
           "severitytext": "Green impact for forestfire in 6447 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305706,7 +305894,8 @@
           "severity": 5936,
           "severitytext": "Green impact for forestfire in 5936 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305766,7 +305955,8 @@
           "severity": 5804,
           "severitytext": "Green impact for forestfire in 5804 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305826,7 +306016,8 @@
           "severity": 6912,
           "severitytext": "Green impact for forestfire in 6912 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305886,7 +306077,8 @@
           "severity": 21256,
           "severitytext": "Green impact for forestfire in 21256 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -305946,7 +306138,8 @@
           "severity": 6884,
           "severitytext": "Green impact for forestfire in 6884 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306006,7 +306199,8 @@
           "severity": 5308,
           "severitytext": "Green impact for forestfire in 5308 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306066,7 +306260,8 @@
           "severity": 6856,
           "severitytext": "Green impact for forestfire in 6856 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306126,7 +306321,8 @@
           "severity": 7608,
           "severitytext": "Green impact for forestfire in 7608 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306186,7 +306382,8 @@
           "severity": 10934,
           "severitytext": "Green impact for forestfire in 10934 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306246,7 +306443,8 @@
           "severity": 10566,
           "severitytext": "Green impact for forestfire in 10566 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306306,7 +306504,8 @@
           "severity": 10562,
           "severitytext": "Green impact for forestfire in 10562 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306366,7 +306565,8 @@
           "severity": 5182,
           "severitytext": "Green impact for forestfire in 5182 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306431,7 +306631,8 @@
           "severity": 10065,
           "severitytext": "Green impact for forestfire in 10065 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306496,7 +306697,8 @@
           "severity": 52844,
           "severitytext": "Green impact for forestfire in 52844 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306556,7 +306758,8 @@
           "severity": 12921,
           "severitytext": "Green impact for forestfire in 12921 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306616,7 +306819,8 @@
           "severity": 7224,
           "severitytext": "Green impact for forestfire in 7224 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306676,7 +306880,8 @@
           "severity": 5182,
           "severitytext": "Green impact for forestfire in 5182 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306736,7 +306941,8 @@
           "severity": 12646,
           "severitytext": "Green impact for forestfire in 12646 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306801,7 +307007,8 @@
           "severity": 5114,
           "severitytext": "Green impact for forestfire in 5114 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306861,7 +307068,8 @@
           "severity": 12443,
           "severitytext": "Green impact for forestfire in 12443 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306921,7 +307129,8 @@
           "severity": 6028,
           "severitytext": "Green impact for forestfire in 6028 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -306975,7 +307184,8 @@
           "severity": 9659,
           "severitytext": "Green impact for forestfire in 9659 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -307035,7 +307245,8 @@
           "severity": 24248,
           "severitytext": "Green impact for forestfire in 24248 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -307095,7 +307306,8 @@
           "severity": 19234,
           "severitytext": "Green impact for forestfire in 19234 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -307155,7 +307367,8 @@
           "severity": 7208,
           "severitytext": "Green impact for forestfire in 7208 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -307209,7 +307422,8 @@
           "severity": 11254,
           "severitytext": "Green impact for forestfire in 11254 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -307269,7 +307483,8 @@
           "severity": 8189,
           "severitytext": "Green impact for forestfire in 8189 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -307329,7 +307544,8 @@
           "severity": 8116,
           "severitytext": "Green impact for forestfire in 8116 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -307389,7 +307605,8 @@
           "severity": 11204,
           "severitytext": "Green impact for forestfire in 11204 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -307449,7 +307666,8 @@
           "severity": 7775,
           "severitytext": "Green impact for forestfire in 7775 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -307514,7 +307732,8 @@
           "severity": 5144,
           "severitytext": "Green impact for forestfire in 5144 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -307579,7 +307798,8 @@
           "severity": 21223,
           "severitytext": "Green impact for forestfire in 21223 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -307639,7 +307859,8 @@
           "severity": 9887,
           "severitytext": "Green impact for forestfire in 9887 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -307704,7 +307925,8 @@
           "severity": 15924,
           "severitytext": "Green impact for forestfire in 15924 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -307764,7 +307986,8 @@
           "severity": 5460,
           "severitytext": "Green impact for forestfire in 5460 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -308322,7 +308545,8 @@
           "severity": 6682,
           "severitytext": "Green impact for forestfire in 6682 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -308498,7 +308722,8 @@
           "severity": 7127,
           "severitytext": "Green impact for forestfire in 7127 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -308624,7 +308849,8 @@
           "severity": 8198,
           "severitytext": "Green impact for forestfire in 8198 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -308872,7 +309098,8 @@
           "severity": 11427,
           "severitytext": "Green impact for forestfire in 11427 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -309125,7 +309352,8 @@
           "severity": 16273,
           "severitytext": "Green impact for forestfire in 16273 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -309185,7 +309413,8 @@
           "severity": 22477,
           "severitytext": "Green impact for forestfire in 22477 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -309312,7 +309541,8 @@
           "severity": 120.3696,
           "severitytext": "Tropical Storm (maximum wind speed of 120 km/h)",
           "severityunit": "km/h"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -309372,7 +309602,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -310240,7 +310471,8 @@
           "severity": 18862,
           "severitytext": "Green impact for forestfire in 18862 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -310803,7 +311035,8 @@
           "severity": 15156,
           "severitytext": "Green impact for forestfire in 15156 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -311046,7 +311279,8 @@
           "severity": 0,
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -311167,7 +311401,8 @@
           "severity": 31374,
           "severitytext": "Green impact for forestfire in 31374 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -312462,7 +312697,8 @@
           "severity": 8149,
           "severitytext": "Green impact for forestfire in 8149 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -312583,7 +312819,8 @@
           "severity": 5299,
           "severitytext": "Green impact for forestfire in 5299 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -313136,7 +313373,8 @@
           "severity": 10137,
           "severitytext": "Green impact for forestfire in 10137 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -313196,7 +313434,8 @@
           "severity": 6578,
           "severitytext": "Green impact for forestfire in 6578 ha",
           "severityunit": "ha"
-        }
+        },
+        "_active": false
       }
     },
     {
@@ -1116806,6 +1117045,93 @@
           "severityunit": "ha"
         },
         "_active": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.265524646837225,
+          8.61901241205605
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "eventid": "1034794",
+        "episodeid": "2",
+        "name": "Green forest fire notification in Central African Republic",
+        "description": "On 28/12/2026, a forest fire started in Central African Republic,  until 29/12/2026.",
+        "country": "Central African Republic",
+        "alertlevel": "Green",
+        "fromdate": "Mon, 28 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Wed, 30 Dec 2026 00:03:51 GMT",
+        "iscurrent": true,
+        "url": {
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034794"
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -54.9179382,
+          -30.2527151
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "eventid": "1104216",
+        "episodeid": "40",
+        "name": "Green flood alert in Brazil",
+        "description": "On 01/10/2026, a flood started in Brazil, lasting until 27/12/2026 (last update). The flood caused 22 deaths and 5758 displaced .",
+        "country": "Brazil",
+        "alertlevel": "Green",
+        "fromdate": "Thu, 01 Oct 2026 01:00:00 GMT",
+        "todate": "Sun, 27 Dec 2026 01:00:00 GMT",
+        "datemodified": "Fri, 09 Oct 2026 06:06:33 GMT",
+        "iscurrent": true,
+        "url": {
+          "report": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104216"
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.5147127,
+          -3.1748913
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "eventid": "1104167",
+        "episodeid": "48",
+        "name": "Green flood alert in Ecuador",
+        "description": "On 15/09/2026, a flood started in Ecuador, lasting until 27/12/2026 (last update). The flood caused 65 deaths and 3328 displaced .",
+        "country": "Ecuador",
+        "alertlevel": "Green",
+        "fromdate": "Tue, 15 Sep 2026 01:00:00 GMT",
+        "todate": "Sun, 27 Dec 2026 01:00:00 GMT",
+        "datemodified": "Thu, 17 Sep 2026 10:54:34 GMT",
+        "iscurrent": true,
+        "url": {
+          "report": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104167"
+        },
+        "_currentFeed": true,
+        "_verifiedAt": "2026-12-30T11:37:38.215Z",
+        "_active": true
       }
     }
   ]
