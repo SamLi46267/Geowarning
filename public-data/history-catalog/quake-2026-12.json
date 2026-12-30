@@ -1,4 +1,4 @@
-{"version":"fd6accf867bc","rows":[
+{"version":"999eb32bd65f","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8354,7 +8354,9 @@
 [1798646221970,-165.146,53.381,3.5,3.9,"93 km SSE of Akutan, Alaska","earthquake","aka2026zvrwct"],
 [1798646221985,-165.1412,53.3881,17.806,3.7,"92 km SSE of Akutan, Alaska","earthquake","us7000u9du"],
 [1798646564292,-140.158,60.008,5.1,2.2,"56 km NNW of Yakutat, Alaska","earthquake","aka2026zvsbbk"],
+[1798646788759,-165.0817,53.3583,35,2.8,"97 km SSE of Akutan, Alaska","earthquake","us7000u9dv"],
 [1798646789329,-165.177,53.4,20.4,2.9,"90 km SSE of Akutan, Alaska","earthquake","aka2026zvsefo"],
+[1798648279072,-165.165,53.3429,2.284,3.2,"96 km SSE of Akutan, Alaska","earthquake","us7000u9dw"],
 [1798648279233,-165.132,53.374,5.9,3.7,"94 km SSE of Akutan, Alaska","earthquake","aka2026zvszyh"],
 [1798650100435,-152.222,61.325,4.6,0.8,"64 km WNW of Beluga, Alaska","earthquake","aka2026zvuadw"],
 [1798651076266,-67.6064,-22.6002,163.865,4.4,"70 km ENE of San Pedro de Atacama, Chile","earthquake","us7000u9dy"],
@@ -8372,5 +8374,8 @@
 [1798656020740,-118.7431640625,37.3325004577637,14.6199998855591,2.57,"16 km SW of Round Valley, CA","earthquake","nc75485896"],
 [1798657124028,-152.062,61.285,26.8,0.8,"55 km WNW of Beluga, Alaska","earthquake","aka2026zvxxqv"],
 [1798657378869,-147.934,61.423,20.2,2.4,"45 km SSW of Glacier View, Alaska","earthquake","aka2026zvybij"],
-[1798658677229,-151.756,59.64,59.4,2,"11 km W of Homer, Alaska","earthquake","aka2026zvyucl"]
+[1798658584410,-66.4213333333333,18.2538333333333,36.99,2.82,"4 km NW of Orocovis, Puerto Rico","earthquake","pr71542578"],
+[1798658677229,-151.756,59.64,59.4,2,"11 km W of Homer, Alaska","earthquake","aka2026zvyucl"],
+[1798659307221,-152.052,59.825,70.1,1.9,"13 km WNW of Anchor Point, Alaska","earthquake","aka2026zvzdfo"],
+[1798659623013,-118.0231,38.0678,13.7768,2.8,"36 km SSE of Mina, Nevada","earthquake","nn00928712"]
 ]}
