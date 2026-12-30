@@ -1,4 +1,4 @@
-{"version":"53d0988a8780","rows":[
+{"version":"9c03eb475704","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8320,6 +8320,9 @@
 [1798641936050,-117.54,35.73133,7.14,0.96,"13 km WSW of Searles Valley, CA","earthquake","ci41382223"],
 [1798642098720,-155.868835449219,19.4440002441406,8.51000022888184,1.88,"1 km SSW of Honaunau-Napoopoo, Hawaii","earthquake","hv75091767"],
 [1798644066890,-157.567,58.028,0.4,2.7,"23 km SSW of Egegik, Alaska","earthquake","aka2026zvqqyr"],
+[1798644418186,23.6644,34.9781,52.553,4.6,"28 km S of Palaióchora, Greece","earthquake","us7000u9df"],
 [1798644584562,-153.172,60.102,8.8,0.7,"62 km ENE of Pedro Bay, Alaska","earthquake","aka2026zvqylk"],
-[1798645136740,-116.75183,33.71167,15.14,1.08,"4 km SW of Idyllwild, CA","earthquake","ci41382239"]
+[1798645136740,-116.75183,33.71167,15.14,1.08,"4 km SW of Idyllwild, CA","earthquake","ci41382239"],
+[1798645577385,-153.89,59.02,130.8,2.3,"68 km SE of Kokhanok, Alaska","earthquake","aka2026zvrmux"],
+[1798646564181,-140.195,60.005,3.1,2.1,"57 km NNW of Yakutat, Alaska","earthquake","aka2026zvsbbk"]
 ]}
