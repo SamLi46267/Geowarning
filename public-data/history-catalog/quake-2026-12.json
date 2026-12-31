@@ -1,4 +1,4 @@
-{"version":"830bbd11600c","rows":[
+{"version":"0d61e6976a63","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8481,6 +8481,7 @@
 [1798667708490,-67.3275,18.4185,16.92,3.04,"11 km NW of Rincón, Puerto Rico","earthquake","pr71542593"],
 [1798667881391,-141.657,60.31,2.1,1.8,"137 km NW of Yakutat, Alaska","earthquake","aka2026zwdxcb"],
 [1798667894183,-164.539,53.504,23.4,3.3,"107 km SE of Akutan, Alaska","earthquake","aka2026zwdwzu"],
+[1798667894608,-164.515,53.463,35,3.2,"111 km SE of Akutan, Alaska","earthquake","us7000u9ka"],
 [1798667975130,179.994,51.448,8.7,2.8,"238 km WSW of Adak, Alaska","earthquake","aka2026zwdylw"],
 [1798667975421,179.9676,51.4621,10,2.8,"239 km WSW of Adak, Alaska","earthquake","us7000u9gt"],
 [1798668098279,-166.036,53.261,21.6,2.6,"75 km SSE of Unalaska, Alaska","earthquake","aka2026zweahn"],
@@ -8697,5 +8698,7 @@
 [1798749844350,-122.745834350586,38.788501739502,1.42999994754791,1.52,"2 km NE of The Geysers, CA","earthquake","nc75486326"],
 [1798749882587,-152.222,61.199,31.8,1.5,"60 km WNW of Tyonek, Alaska","earthquake","aka2026zxxmcr"],
 [1798750690883,-158.331,55.374,11,3.3,"78 km SE of Perryville, Alaska","earthquake","aka2026zxxxvf"],
-[1798751890120,-118.751998901367,37.1068344116211,4.44999980926514,1.48,"37 km SSW of Round Valley, CA","earthquake","nc75486331"]
+[1798751890120,-118.751998901367,37.1068344116211,4.44999980926514,1.48,"37 km SSW of Round Valley, CA","earthquake","nc75486331"],
+[1798752686650,-122.747169494629,38.7836685180664,-0.319999992847443,0.72,"1 km NE of The Geysers, CA","earthquake","nc75486336"],
+[1798753201960,-122.822830200195,38.8563346862793,0.819999992847443,1.14,"9 km WNW of Cobb, CA","earthquake","nc75486341"]
 ]}
