@@ -1,4 +1,4 @@
-{"version":"0601e6b50085","rows":[
+{"version":"89fc438d76fb","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8602,7 +8602,7 @@
 [1798706185079,-139.553,60.462,3,2.6,"102 km N of Yakutat, Alaska","earthquake","aka2026zwzeqi"],
 [1798706527460,-116.85517,33.99617,18.02,1.51,"8 km NNE of Banning, CA","earthquake","ci41382423"],
 [1798706827080,-115.131666666667,48.0983333333333,4.06,2.21,"1 km NNE of Happys Inn, Montana","earthquake","mb90222808"],
-[1798706892640,-155.498001098633,19.1933326721191,27.8999996185303,2.74,"2 km WSW of Pāhala, Hawaii","earthquake","hv75092147"],
+[1798706892580,-155.497333333333,19.1988333333333,29.91,2.84,"2 km WSW of Pāhala, Hawaii","earthquake","hv75092147"],
 [1798707143869,-165.198,53.379,20,2.5,"92 km SSE of Akutan, Alaska","earthquake","aka2026zwzske"],
 [1798707220257,-148.672,56.712,5,3.9,"240 km ESE of Chiniak, Alaska","earthquake","aka2026zwztmk"],
 [1798707564280,-116.66633,33.44733,2.78,0.65,"12 km S of Anza, CA","earthquake","ci41382431"],
@@ -8633,6 +8633,7 @@
 [1798718940300,-120.918167114258,36.7531661987305,4.90000009536743,3.3,"32 km NE of Pinnacles, CA","earthquake","nc75486196"],
 [1798719954085,-97.95243073,36.01052856,2.438512564,2.13,"4 km NW of Dover, Oklahoma","earthquake","ok2026zpzs"],
 [1798720078200,-118.50983,33.834,13.44,1.69,"11 km WSW of Hermosa Beach, CA","earthquake","ci41382495"],
+[1798720434570,-152.736,60.4995,-1.41,-0.61,"77 km NW of Ninilchik, Alaska","earthquake","av94572698"],
 [1798721429850,-120.231666666667,47.7046666666667,-0.31,0.7,"3 km NNW of Entiat, Washington","earthquake","uw714153971"],
 [1798721446320,-115.84117,32.75567,2.65,1.18,"14 km E of Ocotillo, CA","earthquake","ci41382503"],
 [1798721474610,-149.544,62.152,50.1,2.2,"16 km E of Susitna North, Alaska","earthquake","aka2026zxhroz"],
@@ -8650,6 +8651,7 @@
 [1798726094030,-155.3385,58.1193333333333,0.64,0.08,"80 km NW of Karluk, Alaska","earthquake","av94572788"],
 [1798726767060,-111.588333333333,44.8088333333333,13.56,1.05,"31 km W of Hebgen Lake Estates, Montana","earthquake","mb90222868"],
 [1798727002514,-148.092,64.205,9.3,2.3,"53 km E of Clear, Alaska","earthquake","aka2026zxktlv"],
+[1798727032010,-174.113,52.3635,-2.16,0.94,"19 km NNE of Atka, Alaska","earthquake","av94572808"],
 [1798727315360,-118.820999145508,37.4828338623047,3.94000005722046,1.92,"15 km SW of Toms Place, CA","earthquake","nc75486221"],
 [1798727350188,-154.84,57.278,54.5,2.5,"39 km SW of Karluk, Alaska","earthquake","aka2026zxkyiw"],
 [1798727821000,-155.338833333333,58.1198333333333,0.84,0.09,"80 km NW of Karluk, Alaska","earthquake","av94572833"],
@@ -8692,6 +8694,7 @@
 [1798742122967,-146.253,59.827,4.7,2.8,"84 km SSW of Cordova, Alaska","earthquake","aka2026zxtdyz"],
 [1798743520000,-66.3375,17.9866666666667,14.76,1.9,"1 km SSE of Parcelas Peñuelas, Puerto Rico","earthquake","pr71542683"],
 [1798743597416,-155.181,58.106,98.5,1.7,"73 km NW of Karluk, Alaska","earthquake","aka2026zxtzbj"],
+[1798743874860,-152.767666666667,60.4653333333333,1.97,-0.95,"76 km NW of Ninilchik, Alaska","earthquake","av94573318"],
 [1798744886987,-154.691,59.236,9.8,2.3,"23 km SSE of Kokhanok, Alaska","earthquake","aka2026zxurwy"],
 [1798745935009,-152.283,61.347,5,1.1,"68 km WNW of Beluga, Alaska","earthquake","aka2026zxvhaz"],
 [1798746364151,-153.45,59.791,125.8,2.6,"36 km E of Pedro Bay, Alaska","earthquake","aka2026zxvnfz"],
@@ -8712,11 +8715,15 @@
 [1798756201820,-122.766998291016,38.8211669921875,2.60999989509583,1.05,"4 km W of Cobb, CA","earthquake","nc75486346"],
 [1798756491790,-155.435165405273,19.2881660461426,28.5799999237061,1.95,"10 km NNE of Pāhala, Hawaii","earthquake","hv75092342"],
 [1798757140870,-66.7943333333333,18.0158333333333,14.78,2.45,"0 km SW of Guayanilla, Puerto Rico","earthquake","pr71542693"],
+[1798757262370,167.8677,-16.8127,72.812,4.8,"92 km SSE of Lakatoro, Vanuatu","earthquake","us7000u9p8"],
 [1798757759510,-116.4295,33.4795,6,0.84,"23 km SSW of La Quinta, CA","earthquake","ci41382567"],
 [1798757853680,-116.44567,33.472,9.28,2.28,"23 km ESE of Anza, CA","earthquake","ci41382575"],
 [1798757869640,-116.584,33.1655,1.14,1.71,"10 km N of Julian, CA","earthquake","ci41382583"],
 [1798757905330,-116.44267,33.47,10.41,1.96,"23 km ESE of Anza, CA","earthquake","ci41382591"],
 [1798758016130,-116.43,33.4825,11.55,1.55,"23 km SSW of La Quinta, CA","earthquake","ci41382599"],
 [1798758021350,-116.45133,33.4735,9.55,2.24,"23 km ESE of Anza, CA","earthquake","ci41382607"],
-[1798758227890,-118.5095,33.83167,4.19,1.8,"11 km WSW of Hermosa Beach, CA","earthquake","ci41382615"]
+[1798758227890,-118.5095,33.83167,4.19,1.8,"11 km WSW of Hermosa Beach, CA","earthquake","ci41382615"],
+[1798758863926,-155.389,58.166,5,1,"86 km NW of Karluk, Alaska","earthquake","aka2026zyclxf"],
+[1798759479534,-147.408,61.271,5,1.9,"59 km WNW of Valdez, Alaska","earthquake","aka2026zycuun"],
+[1798759669185,-147.483,64.991,5,1.1,"7 km ENE of Fox, Alaska","earthquake","aka2026zycxnt"]
 ]}
