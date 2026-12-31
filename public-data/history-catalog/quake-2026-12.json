@@ -1,4 +1,4 @@
-{"version":"6f1942c770ee","rows":[
+{"version":"343ad2a4a0b5","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8552,6 +8552,7 @@
 [1798690102806,-152.025,59.126,58.8,2.6,"26 km SSW of Nanwalek, Alaska","earthquake","aka2026zwqgfh"],
 [1798690287330,-122.568496704102,37.7118339538574,5.57000017166138,1.25,"6 km WSW of San Francisco Zoo, CA","earthquake","nc75486076"],
 [1798690455480,-122.727165222168,38.7601661682129,2.94000005722046,0.78,"3 km SE of The Geysers, CA","earthquake","nc75486081"],
+[1798690682330,-153.0775,60.0163333333333,1.96,-0.45,"62 km ENE of Pedro Bay, Alaska","earthquake","av94572083"],
 [1798691437050,-118.50517,33.84033,10.31,3.16,"10 km WSW of Manhattan Beach, CA","earthquake","ci41382367"],
 [1798691655875,-143.474,60.515,10.5,2.2,"106 km SSW of McCarthy, Alaska","earthquake","aka2026zwrcrd"],
 [1798691996735,-153.227,60.01,140.2,2.6,"55 km ENE of Pedro Bay, Alaska","earthquake","aka2026zwrhra"],
@@ -8660,7 +8661,10 @@
 [1798736458275,-158.57,55.938,5,2.1,"36 km E of Perryville, Alaska","earthquake","aka2026zxqacv"],
 [1798736472140,-122.707832336426,38.0081672668457,10.5100002288818,1.5,"2 km SW of Lagunitas-Forest Knolls, CA","earthquake","nc75486251"],
 [1798736888197,-150.149,61.933,50.6,2.6,"21 km NNW of Willow, Alaska","earthquake","aka2026zxqghw"],
+[1798737058239,-149.713,63.745,135.3,2.5,"38 km WSW of Healy, Alaska","earthquake","aka2026zxqisp"],
 [1798737357800,-116.27817,32.84317,9.02,1.39,"24 km E of Pine Valley, CA","earthquake","ci41382527"],
+[1798737954963,-146.595,61.479,29.6,2.4,"40 km NNW of Valdez, Alaska","earthquake","aka2026zxqvsx"],
+[1798738156718,-139.767,60.505,6.4,2.2,"106 km N of Yakutat, Alaska","earthquake","aka2026zxqyqr"],
 [1798738874940,-116.978,33.89983,10.67,1.78,"3 km S of Beaumont, CA","earthquake","ci41382543"],
 [1798739273216,-149.043,62.54,49.1,2.6,"55 km E of Chase, Alaska","earthquake","aka2026zxrouj"],
 [1798739460010,-122.798667907715,38.8358345031738,1.61000001430511,0.7,"7 km WNW of Cobb, CA","earthquake","nc75486261"],
@@ -8683,5 +8687,7 @@
 [1798748558672,-154.952,58.248,5,1.1,"81 km NNW of Karluk, Alaska","earthquake","aka2026zxwsze"],
 [1798749028290,-122.8056640625,38.8224983215332,2.48000001907349,0.76,"7 km NW of The Geysers, CA","earthquake","nc75486316"],
 [1798749636470,-151.453,63.087,5,2.5,"52 km SSE of Denali National Park, Alaska","earthquake","aka2026zxxirh"],
-[1798749683770,-116.70917,33.535,6.16,0.79,"4 km SW of Anza, CA","earthquake","ci41382559"]
+[1798749683770,-116.70917,33.535,6.16,0.79,"4 km SW of Anza, CA","earthquake","ci41382559"],
+[1798749844350,-122.745834350586,38.788501739502,1.42999994754791,1.52,"2 km NE of The Geysers, CA","earthquake","nc75486326"],
+[1798749882587,-152.222,61.199,31.8,1.5,"60 km WNW of Tyonek, Alaska","earthquake","aka2026zxxmcr"]
 ]}
