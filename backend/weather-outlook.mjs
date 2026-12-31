@@ -19,7 +19,7 @@ export async function collect(points,{request=fetch,now=Date.now}={}) {
     const batch=points.slice(i,i+16);
     const response=await request(model.endpoint(batch,start,snapshotSlots),{
       signal:AbortSignal.timeout(30000),redirect:'error',credentials:'omit',
-      headers:{'User-Agent':'GeoWarning-model/1.0 (https://github.com/SamLi46267/ndw)'}
+      headers:{'User-Agent':'GeoWarning-model/1.0 (https://github.com/SamLi46267/Geowarning)'}
     });
     if(response.status!==200) throw Error('Weather provider returned '+response.status);
     const payload=await response.json();

@@ -28,7 +28,7 @@ UNITS = dict(temperature_2m='°C', precipitation='mm', wind_gusts_10m='km/h',
 LIMITS = [(-100,70), (0,1000), (0,600), (0,30000), (0,100)]
 FIELDS = [f'{key}_previous_day{day}' for day in (1, 2) for key in UNITS]
 OBS = list(UNITS)[:3]
-UA = 'GeoWarning-research/1.0 (https://github.com/SamLi46267/ndw)'
+UA = 'GeoWarning-research/1.0 (https://github.com/SamLi46267/Geowarning)'
 
 
 def points():

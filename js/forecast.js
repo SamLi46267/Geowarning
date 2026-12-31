@@ -42,7 +42,7 @@
     return cached('preview-points',async()=>{
       const [local,remote]=await Promise.all([
         file('forecasts','points').catch(()=>[]),
-        json('https://raw.githubusercontent.com/SamLi46267/ndw/main/public-data/forecasts.json',
+        json('https://raw.githubusercontent.com/SamLi46267/Geowarning/main/public-data/forecasts.json',
           AbortSignal.timeout(4000)).catch(()=>null)
       ]);
       // Resolve matching point IDs separately when only some batches succeed.

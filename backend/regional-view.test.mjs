@@ -66,7 +66,7 @@ test('preview shares one current publication and never regresses to older or bro
   assert.equal(a,fresh);
   assert.equal(a,b);
   assert.equal(c.requests.length,2);
-  assert.equal(c.requests[1].url,'https://raw.githubusercontent.com/SamLi46267/ndw/main/public-data/europe-alerts.json');
+  assert.equal(c.requests[1].url,'https://raw.githubusercontent.com/SamLi46267/Geowarning/main/public-data/europe-alerts.json');
   assert.equal(c.requests[1].options.credentials,'omit');
   assert.equal(await c.api.loadSnapshot('europe'),fresh);
   assert.equal(c.requests.length,2);

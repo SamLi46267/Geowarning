@@ -19,7 +19,7 @@ export async function collect(points,{request=fetch,now=Date.now,reference=false
     const batch=points.slice(begin,begin+5);
     const response=await request(fusion.endpoint(batch,start,count,reference),{
       signal:AbortSignal.timeout(35000),redirect:'error',credentials:'omit',
-      headers:{'User-Agent':'GeoWarning-model/1.0 (https://github.com/SamLi46267/ndw)'}
+      headers:{'User-Agent':'GeoWarning-model/1.0 (https://github.com/SamLi46267/Geowarning)'}
     });
     if(response.status!==200) throw Error('Forecast provider returned '+response.status);
     const payload=await response.json(),items=Array.isArray(payload)?payload:[payload];

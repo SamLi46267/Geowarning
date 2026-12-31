@@ -114,7 +114,7 @@ async function publishedChina() {
   if (!preview) return local;
   const [packaged, published] = await Promise.all([
     local.catch(() => null),
-    read('https://raw.githubusercontent.com/SamLi46267/ndw/main/public-data/warnings.json', 4000).catch(() => null)
+    read('https://raw.githubusercontent.com/SamLi46267/Geowarning/main/public-data/warnings.json', 4000).catch(() => null)
   ]);
   const entries = Object.create(null);
   // Choose by the original per-city check time. A failed city must never

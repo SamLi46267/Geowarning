@@ -94,7 +94,7 @@
   // published collector outputs as well. Never contact providers from here.
   const preview = root.location?.origin === 'https://samli46267.github.io' &&
     root.location.pathname.startsWith('/Geowarning-preview/');
-  const published = 'https://raw.githubusercontent.com/SamLi46267/ndw/main/';
+  const published = 'https://raw.githubusercontent.com/SamLi46267/Geowarning/main/';
   const snapshots = new Map();
 
   async function loadJson(path) {

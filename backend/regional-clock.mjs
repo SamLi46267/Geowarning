@@ -11,7 +11,7 @@ export default {
     if (!env.NDW_ACTIONS_TOKEN) throw new Error('Missing NDW_ACTIONS_TOKEN');
 
     const response = await fetch(
-      'https://api.github.com/repos/SamLi46267/ndw/actions/workflows/' + workflow + '/dispatches',
+      'https://api.github.com/repos/SamLi46267/Geowarning/actions/workflows/' + workflow + '/dispatches',
       {
         method: 'POST',
         redirect: 'error',

@@ -12,7 +12,7 @@ body:
         every city in a single run. GitHub queue and deployment delays apply.
         After the workflow completes, return to geowarning.cn and choose
         **Refresh published data**. This request closes after successful deployment.
-        Workflow progress: https://github.com/geowarning/ndw/actions/workflows/deploy.yml
+        Workflow progress: https://github.com/SamLi46267/Geowarning/actions/workflows/deploy.yml
   - type: input
     id: city
     attributes:

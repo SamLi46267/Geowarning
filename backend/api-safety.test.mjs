@@ -182,7 +182,7 @@ test('isolated Pages preview resolves per-city check times without making provid
   assert.equal(result.entries[d],undefined);
   assert.equal(modules.api.getSnapshotCoverage(result).fresh,2);
   assert.equal(seen.length,2);
-  assert.equal(seen[1],'https://raw.githubusercontent.com/SamLi46267/ndw/main/public-data/warnings.json');
+  assert.equal(seen[1],'https://raw.githubusercontent.com/SamLi46267/Geowarning/main/public-data/warnings.json');
   published=null;
   modules.api.refreshSnapshot();
   assert.equal((await modules.api.loadSnapshot()).entries[a].checkedAt,old);
