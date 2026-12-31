@@ -1,4 +1,4 @@
-{"version":"9383c686a843","rows":[
+{"version":"d089876cd89e","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8340,6 +8340,7 @@
 [1798635454277,-151.173,62.128,70.8,2.1,"19 km NE of Skwentna, Alaska","earthquake","aka2026zvlwhi"],
 [1798635544710,-123.532333374023,39.783332824707,2.72000002861023,2.54,"11 km NNW of Laytonville, CA","earthquake","nc75485781"],
 [1798635546350,-117.5705,35.71283,1.36,0.76,"14 km NE of Ridgecrest, CA","earthquake","ci41382191"],
+[1798635786057,-149.969,66.032,7.2,1.8,"39 km W of Stevens Village, Alaska","earthquake","aka2026zvmbhp"],
 [1798636121538,-66.7402,-23.9806,186.875,6,"50 km WNW of San Antonio de los Cobres, Argentina","earthquake","us7000u9d2"],
 [1798636849701,-155.502,57.635,80,3.2,"63 km W of Karluk, Alaska","earthquake","aka2026zvmqrr"],
 [1798637014374,-176.763,52.035,117.2,2,"19 km NNW of Adak, Alaska","earthquake","aka2026zvmsug"],
@@ -8519,5 +8520,7 @@
 [1798702006060,-148.083,65.352,4.3,2.2,"28 km SE of Livengood, Alaska","earthquake","aka2026zwwwfy"],
 [1798702046630,-117.82383,36.01817,0.5,1.19,"12 km ESE of Coso Junction, CA","earthquake","ci41382407"],
 [1798702395830,-119.2475,34.87333,8.06,1.74,"9 km WNW of Pine Mountain Club, CA","earthquake","ci41382415"],
-[1798702614898,-148.906,64.231,5,1.9,"13 km ESE of Clear, Alaska","earthquake","aka2026zwxfax"]
+[1798702614898,-148.906,64.231,5,1.9,"13 km ESE of Clear, Alaska","earthquake","aka2026zwxfax"],
+[1798703160180,-122.724998474121,38.7693328857422,1.03999996185303,1.14,"3 km ESE of The Geysers, CA","earthquake","nc75486111"],
+[1798703404900,-155.480499267578,19.257833480835,33.1199989318848,2.44,"6 km N of Pāhala, Hawaii","earthquake","hv75092122"]
 ]}
