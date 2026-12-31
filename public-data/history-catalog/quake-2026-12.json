@@ -1,4 +1,4 @@
-{"version":"e0aaf4e1daea","rows":[
+{"version":"94c63c1a8f98","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8466,5 +8466,6 @@
 [1798686025361,-150.447,60.212,57,2.4,"36 km SSE of Funny River, Alaska","earthquake","aka2026zwnzhu"],
 [1798686224015,-152.434,61.276,4.2,1.3,"73 km WNW of Tyonek, Alaska","earthquake","aka2026zwobvo"],
 [1798686657339,-153.347,60.512,156,1.8,"63 km ENE of Port Alsworth, Alaska","earthquake","aka2026zwoijk"],
-[1798687145309,-152.749,60.556,5,1,"78 km W of Salamatof, Alaska","earthquake","aka2026zwopmj"]
+[1798687145309,-152.749,60.556,5,1,"78 km W of Salamatof, Alaska","earthquake","aka2026zwopmj"],
+[1798688177441,-143.552,60.514,11.5,2.2,"107 km SSW of McCarthy, Alaska","earthquake","aka2026zwpekj"]
 ]}
