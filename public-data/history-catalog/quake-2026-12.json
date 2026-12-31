@@ -1,4 +1,4 @@
-{"version":"388282bf529e","rows":[
+{"version":"0c5f414a57f9","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8646,5 +8646,6 @@
 [1798740591030,-122.764663696289,38.7919998168945,1.55999994277954,1.4,"2 km NNW of The Geysers, CA","earthquake","nc75486286"],
 [1798740712486,-143.458,60.506,5,2.2,"107 km SSW of McCarthy, Alaska","earthquake","aka2026zxsjpd"],
 [1798741580270,-118.51667,33.83917,11.62,2.98,"11 km WSW of Manhattan Beach, CA","earthquake","ci41382551"],
-[1798742084009,-159.318,55.404,4.3,2.4,"56 km S of Ivanof Bay, Alaska","earthquake","aka2026zxtabi"]
+[1798742084009,-159.318,55.404,4.3,2.4,"56 km S of Ivanof Bay, Alaska","earthquake","aka2026zxtabi"],
+[1798743597416,-155.181,58.106,98.5,1.6,"73 km NW of Karluk, Alaska","earthquake","aka2026zxtzbj"]
 ]}
