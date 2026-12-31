@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://geowarning.cn/"><img src="assets/icon-192.png" width="88" alt="GeoWarning 标志"></a>
+  <a href="https://geowarning.cn/"><img src="assets/icon-192.png" width="88" alt="GeoWarning 三维盾牌标志"></a>
 </p>
 
 <h1 align="center">GeoWarning</h1>
@@ -122,6 +122,7 @@ GDACS 更新逾期时，虚线标记显示上次报告的位置，当前状态�
 
 ## 仓库结构
 
+- [三维盾牌标志源文件](docs/branding/GeoWarning-Shield-3D.glb)（GLB）。
 - `index.html`、`css/`、`js/` 和 `assets/`：静态网站文件。
 - `public-data/`：已发布的预警、灾害记录和目录数据。
 - `backend/`：数据采集、测试与发布准备脚本。

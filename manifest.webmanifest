@@ -19,7 +19,13 @@
       "src": "assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "favicon.svg",
@@ -29,10 +35,55 @@
     }
   ],
   "shortcuts": [
-    { "name": "Global Alerts", "url": "./#/global", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
-    { "name": "China Warnings", "url": "./#/china", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
-    { "name": "U.S. Alerts (NWS)", "url": "./#/bulletins", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Rescue Directory", "url": "./#/rescue", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Emergency Tools", "url": "./#/tools", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "Global Alerts",
+      "url": "./#/global",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "China Warnings",
+      "url": "./#/china",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "U.S. Alerts (NWS)",
+      "url": "./#/bulletins",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Rescue Directory",
+      "url": "./#/rescue",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Emergency Tools",
+      "url": "./#/tools",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }
