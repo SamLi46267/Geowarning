@@ -1,4 +1,4 @@
-{"version":"0c5f414a57f9","rows":[
+{"version":"e43d12b74df4","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8555,6 +8555,7 @@
 [1798691437050,-118.50517,33.84033,10.31,3.16,"10 km WSW of Manhattan Beach, CA","earthquake","ci41382367"],
 [1798691655875,-143.474,60.515,10.5,2.2,"106 km SSW of McCarthy, Alaska","earthquake","aka2026zwrcrd"],
 [1798691996735,-153.227,60.01,140.2,2.6,"55 km ENE of Pedro Bay, Alaska","earthquake","aka2026zwrhra"],
+[1798692231720,-166.0255,54.1471666666667,3.39,-0.39,"16 km W of Akutan, Alaska","earthquake","av94572118"],
 [1798692284815,-152.23,61.251,14.5,1.2,"62 km WNW of Tyonek, Alaska","earthquake","aka2026zwrlud"],
 [1798692315580,-118.333,33.98017,15.37,1.5,"2 km SE of View Park-Windsor Hills, CA","earthquake","ci41382375"],
 [1798692578826,21.6329,36.693,10,4.6,"15 km SSW of Methóni, Greece","earthquake","us7000u9jb"],
@@ -8647,5 +8648,7 @@
 [1798740712486,-143.458,60.506,5,2.2,"107 km SSW of McCarthy, Alaska","earthquake","aka2026zxsjpd"],
 [1798741580270,-118.51667,33.83917,11.62,2.98,"11 km WSW of Manhattan Beach, CA","earthquake","ci41382551"],
 [1798742084009,-159.318,55.404,4.3,2.4,"56 km S of Ivanof Bay, Alaska","earthquake","aka2026zxtabi"],
-[1798743597416,-155.181,58.106,98.5,1.6,"73 km NW of Karluk, Alaska","earthquake","aka2026zxtzbj"]
+[1798743520000,-66.3375,17.9866666666667,14.76,1.9,"1 km SSE of Parcelas Peñuelas, Puerto Rico","earthquake","pr71542683"],
+[1798743597416,-155.181,58.106,98.5,1.6,"73 km NW of Karluk, Alaska","earthquake","aka2026zxtzbj"],
+[1798744886987,-154.691,59.236,9.8,2.3,"23 km SSE of Kokhanok, Alaska","earthquake","aka2026zxurwy"]
 ]}
