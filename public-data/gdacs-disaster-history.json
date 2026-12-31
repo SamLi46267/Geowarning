@@ -1,11 +1,11 @@
 {
   "source": "GDACS",
-  "updatedAt": "2026-12-31T17:09:41.322Z",
+  "updatedAt": "2026-12-31T17:29:42.014Z",
   "range": [
     "2025-01-01",
     "2026-12-31"
   ],
-  "count": 19313,
+  "count": 19317,
   "features": [
     {
       "type": "Feature",
@@ -130,7 +130,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -251,7 +251,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -846,7 +846,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -3033,7 +3033,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -47851,7 +47851,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -47909,7 +47909,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -47967,7 +47967,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -48025,7 +48025,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -48083,7 +48083,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -94439,7 +94439,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -94498,7 +94498,7 @@
         "_currentFeed": true,
         "_revisionConfirmed": true,
         "_verifiedAt": "2026-12-31T17:09:41.322Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -94533,7 +94533,7 @@
         "country": "Nigeria",
         "fromdate": "Wed, 16 Dec 2026 00:00:00 GMT",
         "todate": "Wed, 30 Dec 2026 00:00:00 GMT",
-        "datemodified": "Thu, 31 Dec 2026 12:17:02 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:15:38 GMT",
         "iso3": "NGA",
         "source": "GWIS",
         "sourceid": "",
@@ -94555,7 +94555,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -94591,7 +94591,7 @@
         "country": "Australia",
         "fromdate": "Wed, 16 Dec 2026 00:00:00 GMT",
         "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
-        "datemodified": "Thu, 31 Dec 2026 12:16:49 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:14:34 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -94613,7 +94613,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -94672,7 +94672,7 @@
         "_currentFeed": true,
         "_revisionConfirmed": true,
         "_verifiedAt": "2026-12-31T17:09:41.322Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -94707,7 +94707,7 @@
         "country": "Nigeria",
         "fromdate": "Wed, 16 Dec 2026 00:00:00 GMT",
         "todate": "Mon, 28 Dec 2026 00:00:00 GMT",
-        "datemodified": "Thu, 31 Dec 2026 12:17:37 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:16:22 GMT",
         "iso3": "NGA",
         "source": "GWIS",
         "sourceid": "",
@@ -94729,7 +94729,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -94765,7 +94765,7 @@
         "country": "Central African Republic, Chad",
         "fromdate": "Thu, 17 Dec 2026 00:00:00 GMT",
         "todate": "Wed, 30 Dec 2026 00:00:00 GMT",
-        "datemodified": "Thu, 31 Dec 2026 12:14:42 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:13:46 GMT",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -94788,11 +94788,11 @@
           "severitytext": "Green impact for forestfire in 5114 ha",
           "severityunit": "ha"
         },
-        "_rssPublishedAt": "Thu, 31 Dec 2026 12:14:43 GMT",
+        "_rssPublishedAt": "Thu, 31 Dec 2026 17:13:48 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -94828,7 +94828,7 @@
         "country": "South Sudan",
         "fromdate": "Thu, 17 Dec 2026 00:00:00 GMT",
         "todate": "Mon, 28 Dec 2026 00:00:00 GMT",
-        "datemodified": "Thu, 31 Dec 2026 12:14:36 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:13:42 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -94850,7 +94850,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -94909,7 +94909,7 @@
         "_currentFeed": true,
         "_revisionConfirmed": true,
         "_verifiedAt": "2026-12-31T17:09:41.322Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -94944,7 +94944,7 @@
         "country": "Central African Republic",
         "fromdate": "Thu, 17 Dec 2026 00:00:00 GMT",
         "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
-        "datemodified": "Thu, 31 Dec 2026 12:14:09 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:13:17 GMT",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -94966,7 +94966,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -95002,7 +95002,7 @@
         "country": "Central African Republic, Chad",
         "fromdate": "Sat, 19 Dec 2026 00:00:00 GMT",
         "todate": "Mon, 28 Dec 2026 00:00:00 GMT",
-        "datemodified": "Thu, 31 Dec 2026 12:12:45 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:11:48 GMT",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -95029,7 +95029,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -95065,7 +95065,7 @@
         "country": "South Sudan",
         "fromdate": "Sat, 19 Dec 2026 00:00:00 GMT",
         "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
-        "datemodified": "Thu, 31 Dec 2026 12:12:49 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:11:43 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -95087,7 +95087,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -95123,7 +95123,7 @@
         "country": "Central African Republic",
         "fromdate": "Sun, 20 Dec 2026 00:00:00 GMT",
         "todate": "Mon, 28 Dec 2026 00:00:00 GMT",
-        "datemodified": "Thu, 31 Dec 2026 12:11:30 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:09:48 GMT",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -95145,7 +95145,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -95209,7 +95209,7 @@
         "_currentFeed": true,
         "_revisionConfirmed": false,
         "_verifiedAt": "2026-12-31T17:09:41.322Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -95272,23 +95272,17 @@
     },
     {
       "type": "Feature",
-      "bbox": [
-        5.3445,
-        8.446,
-        5.3445,
-        8.446
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          5.3445,
-          8.446
+          5.344483219068757,
+          8.446007082120738
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034808,
-        "episodeid": 2,
+        "eventid": "1034808",
+        "episodeid": "2",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Nigeria",
@@ -95297,20 +95291,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034808&episodeid=2",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034808&episodeid=2&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034808"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034808"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Nigeria",
-        "fromdate": "2026-12-21T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:09:08",
+        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:09:08 GMT",
         "iso3": "NGA",
         "source": "GWIS",
         "sourceid": "",
@@ -95328,28 +95320,27 @@
           "severitytext": "Green impact for forestfire in 5851 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Thu, 31 Dec 2026 04:10:57 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        19.1574,
-        4.8923,
-        19.1574,
-        4.8923
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          19.1574,
-          4.8923
+          19.157409727866852,
+          4.892344074422849
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034775,
-        "episodeid": 1,
+        "eventid": "1034775",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Central African Republic, Democratic Republic of the Congo",
@@ -95358,20 +95349,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034775&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034775&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034775"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034775"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Central African Republic, Democratic Republic of the Congo",
-        "fromdate": "2026-12-21T00:00:00",
-        "todate": "2026-12-28T00:00:00",
-        "datemodified": "2026-12-31T17:09:22",
+        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
+        "todate": "Mon, 28 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:09:22 GMT",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -95389,28 +95378,27 @@
           "severitytext": "Green impact for forestfire in 5180 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Thu, 31 Dec 2026 17:09:22 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        23.8804,
-        7.9463,
-        23.8804,
-        7.9463
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.8804,
-          7.9463
+          23.880425021007618,
+          7.946342293718196
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034781,
-        "episodeid": 2,
+        "eventid": "1034781",
+        "episodeid": "2",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Central African Republic",
@@ -95419,20 +95407,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034781&episodeid=2",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034781&episodeid=2&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034781"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034781"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Central African Republic",
-        "fromdate": "2026-12-21T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-31T17:08:59",
+        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:08:59 GMT",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -95450,28 +95436,27 @@
           "severitytext": "Green impact for forestfire in 5241 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Tue, 29 Dec 2026 12:03:17 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        -4.5391,
-        9.784,
-        -4.5391,
-        9.784
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.5391,
-          9.784
+          -4.539137377747032,
+          9.78397426100835
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034767,
-        "episodeid": 2,
+        "eventid": "1034767",
+        "episodeid": "2",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Côte d'Ivoire, Burkina Faso",
@@ -95480,20 +95465,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034767&episodeid=2",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034767&episodeid=2&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034767"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034767"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Côte d'Ivoire, Burkina Faso",
-        "fromdate": "2026-12-22T00:00:00",
-        "todate": "2026-12-28T00:00:00",
-        "datemodified": "2026-12-31T17:07:45",
+        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
+        "todate": "Mon, 28 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:07:45 GMT",
         "iso3": "CIV",
         "source": "GWIS",
         "sourceid": "",
@@ -95511,7 +95494,12 @@
           "severitytext": "Green impact for forestfire in 5809 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Mon, 28 Dec 2026 16:01:49 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
@@ -95569,28 +95557,22 @@
         "_currentFeed": true,
         "_revisionConfirmed": false,
         "_verifiedAt": "2026-12-31T17:09:41.322Z",
-        "_active": true
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        5.7064,
-        11.1358,
-        5.7064,
-        11.1358
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          5.7064,
-          11.1358
+          5.706427762504839,
+          11.135752168618476
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034780,
-        "episodeid": 2,
+        "eventid": "1034780",
+        "episodeid": "2",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Nigeria",
@@ -95599,20 +95581,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034780&episodeid=2",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034780&episodeid=2&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034780"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034780"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Nigeria",
-        "fromdate": "2026-12-22T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-31T17:08:21",
+        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:08:21 GMT",
         "iso3": "NGA",
         "source": "GWIS",
         "sourceid": "",
@@ -95630,28 +95610,27 @@
           "severitytext": "Green impact for forestfire in 5188 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Tue, 29 Dec 2026 16:07:46 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        143.8179,
-        -18.8252,
-        143.8179,
-        -18.8252
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          143.8179,
-          -18.8252
+          143.817903763169,
+          -18.82515170628602
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034795,
-        "episodeid": 2,
+        "eventid": "1034795",
+        "episodeid": "2",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Australia",
@@ -95660,20 +95639,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034795&episodeid=2",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034795&episodeid=2&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034795"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034795"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Australia",
-        "fromdate": "2026-12-22T00:00:00",
-        "todate": "2026-12-30T00:00:00",
-        "datemodified": "2026-12-31T17:07:33",
+        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
+        "todate": "Wed, 30 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:07:33 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -95691,28 +95668,27 @@
           "severitytext": "Green impact for forestfire in 5797 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Wed, 30 Dec 2026 08:09:02 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        5.8407,
-        10.6849,
-        5.8407,
-        10.6849
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          5.8407,
-          10.6849
+          5.840683791456875,
+          10.684887098552753
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034779,
-        "episodeid": 5,
+        "eventid": "1034779",
+        "episodeid": "5",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Nigeria",
@@ -95721,20 +95697,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034779&episodeid=5",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034779&episodeid=5&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034779"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034779"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Nigeria",
-        "fromdate": "2026-12-22T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:07:40",
+        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:07:40 GMT",
         "iso3": "NGA",
         "source": "GWIS",
         "sourceid": "",
@@ -95752,28 +95726,27 @@
           "severitytext": "Green impact for forestfire in 12316 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Tue, 29 Dec 2026 16:08:01 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        139.0153,
-        -19.2863,
-        139.0153,
-        -19.2863
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.0153,
-          -19.2863
+          139.0153279099322,
+          -19.286347779676902
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034760,
-        "episodeid": 10,
+        "eventid": "1034760",
+        "episodeid": "10",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Australia",
@@ -95782,20 +95755,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034760&episodeid=10",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034760&episodeid=10&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034760"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034760"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Australia",
-        "fromdate": "2026-12-22T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-31T17:07:22",
+        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:07:22 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -95813,28 +95784,27 @@
           "severitytext": "Green impact for forestfire in 7734 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Sun, 27 Dec 2026 00:01:48 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        143.6988,
-        -19.47,
-        143.6988,
-        -19.47
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          143.6988,
-          -19.47
+          143.6987827708137,
+          -19.469954487189646
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034753,
-        "episodeid": 13,
+        "eventid": "1034753",
+        "episodeid": "13",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Australia",
@@ -95843,20 +95813,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034753&episodeid=13",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034753&episodeid=13&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034753"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034753"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Australia",
-        "fromdate": "2026-12-22T00:00:00",
-        "todate": "2026-12-30T00:00:00",
-        "datemodified": "2026-12-31T17:07:59",
+        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
+        "todate": "Wed, 30 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:07:59 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -95874,28 +95842,27 @@
           "severitytext": "Green impact for forestfire in 7884 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Sat, 26 Dec 2026 08:00:42 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        131.0036,
-        -29.8295,
-        131.0036,
-        -29.8295
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          131.0036,
-          -29.8295
+          131.00355966522483,
+          -29.829484630739774
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034771,
-        "episodeid": 1,
+        "eventid": "1034771",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Australia",
@@ -95904,20 +95871,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034771&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034771&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034771"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034771"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Australia",
-        "fromdate": "2026-12-22T00:00:00",
-        "todate": "2026-12-28T00:00:00",
-        "datemodified": "2026-12-31T17:08:42",
+        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
+        "todate": "Mon, 28 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:08:42 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -95935,28 +95900,27 @@
           "severitytext": "Green impact for forestfire in 10466 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Thu, 31 Dec 2026 17:08:42 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        -1.7884,
-        10.6991,
-        -1.7884,
-        10.6991
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -1.7884,
-          10.6991
+          -1.7884222150401885,
+          10.69907290774832
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034778,
-        "episodeid": 3,
+        "eventid": "1034778",
+        "episodeid": "3",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Ghana",
@@ -95965,20 +95929,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034778&episodeid=3",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034778&episodeid=3&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034778"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034778"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Ghana",
-        "fromdate": "2026-12-23T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-31T17:07:13",
+        "fromdate": "Wed, 23 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:07:13 GMT",
         "iso3": "GHA",
         "source": "GWIS",
         "sourceid": "",
@@ -95996,7 +95958,12 @@
           "severitytext": "Green impact for forestfire in 6206 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Tue, 29 Dec 2026 00:02:07 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
@@ -96054,28 +96021,22 @@
         "_currentFeed": true,
         "_revisionConfirmed": false,
         "_verifiedAt": "2026-12-31T17:09:41.322Z",
-        "_active": true
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        143.8409,
-        -18.0322,
-        143.8409,
-        -18.0322
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          143.8409,
-          -18.0322
+          143.84088451815583,
+          -18.032175445407425
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034752,
-        "episodeid": 10,
+        "eventid": "1034752",
+        "episodeid": "10",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Australia",
@@ -96084,20 +96045,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034752&episodeid=10",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034752&episodeid=10&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034752"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034752"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Australia",
-        "fromdate": "2026-12-23T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-31T17:06:57",
+        "fromdate": "Wed, 23 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:06:57 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -96115,28 +96074,27 @@
           "severitytext": "Green impact for forestfire in 8214 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Sat, 26 Dec 2026 08:00:35 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        24.2615,
-        7.3155,
-        24.2615,
-        7.3155
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          24.2615,
-          7.3155
+          24.26146630632919,
+          7.3154783040616795
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034774,
-        "episodeid": 4,
+        "eventid": "1034774",
+        "episodeid": "4",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Central African Republic",
@@ -96145,20 +96103,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034774&episodeid=4",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034774&episodeid=4&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034774"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034774"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Central African Republic",
-        "fromdate": "2026-12-23T00:00:00",
-        "todate": "2026-12-30T00:00:00",
-        "datemodified": "2026-12-31T17:06:44",
+        "fromdate": "Wed, 23 Dec 2026 00:00:00 GMT",
+        "todate": "Wed, 30 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:06:44 GMT",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -96176,28 +96132,27 @@
           "severitytext": "Green impact for forestfire in 5379 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Tue, 29 Dec 2026 12:02:08 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        25.0592,
-        7.5636,
-        25.0592,
-        7.5636
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          25.0592,
-          7.5636
+          25.059189533710217,
+          7.563631972332199
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034792,
-        "episodeid": 1,
+        "eventid": "1034792",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in South Sudan, Central African Republic",
@@ -96206,20 +96161,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034792&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034792&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034792"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034792"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "South Sudan, Central African Republic",
-        "fromdate": "2026-12-23T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-31T17:06:40",
+        "fromdate": "Wed, 23 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:06:40 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -96242,7 +96195,12 @@
           "severitytext": "Green impact for forestfire in 5075 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Thu, 31 Dec 2026 17:06:40 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
@@ -96305,7 +96263,7 @@
         "_currentFeed": true,
         "_revisionConfirmed": false,
         "_verifiedAt": "2026-12-31T17:09:41.322Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -96368,7 +96326,7 @@
         "_currentFeed": true,
         "_revisionConfirmed": false,
         "_verifiedAt": "2026-12-31T17:09:41.322Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -96426,28 +96384,22 @@
         "_currentFeed": true,
         "_revisionConfirmed": false,
         "_verifiedAt": "2026-12-31T17:09:41.322Z",
-        "_active": true
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        142.4063,
-        -19.087,
-        142.4063,
-        -19.087
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          142.4063,
-          -19.087
+          142.4062788983497,
+          -19.08700989698325
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034751,
-        "episodeid": 12,
+        "eventid": "1034751",
+        "episodeid": "12",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Australia",
@@ -96456,20 +96408,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034751&episodeid=12",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034751&episodeid=12&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034751"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034751"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Australia",
-        "fromdate": "2026-12-24T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-31T17:06:30",
+        "fromdate": "Thu, 24 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:06:30 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -96487,7 +96437,12 @@
           "severitytext": "Green impact for forestfire in 12544 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Sat, 26 Dec 2026 08:00:23 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
@@ -96550,7 +96505,7 @@
         "_currentFeed": true,
         "_revisionConfirmed": false,
         "_verifiedAt": "2026-12-31T17:09:41.322Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -96608,28 +96563,22 @@
         "_currentFeed": true,
         "_revisionConfirmed": false,
         "_verifiedAt": "2026-12-31T17:09:41.322Z",
-        "_active": true
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        -3.8708,
-        8.8467,
-        -3.8708,
-        8.8467
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.8708,
-          8.8467
+          -3.870759757958805,
+          8.846726063722404
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034777,
-        "episodeid": 5,
+        "eventid": "1034777",
+        "episodeid": "5",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Côte d'Ivoire",
@@ -96638,20 +96587,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034777&episodeid=5",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034777&episodeid=5&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034777"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034777"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Côte d'Ivoire",
-        "fromdate": "2026-12-25T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:05:25",
+        "fromdate": "Fri, 25 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:05:25 GMT",
         "iso3": "CIV",
         "source": "GWIS",
         "sourceid": "",
@@ -96663,28 +96610,27 @@
           "severitytext": "Green impact for forestfire in 7002 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Tue, 29 Dec 2026 00:01:29 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        142.3401,
-        -19.8679,
-        142.3401,
-        -19.8679
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          142.3401,
-          -19.8679
+          142.3400934148401,
+          -19.867902064301788
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034784,
-        "episodeid": 3,
+        "eventid": "1034784",
+        "episodeid": "3",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Australia",
@@ -96693,20 +96639,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034784&episodeid=3",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034784&episodeid=3&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034784"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034784"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Australia",
-        "fromdate": "2026-12-25T00:00:00",
-        "todate": "2026-12-30T00:00:00",
-        "datemodified": "2026-12-31T17:05:59",
+        "fromdate": "Fri, 25 Dec 2026 00:00:00 GMT",
+        "todate": "Wed, 30 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:05:59 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -96724,7 +96668,12 @@
           "severitytext": "Green impact for forestfire in 8632 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Tue, 29 Dec 2026 16:05:12 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
@@ -96782,7 +96731,7 @@
         "_currentFeed": true,
         "_revisionConfirmed": false,
         "_verifiedAt": "2026-12-31T17:09:41.322Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -96845,28 +96794,22 @@
         "_currentFeed": true,
         "_revisionConfirmed": false,
         "_verifiedAt": "2026-12-31T17:09:41.322Z",
-        "_active": true
+        "_active": false
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        35.8787,
-        9.6535,
-        35.8787,
-        9.6535
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          35.8787,
-          9.6535
+          35.878721935056966,
+          9.653529073999522
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034790,
-        "episodeid": 1,
+        "eventid": "1034790",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Ethiopia",
@@ -96875,20 +96818,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034790&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034790&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034790"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034790"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Ethiopia",
-        "fromdate": "2026-12-25T00:00:00",
-        "todate": "2026-12-29T00:00:00",
-        "datemodified": "2026-12-31T17:05:43",
+        "fromdate": "Fri, 25 Dec 2026 00:00:00 GMT",
+        "todate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:05:43 GMT",
         "iso3": "ETH",
         "source": "GWIS",
         "sourceid": "",
@@ -96906,28 +96847,27 @@
           "severitytext": "Green impact for forestfire in 5293 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Thu, 31 Dec 2026 17:05:44 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        5.8372,
-        10.5074,
-        5.8372,
-        10.5074
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          5.8372,
-          10.5074
+          5.83716914793675,
+          10.507416382958732
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034806,
-        "episodeid": 2,
+        "eventid": "1034806",
+        "episodeid": "2",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Nigeria",
@@ -96936,20 +96876,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034806&episodeid=2",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034806&episodeid=2&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034806"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034806"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Nigeria",
-        "fromdate": "2026-12-25T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:05:31",
+        "fromdate": "Fri, 25 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:05:31 GMT",
         "iso3": "NGA",
         "source": "GWIS",
         "sourceid": "",
@@ -96967,7 +96905,12 @@
           "severitytext": "Green impact for forestfire in 5111 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Thu, 31 Dec 2026 04:06:50 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
@@ -97087,29 +97030,23 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        131.4399,
-        -30.1143,
-        131.4399,
-        -30.1143
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          131.4399,
-          -30.1143
+          131.4399022182317,
+          -30.114286390692936
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034770,
-        "episodeid": 1,
+        "eventid": "1034770",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Australia",
@@ -97118,20 +97055,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034770&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034770&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034770"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034770"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Australia",
-        "fromdate": "2026-12-26T00:00:00",
-        "todate": "2026-12-28T00:00:00",
-        "datemodified": "2026-12-31T17:05:06",
+        "fromdate": "Sat, 26 Dec 2026 00:00:00 GMT",
+        "todate": "Mon, 28 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:05:06 GMT",
         "iso3": "AUS",
         "source": "GWIS",
         "sourceid": "",
@@ -97149,7 +97084,12 @@
           "severitytext": "Green impact for forestfire in 15243 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Thu, 31 Dec 2026 17:05:12 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
@@ -97270,23 +97210,17 @@
     },
     {
       "type": "Feature",
-      "bbox": [
-        23.5489,
-        7.869,
-        23.5489,
-        7.869
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.5489,
-          7.869
+          23.54891055284686,
+          7.868976952543018
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034789,
-        "episodeid": 5,
+        "eventid": "1034789",
+        "episodeid": "5",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Central African Republic",
@@ -97295,20 +97229,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034789&episodeid=5",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034789&episodeid=5&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034789"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034789"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Central African Republic",
-        "fromdate": "2026-12-26T00:00:00",
-        "todate": "2026-12-30T00:00:00",
-        "datemodified": "2026-12-31T17:05:19",
+        "fromdate": "Sat, 26 Dec 2026 00:00:00 GMT",
+        "todate": "Wed, 30 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:05:19 GMT",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -97326,7 +97258,12 @@
           "severitytext": "Green impact for forestfire in 5903 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Tue, 29 Dec 2026 16:04:42 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
@@ -97562,7 +97499,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -97741,7 +97678,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -98089,7 +98026,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -98147,7 +98084,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -98205,7 +98142,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -98263,7 +98200,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -98379,7 +98316,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -99737,7 +99674,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -99853,7 +99790,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -100211,7 +100148,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -214090,7 +214027,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -214153,7 +214090,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -214210,8 +214147,8 @@
         "_rssPublishedAt": "Thu, 17 Dec 2026 04:03:13 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_revisionConfirmed": false,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -214559,7 +214496,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -214617,7 +214554,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -1123156,7 +1123093,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -1123214,7 +1123151,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -1123272,7 +1123209,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -1123330,7 +1123267,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -1123388,29 +1123325,23 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        -52.6201,
-        -1.6352,
-        -52.6201,
-        -1.6352
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -52.6201,
-          -1.6352
+          -52.620128068120614,
+          -1.6351797000087527
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034783,
-        "episodeid": 7,
+        "eventid": "1034783",
+        "episodeid": "7",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Brazil",
@@ -1123419,20 +1123350,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034783&episodeid=7",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034783&episodeid=7&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034783"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034783"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Brazil",
-        "fromdate": "2026-12-21T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:09:24",
+        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:09:24 GMT",
         "iso3": "BRA",
         "source": "GWIS",
         "sourceid": "",
@@ -1123450,28 +1123379,27 @@
           "severitytext": "Green impact for forestfire in 6470 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Tue, 29 Dec 2026 00:03:22 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        -53.1017,
-        -1.8327,
-        -53.1017,
-        -1.8327
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -53.1017,
-          -1.8327
+          -53.10168821109865,
+          -1.8326571637800404
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034816,
-        "episodeid": 1,
+        "eventid": "1034816",
+        "episodeid": "1",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Brazil",
@@ -1123480,20 +1123408,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034816&episodeid=1",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034816&episodeid=1&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034816"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034816"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Brazil",
-        "fromdate": "2026-12-21T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:09:03",
+        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:09:03 GMT",
         "iso3": "BRA",
         "source": "GWIS",
         "sourceid": "",
@@ -1123511,28 +1123437,27 @@
           "severitytext": "Green impact for forestfire in 6126 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Thu, 31 Dec 2026 17:09:03 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        26.0572,
-        6.5613,
-        26.0572,
-        6.5613
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          26.0572,
-          6.5613
+          26.05717250449815,
+          6.561308989599253
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034724,
-        "episodeid": 13,
+        "eventid": "1034724",
+        "episodeid": "13",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in South Sudan, Central African Republic",
@@ -1123541,20 +1123466,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034724&episodeid=13",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034724&episodeid=13&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034724"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034724"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "South Sudan, Central African Republic",
-        "fromdate": "2026-12-20T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:09:40",
+        "fromdate": "Sun, 20 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:09:40 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -1123577,28 +1123500,27 @@
           "severitytext": "Green impact for forestfire in 17708 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Wed, 23 Dec 2026 16:00:38 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        19.8422,
-        7.7969,
-        19.8422,
-        7.7969
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          19.8422,
-          7.7969
+          19.84218006613548,
+          7.796879910478231
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034749,
-        "episodeid": 18,
+        "eventid": "1034749",
+        "episodeid": "18",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Central African Republic",
@@ -1123607,20 +1123529,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034749&episodeid=18",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034749&episodeid=18&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034749"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034749"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Central African Republic",
-        "fromdate": "2026-12-22T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:08:13",
+        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:08:13 GMT",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -1123638,28 +1123558,27 @@
           "severitytext": "Green impact for forestfire in 45429 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Fri, 25 Dec 2026 20:00:44 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        24.2667,
-        7.7266,
-        24.2667,
-        7.7266
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          24.2667,
-          7.7266
+          24.266723327524385,
+          7.726643138966224
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034757,
-        "episodeid": 7,
+        "eventid": "1034757",
+        "episodeid": "7",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Central African Republic",
@@ -1123668,20 +1123587,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034757&episodeid=7",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034757&episodeid=7&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034757"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034757"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Central African Republic",
-        "fromdate": "2026-12-23T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:07:05",
+        "fromdate": "Wed, 23 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:07:05 GMT",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -1123699,28 +1123616,27 @@
           "severitytext": "Green impact for forestfire in 7139 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Sun, 27 Dec 2026 00:01:28 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        26.682,
-        6.4374,
-        26.682,
-        6.4374
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          26.682,
-          6.4374
+          26.682024792911378,
+          6.4374399490091365
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034764,
-        "episodeid": 10,
+        "eventid": "1034764",
+        "episodeid": "10",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in South Sudan, Central African Republic",
@@ -1123729,20 +1123645,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034764&episodeid=10",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034764&episodeid=10&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034764"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034764"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "South Sudan, Central African Republic",
-        "fromdate": "2026-12-23T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:06:49",
+        "fromdate": "Wed, 23 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:06:49 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -1123765,28 +1123679,27 @@
           "severitytext": "Green impact for forestfire in 14668 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Sun, 27 Dec 2026 16:01:13 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        31.3641,
-        9.1199,
-        31.3641,
-        9.1199
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          31.3641,
-          9.1199
+          31.364121412991864,
+          9.119873412704385
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034768,
-        "episodeid": 8,
+        "eventid": "1034768",
+        "episodeid": "8",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in South Sudan",
@@ -1123795,20 +1123708,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034768&episodeid=8",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034768&episodeid=8&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034768"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034768"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "South Sudan",
-        "fromdate": "2026-12-25T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:05:52",
+        "fromdate": "Fri, 25 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:05:52 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -1123826,28 +1123737,27 @@
           "severitytext": "Green impact for forestfire in 10088 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Mon, 28 Dec 2026 12:00:56 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        24.0789,
-        7.6126,
-        24.0789,
-        7.6126
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          24.0789,
-          7.6126
+          24.078944370312424,
+          7.612592401273058
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034769,
-        "episodeid": 12,
+        "eventid": "1034769",
+        "episodeid": "12",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Central African Republic",
@@ -1123856,20 +1123766,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034769&episodeid=12",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034769&episodeid=12&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034769"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034769"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Central African Republic",
-        "fromdate": "2026-12-24T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:06:11",
+        "fromdate": "Thu, 24 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:06:11 GMT",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -1123887,28 +1123795,27 @@
           "severitytext": "Green impact for forestfire in 55775 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Mon, 28 Dec 2026 12:01:11 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        25.6037,
-        6.8867,
-        25.6037,
-        6.8867
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          25.6037,
-          6.8867
+          25.603716809713426,
+          6.886656950348395
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034772,
-        "episodeid": 9,
+        "eventid": "1034772",
+        "episodeid": "9",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in South Sudan, Central African Republic",
@@ -1123917,20 +1123824,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034772&episodeid=9",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034772&episodeid=9&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034772"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034772"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "South Sudan, Central African Republic",
-        "fromdate": "2026-12-24T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:06:23",
+        "fromdate": "Thu, 24 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:06:23 GMT",
         "iso3": "SSD",
         "source": "GWIS",
         "sourceid": "",
@@ -1123953,28 +1123858,27 @@
           "severitytext": "Green impact for forestfire in 28769 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Mon, 28 Dec 2026 16:00:16 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        33.7122,
-        7.7165,
-        33.7122,
-        7.7165
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          33.7122,
-          7.7165
+          33.712191199699284,
+          7.716509300255202
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034773,
-        "episodeid": 7,
+        "eventid": "1034773",
+        "episodeid": "7",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Ethiopia, South Sudan",
@@ -1123983,20 +1123887,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034773&episodeid=7",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034773&episodeid=7&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034773"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034773"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Ethiopia, South Sudan",
-        "fromdate": "2026-12-25T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:05:48",
+        "fromdate": "Fri, 25 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:05:48 GMT",
         "iso3": "ETH",
         "source": "GWIS",
         "sourceid": "",
@@ -1124019,7 +1123921,12 @@
           "severitytext": "Green impact for forestfire in 11696 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Mon, 28 Dec 2026 16:00:39 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
@@ -1124076,7 +1123983,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -1124134,7 +1124041,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -1124192,7 +1124099,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -1124255,7 +1124162,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -1124313,7 +1124220,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -1124376,7 +1124283,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -1124439,29 +1124346,23 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        24.9748,
-        6.8191,
-        24.9748,
-        6.8191
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          24.9748,
-          6.8191
+          24.97482576615968,
+          6.819074624694157
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034801,
-        "episodeid": 4,
+        "eventid": "1034801",
+        "episodeid": "4",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Central African Republic",
@@ -1124470,20 +1124371,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034801&episodeid=4",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034801&episodeid=4&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034801"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034801"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Central African Republic",
-        "fromdate": "2026-12-25T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:06:04",
+        "fromdate": "Fri, 25 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:06:04 GMT",
         "iso3": "CAF",
         "source": "GWIS",
         "sourceid": "",
@@ -1124501,28 +1124400,27 @@
           "severitytext": "Green impact for forestfire in 8337 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Wed, 30 Dec 2026 16:05:30 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
       "type": "Feature",
-      "bbox": [
-        34.0398,
-        7.1226,
-        34.0398,
-        7.1226
-      ],
       "geometry": {
         "type": "Point",
         "coordinates": [
-          34.0398,
-          7.1226
+          34.039816636603234,
+          7.12257727909134
         ]
       },
       "properties": {
         "eventtype": "WF",
-        "eventid": 1034802,
-        "episodeid": 5,
+        "eventid": "1034802",
+        "episodeid": "5",
         "eventname": "",
         "glide": "",
         "name": "Forest fires in Ethiopia, South Sudan",
@@ -1124531,20 +1124429,18 @@
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
-          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=WF&eventid=1034802&episodeid=5",
-          "report": "https://www.gdacs.org/report.aspx?eventid=1034802&episodeid=5&eventtype=WF",
-          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=WF&eventid=1034802"
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034802"
         },
         "alertlevel": "Green",
         "alertscore": 1,
         "episodealertlevel": "Green",
         "episodealertscore": 0.5,
         "istemporary": "false",
-        "iscurrent": "true",
+        "iscurrent": true,
         "country": "Ethiopia, South Sudan",
-        "fromdate": "2026-12-24T00:00:00",
-        "todate": "2026-12-31T00:00:00",
-        "datemodified": "2026-12-31T17:06:17",
+        "fromdate": "Thu, 24 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:06:17 GMT",
         "iso3": "ETH",
         "source": "GWIS",
         "sourceid": "",
@@ -1124567,7 +1124463,12 @@
           "severitytext": "Green impact for forestfire in 10774 ha",
           "severityunit": "ha"
         },
-        "_active": false
+        "_rssPublishedAt": "Wed, 30 Dec 2026 16:06:32 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
       }
     },
     {
@@ -1124624,7 +1124525,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -1124682,7 +1124583,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -1124745,7 +1124646,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -1124803,7 +1124704,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     },
@@ -1124861,7 +1124762,244 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T17:09:41.322Z",
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.551566303370283,
+          7.746944351767916
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "eventid": "1034723",
+        "episodeid": "22",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Central African Republic",
+        "description": "Forest fires in Central African Republic",
+        "htmldescription": "Green Forest fires in Central African Republic from: 16 Dec 2026 to: 31 Dec 2026.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "url": {
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034723"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Central African Republic",
+        "fromdate": "Wed, 16 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:16:00 GMT",
+        "iso3": "CAF",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "CF",
+            "iso3": "CAF",
+            "countryname": "Central African Republic"
+          }
+        ],
+        "severitydata": {
+          "severity": 22822,
+          "severitytext": "Green impact for forestfire in 22822 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Wed, 23 Dec 2026 12:03:10 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.03600453952299,
+          9.084437834519022
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "eventid": "1034793",
+        "episodeid": "5",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in South Sudan",
+        "description": "Forest fires in South Sudan",
+        "htmldescription": "Green Forest fires in South Sudan from: 16 Dec 2026 to: 31 Dec 2026.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "url": {
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034793"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "South Sudan",
+        "fromdate": "Wed, 16 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:14:42 GMT",
+        "iso3": "SSD",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "SS",
+            "iso3": "SSD",
+            "countryname": "South Sudan"
+          }
+        ],
+        "severitydata": {
+          "severity": 6701,
+          "severitytext": "Green impact for forestfire in 6701 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Wed, 30 Dec 2026 12:13:37 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.73630824160075,
+          7.659870392893398
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "eventid": "1034803",
+        "episodeid": "4",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Central African Republic",
+        "description": "Forest fires in Central African Republic",
+        "htmldescription": "Green Forest fires in Central African Republic from: 17 Dec 2026 to: 31 Dec 2026.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "url": {
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034803"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Central African Republic",
+        "fromdate": "Thu, 17 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:13:20 GMT",
+        "iso3": "CAF",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "CF",
+            "iso3": "CAF",
+            "countryname": "Central African Republic"
+          }
+        ],
+        "severitydata": {
+          "severity": 5578,
+          "severitytext": "Green impact for forestfire in 5578 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Wed, 30 Dec 2026 16:12:51 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
+        "_active": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.62747955534698,
+          8.64358608716171
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "eventid": "1034820",
+        "episodeid": "1",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Ethiopia, South Sudan",
+        "description": "Forest fires in Ethiopia, South Sudan",
+        "htmldescription": "Green Forest fires in Ethiopia, South Sudan from: 20 Dec 2026 to: 31 Dec 2026.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "url": {
+          "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034820"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Ethiopia, South Sudan",
+        "fromdate": "Sun, 20 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 17:10:18 GMT",
+        "iso3": "ETH",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "ET",
+            "iso3": "ETH",
+            "countryname": "Ethiopia"
+          },
+          {
+            "iso2": "SS",
+            "iso3": "SSD",
+            "countryname": "South Sudan"
+          }
+        ],
+        "severitydata": {
+          "severity": 6458,
+          "severitytext": "Green impact for forestfire in 6458 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Thu, 31 Dec 2026 17:10:29 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T17:29:42.014Z",
         "_active": true
       }
     }
