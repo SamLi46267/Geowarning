@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://geowarning.cn/"><img src="assets/icon-192.png" width="120" alt="GeoWarning logo"></a>
+  <a href="https://geowarning.cn/"><img src="assets/icon-192.png" width="120" alt="GeoWarning 3D shield logo"></a>
 </p>
 
 <h1 align="center">GeoWarning</h1>
@@ -124,6 +124,7 @@ After visiting online, the safety guide can be read offline in the same browser.
 
 ## Repository layout
 
+- [3D shield logo source](docs/branding/GeoWarning-Shield-3D.glb) (GLB).
 - `index.html`, `css/`, `js/`, and `assets/` contain the static site.
 - `public-data/` contains published warnings, disaster records, and directory data.
 - `backend/` contains collectors, tests, and site preparation scripts.

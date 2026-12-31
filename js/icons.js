@@ -1,6 +1,6 @@
 /* Shared icon set, extracted from app.js to keep the main controller smaller. */
 window.ND_ICONS = {
-    brand: '<img src="assets/brand.webp" width="36" height="36" alt="">',
+    brand: '<img src="assets/brand.webp" width="30" height="30" alt="">',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',

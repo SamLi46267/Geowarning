@@ -1,5 +1,5 @@
 /* Cache safety knowledge and application assets, never live warning snapshots. */
-const CACHE = 'ndw-shell-gdacs-1-repo2-globe1-blue1';
+const CACHE = 'ndw-shell-gdacs-1-repo2-globe1-blue1-shield3d1';
 const CORE_ASSETS = [
   './css/section-design.css',
   './css/model-explorer.css', './css/model-lab.css', './css/model-hazards.css',
@@ -30,7 +30,7 @@ const LAZY_ASSETS = [
       './assets/layers/' + region + '-' + type + '.webp')),
   './assets/europe-map.jpg', './assets/europe-map.json', './assets/japan-map.jpg', './assets/japan-map.json',
   './js/pinyin-pro.js', './js/three.min.js', './js/games.js',
-  './assets/orbitron-display.ttf', './assets/icon-192.png', './assets/icon-512.png', './assets/apple-touch-icon.png',
+  './assets/orbitron-display.ttf', './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable-512.png', './assets/apple-touch-icon.png',
   './assets/game-aqua.webp', './assets/game-pyro.webp',
   './assets/world-satellite.webp', './assets/earth-clouds.webp', './assets/china-nasa.webp', './assets/world-satellite-hi.webp',
   './assets/world-satellite.jpg', './assets/earth-clouds.jpg', './assets/china-nasa.jpg', './assets/world-countries.geojson', './assets/tectonic-plates.geojson', './assets/database-regions.geojson', './assets/database-waters.geojson', './assets/world-cities.json', './assets/us-states-map.json', './assets/real-time-global.webp', './assets/real-time-china.webp', './assets/real-time-us.webp'

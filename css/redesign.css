@@ -294,7 +294,7 @@ body.main-page #navbar { background: color-mix(in srgb, var(--bg) 99%, transpare
 }
 @media (max-width: 420px) {
   #navbar .site-wordmark { font-size: .8rem; gap: 4px; }
-  #navbar .site-wordmark > img { width: 28px; }
+  #navbar .site-wordmark > img { width: 28px; height: auto; }
 }
 .main-landing, [data-theme="light"] .main-landing { padding-top: 0; background: var(--bg); }
 .main-hero {
