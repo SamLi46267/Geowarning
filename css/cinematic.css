@@ -12,8 +12,14 @@
   --holo:#63e6d2; --scene-accent:#559fff;
 }
 :root[data-theme=light]:not(.high-contrast) {
-  --bg:#f2f7fa; --bg-alt:#e6eff5; --card:#fff; --card-solid:#fff;
-  --text:#102435; --text-mid:#425c70; --holo:#006e6a; --scene-accent:#1465a6;
+  --bg:#e7f1fc; --bg-alt:#d8e9f9; --card:#f8fbff; --card-solid:#f8fbff;
+  --card-hover:#d0e5fa; --card-2:#dfecfa; --panel:#f8fbff;
+  --border:#b1cce4; --border-strong:#547a9e;
+  --text:#102c49; --text-mid:#304e6f; --text-dim:#405e7d;
+  --holo:#155a9e; --holo-bright:#10467f; --holo-soft:#d2e6fc; --holo-line:#77a6d1;
+  --tonal-bg:#d2e6fc; --tonal-text:#15487b;
+  --chart-line:#1862a8; --chart-text:var(--text-mid); --chart-grid:rgba(84,122,158,.23);
+  --scene-accent:#1768b1;
 }
 #view :is(h1,h2,h3) { text-wrap:balance; }
 #view :is(time,.stat-num,.gkpi b,.us-metric b,.pred-temp,.pred-mini-now,.hist-panel strong,.hm-body) {

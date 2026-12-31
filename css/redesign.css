@@ -304,7 +304,7 @@ body.main-page #navbar { background: color-mix(in srgb, var(--bg) 99%, transpare
   overflow: clip;
 }
 [data-theme="light"] .main-hero {
-  background: linear-gradient(to bottom, transparent 60%, color-mix(in srgb, var(--bg) 56%, transparent) 84%, var(--bg) 100%), radial-gradient(ellipse 46% 88% at 76% 46%, #a8d8ed, #dceef9 60%, var(--bg));
+  background: linear-gradient(to bottom, transparent 60%, color-mix(in srgb, var(--bg) 56%, transparent) 84%, var(--bg) 100%), radial-gradient(ellipse 57% 92% at 76% 42%, #8bbfeb, #c4e0fa 58%, var(--bg));
 }
 .main-hero > .main-landing-inner {
   pointer-events: none;
@@ -451,7 +451,7 @@ body.main-page .orbit-scene .bg-globe, [data-theme="light"] body.main-page .orbi
 }
 @media (max-width: 760px) {
   .main-hero { background: radial-gradient(ellipse 68% 34% at 50% 25%, #12385e, var(--bg)); }
-  [data-theme="light"] .main-hero { background: radial-gradient(ellipse 68% 34% at 50% 25%, #c5e1f1, var(--bg)); }
+  [data-theme="light"] .main-hero { background: radial-gradient(ellipse 76% 39% at 50% 22%, #a2cdf2, #d1e6fa 65%, var(--bg)); }
   .main-hero > .main-landing-inner { min-height: 0; }
   .orbit-scene { position: relative; height: clamp(210px, 66vw, 310px); }
   .high-contrast .orbit-scene { display: none; }
@@ -1403,7 +1403,7 @@ body.main-page .orbit-scene .bg-globe, [data-theme="light"] body.main-page .orbi
   --glass: #08222ef5; --edge: #539d9f; --accent: #8af3dc; --ink: #f1fffe;
 }
 [data-theme="light"] :is(.orbit-tag,.orbit-zoom,.orbit-detail) {
-  --glass: #fafffffa; --edge: #549191; --accent: #006659; --ink: #0b323d;
+  --glass: #f3f9fffa; --edge: #6595c0; --accent: #155a9e; --ink: #183b5b;
 }
 .orbit-tag {
   position: absolute; top: 0; left: 0; z-index: 1; height: 42px;

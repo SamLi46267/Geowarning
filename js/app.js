@@ -1162,7 +1162,7 @@
     var root = document.documentElement;
     var theme = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f2f7fa' : '#071320';
+    document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#e7f1fc' : '#071320';
     try { localStorage.setItem('ndw-theme', theme); } catch (error) { /* The active theme still works. */ }
     var content = themeButtonContent();
     document.querySelectorAll('[data-action="toggle-theme"]').forEach(function (button) {

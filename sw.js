@@ -1,5 +1,5 @@
 /* Cache safety knowledge and application assets, never live warning snapshots. */
-const CACHE = 'ndw-shell-gdacs-1-repo2-globe1';
+const CACHE = 'ndw-shell-gdacs-1-repo2-globe1-blue1';
 const CORE_ASSETS = [
   './css/section-design.css',
   './css/model-explorer.css', './css/model-lab.css', './css/model-hazards.css',
