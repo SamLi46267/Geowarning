@@ -1,4 +1,4 @@
-{"version":"09e8c4c0da8a","rows":[
+{"version":"3691ae1768d3","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8629,5 +8629,6 @@
 [1798736458275,-158.57,55.938,5,2.1,"36 km E of Perryville, Alaska","earthquake","aka2026zxqacv"],
 [1798736472140,-122.707832336426,38.0081672668457,10.5100002288818,1.5,"2 km SW of Lagunitas-Forest Knolls, CA","earthquake","nc75486251"],
 [1798736888046,-150.161,61.924,52.2,2.5,"20 km NNW of Willow, Alaska","earthquake","aka2026zxqghw"],
-[1798737357800,-116.27817,32.84317,9.02,1.39,"24 km E of Pine Valley, CA","earthquake","ci41382527"]
+[1798737357800,-116.27817,32.84317,9.02,1.39,"24 km E of Pine Valley, CA","earthquake","ci41382527"],
+[1798738874940,-116.978,33.89983,10.67,1.78,"3 km S of Beaumont, CA","earthquake","ci41382543"]
 ]}
