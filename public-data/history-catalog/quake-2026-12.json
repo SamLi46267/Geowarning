@@ -1,4 +1,4 @@
-{"version":"304196172220","rows":[
+{"version":"66d8ab542c78","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8476,5 +8476,7 @@
 [1798691655913,-143.474,60.517,10.3,2.1,"106 km SSW of McCarthy, Alaska","earthquake","aka2026zwrcrd"],
 [1798692315580,-118.333,33.98017,15.37,1.5,"2 km SE of View Park-Windsor Hills, CA","earthquake","ci41382375"],
 [1798692662460,-116.71017,34.02967,11.7,0.69,"12 km W of Morongo Valley, CA","earthquake","ci41382383"],
-[1798694173582,-149.891,62.272,9,2,"12 km N of Susitna North, Alaska","earthquake","aka2026zwsnbe"]
+[1798694173582,-149.891,62.272,9,2,"12 km N of Susitna North, Alaska","earthquake","aka2026zwsnbe"],
+[1798694872973,-152.994,60.338,150.9,2.5,"74 km E of Port Alsworth, Alaska","earthquake","aka2026zwsxek"],
+[1798695753851,-145.842,63.395,5,2.4,"35 km NNW of Paxson, Alaska","earthquake","aka2026zwtjxe"]
 ]}
