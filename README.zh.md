@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://geowarning.cn/"><img src="assets/icon-192.png" width="88" alt="GeoWarning 标志"></a>
+  <a href="https://geowarning.cn/"><img src="assets/icon-192.png" width="120" alt="GeoWarning 标志"></a>
 </p>
 
 <h1 align="center">GeoWarning</h1>
@@ -16,14 +16,16 @@
 </p>
 
 <p align="center">
-  <a href="https://geowarning.cn/"><img src="docs/screenshots/home-desktop.webp" width="72%" alt="GeoWarning 桌面首页，显示 3D 地球与区域预警快捷入口"></a>
-  <a href="https://geowarning.cn/"><img src="docs/screenshots/home-mobile.webp" width="21%" alt="GeoWarning 手机首页与底部导航"></a>
+  <a href="https://geowarning.cn/"><img src="docs/screenshots/home-desktop.webp" width="72%" alt="GeoWarning 深色桌面首页，新灾害地球标志、互动地图和预警快捷入口"></a>
+  <a href="https://geowarning.cn/"><img src="docs/screenshots/home-mobile.webp" width="21%" alt="GeoWarning 浅色手机首页与底部导航，显示新标志"></a>
 </p>
 
 GeoWarning 汇集官方灾害报告、互动地图、模型预测、历史统计及应急资源。无需注册即可浏览，支持电脑与手机、浅色和深色主题，以及中文、英语、西班牙语、法语、意大利语和日语六种界面语言。
 
 > [!IMPORTANT]
 > GeoWarning 提供灾害信息与模型估算，不能替代当地主管部门的官方预警或紧急服务。请核对报告时间、覆盖范围及官方指示。
+
+[标志（PNG）](assets/icon-192.png) · [应用图标](assets/icon-512.png) · [社交分享图](assets/og-card.png)
 
 ## 功能一览
 
@@ -37,7 +39,7 @@ GeoWarning 汇集官方灾害报告、互动地图、模型预测、历史统计
 | [![历史灾害数据、筛选条件与趋势图表](docs/screenshots/analytics.webp)](https://geowarning.cn/#/analytics) | [![AquaSentry 水上救援与 PyroGuard 森林巡逻产品入口](docs/screenshots/products.webp)](https://geowarning.cn/#/products) |
 | 按时间、地区和灾种筛选档案，对比历史趋势。 | 通过水上救援和森林巡逻挑战练习应急决策。 |
 
-*截图来自正式网站，画面中的报告与统计仅代表当时显示的数据。*
+*首页截图展示新版品牌的预览效果，其他截图介绍已发布功能。画面中的报告与统计仅代表截图时的数据。*
 
 - **区域预警** · [中国](https://geowarning.cn/#/china)、[美国](https://geowarning.cn/#/bulletins)、[欧洲与日本](https://geowarning.cn/#/regional)。
 - **预测与准备** · [天气预测](https://geowarning.cn/#/predictions)、[救援联系](https://geowarning.cn/#/rescue)、[安全指南](https://geowarning.cn/#/guide)、[应急工具](https://geowarning.cn/#/tools)。

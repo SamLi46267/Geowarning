@@ -248,7 +248,7 @@ button, .btn { touch-action: manipulation; }
   :root { --nav-h: 62px; }
   .container, .nav-inner { padding-inline: 18px; }
   .brand { font-size: .86rem; }
-  .brand svg { width: 27px; height: 27px; }
+  .brand img { width: 32px; }
   .home-dashboard .hero { padding: 24px 0 18px; }
   .home-dashboard .hero-left { gap: 18px; }
   .home-dashboard .hero-title { font-size: 1.7rem; }

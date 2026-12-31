@@ -271,7 +271,6 @@ body:not(.playing-game) #view :is(.btn-outline, .map-scan-btn, .district-pill, .
 body.main-page #navbar { background: color-mix(in srgb, var(--bg) 99%, transparent); }
 #navbar .site-topbar { max-width: 1360px; padding-inline: clamp(0px, 2.2vw - 8px, 28px); }
 #navbar .site-wordmark { border: 0; font-size: 1.03rem; letter-spacing: -.025em; font-weight: 700; }
-#navbar .site-wordmark > svg { height: 31px; width: 31px; }
 #navbar .site-nav-link[aria-current="page"] {
   background: var(--holo-soft);
   color: var(--holo);
@@ -294,8 +293,8 @@ body.main-page #navbar { background: color-mix(in srgb, var(--bg) 99%, transpare
   #navbar .site-top-controls .nav-search-btn span { display: none; }
 }
 @media (max-width: 420px) {
-  #navbar .site-wordmark { font-size: .82rem; gap: 4px; }
-  #navbar .site-wordmark > svg { width: 24px; }
+  #navbar .site-wordmark { font-size: .8rem; gap: 4px; }
+  #navbar .site-wordmark > img { width: 28px; }
 }
 .main-landing, [data-theme="light"] .main-landing { padding-top: 0; background: var(--bg); }
 .main-hero {
