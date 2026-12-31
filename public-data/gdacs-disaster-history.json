@@ -1,11 +1,11 @@
 {
   "source": "GDACS",
-  "updatedAt": "2026-12-31T07:09:57.682Z",
+  "updatedAt": "2026-12-31T07:21:11.840Z",
   "range": [
     "2025-01-01",
     "2026-12-30"
   ],
-  "count": 19262,
+  "count": 19264,
   "features": [
     {
       "type": "Feature",
@@ -286256,7 +286256,7 @@
         "_currentFeed": true,
         "_revisionConfirmed": true,
         "_verifiedAt": "2026-12-31T07:09:57.682Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -286314,7 +286314,7 @@
         "_currentFeed": true,
         "_revisionConfirmed": false,
         "_verifiedAt": "2026-12-31T07:09:57.682Z",
-        "_active": true
+        "_active": false
       }
     },
     {
@@ -286559,7 +286559,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -287350,7 +287350,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -287469,7 +287469,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -287768,7 +287768,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -288191,7 +288191,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -288798,7 +288798,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -289354,7 +289354,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -290525,7 +290525,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -290583,7 +290583,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -290824,7 +290824,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -291064,7 +291064,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -291365,7 +291365,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -291539,7 +291539,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -291597,7 +291597,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -291835,7 +291835,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -291956,7 +291956,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -292014,7 +292014,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -292072,7 +292072,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -292307,7 +292307,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -292720,7 +292720,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -293916,7 +293916,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -294528,7 +294528,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -294586,7 +294586,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -298083,7 +298083,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -298207,7 +298207,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -298641,7 +298641,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -298760,7 +298760,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -299120,7 +299120,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1115858,7 +1115858,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1115916,7 +1115916,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1116032,7 +1116032,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1116090,7 +1116090,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1116148,7 +1116148,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1116264,7 +1116264,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1116322,7 +1116322,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1116380,7 +1116380,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1116554,7 +1116554,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1116680,7 +1116680,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1116796,7 +1116796,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1116854,7 +1116854,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1116912,7 +1116912,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1116970,7 +1116970,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1117028,7 +1117028,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1117509,7 +1117509,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1118878,7 +1118878,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1119004,7 +1119004,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1119183,7 +1119183,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1119299,7 +1119299,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1119357,7 +1119357,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1119536,7 +1119536,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1119720,7 +1119720,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1119778,7 +1119778,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1119830,7 +1119830,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1119888,7 +1119888,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1120125,7 +1120125,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1120299,7 +1120299,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1120362,7 +1120362,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1120541,7 +1120541,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1120599,7 +1120599,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1120657,7 +1120657,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1120715,7 +1120715,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1120778,7 +1120778,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1120836,7 +1120836,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1120899,7 +1120899,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1120957,7 +1120957,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1121015,7 +1121015,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1121078,7 +1121078,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1121136,7 +1121136,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1121199,7 +1121199,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1121257,7 +1121257,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1121320,7 +1121320,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1121378,7 +1121378,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1121436,7 +1121436,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1121494,7 +1121494,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1121557,7 +1121557,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1121615,7 +1121615,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1121673,7 +1121673,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2026-12-31T07:09:57.682Z",
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
         "_active": true
       }
     },
@@ -1121736,6 +1121736,122 @@
           "severityunit": ""
         },
         "_active": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.0181254,
+          -3.1931356
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "eventid": "1104253",
+        "episodeid": "193",
+        "eventname": "",
+        "glide": "",
+        "name": "Flood in Indonesia",
+        "description": "Flood in Indonesia",
+        "htmldescription": "Green Flood in Indonesia from: 24 Oct 2026 01 to: 31 Dec 2026 01.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
+        "url": {
+          "report": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104253"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Indonesia",
+        "fromdate": "Sat, 24 Oct 2026 01:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 01:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 07:10:48 GMT",
+        "iso3": "IDN",
+        "source": "GLOFAS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "ID",
+            "iso3": "IDN",
+            "countryname": "Indonesia"
+          }
+        ],
+        "severitydata": {
+          "severity": 0,
+          "severitytext": "Magnitude 0 ",
+          "severityunit": ""
+        },
+        "_rssPublishedAt": "Thu, 29 Oct 2026 09:29:04 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
+        "_active": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.2676656,
+          38.0339842
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "eventid": "1104290",
+        "episodeid": "24",
+        "eventname": "",
+        "glide": "",
+        "name": "Flood in United States",
+        "description": "Flood in United States",
+        "htmldescription": "Green Flood in United States from: 17 Nov 2026 01 to: 31 Dec 2026 01.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
+        "url": {
+          "report": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104290"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "United States",
+        "fromdate": "Tue, 17 Nov 2026 01:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 01:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 07:11:31 GMT",
+        "iso3": "USA",
+        "source": "GLOFAS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "US",
+            "iso3": "USA",
+            "countryname": "United States"
+          }
+        ],
+        "severitydata": {
+          "severity": 0,
+          "severitytext": "Magnitude 0 ",
+          "severityunit": ""
+        },
+        "_rssPublishedAt": "Fri, 20 Nov 2026 09:07:26 GMT",
+        "_revisionSource": "datemodified",
+        "_currentFeed": true,
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T07:21:11.840Z",
+        "_active": true
       }
     }
   ]
