@@ -18702,7 +18702,7 @@
 ["WF","1034745","Green","Forest fires in Central African Republic, Sudan","2026-12-15T00:00:00.000Z",[23.526779778408685,8.399684216746996],[{"iso2":"CF","countryname":"Central African Republic"},{"iso2":"SD","countryname":"Sudan"}],"2026-12",[31],"2026-12-30T21:21:18.000Z",204],
 ["WF","1034696","Green","Forest fires in Central African Republic, Sudan","2026-12-15T00:00:00.000Z",[23.32607795810283,8.920511446893945],[{"iso2":"CF","countryname":"Central African Republic"},{"iso2":"SD","countryname":"Sudan"}],"2026-12",[31],"2026-12-30T21:21:02.000Z",204],
 ["WF","1034636","Green","Forest fires in Central African Republic","2026-12-15T00:00:00.000Z",[25.0345116745374,6.980446063089031],[{"iso2":"CF","countryname":"Central African Republic"},{"countryname":"Central African Republic"}],"2026-12",[31],"2026-12-30T21:20:17.000Z",91],
-["WF","1034783","Green","Green forest fire notification in Brazil","2026-12-21T00:00:00.000Z",[-52.620128068120614,-1.6351797000087527],[{"countryname":"Brazil"},{"iso2":"BR","countryname":"Brazil"}],"2026-12",[31],"2026-12-31T12:11:14.000Z",12],
+["WF","1034783","Green","Forest fires in Brazil","2026-12-21T00:00:00.000Z",[-52.620128068120614,-1.6351797000087527],[{"iso2":"BR","countryname":"Brazil"}],"2026-12",[31],"2026-12-31T12:11:14.000Z",12],
 ["WF","1034797","Green","Forest fires in Australia","2026-12-27T00:00:00.000Z",[134.36257296308264,-17.52390287509362],[{"iso2":"AU","countryname":"Australia"}],"2026-12",[31],"2026-12-31T12:04:54.000Z",14],
 ["WF","1034723","Green","Forest fires in Central African Republic","2026-12-16T00:00:00.000Z",[24.551326849862484,7.747732840761945],[{"iso2":"CF","countryname":"Central African Republic"}],"2026-12",[31],"2026-12-31T12:17:09.000Z",91],
 ["WF","1034793","Green","Forest fires in South Sudan","2026-12-16T00:00:00.000Z",[30.03562789256234,9.085166405897462],[{"iso2":"SS","countryname":"South Sudan"}],"2026-12",[31],"2026-12-31T12:15:58.000Z",441],
@@ -31791,5 +31791,5 @@
 ["WF",1023218,"Green","Forest fires in Central African Republic","2025-01-02T00:00:00.000Z",[25.283,7.2635],[{"iso2":"CF","countryname":"Central African Republic"}],"2025-01",[31],"2025-01-05T12:00:39.000Z",91],
 ["WF",1023216,"Green","Forest fires in Central African Republic","2025-01-03T00:00:00.000Z",[25.3066,7.1353],[{"iso2":"CF","countryname":"Central African Republic"}],"2025-01",[31],"2025-01-05T12:00:16.000Z",91],
 ["WF","1034815","Green","Forest fires in Australia","2026-12-28T00:00:00.000Z",[131.88475439403075,-23.294664386715194],[{"iso2":"AU","countryname":"Australia"}],"2026-12",[31],"2026-12-31T12:04:08.000Z",14],
-["WF","1034816","Green","Green forest fire notification in Brazil","2026-12-21T00:00:00.000Z",[-53.10168821109865,-1.8326571637800404],[{"countryname":"Brazil"}],"2026-12",[31],"2026-12-31T12:11:09.000Z",12]
+["WF","1034816","Green","Forest fires in Brazil","2026-12-21T00:00:00.000Z",[-53.10168821109865,-1.8326571637800404],[{"iso2":"BR","countryname":"Brazil"}],"2026-12",[31],"2026-12-31T12:11:09.000Z",12]
 ]}

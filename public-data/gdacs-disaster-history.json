@@ -1,6 +1,6 @@
 {
   "source": "GDACS",
-  "updatedAt": "2026-12-31T12:30:07.616Z",
+  "updatedAt": "2026-12-31T12:45:52.066Z",
   "range": [
     "2025-01-01",
     "2026-12-31"
@@ -129,8 +129,8 @@
         "_rssPublishedAt": "Fri, 25 Dec 2026 12:04:50 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -250,8 +250,8 @@
         "_rssPublishedAt": "Sat, 19 Dec 2026 12:09:23 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -845,8 +845,8 @@
         "_rssPublishedAt": "Wed, 30 Dec 2026 00:11:22 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -3032,8 +3032,8 @@
         "_rssPublishedAt": "Wed, 30 Dec 2026 07:39:56 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -47850,8 +47850,8 @@
         "_rssPublishedAt": "Fri, 25 Dec 2026 16:06:27 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -47908,8 +47908,8 @@
         "_rssPublishedAt": "Tue, 22 Dec 2026 16:05:09 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -47963,11 +47963,11 @@
           "severitytext": "Magnitude 0 ",
           "severityunit": ""
         },
-        "_rssPublishedAt": "Thu, 31 Dec 2026 08:21:31 GMT",
+        "_rssPublishedAt": "Thu, 31 Dec 2026 12:29:18 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -48024,8 +48024,8 @@
         "_rssPublishedAt": "Tue, 29 Dec 2026 08:26:48 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -48082,8 +48082,8 @@
         "_rssPublishedAt": "Tue, 29 Dec 2026 08:01:24 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -94438,8 +94438,8 @@
         "_rssPublishedAt": "Fri, 18 Dec 2026 11:36:17 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -94496,8 +94496,8 @@
         "_rssPublishedAt": "Wed, 23 Dec 2026 12:03:10 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -94554,8 +94554,8 @@
         "_rssPublishedAt": "Sun, 27 Dec 2026 12:04:41 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -94612,8 +94612,8 @@
         "_rssPublishedAt": "Thu, 17 Dec 2026 16:00:58 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -94670,8 +94670,8 @@
         "_rssPublishedAt": "Wed, 30 Dec 2026 12:13:37 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -94728,8 +94728,8 @@
         "_rssPublishedAt": "Fri, 25 Dec 2026 20:03:55 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -94791,8 +94791,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 12:14:43 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -94849,8 +94849,8 @@
         "_rssPublishedAt": "Sat, 19 Dec 2026 16:01:15 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -94907,8 +94907,8 @@
         "_rssPublishedAt": "Wed, 30 Dec 2026 16:12:51 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -94965,8 +94965,8 @@
         "_rssPublishedAt": "Sat, 19 Dec 2026 16:02:05 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -95028,8 +95028,8 @@
         "_rssPublishedAt": "Wed, 23 Dec 2026 12:01:26 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -95086,8 +95086,8 @@
         "_rssPublishedAt": "Mon, 28 Dec 2026 12:03:06 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -95144,8 +95144,8 @@
         "_rssPublishedAt": "Wed, 23 Dec 2026 16:00:57 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -95207,8 +95207,8 @@
         "_rssPublishedAt": "Wed, 23 Dec 2026 16:00:38 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -95323,8 +95323,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 04:10:57 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -95381,8 +95381,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 12:10:49 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -95439,8 +95439,8 @@
         "_rssPublishedAt": "Tue, 29 Dec 2026 12:03:17 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -95494,12 +95494,12 @@
           "severitytext": "Green impact for forestfire in 5809 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Mon, 28 Dec 2026 16:01:49 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -95552,12 +95552,12 @@
           "severitytext": "Green impact for forestfire in 40172 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Fri, 25 Dec 2026 20:00:44 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -95610,12 +95610,12 @@
           "severitytext": "Green impact for forestfire in 5188 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Tue, 29 Dec 2026 16:07:46 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -95668,12 +95668,12 @@
           "severitytext": "Green impact for forestfire in 5797 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Wed, 30 Dec 2026 08:09:02 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -95726,12 +95726,12 @@
           "severitytext": "Green impact for forestfire in 12316 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Tue, 29 Dec 2026 16:08:01 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -95784,12 +95784,12 @@
           "severitytext": "Green impact for forestfire in 7734 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Sun, 27 Dec 2026 00:01:48 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -95842,12 +95842,12 @@
           "severitytext": "Green impact for forestfire in 7884 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Sat, 26 Dec 2026 08:00:42 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -95903,8 +95903,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 12:10:34 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -95958,12 +95958,12 @@
           "severitytext": "Green impact for forestfire in 6206 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Tue, 29 Dec 2026 00:02:07 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96016,12 +96016,12 @@
           "severitytext": "Green impact for forestfire in 7019 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Sun, 27 Dec 2026 00:01:28 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96074,12 +96074,12 @@
           "severitytext": "Green impact for forestfire in 8214 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Sat, 26 Dec 2026 08:00:35 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96132,12 +96132,12 @@
           "severitytext": "Green impact for forestfire in 5379 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Tue, 29 Dec 2026 12:02:08 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96195,12 +96195,12 @@
           "severitytext": "Green impact for forestfire in 5075 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Thu, 31 Dec 2026 12:08:25 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96258,12 +96258,12 @@
           "severitytext": "Green impact for forestfire in 14550 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Sun, 27 Dec 2026 16:01:13 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96321,12 +96321,12 @@
           "severitytext": "Green impact for forestfire in 23970 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Mon, 28 Dec 2026 16:00:16 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96379,12 +96379,12 @@
           "severitytext": "Green impact for forestfire in 49736 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Mon, 28 Dec 2026 12:01:11 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96437,12 +96437,12 @@
           "severitytext": "Green impact for forestfire in 12544 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Sat, 26 Dec 2026 08:00:23 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96500,12 +96500,12 @@
           "severitytext": "Green impact for forestfire in 8790 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Wed, 30 Dec 2026 16:06:32 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96558,12 +96558,12 @@
           "severitytext": "Green impact for forestfire in 6526 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Wed, 30 Dec 2026 16:05:30 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96610,12 +96610,12 @@
           "severitytext": "Green impact for forestfire in 7002 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Tue, 29 Dec 2026 00:01:29 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96668,12 +96668,12 @@
           "severitytext": "Green impact for forestfire in 8632 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Tue, 29 Dec 2026 16:05:12 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96726,12 +96726,12 @@
           "severitytext": "Green impact for forestfire in 9728 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Mon, 28 Dec 2026 12:00:56 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96789,12 +96789,12 @@
           "severitytext": "Green impact for forestfire in 10083 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Mon, 28 Dec 2026 16:00:39 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96847,12 +96847,12 @@
           "severitytext": "Green impact for forestfire in 5293 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Thu, 31 Dec 2026 12:06:51 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96905,12 +96905,12 @@
           "severitytext": "Green impact for forestfire in 5111 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Thu, 31 Dec 2026 04:06:50 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -96968,12 +96968,12 @@
           "severitytext": "Green impact for forestfire in 7599 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Wed, 30 Dec 2026 12:03:56 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -97026,12 +97026,12 @@
           "severitytext": "Green impact for forestfire in 7456 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Sun, 27 Dec 2026 16:00:37 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -97084,12 +97084,12 @@
           "severitytext": "Green impact for forestfire in 15243 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Thu, 31 Dec 2026 12:06:24 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -97142,12 +97142,12 @@
           "severitytext": "Green impact for forestfire in 6437 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Thu, 31 Dec 2026 00:06:13 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -97200,12 +97200,12 @@
           "severitytext": "Green impact for forestfire in 5699 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Thu, 31 Dec 2026 12:06:08 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -97258,12 +97258,12 @@
           "severitytext": "Green impact for forestfire in 5903 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Tue, 29 Dec 2026 16:04:42 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -97319,8 +97319,8 @@
         "_rssPublishedAt": "Wed, 30 Dec 2026 12:03:49 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -97379,12 +97379,12 @@
           "severitytext": "Green impact for forestfire in 6979 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Wed, 30 Dec 2026 16:03:23 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -97495,12 +97495,12 @@
           "severitytext": "Green impact for forestfire in 5360 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Thu, 31 Dec 2026 12:05:38 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -97553,12 +97553,12 @@
           "severitytext": "Green impact for forestfire in 6625 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Wed, 30 Dec 2026 12:03:45 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -97616,12 +97616,12 @@
           "severitytext": "Green impact for forestfire in 5651 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Wed, 30 Dec 2026 16:03:42 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
+        "_active": true
       }
     },
     {
@@ -97677,8 +97677,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 12:04:25 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -97735,8 +97735,8 @@
         "_rssPublishedAt": "Wed, 30 Dec 2026 00:03:51 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -97793,8 +97793,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 04:04:07 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -98025,8 +98025,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 12:02:40 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -98083,8 +98083,8 @@
         "_rssPublishedAt": "Sun, 29 Nov 2026 09:07:43 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -98141,8 +98141,8 @@
         "_rssPublishedAt": "Thu, 29 Oct 2026 09:29:04 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -98199,8 +98199,8 @@
         "_rssPublishedAt": "Fri, 20 Nov 2026 09:07:26 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -98315,8 +98315,8 @@
         "_rssPublishedAt": "Wed, 23 Dec 2026 14:18:29 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -99673,8 +99673,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 00:07:02 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -99789,8 +99789,8 @@
         "_rssPublishedAt": "Tue, 29 Dec 2026 12:00:56 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -100147,8 +100147,8 @@
         "_rssPublishedAt": "Wed, 30 Dec 2026 16:03:19 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -214026,8 +214026,8 @@
         "_rssPublishedAt": "Tue, 22 Dec 2026 16:07:41 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -214089,8 +214089,8 @@
         "_rssPublishedAt": "Tue, 22 Dec 2026 16:08:05 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -214147,8 +214147,8 @@
         "_rssPublishedAt": "Thu, 17 Dec 2026 04:03:13 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -214495,8 +214495,8 @@
         "_rssPublishedAt": "Mon, 28 Dec 2026 13:06:12 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -214553,8 +214553,8 @@
         "_rssPublishedAt": "Mon, 28 Dec 2026 12:38:00 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -1123092,8 +1123092,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 04:03:39 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -1123150,8 +1123150,8 @@
         "_rssPublishedAt": "Wed, 30 Dec 2026 21:04:15 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -1123208,8 +1123208,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 04:03:04 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -1123266,8 +1123266,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 08:03:09 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -1123324,8 +1123324,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 12:04:09 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -1123342,22 +1123342,48 @@
         "eventtype": "WF",
         "eventid": "1034783",
         "episodeid": "7",
-        "name": "Green forest fire notification in Brazil",
-        "description": "On 21/12/2026, a forest fire started in Brazil,  until 31/12/2026.",
-        "country": "Brazil",
-        "alertlevel": "Green",
-        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
-        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
-        "datemodified": "Thu, 31 Dec 2026 12:11:14 GMT",
-        "iscurrent": true,
-        "_rssPublishedAt": "Tue, 29 Dec 2026 00:03:22 GMT",
-        "_revisionSource": "datemodified",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Brazil",
+        "description": "Forest fires in Brazil",
+        "htmldescription": "Green Forest fires in Brazil from: 21 Dec 2026 to: 31 Dec 2026.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
           "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034783"
         },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Brazil",
+        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 12:11:14 GMT",
+        "iso3": "BRA",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "BR",
+            "iso3": "BRA",
+            "countryname": "Brazil"
+          }
+        ],
+        "severitydata": {
+          "severity": 6470,
+          "severitytext": "Green impact for forestfire in 6470 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Tue, 29 Dec 2026 00:03:22 GMT",
+        "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     },
@@ -1123374,22 +1123400,48 @@
         "eventtype": "WF",
         "eventid": "1034816",
         "episodeid": "1",
-        "name": "Green forest fire notification in Brazil",
-        "description": "On 21/12/2026, a forest fire started in Brazil,  until 31/12/2026.",
-        "country": "Brazil",
-        "alertlevel": "Green",
-        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
-        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
-        "datemodified": "Thu, 31 Dec 2026 12:11:09 GMT",
-        "iscurrent": true,
-        "_rssPublishedAt": "Thu, 31 Dec 2026 12:11:10 GMT",
-        "_revisionSource": "datemodified",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Brazil",
+        "description": "Forest fires in Brazil",
+        "htmldescription": "Green Forest fires in Brazil from: 21 Dec 2026 to: 31 Dec 2026.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
           "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034816"
         },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Brazil",
+        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
+        "todate": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "datemodified": "Thu, 31 Dec 2026 12:11:09 GMT",
+        "iso3": "BRA",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "BR",
+            "iso3": "BRA",
+            "countryname": "Brazil"
+          }
+        ],
+        "severitydata": {
+          "severity": 6126,
+          "severitytext": "Green impact for forestfire in 6126 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Thu, 31 Dec 2026 12:11:10 GMT",
+        "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2026-12-31T12:30:07.616Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2026-12-31T12:45:52.066Z",
         "_active": true
       }
     }
