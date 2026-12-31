@@ -1,4 +1,4 @@
-{"version":"70ceaa2fd755","rows":[
+{"version":"388282bf529e","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8536,6 +8536,7 @@
 [1798682764773,58.3831,-31.2906,10,4.5,"Southwest Indian Ridge","earthquake","us7000u9hu"],
 [1798683418910,-116.76167,33.30017,10.47,0.8,"7 km N of Lake Henshaw, CA","earthquake","ci41382359"],
 [1798683420127,111.8264,-9.4194,67,6,"144 km S of Boyolangu, Indonesia","earthquake","us7000u9hv"],
+[1798683582800,-89.482,36.301,6.13,1.57,"4 km N of Ridgely, Tennessee","earthquake","nm60629891"],
 [1798684069260,-122.729835510254,38.7641677856445,2.79999995231628,2.67,"3 km ESE of The Geysers, CA","earthquake","nc75486026"],
 [1798684228530,-67.1233333333333,18.036,15.74,2.37,"4 km W of Palmarejo, Puerto Rico","earthquake","pr71542603"],
 [1798684530658,-161.274,55.279,85.2,2.1,"49 km W of Sand Point, Alaska","earthquake","aka2026zwndnd"],
@@ -8644,5 +8645,6 @@
 [1798740316719,-146.221,60.996,16.5,2.5,"16 km SSE of Valdez, Alaska","earthquake","aka2026zxsdwj"],
 [1798740591030,-122.764663696289,38.7919998168945,1.55999994277954,1.4,"2 km NNW of The Geysers, CA","earthquake","nc75486286"],
 [1798740712486,-143.458,60.506,5,2.2,"107 km SSW of McCarthy, Alaska","earthquake","aka2026zxsjpd"],
-[1798741580270,-118.51667,33.83917,11.62,2.98,"11 km WSW of Manhattan Beach, CA","earthquake","ci41382551"]
+[1798741580270,-118.51667,33.83917,11.62,2.98,"11 km WSW of Manhattan Beach, CA","earthquake","ci41382551"],
+[1798742084009,-159.318,55.404,4.3,2.4,"56 km S of Ivanof Bay, Alaska","earthquake","aka2026zxtabi"]
 ]}
