@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://geowarning.cn/"><img src="assets/icon-192.png" width="88" alt="GeoWarning logo"></a>
+  <a href="https://geowarning.cn/"><img src="assets/icon-192.png" width="120" alt="GeoWarning logo"></a>
 </p>
 
 <h1 align="center">GeoWarning</h1>
@@ -16,14 +16,16 @@
 </p>
 
 <p align="center">
-  <a href="https://geowarning.cn/"><img src="docs/screenshots/home-desktop.webp" width="72%" alt="GeoWarning desktop homepage with a 3D globe and regional alert shortcuts"></a>
-  <a href="https://geowarning.cn/"><img src="docs/screenshots/home-mobile.webp" width="21%" alt="GeoWarning mobile homepage and bottom navigation"></a>
+  <a href="https://geowarning.cn/"><img src="docs/screenshots/home-desktop.webp" width="72%" alt="GeoWarning dark-theme desktop homepage with the new disaster-globe logo, interactive Earth and alert shortcuts"></a>
+  <a href="https://geowarning.cn/"><img src="docs/screenshots/home-mobile.webp" width="21%" alt="GeoWarning light-theme mobile homepage and bottom navigation with the new logo"></a>
 </p>
 
 GeoWarning brings official disaster reports, interactive maps, model-based weather outlooks, historical analytics and emergency resources together in one free-to-browse website. It supports desktop and mobile, light and dark themes, and six interface languages (Chinese, English, Spanish, French, Italian and Japanese).
 
 > [!IMPORTANT]
 > GeoWarning provides information and model estimates. Always consult current official warnings and local emergency services. Archived data, forecasts and an empty alert list cannot establish safety.
+
+[Logo (PNG)](assets/icon-192.png) · [App icon](assets/icon-512.png) · [Social sharing card](assets/og-card.png)
 
 ## Explore GeoWarning
 
@@ -37,7 +39,7 @@ GeoWarning brings official disaster reports, interactive maps, model-based weath
 | [![Historical hazard analytics with filters and a time-series chart](docs/screenshots/analytics.webp)](https://geowarning.cn/#/analytics) | [![AquaSentry Water Rescue and PyroGuard Forest Patrol](docs/screenshots/products.webp)](https://geowarning.cn/#/products) |
 | Filter collected records by date, place and hazard type, and compare historical trends. | Practise decision-making through water rescue and forest patrol challenges. |
 
-*Screenshots are from the live website. The reports and statistics shown reflect the time of capture.*
+*The homepage screenshots show the new branding in the review build. Other screenshots illustrate released features. Reports and statistics reflect the time of capture.*
 
 - **Regional alerts** · [China](https://geowarning.cn/#/china), [United States](https://geowarning.cn/#/bulletins), [Europe and Japan](https://geowarning.cn/#/regional).
 - **Forecasts and preparedness** · [Weather outlooks](https://geowarning.cn/#/predictions), [rescue contacts](https://geowarning.cn/#/rescue), [safety guide](https://geowarning.cn/#/guide), [emergency tools](https://geowarning.cn/#/tools).

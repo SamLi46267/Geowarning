@@ -121,7 +121,7 @@ h1, h2, h3, h4 { line-height: 1.25; font-weight: 700; }
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
-.brand svg { flex-shrink: 0; }
+.brand img { flex: none; height: auto; }
 .brand-name { letter-spacing: 0.2px; }
 
 .nav-links { display: flex; align-items: center; gap: 4px; }

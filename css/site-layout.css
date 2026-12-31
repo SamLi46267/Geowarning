@@ -11,7 +11,6 @@ html { scroll-padding-block: calc(var(--site-header-height) + env(safe-area-inse
   display: flex; align-items: center; justify-content: space-between; gap: clamp(4px, 1vw, 16px);
 }
 #navbar .site-wordmark { flex: 0 1 auto; gap: 6px; min-width: 0; padding: 0; color: var(--text); white-space: nowrap; }
-.site-wordmark > svg { width: 27px; height: 27px; flex: none; }
 .site-wordmark > span { overflow: hidden; text-overflow: ellipsis; }
 #navbar .site-topbar .site-desktop-nav { display: flex; flex-direction: row; align-items: center; gap: 4px; }
 .site-top-controls { display: flex; align-items: center; flex: none; gap: 4px; }
@@ -90,8 +89,8 @@ body.playing-game #connectionNotice { display: none; }
     width: auto; max-height: calc(100dvh - var(--site-header-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
   }
 }
-@media (max-width: 360px) {
-  #navbar .site-wordmark { font-size: .82rem; }
+@media (max-width: 380px) {
+  .site-language { min-width: 44px; }
   #navbar .site-top-controls { gap: 1px; }
 }
 
