@@ -4,7 +4,7 @@
  "sourceUrl": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/",
  "period": "day",
  "generatedAt": "2026-12-31T15:29:04.000Z",
- "fetchedAt": "2026-12-31T15:29:11.606Z",
+ "fetchedAt": "2026-12-31T15:29:44.243Z",
  "summary": {
   "count": 192,
   "total": 192,
