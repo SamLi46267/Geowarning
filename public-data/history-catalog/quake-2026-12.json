@@ -1,4 +1,4 @@
-{"version":"e43d12b74df4","rows":[
+{"version":"8ca014842e29","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8591,11 +8591,14 @@
 [1798706527460,-116.85517,33.99617,18.02,1.51,"8 km NNE of Banning, CA","earthquake","ci41382423"],
 [1798706827080,-115.131666666667,48.0983333333333,4.06,2.21,"1 km NNE of Happys Inn, Montana","earthquake","mb90222808"],
 [1798706892640,-155.498001098633,19.1933326721191,27.8999996185303,2.74,"2 km WSW of Pāhala, Hawaii","earthquake","hv75092147"],
+[1798707220257,-148.672,56.712,5,3.9,"240 km ESE of Chiniak, Alaska","earthquake","aka2026zwztmk"],
 [1798707564280,-116.66633,33.44733,2.78,0.65,"12 km S of Anza, CA","earthquake","ci41382431"],
 [1798707677740,-117.15717,33.99333,11.1,0.79,"7 km SSE of Redlands, CA","earthquake","ci41382439"],
 [1798710129480,-116.70533,33.53667,6.1,0.61,"4 km SW of Anza, CA","earthquake","ci41382447"],
 [1798710739360,-115.125,48.0985,7.36,1.77,"2 km NE of Happys Inn, Montana","earthquake","mb90222813"],
+[1798710758369,178.741,51.382,39.8,3.8,"Rat Islands, Aleutian Islands, Alaska","earthquake","aka2026zxbssn"],
 [1798711430970,-117.156,33.98817,10.87,1.53,"8 km SSE of Redlands, CA","earthquake","ci41382455"],
+[1798711896464,-164.558,53.537,6.8,3,"104 km SE of Akutan, Alaska","earthquake","aka2026zxcjcu"],
 [1798712539201,-97.95336914,35.9895134,4.544404507,2.22,"3 km WNW of Dover, Oklahoma","earthquake","ok2026zpvq"],
 [1798713509010,-118.46583,33.84217,10.59,1.92,"7 km WSW of Hermosa Beach, CA","earthquake","ci41382463"],
 [1798713814880,-116.75633,33.68283,18.15,0.6,"7 km SSW of Idyllwild, CA","earthquake","ci41382471"],
@@ -8650,5 +8653,6 @@
 [1798742084009,-159.318,55.404,4.3,2.4,"56 km S of Ivanof Bay, Alaska","earthquake","aka2026zxtabi"],
 [1798743520000,-66.3375,17.9866666666667,14.76,1.9,"1 km SSE of Parcelas Peñuelas, Puerto Rico","earthquake","pr71542683"],
 [1798743597416,-155.181,58.106,98.5,1.6,"73 km NW of Karluk, Alaska","earthquake","aka2026zxtzbj"],
-[1798744886987,-154.691,59.236,9.8,2.3,"23 km SSE of Kokhanok, Alaska","earthquake","aka2026zxurwy"]
+[1798744886987,-154.691,59.236,9.8,2.3,"23 km SSE of Kokhanok, Alaska","earthquake","aka2026zxurwy"],
+[1798745935009,-152.283,61.347,5,1.1,"68 km WNW of Beluga, Alaska","earthquake","aka2026zxvhaz"]
 ]}
