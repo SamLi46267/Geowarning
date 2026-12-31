@@ -1,10 +1,50 @@
-# GeoWarning | Natural Disaster Monitoring & Preparedness
+<p align="center">
+  <a href="https://geowarning.cn/"><img src="assets/icon-192.png" width="88" alt="GeoWarning logo"></a>
+</p>
 
-[简体中文](README.md) · [Live site](https://geowarning.cn/) · [Repository](https://github.com/SamLi46267/Geowarning)
+<h1 align="center">GeoWarning</h1>
 
-GeoWarning brings official disaster reports, interactive maps, model-based weather outlooks, historical analytics and emergency preparedness resources together in a mobile-friendly website. The interface supports Chinese, English, Spanish, French, Italian, and Japanese. Switch between light and dark themes on Main. The browser remembers your choice.
+<p align="center"><strong>See risk before it arrives.</strong><br>Global disaster monitoring, weather outlooks and emergency preparedness.</p>
 
-## What you can do
+<p align="center">
+  <a href="https://geowarning.cn/"><strong>Open live site</strong></a> · <a href="README.md">简体中文</a> · <a href="https://github.com/SamLi46267/Geowarning/issues">Report an issue</a> · <a href="backend/README.md">Deployment guide</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/SamLi46267/Geowarning/actions/workflows/deploy.yml"><img alt="GitHub Pages deployment status" src="https://github.com/SamLi46267/Geowarning/actions/workflows/deploy.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-blue.svg"></a>
+</p>
+
+<p align="center">
+  <a href="https://geowarning.cn/"><img src="docs/screenshots/home-desktop.webp" width="72%" alt="GeoWarning desktop homepage with a 3D globe and regional alert shortcuts"></a>
+  <a href="https://geowarning.cn/"><img src="docs/screenshots/home-mobile.webp" width="21%" alt="GeoWarning mobile homepage and bottom navigation"></a>
+</p>
+
+GeoWarning brings official disaster reports, interactive maps, model-based weather outlooks, historical analytics and emergency resources together in one free-to-browse website. It supports desktop and mobile, light and dark themes, and six interface languages (Chinese, English, Spanish, French, Italian and Japanese).
+
+> [!IMPORTANT]
+> GeoWarning provides information and model estimates. Always consult current official warnings and local emergency services. Archived data, forecasts and an empty alert list cannot establish safety.
+
+## Explore GeoWarning
+
+| [Global alerts](https://geowarning.cn/#/global) | [Model Explorer](https://geowarning.cn/#/predictions?explore=whatif) |
+| :--- | :--- |
+| [![GDACS and USGS hazard reports on the 3D globe](docs/screenshots/global-alerts.webp)](https://geowarning.cn/#/global) | [![Model inputs, calculation path and simulated result](docs/screenshots/model-explorer.webp)](https://geowarning.cn/#/predictions?explore=whatif) |
+| Explore earthquakes, floods and other hazards on interactive 2D and 3D maps, filter reports, and follow source links. | Follow the steps behind weather estimates and experiment with What If scenarios. Model estimates are clearly distinguished from official warnings. |
+
+| [Historical analytics](https://geowarning.cn/#/analytics) | [Preparedness mini-games](https://geowarning.cn/#/products) |
+| :--- | :--- |
+| [![Historical hazard analytics with filters and a time-series chart](docs/screenshots/analytics.webp)](https://geowarning.cn/#/analytics) | [![AquaSentry Water Rescue and PyroGuard Forest Patrol](docs/screenshots/products.webp)](https://geowarning.cn/#/products) |
+| Filter collected records by date, place and hazard type, and compare historical trends. | Practise decision-making through water rescue and forest patrol challenges. |
+
+*Screenshots are from the live website. The reports and statistics shown reflect the time of capture.*
+
+- **Regional alerts** · [China](https://geowarning.cn/#/china), [United States](https://geowarning.cn/#/bulletins), [Europe and Japan](https://geowarning.cn/#/regional).
+- **Forecasts and preparedness** · [Weather outlooks](https://geowarning.cn/#/predictions), [rescue contacts](https://geowarning.cn/#/rescue), [safety guide](https://geowarning.cn/#/guide), [emergency tools](https://geowarning.cn/#/tools).
+- **Accessibility and offline support** · Adjustable text size, contrast, reduced motion, low-bandwidth mode and offline safety guidance.
+
+<details>
+<summary><strong>See the complete feature list</strong></summary>
 
 | Page | Features |
 | --- | --- |
@@ -19,6 +59,44 @@ GeoWarning brings official disaster reports, interactive maps, model-based weath
 | Database and rescue contacts | Browse collected historical records and find relief organizations or official directories by country or region. |
 | Guide, Tools, and Products | Read preparedness guides, use first-aid cards, checklists, a printable family emergency plan, the Quick Safety Check-In message generator, and AquaSentry Water Rescue and PyroGuard Forest Patrol, interactive preparedness mini-games with levels and local scores. |
 | Settings | Change language, text size, contrast, motion, theme, Low-Bandwidth Crisis Mode, browser reminders (5-minute polling option, optional alert chime, overnight Quiet Hours with Red/Extreme override, per-place watch radius & hazard filters), Alert Inbox, Offline Readiness & JSON backup/restore, System Status & static Atom/GeoJSON feeds, keyboard shortcuts (`/` or `Ctrl/Cmd+K` search, `?` help), and PWA install/shortcuts. |
+
+</details>
+
+## Run locally
+
+Clone the repository and serve the site over HTTP using Python 3.
+
+```sh
+git clone https://github.com/SamLi46267/Geowarning.git
+cd Geowarning
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000/`. The site uses the repository's published snapshots, which may be stale. No compilation or package install is needed.
+
+Use Node.js 22 or newer and Python 3 to run the checks:
+
+```sh
+node --test backend/*.test.mjs
+python3 -m unittest discover -s backend -p "test_*.py"
+```
+
+To exercise site preparation and generate the search catalog and four static syndication feeds without changing tracked files, stage a copy and serve that instead:
+
+```sh
+site="$(mktemp -d)"
+cp -R index.html CNAME favicon.svg sw.js manifest.webmanifest robots.txt sitemap.xml css js assets public-data "$site/"
+ALLOW_STALE_DATA=1 node backend/prepare-site.mjs "$site"
+python3 -m http.server 8000 --directory "$site"
+```
+
+## How it works
+
+- **Collection** — GitHub Actions periodically retrieves and validates source data, retaining source timestamps.
+- **Publishing** — GitHub Pages serves the website and published snapshots. Everyday browsing needs no separate application server.
+- **Browser** — HTML, CSS, JavaScript and Three.js power the map, predictions and mini-games. Where supported, the browser checks public APIs and falls back to published snapshots when needed.
+
+See the [collection and deployment guide](backend/README.md), [map layers](docs/map-layers.md) and [weather model evaluation](docs/weather-evaluation.md) for technical details.
 
 ## Where the data comes from
 
@@ -42,35 +120,13 @@ When GDACS updates are overdue, dashed markers show last-reported locations whos
 
 After visiting online, the safety guide can be read offline in the same browser. Browser reminders and the Alert Inbox only check and record while the page is open and cannot replace official emergency notifications. The snapshot download counter in Settings records this browser's attempts, including failures.
 
-## Run locally
-
-Use Python 3 to serve the site over HTTP. From the repository root:
-
-```sh
-python3 -m http.server 8000
-```
-
-Open `http://localhost:8000/`. The site uses the repository's published snapshots, which may be stale. No compilation or package install is needed.
-
-Use Node.js 22 or newer and Python 3 to run the checks:
-
-```sh
-node --test backend/*.test.mjs
-python3 -m unittest discover -s backend -p "test_*.py"
-```
-
-To exercise site preparation and generate the search catalog and four static syndication feeds without changing tracked files, stage a copy and serve that instead:
-
-```sh
-site="$(mktemp -d)"
-cp -R index.html CNAME favicon.svg sw.js manifest.webmanifest robots.txt sitemap.xml css js assets public-data "$site/"
-ALLOW_STALE_DATA=1 node backend/prepare-site.mjs "$site"
-python3 -m http.server 8000 --directory "$site"
-```
-
 ## Repository layout
 
 - `index.html`, `css/`, `js/`, and `assets/` contain the static site.
 - `public-data/` contains published warnings, disaster records, and directory data.
 - `backend/` contains collectors, tests, and site preparation scripts.
 - `.github/workflows/` contains collection and GitHub Pages publishing workflows.
+
+## Contributing and license
+
+Report bugs, suggest improvements or share reproducible examples through [GitHub Issues](https://github.com/SamLi46267/Geowarning/issues). Project code is distributed under the [MIT license](LICENSE). Third-party datasets and map imagery are subject to their respective terms.
