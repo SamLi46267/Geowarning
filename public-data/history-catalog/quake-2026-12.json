@@ -1,4 +1,4 @@
-{"version":"343ad2a4a0b5","rows":[
+{"version":"a16d3af20a9d","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8573,10 +8573,12 @@
 [1798698778593,-146.57,61.453,19.9,3.9,"37 km NNW of Valdez, Alaska","earthquake","aka2026zwvbpq"],
 [1798699459787,-90.2528,16.0463,10,4.7,"23 km ESE of Flor de Cacao, Mexico","earthquake","us7000u9k0"],
 [1798700838150,-116.7015,33.539,6.69,0.58,"3 km SW of Anza, CA","earthquake","ci41382399"],
+[1798700845400,-153.070333333333,60.0101666666667,2.26,-0.78,"63 km ENE of Pedro Bay, Alaska","earthquake","av94572293"],
 [1798701267580,-124.114166259766,40.2306671142578,15.4300003051758,1.77,"18 km SE of Petrolia, CA","earthquake","nc75486101"],
 [1798701706060,-66.9175,17.94,14.14,1.87,"3 km SSW of Guánica, Puerto Rico","earthquake","pr71542633"],
 [1798702006060,-148.083,65.352,4.3,2.2,"28 km SE of Livengood, Alaska","earthquake","aka2026zwwwfy"],
 [1798702046630,-117.82383,36.01817,0.5,1.19,"12 km ESE of Coso Junction, CA","earthquake","ci41382407"],
+[1798702328710,-153.084,60.037,-1.8,-0.17,"63 km ENE of Pedro Bay, Alaska","earthquake","av94572308"],
 [1798702395830,-119.2475,34.87333,8.06,1.74,"9 km WNW of Pine Mountain Club, CA","earthquake","ci41382415"],
 [1798702614648,-148.865,64.223,2.6,2.1,"15 km ESE of Clear, Alaska","earthquake","aka2026zwxfax"],
 [1798702616270,-89.4836666666667,36.3025,6.74,2.13,"4 km N of Ridgely, Tennessee","earthquake","nm60629906"],
@@ -8673,10 +8675,12 @@
 [1798739670490,-122.794502258301,38.7976684570312,3.33999991416931,0.68,"4 km NW of The Geysers, CA","earthquake","nc75486276"],
 [1798740316727,-146.222,60.997,16.4,2.7,"16 km SSE of Valdez, Alaska","earthquake","aka2026zxsdwj"],
 [1798740591030,-122.764663696289,38.7919998168945,1.55999994277954,1.4,"2 km NNW of The Geysers, CA","earthquake","nc75486286"],
-[1798740712486,-143.458,60.506,5,2.2,"107 km SSW of McCarthy, Alaska","earthquake","aka2026zxsjpd"],
+[1798740712013,-143.489,60.509,11.4,2.1,"107 km SSW of McCarthy, Alaska","earthquake","aka2026zxsjpd"],
+[1798741130981,-164.257,53.713,15.6,2.8,"110 km ESE of Akutan, Alaska","earthquake","aka2026zxspps"],
 [1798741404810,-135.662,57.0713333333333,5.9,0.26,"20 km W of Sitka, Alaska","earthquake","av94573243"],
 [1798741580270,-118.51667,33.83917,11.62,2.98,"11 km WSW of Manhattan Beach, CA","earthquake","ci41382551"],
 [1798742084009,-159.318,55.404,4.3,2.5,"56 km S of Ivanof Bay, Alaska","earthquake","aka2026zxtabi"],
+[1798742122967,-146.253,59.827,4.7,2.8,"84 km SSW of Cordova, Alaska","earthquake","aka2026zxtdyz"],
 [1798743520000,-66.3375,17.9866666666667,14.76,1.9,"1 km SSE of Parcelas Peñuelas, Puerto Rico","earthquake","pr71542683"],
 [1798743597416,-155.181,58.106,98.5,1.7,"73 km NW of Karluk, Alaska","earthquake","aka2026zxtzbj"],
 [1798744886987,-154.691,59.236,9.8,2.3,"23 km SSE of Kokhanok, Alaska","earthquake","aka2026zxurwy"],
@@ -8689,5 +8693,6 @@
 [1798749636470,-151.453,63.087,5,2.5,"52 km SSE of Denali National Park, Alaska","earthquake","aka2026zxxirh"],
 [1798749683770,-116.70917,33.535,6.16,0.79,"4 km SW of Anza, CA","earthquake","ci41382559"],
 [1798749844350,-122.745834350586,38.788501739502,1.42999994754791,1.52,"2 km NE of The Geysers, CA","earthquake","nc75486326"],
-[1798749882587,-152.222,61.199,31.8,1.5,"60 km WNW of Tyonek, Alaska","earthquake","aka2026zxxmcr"]
+[1798749882587,-152.222,61.199,31.8,1.5,"60 km WNW of Tyonek, Alaska","earthquake","aka2026zxxmcr"],
+[1798750690883,-158.331,55.374,11,3.3,"78 km SE of Perryville, Alaska","earthquake","aka2026zxxxvf"]
 ]}
