@@ -17,8 +17,8 @@ for attempt in 1 2 3 4; do
     exit 0
   fi
   git -C "$target" add -- "$file"
-  git -C "$target" -c user.name='github-actions[bot]' \
-    -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+  git -C "$target" -c user.name='SamLi46267' \
+    -c user.email='323109046+SamLi46267@users.noreply.github.com' \
     commit -qm "Publish $region snapshot [skip ci]"
   if git -C "$target" push origin HEAD:main; then
     echo 'saved=true' >> "${GITHUB_OUTPUT:?}"

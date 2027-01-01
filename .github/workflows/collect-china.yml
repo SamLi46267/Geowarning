@@ -39,8 +39,8 @@ jobs:
           node-version: '22'
       - name: Set data commit identity
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name 'SamLi46267'
+          git config user.email '323109046+SamLi46267@users.noreply.github.com'
       - name: Read requested city
         if: github.event_name == 'issues'
         id: request
