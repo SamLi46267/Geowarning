@@ -4,6 +4,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import core from "../js/forecast-core.js";
+import cityOfDay from '../js/city-of-day.js';
+import status from '../js/gdacs-status.js';
+import reports from '../js/reports.js';
+import { checkQuakes } from './snapshot-integrity.mjs';
+import { publishCityPhoto } from './city-photo.mjs';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { cities } from './china-cities.mjs';
@@ -149,6 +154,32 @@ export function replay(folder) {
   return {version:1,frames:frames.slice(-28)};
 }
 
+// Use the verified publications already present in the collector checkout.
+// A delayed or partial source contributes no reports to the daily ranking.
+function cityReports(root, now) {
+  const readSnapshot = name => {
+    try { return JSON.parse(fs.readFileSync(path.join(root,'public-data',name+'.json'),'utf8')); }
+    catch { return null; }
+  };
+  const rows=[];
+  const earthquakes=readSnapshot('global-earthquakes');
+  const quakes=status.quakeWindow(earthquakes,now);
+  if(quakes?.fresh) {
+    try {
+      checkQuakes(earthquakes,quakes.checkedAt);
+      rows.push(...quakes.quakes.map(item=>reports.quake(item,earthquakes,true)).filter(Boolean));
+    } catch { /* Keep the forecast-only selection available. */ }
+  }
+  const disasters=readSnapshot('gdacs-events'), checked=Date.parse(disasters?.checkedAt);
+  if(disasters?.source==='GDACS'&&disasters.currentFeed==='https://www.gdacs.org/xml/rss.xml'&&
+    !disasters.partial&&checked<=now+300000&&now-checked<1800000&&Array.isArray(disasters.features)&&
+    (disasters.count==null||disasters.count===disasters.features.length)&&
+    disasters.features.every(f=>status.active(f?.properties||{},now)&&status.fresh(f.properties,now))) {
+    rows.push(...disasters.features.map(f=>reports.disaster(f,checked,true,status)).filter(Boolean));
+  }
+  return rows;
+}
+
 export async function save(root, options = {}) {
   const snapshotFile = path.join(root, 'public-data/forecasts.json');
   const now = new Date((options.now ?? Date.now)()).toISOString();
@@ -156,6 +187,8 @@ export async function save(root, options = {}) {
   if (fs.existsSync(archiveFile)) throw Error('This forecast hour has already been archived');
   const previous = fs.existsSync(snapshotFile) ? JSON.parse(fs.readFileSync(snapshotFile, 'utf8')) : null;
   const { snapshot, archive, failed } = await collect({ ...options, previous });
+  const selectedAt=(options.now ?? Date.now)();
+  snapshot.featuredCities=cityOfDay.daily(snapshot.points,cityReports(root,selectedAt),previous?.featuredCities,selectedAt);
   fs.mkdirSync(path.dirname(archiveFile), { recursive: true });
   fs.mkdirSync(path.dirname(snapshotFile), { recursive: true });
   fs.writeFileSync(archiveFile, gzipSync(JSON.stringify(archive)), { flag: 'wx' });
@@ -166,8 +199,14 @@ export async function save(root, options = {}) {
   fs.renameSync(replayFile + '.tmp',replayFile);
   console.log('Updated forecast points:', archive.points.length);
   if (failed) console.warn('::warning::Forecast points missing a fresh update: ' + failed);
+  const selected=snapshot.featuredCities.find(row=>row.day===new Date(selectedAt).toISOString().slice(0,10));
+  const point=snapshot.points.find(p=>p.id===selected?.id);
+  if(point&&options.photoRequest) {
+    try {await publishCityPhoto(root,point,selectedAt,options.photoRequest);}
+    catch {console.warn('::warning::City photograph unavailable; use the location map');}
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  await save(process.argv[2] || fileURLToPath(new URL('../', import.meta.url)));
+  await save(process.argv[2] || fileURLToPath(new URL('../', import.meta.url)),{photoRequest:fetch});
 }

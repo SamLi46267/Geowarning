@@ -1,5 +1,5 @@
 /* Cache safety knowledge and application assets, never live warning snapshots. */
-const CACHE = 'ndw-shell-home-motion1';
+const CACHE = 'ndw-shell-city-of-day3';
 const CORE_ASSETS = [
   './css/section-design.css',
   './css/model-explorer.css', './css/model-lab.css', './css/model-hazards.css',
@@ -10,7 +10,7 @@ const CORE_ASSETS = [
   './js/alert-visuals.js', './css/alert-visuals.css',
   './js/map-types.js', './css/map-types.css',
   './css/briefing.css', './js/reports.js', './js/briefing.js', './js/report-view.js',
-  './js/predictions.js', './css/predictions.css', './assets/forecast-places.json',
+  './js/predictions.js', './js/city-of-day.js', './css/predictions.css', './assets/forecast-places.json',
   './js/weather-model.js', './js/weather-fusion.js', './js/weather-storms.js', './js/weather-panel.js', './css/weather-panel.css',
   './js/forecast-core.js', './js/forecast.js', './css/forecast.css', './css/forecast-map.css',
   './public-data/rescue-contacts.json', './public-data/emergency-directory.json',

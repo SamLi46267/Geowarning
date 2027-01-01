@@ -3587,6 +3587,7 @@
         document.title = saved.title;
         if (saved.focus?.isConnected) saved.focus.focus({ preventScroll:true });
         window.scrollTo({top:saved.y,behavior:'instant'});
+        if (path === '/home') document.getElementById('homeForecast')?.refreshSaved?.();
         document.dispatchEvent(new Event('ndw-view-resumed'));
         window.dispatchEvent(new Event('resize'));
         return;

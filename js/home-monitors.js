@@ -15,6 +15,7 @@
   const sources = Object.create(null);
   const due = Object.create(null);
   const pending = Object.create(null);
+  let currentReports = [];
 
   function read(key, interval, load, paint) {
     if (!pending[key] && Date.now() >= (due[key] || 0)) {
@@ -119,11 +120,15 @@
       }
       context.setMarkers(markers);
       const briefing = document.getElementById('homeActivity');
-      if (briefing && root.NDReports) {
+      if (root.NDReports) {
         const items = root.NDReports;
-        root.NDBriefing.paint(briefing, lang, {
-          quakes: (q?.quakes || []).map(item => items.quake(item, earthquakeData, quakesCurrent)),
-          events: (events || []).map(item => items.disaster(item, gdacs.checkedAt, eventsCurrent)),
+        const quakeReports = (q?.quakes || []).map(item => items.quake(item, earthquakeData, quakesCurrent));
+        const disasterReports = (events || []).map(item => items.disaster(item, gdacs.checkedAt, eventsCurrent));
+        currentReports = [...quakeReports, ...disasterReports].filter(row => row?.fresh);
+        document.getElementById('homeForecast')?.featuredRecheck?.();
+        if (briefing) root.NDBriefing.paint(briefing, lang, {
+          quakes: quakeReports,
+          events: disasterReports,
           quakeAvailable: !!quakesCurrent && /^usgs$/i.test(quakeSource), eventAvailable: !!eventsCurrent,
           quakePending: loading('quakes'), eventPending: loading('gdacs')
         });
@@ -176,5 +181,5 @@
       delete grid._watcher;
     }
   }
-  root.NDHomeMonitors = { refresh, unmount };
+  root.NDHomeMonitors = { refresh, unmount, currentReports: () => currentReports };
 })(window);

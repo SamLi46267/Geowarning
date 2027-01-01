@@ -44,7 +44,14 @@
     layers:'Map area|地图区域|Zona del mapa|Zone de carte|Area mappa|地図の地域',
     station:'Forecast point|预报点|Punto previsto|Point de prévision|Punto di previsione|予報地点',
     summary:'Period summary|时段概览|Resumen del periodo|Bilan de la période|Riepilogo periodo|期間の概要',
-    example:'Example city|示例城市|Ciudad de ejemplo|Ville exemple|Città di esempio|都市の例',
+    cityOfDay:'City of the day|今日关注城市|Ciudad del día|Ville du jour|Città del giorno|今日の注目都市',
+    forecastSpotlight:'Forecast spotlight|预报关注城市|Ciudad en foco|Ville à suivre|Città in evidenza|注目の予報地点',
+    selectedAt:'Selected|选出时间|Selección|Sélection|Selezione|選出日時',
+    nearbyReports:'Reports within 300 km|300 公里内的报告|Informes a menos de 300 km|Rapports dans un rayon de 300 km|Segnalazioni entro 300 km|300 km 以内の報告',
+    forecast24:'24 h model outlook|未来 24 小时模型预报|Pronóstico del modelo a 24 h|Prévisions du modèle sur 24 h|Previsione del modello a 24 h|24 時間のモデル予報',
+    availableCity:'Selected from available 24 h forecasts.|从可用的 24 小时预报中选出。|Selección entre las previsiones disponibles a 24 h.|Sélection parmi les prévisions à 24 h disponibles.|Scelta tra le previsioni a 24 h disponibili.|利用可能な24時間予報から選択。',
+    photoCredit:'City photo (cropped reference image)|城市照片（参考图，已裁剪）|Foto de la ciudad (referencia recortada)|Photo de la ville (image de référence recadrée)|Foto della città (immagine di riferimento ritagliata)|都市写真（参考画像・トリミング）',
+    mapCredit:'Location map|位置地图|Mapa de ubicación|Carte de localisation|Mappa di localizzazione|位置地図',
     range:'High / low|最高 / 最低|Máx. / mín.|Max. / min.|Max / min|最高 / 最低',
     all:'All points|所有预报点|Todos los puntos|Tous les points|Tutti i punti|全地点',
     geo:'Places|地点|Lugares|Lieux|Località|地名',
@@ -97,12 +104,13 @@
     const lat=p.lat*toRad, angle=(15*(d.getUTCHours()-12)+p.lon)*toRad;
     return Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(angle)<0;
   }
-  let references={},lastPublic='',lastHours=24,selected=null,dispose=null;
+  let references={},cityHistory=[],lastPublic='',lastHours=24,selected=null,dispose=null;
   const inventory=async()=>{
-    const [points,doc]=await Promise.all([fc().snapshot().catch(()=>[]),
+    const [publication,doc]=await Promise.all([fc().publication().catch(()=>({points:[]})),
       fc().cached('forecast-places',()=>fc().json('assets/forecast-places.json'),86400000).catch(()=>null)]);
     if(doc?.points) references=doc.points;
-    return points.filter(p=>core().validPoint(p)&&typeof p.id==='string');
+    cityHistory=publication.featuredCities||[];
+    return publication.points.filter(p=>core().validPoint(p)&&typeof p.id==='string');
   };
   function pointName(p,l) {
     if(!p) return '';
@@ -167,19 +175,36 @@
   function capture(point,bundle,mix,input,extra) {
     captured={point,bundle,mix,input,extra};
   }
-  function link(a,p,h,focus=false) {
+  function link(a,p,h,focus=false,featured=false) {
     a.href=url(p?.id,h);
     a.onclick=e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-      selected={p,h,focus};
+      selected={p,h,focus,featured};
     };
+  }
+  const featuredCity=(points,rows=root.NDHomeMonitors?.currentReports?.()||[],now=Date.now())=>
+    root.NDCityOfDay.select(points,root.navigator?.onLine===false?[]:rows,cityHistory,now);
+  function featuredReasons(city,l) {
+    if(!city)return [];
+    const sources=[city.gdacs?'GDACS '+city.gdacs:'',city.usgs?'USGS '+city.usgs:''].filter(Boolean);
+    const facts=[];
+    if(sources.length)facts.push(t(l,'nearbyReports')+' · '+sources.join(' · '));
+    if(city.weather)facts.push(t(l,'forecast24')+' · '+t(l,city.weather[0])+
+      (city.weather[1]?' '+city.weather[1]:'')+' · Open-Meteo');
+    if(!facts.length)facts.push(t(l,'availableCity'));
+    if(city.selectedAt)facts.push(t(l,'selectedAt')+' '+utc(city.selectedAt,l)+' UTC');
+    return facts;
   }
   const firstSaved=()=>root.ndwPlaces?.mapPlaces('global')?.[0];
   function home(host,l) {
+    let previous;
     const refresh=()=>{
       const p=firstSaved();
-      compact(host,l,p?{...p,id:p.id.replace(/^(cn|us)-/,'$1:')}:lastPublic||'world:tokyo',lastHours,
-        !p&&!lastPublic?t(l,'example'):'');
+      const key=p?{...p,id:p.id.replace(/^(cn|us)-/,'$1:')}:lastPublic;
+      const signature=JSON.stringify([key,lastHours]);
+      if(signature===previous){host.recheck?.();return;}
+      previous=signature;
+      compact(host,l,key,lastHours,'',!p&&!lastPublic);
     };
     host.chooseSaved=id=>{
       const p=root.ndwPlaces.mapPlaces('global').find(p=>p.id===id);
@@ -191,12 +216,13 @@
     host.refreshSaved=refresh;
     refresh();
   }
-  function compact(host,l,key,h=lastHours,area='') {
+  function compact(host,l,key,h=lastHours,area='',featured=false) {
     if(!host)return;
     const hours=validHours(h||lastHours);
     const token=host.predToken=Symbol();
     const modelLabel=root.NDAlertVisuals.kindBadge('model',l);
-    const anonymous=!key&&!area;
+    const anonymous=!key&&!area&&!featured;
+    host.featuredRecheck=null;
     host.classList.add('pred-compact');
     if(anonymous){
       host.innerHTML='<div class="pred-mini-title">'+modelLabel+'<small>'+glyph('place')+t(l,'live')+'</small><b>'+t(l,'prompt')+'</b></div>'+
@@ -205,13 +231,17 @@
       host.recheck=null;
       return;
     }
-    host.innerHTML='<div class="pred-mini-title">'+modelLabel+'<span role="status">'+t(l,'waiting')+'</span></div>';
+    if(host.id!=='homeForecast'||!host.querySelector('.pred-open')) {
+      host.innerHTML='<div class="pred-mini-title">'+modelLabel+'<span role="status">'+t(l,'waiting')+'</span></div>';
+    }
     const render=async()=>{
       const pts=await inventory();
       if(host.predToken!==token||!host.isConnected)return;
-      const p=resolve(key,pts),r=p&&core().summarize(p,hours);
+      const now=Date.now(), city=featured?featuredCity(pts,undefined,now):null;
+      const p=featured?city?.point:resolve(key,pts),r=p&&core().summarize(p,hours,now);
       const name=p?pointName(p,l):area||t(l,'prompt');
       const shown=area&&area!==name&&p?area+' · ':'';
+      const spotlight=featured?t(l,city?.selectedAt?'cityOfDay':'forecastSpotlight'):'';
       const kind=r?codeType(r.rows[0][4]):'unknown';
       if (host.id==='homeForecast') {
         host.dataset.sky = r ? (darkAt(p,r.from+core().hour)?'night':'day') : 'unknown';
@@ -223,7 +253,7 @@
           if(r) {
             const hour = r.from + core().hour;
             glimpse.innerHTML = symbol(kind,darkAt(p,hour)) + '<span>' +
-              esc(shown+name) + ' · <b>' + Math.round(r.rows[0][0]) + '°C</b></span>' +
+              esc((spotlight?spotlight+' · ':shown)+name) + ' · <b>' + Math.round(r.rows[0][0]) + '°C</b></span>' +
               '<small>' + esc(t(l,'nav')) + ' · ' + compactTime(hour) + ' UTC ↓</small>';
             glimpse.title = 'Open-Meteo · '+utc(p.at,l)+' UTC';
           }
@@ -231,18 +261,27 @@
       }
       const info=r?symbol(kind,darkAt(p,r.from+core().hour))+
         '<div><strong>'+Math.round(r.rows[0][0])+'°C</strong> '+t(l,kind)+'<small>'+t(l,'now')+' · '+compactTime(r.from+core().hour)+' UTC</small></div>':'';
-      const markup=(r&&host.id==='homeForecast'?landscape():'')+'<div class="pred-mini-title">'+modelLabel+'<small>'+glyph('place')+t(l,'live')+(p?' · '+t(l,'reference'):'')+'</small><b>'+esc(shown+name)+'</b>'+
-        (r?'<small>Open-Meteo · '+utc(p.at,l)+' UTC</small>':p?'<small>'+atPoint(p)+' · '+(p.at?t(l,'fail'):t(l,'model'))+'</small>':'')+'</div>'+
+      const cityArt=featured&&p&&host.id==='homeForecast';
+      const markup=(cityArt?cityPicture(p):r&&host.id==='homeForecast'?landscape():'')+'<div class="pred-mini-title">'+modelLabel+'<small>'+glyph('place')+(spotlight||t(l,'live'))+(p?' · '+t(l,'reference'):'')+'</small><b>'+esc(shown+name)+'</b>'+
+        featuredReasons(city,l).map(reason=>'<small class="pred-city-reason">'+esc(reason)+'</small>').join('')+
+        (r?'<small>Open-Meteo · '+utc(p.at,l)+' UTC</small>':p?'<small>'+atPoint(p)+' · '+(p.at?t(l,'fail'):t(l,'model'))+'</small>':featured?'<small>'+t(l,'fail')+'</small>':'')+'</div>'+
         (r?'<div class="pred-mini-now">'+info+'</div><div class="pred-mini-range"><b>'+r.high+'° / '+r.low+'°</b><small>'+period(hours,l)+' · '+r.rain+' mm</small></div>':'')+
         '<div class="pred-mini-actions"><a class="pred-open">'+esc(r?t(l,'open'):p?t(l,'load'):t(l,'search'))+' →</a>'+
-        (p?'<a class="pred-other">'+t(l,'city')+'</a>':'')+(host.id==='homeForecast'?explorerLink(l,true):'')+'</div>';
-      if(host.predText===markup&&host.querySelector('.pred-open'))return;
+        (p?'<a class="pred-other">'+t(l,'city')+'</a>':'')+(host.id==='homeForecast'?explorerLink(l,true):'')+'</div>'+
+        (cityArt?'<small class="pred-city-credit">'+t(l,'mapCredit')+' · '+esc(atPoint(p))+'</small>':'');
+      const updateArt=()=>{if(cityArt)loadCityPhoto(host,p,l,token);};
+      if(host.predText===markup&&host.querySelector('.pred-open')){updateArt();return;}
+      const focused=host.contains(document.activeElement)?document.activeElement:null;
+      const focus=focused?.matches('.pred-open,.pred-other,.mx-entry')?'.'+focused.classList[0]:focused?.closest('.pred-city-credit')?'.pred-open':'';
       host.predText=markup;
       host.innerHTML=markup;
-      link(host.querySelector('.pred-open'),p,hours,!p);
-      if(p)link(host.querySelector('.pred-other'),p,hours,true);
+      link(host.querySelector('.pred-open'),p,hours,!p,featured);
+      if(p)link(host.querySelector('.pred-other'),p,hours,true,featured);
+      if(focus)(host.querySelector(focus)||host.querySelector('.pred-open')).focus({preventScroll:true});
+      updateArt();
     };
     host.recheck=render;
+    if(featured)host.featuredRecheck=render;
     render();
   }
   async function historyPoint(host,l,source,key,name) {
@@ -302,6 +341,36 @@
       '<path d="M0 206Q160 191 270 170C465 105 460 215 646 117L750 73V230H0" fill="#60bfda" opacity=".19"/>'+
       '<path d="M0 218Q175 225 318 176C455 130 453 246 750 125V230H0" fill="#132d4d" opacity=".53"/>'+
       Array.from({length:9},(_,i)=>'<path d="M0 '+(237+i*3)+'Q195 '+(235+i*2)+' 300 '+(176+i*5)+'C480 '+(87+i*11)+' 481 '+(270+i*3)+' 750 '+(99+i*10)+'" fill="none" stroke="#85edde" stroke-opacity=".18"/>').join('')+'</svg>';
+  }
+  function cityPicture(p) {
+    const x=p.lon+180,y=90-p.lat,w=45,h=30,left=x-w*.5,top=Math.min(180-h,Math.max(0,y-h*.5));
+    const wraps=[0,...(left<0?[-360]:left+w>360?[360]:[])];
+    return '<div class="pred-city-picture" aria-hidden="true"><svg class="pred-land pred-city-map" viewBox="'+[left,top,w,h].join(' ')+'" preserveAspectRatio="xMidYMid slice">'+
+      wraps.map(offset=>'<image href="assets/world-satellite.webp" x="'+offset+'" width="360" height="180" preserveAspectRatio="none"/>').join('')+
+      '<circle cx="'+x+'" cy="'+y+'" r="1.1" fill="none" stroke="#9de8ff" stroke-width=".12"/>'+
+      '<circle cx="'+x+'" cy="'+y+'" r=".35" fill="#c5f3ff" stroke="#12384f" stroke-width=".10"/></svg><img alt="" decoding="async"></div>';
+  }
+  async function loadCityPhoto(host,p,l,token) {
+    const art=host.querySelector('.pred-city-picture'), credit=host.querySelector('.pred-city-credit');
+    const img=art?.querySelector('img');
+    if(!img||!credit)return;
+    const doc=await fc().cached('featured-city-photo',()=>fc().json('public-data/featured-city-photo.json').catch(()=>null),core().hour/4);
+    if(!art.isConnected||host.predToken!==token)return;
+    const photo=root.NDCityOfDay.photoFor(doc,p.id);
+    const reset=()=>{
+      art.classList.remove('has-photo');
+      img.removeAttribute('src');
+      credit.textContent=t(l,'mapCredit')+' · '+atPoint(p);
+    };
+    if(!photo){reset();return;}
+    const src='data:image/jpeg;base64,'+photo.jpeg;
+    if(img.getAttribute('src')===src)return;
+    img.src=src;
+    try {await img.decode();}catch{if(art.isConnected&&img.getAttribute('src')===src)reset();return;}
+    if(!art.isConnected||img.getAttribute('src')!==src)return;
+    art.classList.add('has-photo');
+    const creditLink=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
+    credit.innerHTML=esc(t(l,'photoCredit'))+' · '+creditLink(photo.source,photo.credit)+' · '+creditLink(photo.licenseUrl,photo.license);
   }
   function overview(p,h,l,details) {
     const r=core().summarize(p,h);
@@ -398,6 +467,8 @@
     inventory().then(points=>{
       if(controller.signal.aborted||!panel.isConnected)return;
       const point=resolve(key,points)||(core().validPoint(pending?.p)?pending.p:null);
+      const defaultCity=!key&&!point&&!firstSaved()?featuredCity(points):null;
+      let automaticId=pending?.featured?pending.p?.id:defaultCity?.point.id;
       const toSearch=()=>{
         const input=panel.querySelector('input[type="search"]');
         input.focus({preventScroll:true});
@@ -406,16 +477,17 @@
       const changed=(p,h)=>{
         if(controller.signal.aborted)return;
         lastHours=h;
-        lastPublic=publicKey(p?.id);
+        const id=publicKey(p?.id);
+        if(id!==automaticId)automaticId=null;
+        lastPublic=id===automaticId?'':id;
         if(root.location.hash.startsWith('#/predictions')&&!new URLSearchParams(root.location.hash.split('?')[1]).has('explore')) {
-          const hash=url(lastPublic,h);
+          const hash=url(id,h);
           if(hash!==root.location.hash)history.replaceState(history.state,'',hash);
         }
         view?.update(p,h);
         hazards?.update(p);
       };
-      const defaultId=points.some(p=>p.id==='world:tokyo')?'world:tokyo':points[0]?.id;
-      fc().mount(panel,l,'',key,null,{hub:true,point,hours,defaultId,overview,changed,label:p=>pointName(p,l)});
+      fc().mount(panel,l,'',key,null,{hub:true,point,hours,defaultId:defaultCity?.point.id,overview,changed,label:p=>pointName(p,l)});
       const search=panel.querySelector('input[type=search]');
       search.placeholder=tr('search');
       panel.querySelector('.fc-head>div').innerHTML='<h2>'+tr('title')+'</h2>';
@@ -605,5 +677,5 @@
     };
     return {update(p,h){current=p;hours=h;paint();},destroy(){alive=false;observer?.disconnect();stop();}};
   }
-  root.NDPredictions={t,areaKey,home,compact,historyPoint,link,render,cleanup,codeType,explorerLink,traceLink,capture};
+  root.NDPredictions={t,areaKey,home,compact,historyPoint,link,render,cleanup,codeType,explorerLink,traceLink,capture,featuredCity};
 })(window);

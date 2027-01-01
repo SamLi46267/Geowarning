@@ -36,17 +36,22 @@
       return data[field];
     },hour/4);
   }
-  const snapshot=()=>{
+  const forecastDocument=()=>cached('forecasts',async()=>{
+    const doc=await json('public-data/forecasts.json');
+    if(doc.version!==1||!Array.isArray(doc.points))throw Error('Invalid forecast file');
+    return doc;
+  },hour/4);
+  const publication=()=>{
     if(root.location?.origin!=='https://samli46267.github.io' ||
-       !root.location.pathname.startsWith('/Geowarning-preview/')) return file('forecasts','points');
+       !root.location.pathname.startsWith('/Geowarning-preview/')) return forecastDocument();
     return cached('preview-points',async()=>{
       const [local,remote]=await Promise.all([
-        file('forecasts','points').catch(()=>[]),
+        forecastDocument().catch(()=>({points:[]})),
         json('https://raw.githubusercontent.com/SamLi46267/Geowarning/main/public-data/forecasts.json',
           AbortSignal.timeout(4000)).catch(()=>null)
       ]);
       // Resolve matching point IDs separately when only some batches succeed.
-      const base=new Map(local.map(p=>[p.id,p]));
+      const base=new Map(local.points.map(p=>[p.id,p]));
       if(remote?.version===1 && Array.isArray(remote.points)){
         for(const p of remote.points){
           if(typeof p?.id!=='string'||typeof p.name!=='string'||!validPoint(p)||!summarize(p,6))continue;
@@ -55,9 +60,10 @@
         }
       }
       if(!base.size)throw Error('Forecast unavailable');
-      return [...base.values()];
+      return {version:1,points:[...base.values()],featuredCities:remote?.version===1&&Array.isArray(remote.featuredCities)?remote.featuredCities:local.featuredCities};
     },hour/4);
   };
+  const snapshot=async()=> (await publication()).points;
   const skill=()=>file('forecast-skill','groups').then(validationGroups).catch(()=>null);
   async function points(hours) {
     const now=Date.now();
@@ -675,5 +681,5 @@
     const rollover=()=>setTimeout(()=>{refresh();rollover();},hour-Date.now()%hour+10);
     rollover();
   }
-  root.NDForecast={mount,points,open,performancePanel,snapshot,regionalMap,translator,json,cached,weatherDocument};
+  root.NDForecast={mount,points,open,performancePanel,snapshot,publication,regionalMap,translator,json,cached,weatherDocument};
 })(window);
