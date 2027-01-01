@@ -1,4 +1,4 @@
-{"version":"179685b57174","rows":[
+{"version":"a2e3f93785e0","rows":[
 [1798761620120,-122.858497619629,38.8644981384277,7.46000003814697,0.63,"13 km WNW of Cobb, CA","earthquake","nc75486351"],
 [1798762011006,-141.536,60.424,5,1.7,"135 km SSE of McCarthy, Alaska","earthquake","aka2027aaafym"],
 [1798762417520,-122.819999694824,38.8316650390625,1.21000003814697,0.72,"8 km NW of The Geysers, CA","earthquake","nc75486361"],
@@ -166,5 +166,7 @@
 [1798843501890,-118.47967,33.84233,9.84,2.96,"8 km WSW of Hermosa Beach, CA","earthquake","ci41382863"],
 [1798844363680,-122.807334899902,38.8261680603027,2.85999989509583,0.65,"7 km NW of The Geysers, CA","earthquake","nc75486851"],
 [1798845501562,-159.355,56.184,5,1.9,"32 km NNE of Ivanof Bay, Alaska","earthquake","aka2027abuqma"],
-[1798845916530,-122.821502685547,38.8156661987305,2.44000005722046,0.62,"7 km NW of The Geysers, CA","earthquake","nc75486856"]
+[1798845916530,-122.821502685547,38.8156661987305,2.44000005722046,0.62,"7 km NW of The Geysers, CA","earthquake","nc75486856"],
+[1798846134567,-116.0606,37.2717,0.0075,1.56,"49 km SW of Rachel, Nevada","earthquake","nn00928731"],
+[1798846439418,-150.541,63.167,118.3,2.7,"72 km SE of Denali National Park, Alaska","earthquake","aka2027abvead"]
 ]}
