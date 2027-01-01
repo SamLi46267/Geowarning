@@ -1,4 +1,4 @@
-{"version":"94d9657fe1d0","rows":[
+{"version":"741b29d2c982","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8670,6 +8670,7 @@
 [1798733293453,-152.308,61.411,5.7,1.3,"72 km WNW of Beluga, Alaska","earthquake","aka2026zxogjp"],
 [1798733653000,-169.865333333333,52.7928333333333,10.17,1.69,"69 km WSW of Nikolski, Alaska","earthquake","av94573013"],
 [1798734273392,-138.907,59.622,10.2,2.9,"47 km E of Yakutat, Alaska","earthquake","aka2026zxounr"],
+[1798734659550,67.665,-2.7367,10,4.1,"Carlsberg Ridge","earthquake","us7000u9rm"],
 [1798735092184,-151.207,62.758,89.7,2.7,"36 km NW of Petersville, Alaska","earthquake","aka2026zxpgkk"],
 [1798735256640,-118.49433,33.85017,8.29,1.58,"9 km WSW of Manhattan Beach, CA","earthquake","ci41382519"],
 [1798736458275,-158.57,55.938,5,2.1,"36 km E of Perryville, Alaska","earthquake","aka2026zxqacv"],
