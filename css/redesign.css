@@ -1513,7 +1513,6 @@ body.main-page #view .main-copy .main-actions .btn-outline:not(:hover) { backgro
     .orbit-field { animation: terrain-in 1.05s ease-out backwards; }
   }
   :root:not(.reduce-motion,.crisis-mode) .hero-jumps::before { transition: transform .24s ease-out, width .24s ease-out, opacity .16s; }
-  :root:not(.reduce-motion,.crisis-mode) .hero-jumps { animation: orbit-enter .5s .24s backwards; }
   @keyframes sky-reveal {
     from { opacity: 0; clip-path: inset(0 94% 0 0); translate: 0 12px; }
     35% { opacity: 1; }
@@ -1580,14 +1579,8 @@ body.main-page #view .main-copy .main-actions .btn-outline:not(:hover) { backgro
     animation: scroll-hint 1.8s ease-in-out infinite;
   }
   /* Move only the visual layers. Native scrolling owns navigation and focus. */
-  :root:not(.reduce-motion,.crisis-mode) .main-hero .main-copy {
-    transform: translate3d(0, calc(var(--departure, 0) * -5svh), 0);
-    opacity: calc(1 - var(--departure, 0) * .35);
-    will-change: transform, opacity;
-  }
   :root:not(.reduce-motion,.crisis-mode) .main-hero .hero-scroll {
     transform: translate3d(0, calc(var(--departure, 0) * 14px), 0);
-    opacity: max(0, calc(1 - var(--departure, 0) * 2.8));
     transition: border-color .2s ease-out;
   }
   :root:not(.reduce-motion,.crisis-mode) .home-intro h2 {
@@ -1599,10 +1592,5 @@ body.main-page #view .main-copy .main-actions .btn-outline:not(:hover) { backgro
     transform: translate3d(0, calc(var(--arrival, 0) * 36px), 0);
     opacity: calc(1 - var(--arrival, 0) * .55);
     will-change: transform, opacity;
-  }
-  :root:not(.reduce-motion,.crisis-mode) .home-monitors > * {
-    transform: translate3d(0, calc(var(--lift, 0) * 28px), 0);
-    opacity: calc(1 - var(--lift, 0) * .45);
-    transition: border-color .18s ease-out;
   }
 }

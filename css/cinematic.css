@@ -59,7 +59,7 @@
 #view .main-landing .home-intro {padding-top:clamp(32px,4vw,64px); margin-bottom:24px;gap:18px;}
 #view .main-landing h2:is(.activity-title,#homeRegions) {margin-block:var(--scene-gap) 24px;}
 #view .main-landing .main-source-badges {margin-block:26px 0;gap:8px}
-.main-landing .home-section-divider {margin-block:calc(var(--scene-gap) * .6)}
+.main-landing .home-section-divider {margin-block:calc(var(--scene-gap) * .6);transform-origin:left center}
 .main-copy h1 span {text-shadow:0 10px 50px color-mix(in srgb,var(--holo) 14%,transparent)}
 .main-hero .main-copy .main-actions {gap:10px}
 .main-hero .main-copy p {max-width:46ch}
@@ -391,10 +391,39 @@
   73% {translate:0 -3px;opacity:1;clip-path:inset(-12%)}
   100% {translate:0 0;clip-path:inset(-12%)}
 }
-@keyframes scene-atmosphere {
-  from {opacity:.34;filter:brightness(.72)}
-  72% {opacity:1;filter:brightness(1.09)}
-  to {opacity:1;filter:none}
+@keyframes home-sky {from {opacity:.34} to {opacity:1}}
+@keyframes home-shortcut {
+  from {opacity:.65;translate:0 10px}
+  to {opacity:1;translate:0 0}
+}
+/* Only the satellite artwork travels with the viewport. Hover uses transform separately. */
+@keyframes home-terrain {
+  from {scale:1.16;translate:0 5%}
+  to {scale:1;translate:0 0}
+}
+@keyframes home-locator {
+  from {scale:.83;opacity:.4}
+  to {scale:1;opacity:1}
+}
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) and (animation-range:entry 0% cover 42%) {
+    :root:not(.reduce-motion,.crisis-mode) .main-landing [data-regional-art] :is(.home-monitor-card,.regional-feed-card) {
+      view-timeline-name:--regional-card;
+      &::before {
+        animation:home-terrain linear both;
+        animation-timeline:--regional-card;
+        animation-range:entry 0% cover 48%;
+      }
+    }
+    :root:not(.reduce-motion,.crisis-mode) #homeActivity .brief-feature {
+      view-timeline-name:--featured-report;
+      & .brief-locator {
+        animation:home-locator linear both;
+        animation-timeline:--featured-report;
+        animation-range:entry 0% cover 36%;
+      }
+    }
+  }
 }
 @keyframes scene-pop {
   0% {opacity:0;translate:0 15px;scale:.94}
@@ -422,10 +451,12 @@
     /* Substitutes the independent page fade and double card entrances. */
     & body:not(.playing-game) #view > *,
     & .home-monitors > *, & .pred-page .pred-overview {animation:none;}
-    & .main-hero:not(.orbit-still) .orbit-scene {animation:scene-atmosphere 1.2s var(--scene-ease) backwards}
-    & .main-hero:not(.orbit-still) .main-copy {
+    & .main-hero .bg-globe {animation:home-sky .85s var(--scene-ease) backwards}
+    & .main-hero .main-copy {
       transform:translate3d(0,calc(-7svh * var(--departure,0)),0);
-      opacity:calc(1 - var(--departure,0) * .48)
+      @media(max-width:760px) {
+        transform:translate3d(0,calc(-3svh * var(--departure,0)),0);
+      }
     }
     & .main-hero .main-copy h1 {
       transform:translate3d(0,calc(-32px * var(--title-exit,0)),0);
@@ -436,11 +467,13 @@
     & .main-copy>.monitor-kicker {animation:scene-focus .48s ease-out backwards}
     & .main-copy>p {animation:scene-focus .65s var(--scene-ease) .22s backwards}
     & .main-copy>.main-actions {animation:none}
-    & .main-actions a {animation:scene-pop .56s var(--scene-ease) .28s backwards}
-    & .main-actions a:nth-child(2) {animation-delay:.34s}
-    & .main-actions a:nth-child(3) {animation-delay:.4s}
-    & .main-actions a:nth-child(4) {animation-delay:.46s}
-    & .main-actions a:focus-visible {animation:none}
+    & .main-actions a {animation:home-shortcut .44s var(--scene-ease) .10s backwards}
+    & .main-actions a:nth-child(2) {animation-delay:.15s}
+    & .main-actions a:nth-child(3) {animation-delay:.20s}
+    & .main-actions a:nth-child(4) {animation-delay:.25s}
+    & .main-hero .hero-scroll {animation:home-shortcut .45s var(--scene-ease) .28s backwards}
+    & .main-hero :is(.main-actions a,.hero-scroll,.hero-outlook):focus-visible {animation:none}
+    & .main-hero .main-copy:focus-within, & .main-landing .home-intro > :focus-within {opacity:1}
     & .main-hero .hero-scroll {transition:background-color .2s ease,box-shadow .2s ease}
     & .main-hero .hero-scroll:hover {box-shadow:0 0 0 6px var(--holo-soft)}
     & .site-dropdown-panel:not([hidden]),& .site-drawer[open] {animation:scene-drop .32s var(--scene-ease)}
@@ -470,7 +503,7 @@
   :root:not(.reduce-motion,.crisis-mode) {
     & :is(.main-actions .btn,.pred-open,.gp-btn,.saved-places-actions button):hover {translate:0 -3px}
     & :is(.home-monitor-card,.regional-feed-card,.brief-feature,.rescue-place,.rescue-org):hover {
-      transform:translateY(-5px);border-color:var(--holo-line);box-shadow:0 18px 44px rgb(1 10 20 / .14);
+      border-color:var(--holo-line);box-shadow:0 18px 44px rgb(1 10 20 / .14);
     }
     & :is(.home-monitor-card,.regional-feed-card):hover::before {transform:scale(1.08) translateY(-2%);opacity:.38}
   }
@@ -478,6 +511,7 @@
 @media(max-width:720px) and (prefers-reduced-motion:no-preference) {
   :root:not(.reduce-motion,.crisis-mode) :is(.site-drawer[open],.hist-place-list[open],.search-dialog,.map-alert-sheet[open]>:not(summary)) {
     animation:scene-sheet .42s var(--scene-ease)
+    & :is(.rescue-place,.rescue-org):hover {transform:translateY(-5px)}
   }
 }
 :root:is(.reduce-motion,.crisis-mode) :is(#view,#predictionPage,#navbar,#picker) :is(*,*::before,*::after) {

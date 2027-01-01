@@ -121,9 +121,7 @@
   :root:not(.reduce-motion,.crisis-mode) .brief-arrow { transition: transform .18s ease-out; }
   :root:not(.reduce-motion,.crisis-mode) a:is(:hover,:focus-visible) > .brief-arrow,
   :root:not(.reduce-motion,.crisis-mode) .brief-feature:hover .brief-arrow { transform: translateX(3px); }
-  :root:not(.reduce-motion,.crisis-mode) :is(.brief-feature,.brief-list) { animation: brief-in .32s cubic-bezier(.2,.75,.3,1) both; }
 }
-@keyframes brief-in { from { opacity: .5; transform: translateY(7px); } }
 
 /* Individual reports use real provider times, even when opened from an archive. */
 .report-page.container { max-width: 1160px; margin: 0 auto; padding-block: 24px 60px; color: var(--text); }

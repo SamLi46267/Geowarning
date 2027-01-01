@@ -17,19 +17,19 @@
   function create(host, lang) {
     const hero = host.closest('.main-hero');
     const intro = hero.parentElement.querySelector('.home-intro');
-    const cards = hero.parentElement.querySelector('.home-monitors');
     let openingHeight = 0, targetReveal = 0, smoothReveal = 0, revealTime = 0, targetScroll = 0, scrollTime = 0;
     const smoothstep = v => { const x = Math.max(0, Math.min(1, v)); return x * x * (3 - 2 * x); };
     function applyReveal(r) {
       const dep = smoothstep(r / .64);
-      hero.style.setProperty('--title-exit', smoothstep(r/.31).toFixed(4));
+      // On phones the headline follows the globe down the page.
+      const titleStart = narrow.matches ? .5 : .1;
+      hero.style.setProperty('--title-exit', smoothstep((r - titleStart) / .31).toFixed(4));
       hero.style.setProperty('--departure', dep.toFixed(4));
       // Carry the trailing contours through the seam while the heading rises.
       // These properties also update after the phone globe leaves the screen.
       hero.style.setProperty('--wave-travel', smoothstep(r/.58).toFixed(4));
       hero.style.setProperty('--wave-opacity', (1-smoothstep((r-.12)/.55)).toFixed(4));
       intro?.style.setProperty('--arrival', (1 - smoothstep(r / .40)).toFixed(4));
-      cards?.style.setProperty('--lift', (1 - smoothstep(r / .6)).toFixed(4));
     }
     const sky = host.querySelector('#bgGlobe');
     const ctx = sky.getContext('2d');

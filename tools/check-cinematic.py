@@ -22,8 +22,23 @@ for region in ('europe', 'japan'):
         published = max(published, check_time)
 
 
+def check_home_reveal(page):
+    card = page.locator('.highlight-card').first
+    art = card.locator('.highlight-art')
+    card.evaluate("el => el.scrollIntoView({block:'center',behavior:'instant'})")
+    page.wait_for_function("homeEntrances.get(document.querySelector('.highlight-art')) === 1")
+    card.focus()
+    assert art.evaluate("el => !el.getAnimations().some(a => a.playState === 'running' && !a.animationName)")
+    page.evaluate("document.activeElement.blur(); window.scrollTo({top:0,behavior:'instant'})")
+    page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+    card.evaluate("el => el.scrollIntoView({block:'center',behavior:'instant'})")
+    page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+    assert art.evaluate("el => homeEntrances.get(el) === 1")
+    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+
+
 def check(browser, width, height, language, theme):
-    page = browser.new_page(viewport={'width': width, 'height': height},
+    page = browser.new_page(viewport={'width': width, 'height': height}, reduced_motion='no-preference',
                             has_touch=width <= 800, service_workers='block')
     page.set_default_timeout(20000)
     page.clock.set_fixed_time(published)
@@ -31,6 +46,12 @@ def check(browser, width, height, language, theme):
     page.on('pageerror', lambda err: errors.append(str(err)))
     page.add_init_script(f"""localStorage.setItem('app_lang', JSON.stringify('{language}'));
         localStorage.setItem('ndw-theme','{theme}')""")
+    page.add_init_script("""window.homeEntrances = new WeakMap();
+        const animate = Element.prototype.animate;
+        Element.prototype.animate = function(...args) {
+            if (this.matches('.highlight-art')) homeEntrances.set(this, (homeEntrances.get(this) || 0) + 1);
+            return animate.apply(this, args);
+        };""")
     # Deliberately exercise the non-WebGL path. check-home-gallery covers the GPU path.
     page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base + '/')
                and 'three.min.js' not in r.request.url else r.abort())
@@ -54,6 +75,7 @@ def check(browser, width, height, language, theme):
         return y('#homeForecast') < y('#homeActivity') && y('#homeActivity') < y('#homeRegions')
             && y('#homeRegions') < y('#homeFeatures') && y('#homeFeatures') < y('#homeSourceHealth');
     }""")
+    check_home_reveal(page)
     if width >= 981:
         expect(page.locator('.hero-outlook')).to_be_visible()
         expect(page.locator('.hero-outlook b')).to_have_text(page.locator('#homeForecast .pred-mini-now strong').inner_text())
@@ -76,9 +98,11 @@ def check(browser, width, height, language, theme):
     assert not page.evaluate("""document.querySelector('.main-hero').getAnimations({subtree:true})
         .some(a=>a.playState==='running' && a.effect?.getTiming().duration>10)""")
     page.emulate_media(reduced_motion='no-preference')
-    page.evaluate("document.documentElement.classList.add('crisis-mode')")
-    assert page.evaluate('window.NDCinema.still()')
-    page.evaluate("document.documentElement.classList.remove('crisis-mode')")
+    for preference in ('reduce-motion', 'crisis-mode'):
+        page.evaluate("(name) => document.documentElement.classList.add(name)", preference)
+        assert page.evaluate('window.NDCinema.still()')
+        assert page.locator('.main-hero h1').evaluate("el => getComputedStyle(el).animationName === 'none'")
+        page.evaluate("(name) => document.documentElement.classList.remove(name)", preference)
     for name in ('europe','japan'):
         visit('regional?region=' + name, '.rm-stage [data-area]')
         expect(page.locator(f'.rm-panel[data-region="{name}"] .rm-stage')).to_be_visible()
@@ -103,8 +127,8 @@ def check(browser, width, height, language, theme):
                 expect(page.locator('.hero .stat-num')).to_have_count(4)
                 page.set_viewport_size({'width': width, 'height': height})
                 expect(stats).to_have_count(4)
-    visit('home?category=analytics', '#mainHistory .hist-views')
-    assert page.evaluate("document.querySelector('#homeRegions').offsetTop < document.querySelector('#mainHistory').offsetTop")
+    visit('analytics', '#mainHistory .hist-views')
+    expect(page.locator('#homeRegions')).to_have_count(0)
     visit('rescue', '[data-rescue-search]')
     first = page.locator('.rescue-range').first
     first.locator('summary').click()

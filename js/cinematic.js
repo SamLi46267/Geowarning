@@ -34,9 +34,49 @@
     if (!title || title.closest('.main-hero,.rescue-page,.report-page')) return;
     animate(title,[{translate:'-16px 0',opacity:.52},{translate:'0 0',opacity:1}],450,spring);
   }
+  // Enroll stable containers, not report rows rebuilt by feed refreshes.
+  const homeSections = [
+    '#homeForecast', '.outlook-stage .saved-places', '#homeActivityTitle', '#homeActivity .brief-select > *',
+    '#homeRegions', '.home-monitors > a', '.regional-monitor-row > a', '.main-landing .regional-directory',
+    '.main-source-badges', '.home-section-divider', '#homeFeatures > header', '.highlight-card',
+    '#homeSourceHealth .health-strip-header', '.main-page #siteFooter :is(.footer-col,.footer-bottom)'
+  ].join(',');
+  function revealHome(el) {
+    const sideBySide = el.matches('.highlight-card,.footer-col,.saved-places,.home-monitor-card,.regional-feed-card,.brief-select > *')
+      && el.offsetWidth < el.parentElement.offsetWidth * .9;
+    const delay = sideBySide ? Math.min(3, Array.from(el.parentElement.children).indexOf(el)) * 60 : 0;
+    if (el.matches('.home-section-divider')) {
+      animate(el, [{scale:'0 1'}, {scale:'1 1'}], 640);
+      return;
+    }
+    if (el.matches('.home-monitor-card,.regional-feed-card')) {
+      // Keep live numbers, freshness and hit targets stationary.
+      animate(el.querySelector('.hm-kicker svg,.regional-feed-card-top strong svg'),
+        [{scale:'.65', opacity:.35}, {scale:'1', opacity:1}], 430, spring, delay);
+      return;
+    }
+    if (el.matches('.highlight-card')) {
+      animate(el.querySelector('.highlight-art'), [
+        {translate:'0 22px', scale:'.88', opacity:.15},
+        {translate:'0 0', scale:'1', opacity:1}
+      ], 560, spring, delay + 45);
+      animate(el.querySelector('.highlight-copy'), [{translate:'0 14px'}, {translate:'0 0'}], 460, ease, delay);
+      return;
+    }
+    if (el.matches('.saved-places') && el.querySelector('.saved-places-grid')) el = el.querySelector('header');
+    const heading = el.matches('h2,#homeFeatures > header,.health-strip-header');
+    const surface = el.matches('#homeForecast,.saved-places');
+    if (el.matches('.brief-select > *,.regional-directory,.main-source-badges')) {
+      animate(el, [{opacity:.42}, {opacity:1}], 340, ease, delay);
+      return;
+    }
+    animate(el, [
+      {translate:heading ? '0 24px' : surface ? '0 32px' : '0 16px', opacity:heading ? .25 : .5},
+      {translate:'0 0', opacity:1}
+    ], surface ? 560 : 460, ease, delay);
+  }
   const sections = [
-    '.outlook-stage','.activity-title','.home-region-title',
-    '.highlight-card','.hist-heading','.hist-plot-marks',
+    homeSections,'.hist-heading','.hist-plot-marks',
     '.pred-overview','.pred-hours','#predictionMap .pred-section','#forecastSkill',
     '.real-time-region > header','.real-time-chart','.product-card','.hist-month-cards'
   ].join(',');
@@ -56,10 +96,8 @@
         }
         continue;
       }
-      if(el.matches('.highlight-card')) {
-        const i=Array.from(el.parentElement.children).indexOf(el);
-        // The actionable title stays stable while its decorative illustration arrives.
-        animate(el.querySelector('.highlight-art'),[{translate:'0 14px',opacity:.3},{translate:'0 0',opacity:1}],480,ease,Math.min(i,3)*85);
+      if (el.matches(homeSections)) {
+        if (!still() && !doc.hidden) revealHome(el);
         continue;
       }
       const tile = el.matches('.product-card');
@@ -71,12 +109,20 @@
         {translate:'0 0',opacity:1}
       ],650,'cubic-bezier(.22,.65,.23,1)',stagger);
     }
-  },{rootMargin:'0px 0px -3% 0px'}) : null;
+  }) : null;
   function register(el) {
     if(!reveal || enrolled.has(el)) return;
     enrolled.add(el);
     reveal.observe(el);
   }
+  // A keyboard jump should always land on a fully settled control.
+  doc.addEventListener('focusin', event => {
+    if (!playing.size || !doc.body.classList.contains('main-page')) return;
+    const target = event.target.closest?.('.highlight-card') || event.target;
+    for (const [el, effect] of playing) {
+      if (el.contains(target) || target.contains(el)) effect.cancel();
+    }
+  });
   let barX, syncId;
   function navSync() {
     syncId=0;
