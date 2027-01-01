@@ -99,13 +99,13 @@
       lat:item.latitude, lon:item.longitude, original:agencyLink(item.url, 'usgs'), raw:item};
     return hasPoint(row) ? row : null;
   }
-  function disaster(feature, checked, fresh) {
+  function disaster(feature, checked, fresh, status = root.GdacsStatus) {
     const p = feature?.properties, coords = feature?.geometry?.coordinates;
     if (!p?.eventid || !p.eventtype || feature.geometry?.type !== 'Point') return null;
-    const at = root.GdacsStatus.reportTime(p);
+    const at = status.reportTime(p);
     const row = {source:'gdacs', id:String(p.eventid), type:p.eventtype, episode:p.episodeid, checked, fresh, at,
       title:p.eventname || p.country || p.name, level:String(p.alertlevel || '').toLowerCase(),
-      lat:coords?.[1], lon:coords?.[0], started:root.GdacsStatus.time(p.fromdate),
+      lat:coords?.[1], lon:coords?.[0], started:status.time(p.fromdate),
       original:agencyLink(p.url?.report, 'gdacs'), raw:p};
     return hasPoint(row) && validTime(at) ? row : null;
   }

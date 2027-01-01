@@ -4,10 +4,111 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import core from '../js/forecast-core.js';
 import nws from '../js/live-bulletins.js';
+import cityOfDay from '../js/city-of-day.js';
 const {hour,parse,fields,summarize,eligible,sampleCountry}=core;
 const start=Date.UTC(2026,11,20,10);
 const at=start+20*60000;
 const p={lat:31,lon:121};
+
+const featuredCity=cityOfDay.rank;
+function city(id,lat,lon,row=[15,10,0,10,1],now=at){
+  return {id,name:id,lat,lon,at:now,start:Math.floor(now/hour)*hour,
+    values:Array.from({length:30},()=>row.slice())};
+}
+function nearbyReport(id,lat,lon,changes={}){
+  return {id,lat,lon,source:'gdacs',type:'FL',episode:1,at,checked:at,fresh:true,level:'green',...changes};
+}
+test('city of the day prefers distinct nearby reports, with severity and magnitude weights',()=>{
+  const a=city('world:a',0,0), b=city('world:b',20,20);
+  const rows=[
+    nearbyReport('one',0,0,{level:'orange'}),
+    nearbyReport('one',0,0,{level:'orange',episode:2}),
+    nearbyReport('two',.5,0,{source:'usgs',type:'EQ',mag:5.5}),
+    nearbyReport('three',20,20,{level:'green'}),
+    ...Array.from({length:12},(_,i)=>nearbyReport('three',20,20,{episode:i+2}))
+  ];
+  const result=featuredCity([b,a],rows,at);
+  assert.equal(result.point.id,a.id);
+  assert.equal(result.gdacs,1);
+  assert.equal(result.usgs,1);
+  assert.equal(result.weather,null);
+  assert.ok(featuredCity([a,b],[nearbyReport('red',20,20,{level:'red'}), ...rows],at).point===b);
+  assert.equal(featuredCity([a,b],[
+    nearbyReport('same',0,4,{level:'orange'}),
+    nearbyReport('close',20,20)
+  ],at).point.id,b.id);
+});
+test('city of the day uses an unusual 24-hour forecast and excludes stale points and state references',()=>{
+  const fair=city('cn:110100',40,116);
+  const wet=city('us:FL:miami',25,-80,[27,25,2,70,65]);
+  const storm=city('world:storm',-1,20,[18,100,8,90,95]);
+  const state=city('us:TX',30,-100,[44,160,20,90,95]);
+  const old={...storm,id:'world:old',at:at-12*hour,values:state.values};
+  const incomplete={...storm,id:'world:incomplete',values:storm.values.slice(0,8)};
+  const result=featuredCity([fair,wet,storm,state,old,incomplete],[],at);
+  assert.equal(result.point.id,storm.id);
+  assert.equal(result.weather[0],'rain');
+  assert.equal(result.weather[1],'192 mm');
+  assert.equal(result.gdacs,0);
+  assert.equal(featuredCity([fair,wet],[],at).point.id,wet.id);
+  const ice=city('world:ice',0,0,[1,10,0,40,66]);
+  assert.equal(featuredCity([fair,ice],[],at).weather[0],'ice');
+});
+test('city ranking excludes old reports, not-current reports and weak earthquakes',()=>{
+  const quiet=city('world:quiet',0,0), special=city('world:hot',20,20,[36,8,0,0,0]);
+  const invalid=[
+    nearbyReport('unverified',0,0,{fresh:false,level:'red'}),
+    nearbyReport('old-check',0,0,{checked:at-31*60000,level:'red'}),
+    nearbyReport('future-check',0,0,{checked:at+360000,level:'red'}),
+    nearbyReport('old-quake',0,0,{source:'usgs',type:'EQ',mag:7,at:at-24*hour}),
+    nearbyReport('weak-quake',0,0,{source:'usgs',type:'EQ',mag:4.4}),
+    nearbyReport('bad-location',NaN,NaN,{level:'red'})
+  ];
+  assert.equal(featuredCity([quiet,special],invalid,at).point.id,special.id);
+  assert.equal(featuredCity([quiet],invalid,at).score,0);
+  assert.equal(featuredCity([quiet],invalid,at).gdacs,0);
+});
+test('quiet days rotate valid forecast cities deterministically by UTC day; no forecast is no selection',()=>{
+  const a=city('world:a',0,0), b=city('world:b',20,20);
+  const result=featuredCity([a,b],[],at);
+  assert.equal(result.score,0);
+  assert.equal(featuredCity([b,a],[],at).point.id,result.point.id);
+  const tomorrow=at+24*hour;
+  assert.notEqual(featuredCity([city(a.id,0,0,undefined,tomorrow),city(b.id,20,20,undefined,tomorrow)],[],tomorrow).point.id,result.point.id);
+  assert.equal(featuredCity([a,b],[],tomorrow),null);
+  assert.equal(featuredCity([],[],at),null);
+});
+
+
+test('a shared daily choice lasts no more than three consecutive UTC days',()=>{
+  const strong=(now)=>city('world:a',0,0,[40,100,3,90,95],now);
+  const alternative=(now)=>city('world:b',20,20,[15,10,0,0,1],now);
+  let history=[];
+  for(let d=0;d<4;d++){
+    const now=at+d*24*hour,points=[strong(now),alternative(now)];
+    history=cityOfDay.daily(points,[],history,now);
+    const today=history.at(-1);
+    assert.equal(today.id,d===3?'world:b':'world:a');
+    assert.equal(cityOfDay.select(points,[],history,now).point.id,today.id);
+    // Even a new report or a changed forecast cannot reassign today's choice.
+    assert.deepEqual(cityOfDay.daily(points,[nearbyReport('new',20,20,{level:'red',at:now,checked:now})],history,now+60000),history);
+  }
+  const fifth=at+4*24*hour;
+  assert.equal(cityOfDay.daily([strong(fifth),alternative(fifth)],[],history,fifth).at(-1).id,'world:a');
+});
+test('no alternative after three days means no fourth selection; a calendar gap resets the streak',()=>{
+  let history=[];
+  for(let d=0;d<3;d++){
+    const now=at+d*24*hour;
+    history=cityOfDay.daily([city('world:a',0,0,undefined,now)],[],history,now);
+  }
+  const fourth=at+3*24*hour, only=city('world:a',0,0,undefined,fourth);
+  assert.equal(cityOfDay.daily([only],[],history,fourth).length,3);
+  assert.equal(cityOfDay.select([only],[],history,fourth),null);
+  const fifth=fourth+24*hour;
+  assert.equal(cityOfDay.daily([city(only.id,0,0,undefined,fifth)],[],history,fifth).at(-1).id,only.id);
+});
+
 function fixture(){
   const time=Array.from({length:186},(_,i)=>start/1000+i*3600);
   return {latitude:p.lat,longitude:p.lon,utc_offset_seconds:0,
@@ -95,7 +196,7 @@ test('the Predictions header exposes Model Explorer before forecast inventory lo
   const loading=new Promise(()=>{});
   const window={
     NDForecastCore:core,
-    NDForecast:{snapshot:()=>loading,cached:()=>loading,translator:()=>k=>k,performancePanel(){}},
+    NDForecast:{publication:()=>loading,cached:()=>loading,translator:()=>k=>k,performancePanel(){}},
     NDCore:{setTitle(){}},NDAlertVisuals:{icon:()=>''},addEventListener(){}
   };
   runInNewContext(readFileSync(new URL('../js/predictions.js',import.meta.url),'utf8'),{

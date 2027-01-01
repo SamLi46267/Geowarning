@@ -37,6 +37,9 @@ jobs:
         run: |
           node backend/forecast.mjs
           git add public-data/forecasts.json public-data/forecast-replay.json 'forecasts/????-??-??/*.json.gz'
+          if [ -f public-data/featured-city-photo.json ]; then
+            git add public-data/featured-city-photo.json
+          fi
       - name: Update independent hazard guidance
         continue-on-error: true
         timeout-minutes: 4

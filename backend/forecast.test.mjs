@@ -103,10 +103,41 @@ test('archive is point-in-time, replay-safe, and separate from public snapshots'
   const archive = path.join(root, 'forecasts/2026-12-22/07.json.gz');
   const published = path.join(root, 'public-data/forecasts.json');
   const original = fs.readFileSync(published, 'utf8');
-  assert.equal(gunzipSync(fs.readFileSync(archive)).toString(), original);
+  const saved=JSON.parse(original);
+  assert.deepEqual(JSON.parse(gunzipSync(fs.readFileSync(archive))),{version:saved.version,points:saved.points});
+  assert.equal(saved.featuredCities.length,1);
+  assert.equal(saved.featuredCities[0].day,'2026-12-22');
+  assert.equal(saved.featuredCities[0].id,points[0].id);
   const frames=JSON.parse(fs.readFileSync(path.join(root,'public-data/forecast-replay.json'))).frames;
   assert.deepEqual(frames,[[[points[0].id,points[0].name,now(),start,0,10,-3,-3]]]);
   await assert.rejects(save(root, options), /already been archived/);
   await assert.rejects(save(root, { ...options, now: () => now() + 3600000 }), /No valid forecast/);
   assert.equal(fs.readFileSync(published, 'utf8'), original);
+});
+
+test('the forecast publication persists a shared city across days and rotates it on day four', async t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'forecast-city-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const selected = [points.find(p=>p.id==='world:london'),points.find(p=>p.id==='world:mumbai')];
+  const folder=path.join(root,'public-data');
+  fs.mkdirSync(folder,{recursive:true});
+  for(let day=0;day<4;day++){
+    const at=now()+day*86400000, stamp=new Date(at).toISOString();
+    const features=[1,2].map(id=>({type:'Feature',geometry:{type:'Point',coordinates:[selected[0].lon,selected[0].lat]},
+      properties:{eventtype:'FL',eventid:String(id),episodeid:1,_currentFeed:true,_active:true,iscurrent:true,
+        _verifiedAt:stamp,datemodified:stamp,fromdate:stamp,alertlevel:'Red'}}));
+    fs.writeFileSync(path.join(folder,'gdacs-events.json'),JSON.stringify({source:'GDACS',currentFeed:'https://www.gdacs.org/xml/rss.xml',
+      checkedAt:stamp,partial:false,count:features.length,features}));
+    const data=selected.map((p,index)=>{
+      const f=fixture(p,index);
+      f.hourly.time=f.hourly.time.map(time=>time+day*86400);
+      return f;
+    });
+    await save(root,{points:selected,now:()=>at,request:async()=>ok(data)});
+    const doc=JSON.parse(fs.readFileSync(path.join(folder,'forecasts.json'),'utf8'));
+    assert.equal(doc.featuredCities.length,day+1);
+    const city=doc.featuredCities.at(-1);
+    assert.equal(city.id,selected[day===3?1:0].id);
+    assert.equal(city.gdacs,day===3?0:2);
+  }
 });
