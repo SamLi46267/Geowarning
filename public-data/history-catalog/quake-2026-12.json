@@ -1,4 +1,4 @@
-{"version":"741b29d2c982","rows":[
+{"version":"350729d75cc5","rows":[
 [1796083266380,-122.837997436523,38.8478317260742,0.379999995231628,1.02,"10 km WNW of Cobb, CA","earthquake","nc75472086"],
 [1796084049100,-122.751335144043,38.7996673583984,2.27999997138977,1.05,"3 km N of The Geysers, CA","earthquake","nc75472091"],
 [1796084219340,-117.67483,35.03817,-0.59,1.54,"5 km NNW of Boron, CA","earthquake","ci41583824"],
@@ -8725,6 +8725,7 @@
 [1798758016130,-116.43,33.4825,11.55,1.55,"23 km SSW of La Quinta, CA","earthquake","ci41382599"],
 [1798758021350,-116.45133,33.4735,9.55,2.24,"23 km ESE of Anza, CA","earthquake","ci41382607"],
 [1798758227890,-118.5095,33.83167,4.19,1.8,"11 km WSW of Hermosa Beach, CA","earthquake","ci41382615"],
+[1798758256510,-89.4845,36.2988333333333,6.71,1.52,"3 km N of Ridgely, Tennessee","earthquake","nm60629931"],
 [1798758863926,-155.389,58.166,5,1,"86 km NW of Karluk, Alaska","earthquake","aka2026zyclxf"],
 [1798759479534,-147.408,61.271,5,1.9,"59 km WNW of Valdez, Alaska","earthquake","aka2026zycuun"],
 [1798759669392,-147.473,64.968,0.4,1.4,"6 km E of Fox, Alaska","earthquake","aka2026zycxnt"],
