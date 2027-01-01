@@ -1,4 +1,4 @@
-{"version":"a259eaea4baf","rows":[
+{"version":"179685b57174","rows":[
 [1798761620120,-122.858497619629,38.8644981384277,7.46000003814697,0.63,"13 km WNW of Cobb, CA","earthquake","nc75486351"],
 [1798762011006,-141.536,60.424,5,1.7,"135 km SSE of McCarthy, Alaska","earthquake","aka2027aaafym"],
 [1798762417520,-122.819999694824,38.8316650390625,1.21000003814697,0.72,"8 km NW of The Geysers, CA","earthquake","nc75486361"],
@@ -160,9 +160,11 @@
 [1798842584200,-119.0565,35.08667,8.53,2,"20 km NW of Grapevine, CA","earthquake","ci41382847"],
 [1798842885469,-116.0545,37.3058,0.804,1.64,"46 km SW of Rachel, Nevada","earthquake","nn00928730"],
 [1798842947540,-151.375,62.438,90,2.1,"32 km WSW of Petersville, Alaska","earthquake","aka2027abtfol"],
-[1798843299430,-119.07233,35.08267,14.9,1.68,"20 km NW of Grapevine, CA","earthquake","ci41382855"],
-[1798843416101,161.1024,-10.1516,65.072,5.4,"95 km WNW of Kirakira, Solomon Islands","earthquake","us7000u9tn"],
+[1798843299890,-119.056,35.07083,8.48,1.51,"18 km NW of Grapevine, CA","earthquake","ci41382855"],
+[1798843413385,161.2215,-10.2383,48.88,5.4,"80 km WNW of Kirakira, Solomon Islands","earthquake","us7000u9tn"],
 [1798843449200,-65.7888333333333,19.3895,37.29,3.07,"106 km N of Suárez, Puerto Rico","earthquake","pr71542788"],
 [1798843501890,-118.47967,33.84233,9.84,2.96,"8 km WSW of Hermosa Beach, CA","earthquake","ci41382863"],
-[1798844363680,-122.807334899902,38.8261680603027,2.85999989509583,0.65,"7 km NW of The Geysers, CA","earthquake","nc75486851"]
+[1798844363680,-122.807334899902,38.8261680603027,2.85999989509583,0.65,"7 km NW of The Geysers, CA","earthquake","nc75486851"],
+[1798845501562,-159.355,56.184,5,1.9,"32 km NNE of Ivanof Bay, Alaska","earthquake","aka2027abuqma"],
+[1798845916530,-122.821502685547,38.8156661987305,2.44000005722046,0.62,"7 km NW of The Geysers, CA","earthquake","nc75486856"]
 ]}
