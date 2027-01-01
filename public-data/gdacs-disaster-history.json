@@ -1,6 +1,6 @@
 {
   "source": "GDACS",
-  "updatedAt": "2027-01-01T20:30:06.257Z",
+  "updatedAt": "2027-01-01T20:45:39.410Z",
   "range": [
     "2025-01-01",
     "2026-12-31"
@@ -845,8 +845,8 @@
         "_rssPublishedAt": "Wed, 30 Dec 2026 00:11:22 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -3032,8 +3032,8 @@
         "_rssPublishedAt": "Wed, 30 Dec 2026 07:39:56 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -47851,7 +47851,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -47908,8 +47908,8 @@
         "_rssPublishedAt": "Tue, 22 Dec 2026 16:05:09 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -48024,8 +48024,8 @@
         "_rssPublishedAt": "Tue, 29 Dec 2026 08:26:48 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -94438,8 +94438,8 @@
         "_rssPublishedAt": "Fri, 18 Dec 2026 11:36:17 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -94554,8 +94554,8 @@
         "_rssPublishedAt": "Sun, 27 Dec 2026 12:04:41 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -94613,7 +94613,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -94791,8 +94791,8 @@
         "_rssPublishedAt": "Fri, 01 Jan 2027 20:18:17 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -94966,7 +94966,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -95086,8 +95086,8 @@
         "_rssPublishedAt": "Mon, 28 Dec 2026 12:03:06 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -95445,8 +95445,8 @@
         "_rssPublishedAt": "Tue, 29 Dec 2026 12:03:17 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -95622,8 +95622,8 @@
         "_rssPublishedAt": "Tue, 29 Dec 2026 16:07:46 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -95854,8 +95854,8 @@
         "_rssPublishedAt": "Sat, 26 Dec 2026 08:00:42 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -96087,7 +96087,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -96144,8 +96144,8 @@
         "_rssPublishedAt": "Tue, 29 Dec 2026 12:02:08 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -96207,8 +96207,8 @@
         "_rssPublishedAt": "Fri, 01 Jan 2027 20:11:35 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -96450,7 +96450,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -96856,12 +96856,12 @@
           "severitytext": "Green impact for forestfire in 5293 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Fri, 01 Jan 2027 20:09:29 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -97273,12 +97273,12 @@
           "severitytext": "Green impact for forestfire in 5903 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Tue, 29 Dec 2026 16:04:42 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -98156,8 +98156,8 @@
         "_rssPublishedAt": "Thu, 29 Oct 2026 09:29:04 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -98214,8 +98214,8 @@
         "_rssPublishedAt": "Fri, 20 Nov 2026 09:07:26 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -98330,8 +98330,8 @@
         "_rssPublishedAt": "Wed, 23 Dec 2026 14:18:29 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -99688,8 +99688,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 00:07:02 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -99804,8 +99804,8 @@
         "_rssPublishedAt": "Tue, 29 Dec 2026 12:00:56 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -100162,8 +100162,8 @@
         "_rssPublishedAt": "Wed, 30 Dec 2026 16:03:19 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -214510,8 +214510,8 @@
         "_rssPublishedAt": "Mon, 28 Dec 2026 13:06:12 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1123397,8 +1123397,8 @@
         "_rssPublishedAt": "Tue, 29 Dec 2026 00:03:22 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1123634,8 +1123634,8 @@
         "_rssPublishedAt": "Sun, 27 Dec 2026 00:01:28 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1123697,8 +1123697,8 @@
         "_rssPublishedAt": "Sun, 27 Dec 2026 16:01:13 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1124110,12 +1124110,12 @@
           "severitytext": "Green impact for forestfire in 6407 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Thu, 31 Dec 2026 12:06:08 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1124357,12 +1124357,12 @@
           "severitytext": "Green impact for forestfire in 6005 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Wed, 30 Dec 2026 16:03:42 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1124834,8 +1124834,8 @@
         "_rssPublishedAt": "Wed, 23 Dec 2026 12:03:10 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1125304,12 +1125304,12 @@
           "severitytext": "Green impact for forestfire in 7367 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Tue, 29 Dec 2026 00:01:29 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1125365,8 +1125365,8 @@
         "_rssPublishedAt": "Tue, 29 Dec 2026 00:02:07 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1126366,8 +1126366,8 @@
         "_rssPublishedAt": "Wed, 23 Dec 2026 16:00:38 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1126598,8 +1126598,8 @@
         "_rssPublishedAt": "Wed, 30 Dec 2026 12:13:37 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1126769,12 +1126769,12 @@
           "severitytext": "Green impact for forestfire in 5365 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Thu, 31 Dec 2026 20:03:56 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1126885,12 +1126885,12 @@
           "severitytext": "Green impact for forestfire in 6007 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Thu, 31 Dec 2026 17:03:15 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1127178,8 +1127178,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 20:11:50 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1127236,8 +1127236,8 @@
         "_rssPublishedAt": "Fri, 01 Jan 2027 20:17:28 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1127294,8 +1127294,8 @@
         "_rssPublishedAt": "Sun, 29 Nov 2026 09:07:43 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1127911,8 +1127911,8 @@
         "_rssPublishedAt": "Wed, 30 Dec 2026 08:09:02 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1128551,12 +1128551,12 @@
           "severitytext": "Green impact for forestfire in 7798 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Wed, 30 Dec 2026 12:03:45 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1128609,12 +1128609,12 @@
           "severitytext": "Green impact for forestfire in 8003 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Wed, 30 Dec 2026 12:03:49 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1128909,12 +1128909,12 @@
           "severitytext": "Green impact for forestfire in 7509 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Wed, 30 Dec 2026 16:03:23 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1128970,8 +1128970,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 04:03:04 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1129257,12 +1129257,12 @@
           "severitytext": "Green impact for forestfire in 5879 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Fri, 01 Jan 2027 00:05:34 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1129376,8 +1129376,8 @@
         "_rssPublishedAt": "Fri, 01 Jan 2027 20:03:22 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1129439,8 +1129439,8 @@
         "_rssPublishedAt": "Fri, 01 Jan 2027 20:04:40 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1129499,12 +1129499,12 @@
           "severitytext": "Green impact for forestfire in 5298 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Fri, 01 Jan 2027 20:06:31 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1129681,8 +1129681,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 17:01:56 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1129736,12 +1129736,12 @@
           "severitytext": "Green impact for forestfire in 5614 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Thu, 31 Dec 2026 17:03:25 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1130263,12 +1130263,12 @@
           "severitytext": "Green impact for forestfire in 8545 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Wed, 30 Dec 2026 16:05:30 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1130387,8 +1130387,8 @@
         "_rssPublishedAt": "Wed, 30 Dec 2026 16:12:51 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1130571,8 +1130571,8 @@
         "_rssPublishedAt": "Fri, 01 Jan 2027 12:12:16 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1130626,12 +1130626,12 @@
           "severitytext": "Green impact for forestfire in 10398 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Mon, 28 Dec 2026 12:00:56 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1130689,12 +1130689,12 @@
           "severitytext": "Green impact for forestfire in 12104 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Mon, 28 Dec 2026 16:00:39 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1130747,12 +1130747,12 @@
           "severitytext": "Green impact for forestfire in 12583 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Tue, 29 Dec 2026 16:05:12 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1130810,12 +1130810,12 @@
           "severitytext": "Green impact for forestfire in 11175 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Wed, 30 Dec 2026 12:03:56 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1130868,12 +1130868,12 @@
           "severitytext": "Green impact for forestfire in 7985 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Wed, 30 Dec 2026 00:03:51 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1130929,8 +1130929,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 04:03:39 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1130984,12 +1130984,12 @@
           "severitytext": "Green impact for forestfire in 9933 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Wed, 30 Dec 2026 21:04:15 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1131042,12 +1131042,12 @@
           "severitytext": "Green impact for forestfire in 9100 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Thu, 31 Dec 2026 00:06:13 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1131100,12 +1131100,12 @@
           "severitytext": "Green impact for forestfire in 7120 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Thu, 31 Dec 2026 04:06:50 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1131161,8 +1131161,8 @@
         "_rssPublishedAt": "Fri, 01 Jan 2027 08:03:44 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1131216,12 +1131216,12 @@
           "severitytext": "Green impact for forestfire in 8404 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Fri, 01 Jan 2027 16:06:00 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1131274,12 +1131274,12 @@
           "severitytext": "Green impact for forestfire in 5089 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Fri, 01 Jan 2027 16:06:24 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1131335,8 +1131335,8 @@
         "_rssPublishedAt": "Fri, 01 Jan 2027 20:02:57 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1131398,8 +1131398,8 @@
         "_rssPublishedAt": "Fri, 01 Jan 2027 20:03:44 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1131461,8 +1131461,8 @@
         "_rssPublishedAt": "Fri, 01 Jan 2027 20:03:51 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1131519,8 +1131519,8 @@
         "_rssPublishedAt": "Fri, 01 Jan 2027 20:04:04 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1131577,8 +1131577,8 @@
         "_rssPublishedAt": "Fri, 01 Jan 2027 20:04:08 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1131632,12 +1131632,12 @@
           "severitytext": "Green impact for forestfire in 5821 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Fri, 01 Jan 2027 20:05:48 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1131690,12 +1131690,12 @@
           "severitytext": "Green impact for forestfire in 7484 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Fri, 01 Jan 2027 12:04:40 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1131748,12 +1131748,12 @@
           "severitytext": "Green impact for forestfire in 6452 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Thu, 31 Dec 2026 20:03:44 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1131809,8 +1131809,8 @@
         "_rssPublishedAt": "Fri, 01 Jan 2027 12:04:08 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1131864,12 +1131864,12 @@
           "severitytext": "Green impact for forestfire in 6005 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Fri, 01 Jan 2027 16:04:55 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1131922,12 +1131922,12 @@
           "severitytext": "Green impact for forestfire in 8640 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Fri, 01 Jan 2027 16:07:18 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1131980,12 +1131980,12 @@
           "severitytext": "Green impact for forestfire in 8637 ha",
           "severityunit": "ha"
         },
-        "_active": true,
         "_rssPublishedAt": "Thu, 31 Dec 2026 04:04:07 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z"
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
+        "_active": true
       }
     },
     {
@@ -1132041,8 +1132041,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 17:02:33 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1132099,8 +1132099,8 @@
         "_rssPublishedAt": "Thu, 31 Dec 2026 08:03:09 GMT",
         "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1132117,22 +1132117,53 @@
         "eventtype": "WF",
         "eventid": "1034802",
         "episodeid": "7",
-        "name": "Green forest fire notification in Ethiopia, South Sudan",
-        "description": "On 24/12/2026, a forest fire started in Ethiopia, South Sudan,  until 01/01/2027.",
-        "country": "Ethiopia, South Sudan",
-        "alertlevel": "Green",
-        "fromdate": "Thu, 24 Dec 2026 00:00:00 GMT",
-        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
-        "datemodified": "Fri, 01 Jan 2027 20:10:52 GMT",
-        "iscurrent": true,
-        "_rssPublishedAt": "Wed, 30 Dec 2026 16:06:32 GMT",
-        "_revisionSource": "datemodified",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Ethiopia, South Sudan",
+        "description": "Forest fires in Ethiopia, South Sudan",
+        "htmldescription": "Green Forest fires in Ethiopia, South Sudan from: 24 Dec 2026 to: 01 Jan 2027.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
           "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034802"
         },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Ethiopia, South Sudan",
+        "fromdate": "Thu, 24 Dec 2026 00:00:00 GMT",
+        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
+        "datemodified": "Fri, 01 Jan 2027 20:10:52 GMT",
+        "iso3": "ETH",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "ET",
+            "iso3": "ETH",
+            "countryname": "Ethiopia"
+          },
+          {
+            "iso2": "SS",
+            "iso3": "SSD",
+            "countryname": "South Sudan"
+          }
+        ],
+        "severitydata": {
+          "severity": 11562,
+          "severitytext": "Green impact for forestfire in 11562 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Wed, 30 Dec 2026 16:06:32 GMT",
+        "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1132149,22 +1132180,48 @@
         "eventtype": "WF",
         "eventid": "1034769",
         "episodeid": "15",
-        "name": "Green forest fire notification in Central African Republic",
-        "description": "On 24/12/2026, a forest fire started in Central African Republic,  until 01/01/2027.",
-        "country": "Central African Republic",
-        "alertlevel": "Green",
-        "fromdate": "Thu, 24 Dec 2026 00:00:00 GMT",
-        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
-        "datemodified": "Fri, 01 Jan 2027 20:10:46 GMT",
-        "iscurrent": true,
-        "_rssPublishedAt": "Mon, 28 Dec 2026 12:01:11 GMT",
-        "_revisionSource": "datemodified",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Central African Republic",
+        "description": "Forest fires in Central African Republic",
+        "htmldescription": "Green Forest fires in Central African Republic from: 24 Dec 2026 to: 01 Jan 2027.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
           "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034769"
         },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Central African Republic",
+        "fromdate": "Thu, 24 Dec 2026 00:00:00 GMT",
+        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
+        "datemodified": "Fri, 01 Jan 2027 20:10:46 GMT",
+        "iso3": "CAF",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "CF",
+            "iso3": "CAF",
+            "countryname": "Central African Republic"
+          }
+        ],
+        "severitydata": {
+          "severity": 70816,
+          "severitytext": "Green impact for forestfire in 70816 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Mon, 28 Dec 2026 12:01:11 GMT",
+        "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1132181,22 +1132238,53 @@
         "eventtype": "WF",
         "eventid": "1034772",
         "episodeid": "12",
-        "name": "Green forest fire notification in South Sudan, Central African Republic",
-        "description": "On 24/12/2026, a forest fire started in South Sudan, Central African Republic,  until 01/01/2027.",
-        "country": "South Sudan, Central African Republic",
-        "alertlevel": "Green",
-        "fromdate": "Thu, 24 Dec 2026 00:00:00 GMT",
-        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
-        "datemodified": "Fri, 01 Jan 2027 20:10:56 GMT",
-        "iscurrent": true,
-        "_rssPublishedAt": "Mon, 28 Dec 2026 16:00:16 GMT",
-        "_revisionSource": "datemodified",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in South Sudan, Central African Republic",
+        "description": "Forest fires in South Sudan, Central African Republic",
+        "htmldescription": "Green Forest fires in South Sudan, Central African Republic from: 24 Dec 2026 to: 01 Jan 2027.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
           "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034772"
         },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "South Sudan, Central African Republic",
+        "fromdate": "Thu, 24 Dec 2026 00:00:00 GMT",
+        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
+        "datemodified": "Fri, 01 Jan 2027 20:10:56 GMT",
+        "iso3": "SSD",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "SS",
+            "iso3": "SSD",
+            "countryname": "South Sudan"
+          },
+          {
+            "iso2": "CF",
+            "iso3": "CAF",
+            "countryname": "Central African Republic"
+          }
+        ],
+        "severitydata": {
+          "severity": 33257,
+          "severitytext": "Green impact for forestfire in 33257 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Mon, 28 Dec 2026 16:00:16 GMT",
+        "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1132213,22 +1132301,53 @@
         "eventtype": "WF",
         "eventid": "1034825",
         "episodeid": "3",
-        "name": "Green forest fire notification in Ghana, Burkina Faso",
-        "description": "On 24/12/2026, a forest fire started in Ghana, Burkina Faso,  until 01/01/2027.",
-        "country": "Ghana, Burkina Faso",
-        "alertlevel": "Green",
-        "fromdate": "Thu, 24 Dec 2026 00:00:00 GMT",
-        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
-        "datemodified": "Fri, 01 Jan 2027 20:11:12 GMT",
-        "iscurrent": true,
-        "_rssPublishedAt": "Fri, 01 Jan 2027 00:09:20 GMT",
-        "_revisionSource": "datemodified",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Ghana, Burkina Faso",
+        "description": "Forest fires in Ghana, Burkina Faso",
+        "htmldescription": "Green Forest fires in Ghana, Burkina Faso from: 24 Dec 2026 to: 01 Jan 2027.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
           "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034825"
         },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Ghana, Burkina Faso",
+        "fromdate": "Thu, 24 Dec 2026 00:00:00 GMT",
+        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
+        "datemodified": "Fri, 01 Jan 2027 20:11:12 GMT",
+        "iso3": "GHA",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "GH",
+            "iso3": "GHA",
+            "countryname": "Ghana"
+          },
+          {
+            "iso2": "BF",
+            "iso3": "BFA",
+            "countryname": "Burkina Faso"
+          }
+        ],
+        "severitydata": {
+          "severity": 13164,
+          "severitytext": "Green impact for forestfire in 13164 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Fri, 01 Jan 2027 00:09:20 GMT",
+        "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1132245,22 +1132364,48 @@
         "eventtype": "WF",
         "eventid": "1034833",
         "episodeid": "2",
-        "name": "Green forest fire notification in South Sudan",
-        "description": "On 24/12/2026, a forest fire started in South Sudan,  until 01/01/2027.",
-        "country": "South Sudan",
-        "alertlevel": "Green",
-        "fromdate": "Thu, 24 Dec 2026 00:00:00 GMT",
-        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
-        "datemodified": "Fri, 01 Jan 2027 20:11:17 GMT",
-        "iscurrent": true,
-        "_rssPublishedAt": "Fri, 01 Jan 2027 16:08:36 GMT",
-        "_revisionSource": "datemodified",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in South Sudan",
+        "description": "Forest fires in South Sudan",
+        "htmldescription": "Green Forest fires in South Sudan from: 24 Dec 2026 to: 01 Jan 2027.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
           "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034833"
         },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "South Sudan",
+        "fromdate": "Thu, 24 Dec 2026 00:00:00 GMT",
+        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
+        "datemodified": "Fri, 01 Jan 2027 20:11:17 GMT",
+        "iso3": "SSD",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "SS",
+            "iso3": "SSD",
+            "countryname": "South Sudan"
+          }
+        ],
+        "severitydata": {
+          "severity": 5937,
+          "severitytext": "Green impact for forestfire in 5937 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Fri, 01 Jan 2027 16:08:36 GMT",
+        "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1132277,22 +1132422,48 @@
         "eventtype": "WF",
         "eventid": "1034749",
         "episodeid": "21",
-        "name": "Green forest fire notification in Central African Republic",
-        "description": "On 22/12/2026, a forest fire started in Central African Republic,  until 01/01/2027.",
-        "country": "Central African Republic",
-        "alertlevel": "Green",
-        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
-        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
-        "datemodified": "Fri, 01 Jan 2027 20:12:01 GMT",
-        "iscurrent": true,
-        "_rssPublishedAt": "Fri, 25 Dec 2026 20:00:44 GMT",
-        "_revisionSource": "datemodified",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Central African Republic",
+        "description": "Forest fires in Central African Republic",
+        "htmldescription": "Green Forest fires in Central African Republic from: 22 Dec 2026 to: 01 Jan 2027.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
           "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034749"
         },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Central African Republic",
+        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
+        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
+        "datemodified": "Fri, 01 Jan 2027 20:12:01 GMT",
+        "iso3": "CAF",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "CF",
+            "iso3": "CAF",
+            "countryname": "Central African Republic"
+          }
+        ],
+        "severitydata": {
+          "severity": 50214,
+          "severitytext": "Green impact for forestfire in 50214 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Fri, 25 Dec 2026 20:00:44 GMT",
+        "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1132309,22 +1132480,48 @@
         "eventtype": "WF",
         "eventid": "1034760",
         "episodeid": "16",
-        "name": "Green forest fire notification in Australia",
-        "description": "On 22/12/2026, a forest fire started in Australia,  until 01/01/2027.",
-        "country": "Australia",
-        "alertlevel": "Green",
-        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
-        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
-        "datemodified": "Fri, 01 Jan 2027 20:12:11 GMT",
-        "iscurrent": true,
-        "_rssPublishedAt": "Sun, 27 Dec 2026 00:01:48 GMT",
-        "_revisionSource": "datemodified",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Australia",
+        "description": "Forest fires in Australia",
+        "htmldescription": "Green Forest fires in Australia from: 22 Dec 2026 to: 01 Jan 2027.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
           "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034760"
         },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Australia",
+        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
+        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
+        "datemodified": "Fri, 01 Jan 2027 20:12:11 GMT",
+        "iso3": "AUS",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "AU",
+            "iso3": "AUS",
+            "countryname": "Australia"
+          }
+        ],
+        "severitydata": {
+          "severity": 17032,
+          "severitytext": "Green impact for forestfire in 17032 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Sun, 27 Dec 2026 00:01:48 GMT",
+        "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1132341,22 +1132538,48 @@
         "eventtype": "WF",
         "eventid": "1034779",
         "episodeid": "8",
-        "name": "Green forest fire notification in Nigeria",
-        "description": "On 22/12/2026, a forest fire started in Nigeria,  until 01/01/2027.",
-        "country": "Nigeria",
-        "alertlevel": "Green",
-        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
-        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
-        "datemodified": "Fri, 01 Jan 2027 20:12:18 GMT",
-        "iscurrent": true,
-        "_rssPublishedAt": "Tue, 29 Dec 2026 16:08:01 GMT",
-        "_revisionSource": "datemodified",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Nigeria",
+        "description": "Forest fires in Nigeria",
+        "htmldescription": "Green Forest fires in Nigeria from: 22 Dec 2026 to: 01 Jan 2027.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
           "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034779"
         },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Nigeria",
+        "fromdate": "Tue, 22 Dec 2026 00:00:00 GMT",
+        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
+        "datemodified": "Fri, 01 Jan 2027 20:12:18 GMT",
+        "iso3": "NGA",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "NG",
+            "iso3": "NGA",
+            "countryname": "Nigeria"
+          }
+        ],
+        "severitydata": {
+          "severity": 12940,
+          "severitytext": "Green impact for forestfire in 12940 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Tue, 29 Dec 2026 16:08:01 GMT",
+        "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1132373,22 +1132596,48 @@
         "eventtype": "WF",
         "eventid": "1034808",
         "episodeid": "4",
-        "name": "Green forest fire notification in Nigeria",
-        "description": "On 21/12/2026, a forest fire started in Nigeria,  until 01/01/2027.",
-        "country": "Nigeria",
-        "alertlevel": "Green",
-        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
-        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
-        "datemodified": "Fri, 01 Jan 2027 20:13:38 GMT",
-        "iscurrent": true,
-        "_rssPublishedAt": "Thu, 31 Dec 2026 04:10:57 GMT",
-        "_revisionSource": "datemodified",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Nigeria",
+        "description": "Forest fires in Nigeria",
+        "htmldescription": "Green Forest fires in Nigeria from: 21 Dec 2026 to: 01 Jan 2027.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
           "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034808"
         },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Nigeria",
+        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
+        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
+        "datemodified": "Fri, 01 Jan 2027 20:13:38 GMT",
+        "iso3": "NGA",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "NG",
+            "iso3": "NGA",
+            "countryname": "Nigeria"
+          }
+        ],
+        "severitydata": {
+          "severity": 5982,
+          "severitytext": "Green impact for forestfire in 5982 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Thu, 31 Dec 2026 04:10:57 GMT",
+        "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1132405,22 +1132654,53 @@
         "eventtype": "WF",
         "eventid": "1034834",
         "episodeid": "2",
-        "name": "Green forest fire notification in Ethiopia, South Sudan",
-        "description": "On 21/12/2026, a forest fire started in Ethiopia, South Sudan,  until 01/01/2027.",
-        "country": "Ethiopia, South Sudan",
-        "alertlevel": "Green",
-        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
-        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
-        "datemodified": "Fri, 01 Jan 2027 20:13:46 GMT",
-        "iscurrent": true,
-        "_rssPublishedAt": "Fri, 01 Jan 2027 16:11:51 GMT",
-        "_revisionSource": "datemodified",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Ethiopia, South Sudan",
+        "description": "Forest fires in Ethiopia, South Sudan",
+        "htmldescription": "Green Forest fires in Ethiopia, South Sudan from: 21 Dec 2026 to: 01 Jan 2027.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
           "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034834"
         },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Ethiopia, South Sudan",
+        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
+        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
+        "datemodified": "Fri, 01 Jan 2027 20:13:46 GMT",
+        "iso3": "ETH",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "ET",
+            "iso3": "ETH",
+            "countryname": "Ethiopia"
+          },
+          {
+            "iso2": "SS",
+            "iso3": "SSD",
+            "countryname": "South Sudan"
+          }
+        ],
+        "severitydata": {
+          "severity": 5020,
+          "severitytext": "Green impact for forestfire in 5020 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Fri, 01 Jan 2027 16:11:51 GMT",
+        "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     },
@@ -1132437,22 +1132717,48 @@
         "eventtype": "WF",
         "eventid": "1034841",
         "episodeid": "1",
-        "name": "Green forest fire notification in Nigeria",
-        "description": "On 21/12/2026, a forest fire started in Nigeria,  until 01/01/2027.",
-        "country": "Nigeria",
-        "alertlevel": "Green",
-        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
-        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
-        "datemodified": "Fri, 01 Jan 2027 20:13:29 GMT",
-        "iscurrent": true,
-        "_rssPublishedAt": "Fri, 01 Jan 2027 20:13:29 GMT",
-        "_revisionSource": "datemodified",
+        "eventname": "",
+        "glide": "",
+        "name": "Forest fires in Nigeria",
+        "description": "Forest fires in Nigeria",
+        "htmldescription": "Green Forest fires in Nigeria from: 21 Dec 2026 to: 01 Jan 2027.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
+        "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/WF.png",
         "url": {
           "report": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034841"
         },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": true,
+        "country": "Nigeria",
+        "fromdate": "Mon, 21 Dec 2026 00:00:00 GMT",
+        "todate": "Fri, 01 Jan 2027 00:00:00 GMT",
+        "datemodified": "Fri, 01 Jan 2027 20:13:29 GMT",
+        "iso3": "NGA",
+        "source": "GWIS",
+        "sourceid": "",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "NG",
+            "iso3": "NGA",
+            "countryname": "Nigeria"
+          }
+        ],
+        "severitydata": {
+          "severity": 7622,
+          "severitytext": "Green impact for forestfire in 7622 ha",
+          "severityunit": "ha"
+        },
+        "_rssPublishedAt": "Fri, 01 Jan 2027 20:13:29 GMT",
+        "_revisionSource": "datemodified",
         "_currentFeed": true,
-        "_revisionConfirmed": false,
-        "_verifiedAt": "2027-01-01T20:30:06.257Z",
+        "_revisionConfirmed": true,
+        "_verifiedAt": "2027-01-01T20:45:39.410Z",
         "_active": true
       }
     }
