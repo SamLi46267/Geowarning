@@ -1,4 +1,4 @@
-{"version":"16658163552c","rows":[
+{"version":"c4bb0104381c","rows":[
 [1798761620120,-122.858497619629,38.8644981384277,7.46000003814697,0.63,"13 km WNW of Cobb, CA","earthquake","nc75486351"],
 [1798762011006,-141.536,60.424,5,1.7,"135 km SSE of McCarthy, Alaska","earthquake","aka2027aaafym"],
 [1798762417520,-122.819999694824,38.8316650390625,1.21000003814697,0.72,"8 km NW of The Geysers, CA","earthquake","nc75486361"],
@@ -77,6 +77,7 @@
 [1798798343230,-116.71167,33.63017,13.32,1.68,"9 km NNW of Anza, CA","earthquake","ci41382767"],
 [1798798733950,-151,63.519,7.8,2,"36 km E of Denali National Park, Alaska","earthquake","aka2027aauqsz"],
 [1798799209706,-155.281,58.049,4.1,0.7,"72 km NW of Karluk, Alaska","earthquake","aka2027aauxmz"],
+[1798799635240,-64.5543333333333,19.1041666666667,54.59,3.42,"89 km NNE of Cruz Bay, U.S. Virgin Islands","earthquake","pr71542733"],
 [1798800077754,-153.138,60.025,138.8,2.3,"60 km ENE of Pedro Bay, Alaska","earthquake","aka2027aavkcd"],
 [1798802322460,-155.507659912109,18.8381671905518,16.3199996948242,1.71,"26 km SSE of Naalehu, Hawaii","earthquake","hv75092577"],
 [1798802425789,-151.161,62.029,78.2,1.8,"13 km ENE of Skwentna, Alaska","earthquake","aka2027aawrwo"],
