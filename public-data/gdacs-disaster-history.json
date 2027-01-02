@@ -1,6 +1,6 @@
 {
   "source": "GDACS",
-  "updatedAt": "2027-01-02T05:09:26.133Z",
+  "updatedAt": "2027-01-02T05:29:25.055Z",
   "range": [
     "2025-01-01",
     "2026-12-31"
@@ -846,7 +846,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -3033,7 +3033,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -94439,7 +94439,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -94555,7 +94555,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -94792,7 +94792,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -95864,7 +95864,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -96154,7 +96154,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -97295,7 +97295,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -98175,7 +98175,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -98233,7 +98233,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -98335,7 +98335,7 @@
         "country": "Algeria",
         "fromdate": "2026-08-21T00:00:00",
         "todate": "2026-12-31T00:00:00",
-        "datemodified": "2027-01-02T05:07:02",
+        "datemodified": "2027-01-02T05:27:02",
         "iso3": "DZA",
         "source": "GDO",
         "sourceid": "",
@@ -99710,7 +99710,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -99826,7 +99826,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -100184,7 +100184,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -300076,7 +300076,7 @@
         "glide": "",
         "name": "Drought in United States",
         "description": "Drought in United States",
-        "htmldescription": "Green Drought in United States from: 21 Aug 2025  to: 30 Dec 2026 .",
+        "htmldescription": "Green Drought in United States from: 21 Aug 2025  to: 31 Dec 2026 .",
         "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/DR.png",
         "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Green/DR.png",
         "url": {
@@ -300092,8 +300092,8 @@
         "iscurrent": "false",
         "country": "United States",
         "fromdate": "2025-08-21T00:00:00",
-        "todate": "2026-12-30T00:00:00",
-        "datemodified": "2027-01-01T05:57:31",
+        "todate": "2026-12-31T00:00:00",
+        "datemodified": "2027-01-02T05:27:55",
         "iso3": "USA",
         "source": "GDO",
         "sourceid": "",
@@ -300154,7 +300154,7 @@
         "country": "New Zealand",
         "fromdate": "2026-07-21T00:00:00",
         "todate": "2026-12-31T00:00:00",
-        "datemodified": "2027-01-02T05:08:56",
+        "datemodified": "2027-01-02T05:27:51",
         "iso3": "NZL",
         "source": "GDO",
         "sourceid": "",
@@ -300215,7 +300215,7 @@
         "country": "Madagascar",
         "fromdate": "2025-11-21T00:00:00",
         "todate": "2026-12-31T00:00:00",
-        "datemodified": "2027-01-02T05:08:52",
+        "datemodified": "2027-01-02T05:27:48",
         "iso3": "MDG",
         "source": "GDO",
         "sourceid": "",
@@ -300276,7 +300276,7 @@
         "country": "India",
         "fromdate": "2026-06-21T00:00:00",
         "todate": "2026-12-31T00:00:00",
-        "datemodified": "2027-01-02T05:08:41",
+        "datemodified": "2027-01-02T05:27:40",
         "iso3": "IND",
         "source": "GDO",
         "sourceid": "",
@@ -300337,7 +300337,7 @@
         "country": "Democratic Republic of Congo, Cameroon, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, South Sudan, Chad, Tanzania, Uganda",
         "fromdate": "2026-05-21T00:00:00",
         "todate": "2026-12-31T00:00:00",
-        "datemodified": "2027-01-02T05:08:34",
+        "datemodified": "2027-01-02T05:27:35",
         "iso3": "COD",
         "source": "GDO",
         "sourceid": "",
@@ -300448,7 +300448,7 @@
         "country": "China, Kazakhstan, Mongolia",
         "fromdate": "2026-06-21T00:00:00",
         "todate": "2026-12-31T00:00:00",
-        "datemodified": "2027-01-02T05:08:25",
+        "datemodified": "2027-01-02T05:27:32",
         "iso3": "CHN",
         "source": "GDO",
         "sourceid": "",
@@ -300519,7 +300519,7 @@
         "country": "Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Vietnam",
         "fromdate": "2026-03-21T00:00:00",
         "todate": "2026-12-31T00:00:00",
-        "datemodified": "2027-01-02T05:08:19",
+        "datemodified": "2027-01-02T05:27:26",
         "iso3": "BRN",
         "source": "GDO",
         "sourceid": "",
@@ -300615,7 +300615,7 @@
         "country": "Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, El Salvador",
         "fromdate": "2026-05-21T00:00:00",
         "todate": "2026-12-31T00:00:00",
-        "datemodified": "2027-01-02T05:07:57",
+        "datemodified": "2027-01-02T05:27:22",
         "iso3": "BLZ",
         "source": "GDO",
         "sourceid": "",
@@ -300716,7 +300716,7 @@
         "country": "Bangladesh, Bhutan, China, India, Myanmar, Nepal, Thailand",
         "fromdate": "2026-05-21T00:00:00",
         "todate": "2026-12-31T00:00:00",
-        "datemodified": "2027-01-02T05:07:54",
+        "datemodified": "2027-01-02T05:27:19",
         "iso3": "BGD",
         "source": "GDO",
         "sourceid": "",
@@ -300807,7 +300807,7 @@
         "country": "Austria, Switzerland, Germany, Denmark, Spain, France, Italy, Sweden",
         "fromdate": "2025-12-21T00:00:00",
         "todate": "2026-12-31T00:00:00",
-        "datemodified": "2027-01-02T05:07:44",
+        "datemodified": "2027-01-02T05:27:17",
         "iso3": "AUT",
         "source": "GDO",
         "sourceid": "",
@@ -300903,7 +300903,7 @@
         "country": "Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad & Tobago, Venezuela",
         "fromdate": "2026-04-21T00:00:00",
         "todate": "2026-12-31T00:00:00",
-        "datemodified": "2027-01-02T05:07:37",
+        "datemodified": "2027-01-02T05:27:08",
         "iso3": "ABW",
         "source": "GDO",
         "sourceid": "",
@@ -301014,7 +301014,7 @@
         "country": "Angola, Democratic Republic of Congo, Central African Republic, Republic of Congo, Cameroon, Gabon, Equatorial Guinea, Nigeria, Chad",
         "fromdate": "2025-12-21T00:00:00",
         "todate": "2026-12-31T00:00:00",
-        "datemodified": "2027-01-02T05:07:29",
+        "datemodified": "2027-01-02T05:27:04",
         "iso3": "AGO",
         "source": "GDO",
         "sourceid": "",
@@ -1123419,7 +1123419,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1123656,7 +1123656,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1123719,7 +1123719,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1124135,7 +1124135,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1124382,7 +1124382,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1124856,7 +1124856,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1125329,7 +1125329,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1125387,7 +1125387,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1126388,7 +1126388,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1126620,7 +1126620,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1126794,7 +1126794,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1126910,7 +1126910,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1127258,7 +1127258,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1127316,7 +1127316,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1127933,7 +1127933,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1128576,7 +1128576,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1128634,7 +1128634,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1128934,7 +1128934,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1128992,7 +1128992,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1129398,7 +1129398,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1129461,7 +1129461,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1129524,7 +1129524,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1129703,7 +1129703,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1129761,7 +1129761,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1130288,7 +1130288,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1130409,7 +1130409,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1130593,7 +1130593,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1130651,7 +1130651,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1130714,7 +1130714,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1130835,7 +1130835,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1130893,7 +1130893,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1131067,7 +1131067,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1131125,7 +1131125,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1131241,7 +1131241,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1131299,7 +1131299,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1131420,7 +1131420,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1131483,7 +1131483,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1131599,7 +1131599,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1131657,7 +1131657,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1131715,7 +1131715,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1131831,7 +1131831,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1131889,7 +1131889,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1131947,7 +1131947,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1132005,7 +1132005,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1132063,7 +1132063,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1132184,7 +1132184,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1132242,7 +1132242,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1132305,7 +1132305,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1132368,7 +1132368,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1132426,7 +1132426,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1132484,7 +1132484,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1132600,7 +1132600,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1132658,7 +1132658,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1132721,7 +1132721,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1132779,7 +1132779,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1132837,7 +1132837,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1132895,7 +1132895,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1132953,7 +1132953,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1133011,7 +1133011,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1133069,7 +1133069,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1133127,7 +1133127,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1133185,7 +1133185,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1133243,7 +1133243,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1133301,7 +1133301,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1133359,7 +1133359,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     },
@@ -1133417,7 +1133417,7 @@
         "_revisionSource": "datemodified",
         "_currentFeed": true,
         "_revisionConfirmed": true,
-        "_verifiedAt": "2027-01-02T05:09:26.133Z",
+        "_verifiedAt": "2027-01-02T05:29:25.055Z",
         "_active": true
       }
     }
