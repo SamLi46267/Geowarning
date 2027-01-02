@@ -1,4 +1,4 @@
-{"version":"743ed0c93763","rows":[
+{"version":"8fc5b4511980","rows":[
 [1798761620120,-122.858497619629,38.8644981384277,7.46000003814697,0.63,"13 km WNW of Cobb, CA","earthquake","nc75486351"],
 [1798762011006,-141.536,60.424,5,1.7,"135 km SSE of McCarthy, Alaska","earthquake","aka2027aaafym"],
 [1798762417520,-122.819999694824,38.8316650390625,1.21000003814697,0.72,"8 km NW of The Geysers, CA","earthquake","nc75486361"],
@@ -213,15 +213,18 @@
 [1798862209803,-152.453,60.339,103.3,1.5,"54 km NW of Ninilchik, Alaska","earthquake","aka2027acdybm"],
 [1798862936200,-116.54367,33.4575,10.07,0.94,"16 km SE of Anza, CA","earthquake","ci41382911"],
 [1798863650690,-122.821502685547,38.8098335266113,1.95000004768372,1.07,"7 km WNW of The Geysers, CA","earthquake","nc75486936"],
-[1798863680558,-150.097,62.166,18.8,1.9,"12 km W of Susitna North, Alaska","earthquake","aka2027acetaw"],
+[1798863680558,-150.097,62.166,18.8,2,"12 km W of Susitna North, Alaska","earthquake","aka2027acetaw"],
 [1798864074060,-122.845664978027,38.8484992980957,1.23000001907349,0.79,"11 km WNW of Cobb, CA","earthquake","nc75486941"],
 [1798864091866,-151.941,61.372,88.9,1.8,"52 km WNW of Beluga, Alaska","earthquake","aka2027acezdo"],
 [1798864558015,58.4697,-31.2736,10,5.1,"Southwest Indian Ridge","earthquake","us7000u9uc"],
 [1798864922618,-152.246,61.371,5,0.8,"67 km WNW of Beluga, Alaska","earthquake","aka2027acfldb"],
 [1798866231855,-150.609,63.176,118,2,"69 km SE of Denali National Park, Alaska","earthquake","aka2027acgeaz"],
-[1798868421615,-153.605,58.791,8.2,2,"90 km NNW of Aleneva, Alaska","earthquake","aka2027achjrr"],
+[1798868421592,-153.606,58.796,6.3,2.2,"91 km NNW of Aleneva, Alaska","earthquake","aka2027achjrr"],
+[1798868872549,-150.258,56.238,5,3.3,"196 km SE of Chiniak, Alaska","earthquake","aka2027achpxt"],
 [1798869033762,-153.202,60.16,26.4,0.9,"62 km E of Port Alsworth, Alaska","earthquake","aka2027achsnn"],
 [1798869096814,-155.45,58.241,5,0.9,"86 km SE of King Salmon, Alaska","earthquake","aka2027achtlj"],
 [1798869195850,-122.809997558594,38.8041648864746,1.51999998092651,0.94,"6 km WNW of The Geysers, CA","earthquake","nc75486951"],
-[1798869763167,-155.195,58.283,5,0.8,"90 km NNW of Karluk, Alaska","earthquake","aka2027acidbu"]
+[1798869763167,-155.195,58.283,5,0.8,"90 km NNW of Karluk, Alaska","earthquake","aka2027acidbu"],
+[1798870048960,-118.49533,33.856,12.87,1.55,"8 km WSW of Manhattan Beach, CA","earthquake","ci41382919"],
+[1798870520280,-118.845497131348,37.5381660461426,6.61999988555908,1.27,"15 km W of Toms Place, CA","earthquake","nc75486966"]
 ]}
