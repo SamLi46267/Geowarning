@@ -3,8 +3,8 @@
  "sourceName": "USGS Earthquake Hazards Program",
  "sourceUrl": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/",
  "period": "day",
- "generatedAt": "2027-01-02T12:09:09.000Z",
- "fetchedAt": "2027-01-02T12:09:48.018Z",
+ "generatedAt": "2027-01-02T12:28:30.000Z",
+ "fetchedAt": "2027-01-02T12:29:27.963Z",
  "summary": {
   "count": 178,
   "total": 178,
@@ -14,6 +14,27 @@
   "level": "all"
  },
  "earthquakes": [
+  {
+   "id": "nc75487086",
+   "magnitude": 0.8,
+   "magnitude_type": "md",
+   "place": "2 km NW of The Geysers, CA",
+   "time": "2027-01-02T12:24:22.200Z",
+   "timestamp": 1798892662200,
+   "updated": "2027-01-02T12:25:56.256Z",
+   "longitude": -122.769165039062,
+   "latitude": 38.7868347167969,
+   "depth_km": 3.57999992370605,
+   "alert": null,
+   "tsunami": false,
+   "felt": null,
+   "intensity_cdi": null,
+   "intensity_mmi": null,
+   "significance": 10,
+   "status": "automatic",
+   "event_type": "earthquake",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75487086"
+  },
   {
    "id": "aka2027acudvf",
    "magnitude": 1.4,
@@ -3730,27 +3751,6 @@
    "status": "automatic",
    "event_type": "earthquake",
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2027aazgsv"
-  },
-  {
-   "id": "nc75486606",
-   "magnitude": 2.44,
-   "magnitude_type": "md",
-   "place": "12 km WSW of Chester, CA",
-   "time": "2027-01-01T12:09:51.720Z",
-   "timestamp": 1798805391720,
-   "updated": "2027-01-01T12:32:13.785Z",
-   "longitude": -121.37133026123,
-   "latitude": 40.2713317871094,
-   "depth_km": 8.65999984741211,
-   "alert": null,
-   "tsunami": false,
-   "felt": null,
-   "intensity_cdi": null,
-   "intensity_mmi": null,
-   "significance": 92,
-   "status": "automatic",
-   "event_type": "earthquake",
-   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75486606"
   }
  ],
  "note": "APIZERO_KEY 未配置，当前使用 USGS 实时源"
