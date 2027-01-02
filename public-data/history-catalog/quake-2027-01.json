@@ -1,4 +1,4 @@
-{"version":"61e4652d4339","rows":[
+{"version":"56166a89da70","rows":[
 [1798761620120,-122.858497619629,38.8644981384277,7.46000003814697,0.63,"13 km WNW of Cobb, CA","earthquake","nc75486351"],
 [1798762011006,-141.536,60.424,5,1.7,"135 km SSE of McCarthy, Alaska","earthquake","aka2027aaafym"],
 [1798762417520,-122.819999694824,38.8316650390625,1.21000003814697,0.72,"8 km NW of The Geysers, CA","earthquake","nc75486361"],
@@ -269,5 +269,6 @@
 [1798886445898,-147.123,61.23,0.7,2,"43 km WNW of Valdez, Alaska","earthquake","aka2027acrkdr"],
 [1798887377752,-155.37,58.174,5,0.8,"86 km NW of Karluk, Alaska","earthquake","aka2027acrxqb"],
 [1798888196210,-116.6525,33.40967,4.54,1.42,"14 km N of Warner Springs, CA","earthquake","ci41382983"],
-[1798889000840,-116.762,33.29683,11.28,0.84,"6 km N of Lake Henshaw, CA","earthquake","ci41382991"]
+[1798889000840,-116.762,33.29683,11.28,0.84,"6 km N of Lake Henshaw, CA","earthquake","ci41382991"],
+[1798889591780,-117.79833,35.31133,6.41,1.48,"16 km WSW of Johannesburg, CA","earthquake","ci41382999"]
 ]}
