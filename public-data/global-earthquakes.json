@@ -3,8 +3,8 @@
  "sourceName": "USGS Earthquake Hazards Program",
  "sourceUrl": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/",
  "period": "day",
- "generatedAt": "2027-01-02T10:37:43.000Z",
- "fetchedAt": "2027-01-02T10:38:35.481Z",
+ "generatedAt": "2027-01-02T10:49:22.000Z",
+ "fetchedAt": "2027-01-02T10:49:41.138Z",
  "summary": {
   "count": 174,
   "total": 174,
@@ -14,6 +14,27 @@
   "level": "all"
  },
  "earthquakes": [
+  {
+   "id": "aka2027acrkdr",
+   "magnitude": 2,
+   "magnitude_type": "ml",
+   "place": "43 km WNW of Valdez, Alaska",
+   "time": "2027-01-02T10:40:45.898Z",
+   "timestamp": 1798886445898,
+   "updated": "2027-01-02T10:43:02.488Z",
+   "longitude": -147.123,
+   "latitude": 61.23,
+   "depth_km": 0.7,
+   "alert": null,
+   "tsunami": false,
+   "felt": null,
+   "intensity_cdi": null,
+   "intensity_mmi": null,
+   "significance": 62,
+   "status": "automatic",
+   "event_type": "earthquake",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2027acrkdr"
+  },
   {
    "id": "hv75092932",
    "magnitude": 1.72,
@@ -105,7 +126,7 @@
    "place": "6 km NW of Pinnacles, CA",
    "time": "2027-01-02T10:22:20.350Z",
    "timestamp": 1798885340350,
-   "updated": "2027-01-02T10:37:12.773Z",
+   "updated": "2027-01-02T10:42:16.814Z",
    "longitude": -121.194831848145,
    "latitude": 36.5711669921875,
    "depth_km": 5.92999982833862,
@@ -3646,27 +3667,6 @@
    "status": "automatic",
    "event_type": "earthquake",
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/hv75092577"
-  },
-  {
-   "id": "aka2027aavkcd",
-   "magnitude": 2.3,
-   "magnitude_type": "ml",
-   "place": "60 km ENE of Pedro Bay, Alaska",
-   "time": "2027-01-01T10:41:17.754Z",
-   "timestamp": 1798800077754,
-   "updated": "2027-01-01T10:43:22.571Z",
-   "longitude": -153.138,
-   "latitude": 60.025,
-   "depth_km": 138.8,
-   "alert": null,
-   "tsunami": false,
-   "felt": null,
-   "intensity_cdi": null,
-   "intensity_mmi": null,
-   "significance": 81,
-   "status": "automatic",
-   "event_type": "earthquake",
-   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2027aavkcd"
   }
  ],
  "note": "APIZERO_KEY 未配置，当前使用 USGS 实时源"
