@@ -1,4 +1,4 @@
-{"version":"4e988756f789","rows":[
+{"version":"4ef144781078","rows":[
 [1798761620120,-122.858497619629,38.8644981384277,7.46000003814697,0.63,"13 km WNW of Cobb, CA","earthquake","nc75486351"],
 [1798762011006,-141.536,60.424,5,1.7,"135 km SSE of McCarthy, Alaska","earthquake","aka2027aaafym"],
 [1798762417520,-122.819999694824,38.8316650390625,1.21000003814697,0.72,"8 km NW of The Geysers, CA","earthquake","nc75486361"],
@@ -76,9 +76,11 @@
 [1798793531920,-122.77799987793,38.8171653747559,0.230000004172325,1.29,"5 km W of Cobb, CA","earthquake","nc75486556"],
 [1798793605860,-122.779998779297,38.8178329467773,0.579999983310699,1.08,"5 km NNW of The Geysers, CA","earthquake","nc75486561"],
 [1798794165814,-152.208,60.638,99.3,1.5,"48 km W of Salamatof, Alaska","earthquake","aka2027aascqj"],
+[1798794385070,-153.057166666667,60.0703333333333,0.39,-0.79,"66 km ENE of Pedro Bay, Alaska","earthquake","av94574108"],
 [1798794738578,-149.645,61.74,22.5,2.1,"13 km N of Meadow Lakes, Alaska","earthquake","aka2027aaskwu"],
 [1798794926520,-115.48067,32.74233,11.37,1.75,"5 km ENE of Heber, CA","earthquake","ci41382759"],
 [1798795940730,-122.846664428711,38.8466682434082,1.38999998569489,0.63,"11 km NW of The Geysers, CA","earthquake","nc75486576"],
+[1798795999180,-166.632,53.8935,6.67,0.75,"5 km W of Dutch Harbor, Alaska","earthquake","av94574138"],
 [1798796179492,-152.31,61.308,4.3,0.8,"68 km WNW of Beluga, Alaska","earthquake","aka2027aatfsh"],
 [1798798343230,-116.71167,33.63017,13.32,1.68,"9 km NNW of Anza, CA","earthquake","ci41382767"],
 [1798798733950,-151,63.519,7.8,2,"36 km E of Denali National Park, Alaska","earthquake","aka2027aauqsz"],
@@ -173,5 +175,9 @@
 [1798848676945,-147.479,64.995,3,1.4,"7 km ENE of Fox, Alaska","earthquake","aka2027abwkiw"],
 [1798848932920,-123.000831604004,39.0989990234375,6.23000001907349,1.42,"8 km W of North Lakeport, CA","earthquake","nc75486871"],
 [1798849501804,-153.584,58.836,12.9,1.8,"94 km NNW of Aleneva, Alaska","earthquake","aka2027abwwgw"],
-[1798849532620,-122.765502929688,38.788501739502,2.53999996185303,0.73,"1 km NNW of The Geysers, CA","earthquake","nc75486876"]
+[1798849532620,-122.765502929688,38.788501739502,2.53999996185303,0.73,"1 km NNW of The Geysers, CA","earthquake","nc75486876"],
+[1798849727053,-153.607,58.803,12.7,1.9,"92 km NNW of Aleneva, Alaska","earthquake","aka2027abwznr"],
+[1798850064343,-153.594,58.808,5,2.2,"92 km NNW of Aleneva, Alaska","earthquake","aka2027abxekl"],
+[1798850132513,-153.579,58.78,11.4,2,"89 km NNW of Aleneva, Alaska","earthquake","aka2027abxfjx"],
+[1798850512716,-151.063,61.751,77.9,1.8,"31 km SSE of Skwentna, Alaska","earthquake","aka2027abxkww"]
 ]}
