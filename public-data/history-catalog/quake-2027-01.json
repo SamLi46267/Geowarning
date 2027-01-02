@@ -1,4 +1,4 @@
-{"version":"7797dd5c8085","rows":[
+{"version":"4ddb47339dd5","rows":[
 [1798761620120,-122.858497619629,38.8644981384277,7.46000003814697,0.63,"13 km WNW of Cobb, CA","earthquake","nc75486351"],
 [1798762011006,-141.536,60.424,5,1.7,"135 km SSE of McCarthy, Alaska","earthquake","aka2027aaafym"],
 [1798762417520,-122.819999694824,38.8316650390625,1.21000003814697,0.72,"8 km NW of The Geysers, CA","earthquake","nc75486361"],
@@ -239,5 +239,7 @@
 [1798875116380,-120.56566619873,36.0033340454102,1.22000002861023,2.19,"17 km NW of Parkfield, CA","earthquake","nc75486991"],
 [1798875830270,-122.767333984375,38.7888336181641,1.37999999523163,1.51,"2 km NW of The Geysers, CA","earthquake","nc75487001"],
 [1798876955124,137.7308,33.1751,336.051,4.1,"153 km SSE of Shima, Japan","earthquake","us7000u9ux"],
-[1798878064292,-147.381,63.603,2.5,1.6,"77 km ESE of Denali Park, Alaska","earthquake","aka2027acmsaq"]
+[1798878064292,-147.381,63.603,2.5,1.6,"77 km ESE of Denali Park, Alaska","earthquake","aka2027acmsaq"],
+[1798878511060,-122.876335144043,38.8414993286133,2.46000003814697,0.79,"13 km NW of The Geysers, CA","earthquake","nc75487011"],
+[1798878839234,-147.706,61.684,19,1.9,"14 km SSW of Glacier View, Alaska","earthquake","aka2027acnefk"]
 ]}
