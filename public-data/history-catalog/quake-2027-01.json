@@ -1,4 +1,4 @@
-{"version":"60e6d431b2ae","rows":[
+{"version":"1c3e8b9485e1","rows":[
 [1798761620120,-122.858497619629,38.8644981384277,7.46000003814697,0.63,"13 km WNW of Cobb, CA","earthquake","nc75486351"],
 [1798762011006,-141.536,60.424,5,1.7,"135 km SSE of McCarthy, Alaska","earthquake","aka2027aaafym"],
 [1798762417520,-122.819999694824,38.8316650390625,1.21000003814697,0.72,"8 km NW of The Geysers, CA","earthquake","nc75486361"],
@@ -242,5 +242,12 @@
 [1798878064292,-147.381,63.603,2.5,1.6,"77 km ESE of Denali Park, Alaska","earthquake","aka2027acmsaq"],
 [1798878511060,-122.876335144043,38.8414993286133,2.46000003814697,0.79,"13 km NW of The Geysers, CA","earthquake","nc75487011"],
 [1798878839234,-147.706,61.684,19,1.9,"14 km SSW of Glacier View, Alaska","earthquake","aka2027acnefk"],
-[1798879917542,-146.967,60.113,19.9,2.7,"58 km E of Chenega, Alaska","earthquake","aka2027acntvc"]
+[1798879687479,58.4647,-31.1345,10,4.6,"Southwest Indian Ridge","earthquake","us7000u9v2"],
+[1798879917542,-146.967,60.113,19.9,2.7,"58 km E of Chenega, Alaska","earthquake","aka2027acntvc"],
+[1798879963480,-117.02533,34.3395,6.56,1.07,"13 km SSW of Lucerne Valley, CA","earthquake","ci41382951"],
+[1798880008490,-116.7075,33.53567,6.21,0.81,"4 km SW of Anza, CA","earthquake","ci41382959"],
+[1798880038590,-122.782501220703,38.8123321533203,0.600000023841858,1.29,"5 km NNW of The Geysers, CA","earthquake","nc75487021"],
+[1798880083120,-122.787666320801,38.8133316040039,0.779999971389771,0.94,"5 km NW of The Geysers, CA","earthquake","nc75487031"],
+[1798880466615,-118.6122,38.7264,14.6117,2.21,"15 km NE of Walker Lake, Nevada","earthquake","nn00928740"],
+[1798880635100,-116.70583,33.53883,5.86,0.72,"3 km WSW of Anza, CA","earthquake","ci41382967"]
 ]}
