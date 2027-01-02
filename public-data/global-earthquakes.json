@@ -3,11 +3,11 @@
  "sourceName": "USGS Earthquake Hazards Program",
  "sourceUrl": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/",
  "period": "day",
- "generatedAt": "2027-01-02T02:45:22.000Z",
- "fetchedAt": "2027-01-02T02:46:05.528Z",
+ "generatedAt": "2027-01-02T02:56:21.000Z",
+ "fetchedAt": "2027-01-02T02:57:11.007Z",
  "summary": {
-  "count": 183,
-  "total": 183,
+  "count": 182,
+  "total": 182,
   "withoutMagnitude": 0,
   "max_magnitude": 5.4,
   "period": "day",
@@ -3835,27 +3835,6 @@
    "status": "automatic",
    "event_type": "earthquake",
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75486386"
-  },
-  {
-   "id": "aka2027aafpsi",
-   "magnitude": 1.9,
-   "magnitude_type": "ml",
-   "place": "45 km WSW of Cantwell, Alaska",
-   "time": "2027-01-01T02:48:02.713Z",
-   "timestamp": 1798771682713,
-   "updated": "2027-01-01T02:51:23.018Z",
-   "longitude": -149.767,
-   "latitude": 63.22,
-   "depth_km": 92.7,
-   "alert": null,
-   "tsunami": false,
-   "felt": null,
-   "intensity_cdi": null,
-   "intensity_mmi": null,
-   "significance": 56,
-   "status": "automatic",
-   "event_type": "earthquake",
-   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2027aafpsi"
   }
  ],
  "note": "APIZERO_KEY 未配置，当前使用 USGS 实时源"
