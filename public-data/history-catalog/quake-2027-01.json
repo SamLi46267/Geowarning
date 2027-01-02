@@ -1,4 +1,4 @@
-{"version":"4ef144781078","rows":[
+{"version":"58ba433a7eb1","rows":[
 [1798761620120,-122.858497619629,38.8644981384277,7.46000003814697,0.63,"13 km WNW of Cobb, CA","earthquake","nc75486351"],
 [1798762011006,-141.536,60.424,5,1.7,"135 km SSE of McCarthy, Alaska","earthquake","aka2027aaafym"],
 [1798762417520,-122.819999694824,38.8316650390625,1.21000003814697,0.72,"8 km NW of The Geysers, CA","earthquake","nc75486361"],
@@ -82,6 +82,7 @@
 [1798795940730,-122.846664428711,38.8466682434082,1.38999998569489,0.63,"11 km NW of The Geysers, CA","earthquake","nc75486576"],
 [1798795999180,-166.632,53.8935,6.67,0.75,"5 km W of Dutch Harbor, Alaska","earthquake","av94574138"],
 [1798796179492,-152.31,61.308,4.3,0.8,"68 km WNW of Beluga, Alaska","earthquake","aka2027aatfsh"],
+[1798796316700,-166.627333333333,53.8988333333333,7.52,0.4,"5 km W of Dutch Harbor, Alaska","earthquake","av94574148"],
 [1798798343230,-116.71167,33.63017,13.32,1.68,"9 km NNW of Anza, CA","earthquake","ci41382767"],
 [1798798733950,-151,63.519,7.8,2,"36 km E of Denali National Park, Alaska","earthquake","aka2027aauqsz"],
 [1798799209799,-155.29,58.049,3.6,0.8,"72 km NW of Karluk, Alaska","earthquake","aka2027aauxmz"],
@@ -179,5 +180,7 @@
 [1798849727053,-153.607,58.803,12.7,1.9,"92 km NNW of Aleneva, Alaska","earthquake","aka2027abwznr"],
 [1798850064343,-153.594,58.808,5,2.2,"92 km NNW of Aleneva, Alaska","earthquake","aka2027abxekl"],
 [1798850132513,-153.579,58.78,11.4,2,"89 km NNW of Aleneva, Alaska","earthquake","aka2027abxfjx"],
-[1798850512716,-151.063,61.751,77.9,1.8,"31 km SSE of Skwentna, Alaska","earthquake","aka2027abxkww"]
+[1798850512716,-151.063,61.751,77.9,1.8,"31 km SSE of Skwentna, Alaska","earthquake","aka2027abxkww"],
+[1798851089990,-122.830169677734,38.820499420166,7.71999979019165,0.5,"8 km NW of The Geysers, CA","earthquake","nc75486891"],
+[1798851470999,-156.147,57.816,15.6,1.8,"81 km ENE of Ugashik, Alaska","earthquake","aka2027abxytc"]
 ]}
